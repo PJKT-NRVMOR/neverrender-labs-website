@@ -89,7 +89,6 @@ body:has(.macro-environment.puddle-mode) {
     align-items: flex-start;
     justify-content: center;
     padding: 32px 16px 64px 16px;
-    perspective: 1000px;
     transition: background-color 0.55s ease;
 }
 
@@ -4493,75 +4492,89 @@ body.nrl-dock-visible .rs-hud-bar {
 }
 
 /* ==========================================================================
-   PART 2 // ZERO-GPU-TAX NEON RING BOROSILICATE HUD BACKDROP (ALL ATOMIC WINGS)
+   PART 2 // FLOATING VIEWPORT OVER 2-NIT -> ATOMIC-BLEED 360-DEG NEON RING
    ========================================================================== */
 
 .macro-environment[class*="theme-"]:not(.puddle-mode):not(.neon-room-mode):not(.argon-light) {
-    background-color: #000000;
+    background-color: #030609;
+    isolation: isolate;
 }
 
-/* Layer 0: Static Pre-Graded 360-Deg Concentric Borosilicate Torus (0% Idle GPU, Zero Runtime Filter) */
+/* Layer 0 (::before): 2-Nit Obsidian Core Bleeding Smoothly Outward into Room Atomic Accents */
 .macro-environment[class*="theme-"]:not(.puddle-mode):not(.neon-room-mode):not(.argon-light)::before {
     content: '';
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background-color: #000000;
-    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-bg.jpg?v=2');
-    background-size: clamp(1180px, 84vw, 1560px) clamp(1180px, 84vw, 1560px);
-    background-position: center center;
-    background-repeat: no-repeat;
+    background-color: #030609;
 }
 
-@media (max-width: 768px) {
-    .macro-environment[class*="theme-"]:not(.puddle-mode):not(.neon-room-mode):not(.argon-light)::before {
-        background-size: 140vw 140vw;
-    }
-}
-
-/* Layer 1: Atomic Emission Spectrum Optical Glaze & Edge Vignette */
+/* Layer 1 (::after): Centered 360-Deg Borosilicate Neon Ring Screen-Blended Over the 2-Nit Core (0% Idle GPU) */
 .macro-environment[class*="theme-"]:not(.puddle-mode):not(.neon-room-mode):not(.argon-light)::after {
     content: '';
     position: fixed;
     inset: 0;
     z-index: 1;
     pointer-events: none;
+    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-bg.jpg?v=3');
+    background-size: clamp(1440px, 94vw, 1880px) clamp(1440px, 94vw, 1880px);
+    background-position: center center;
+    background-repeat: no-repeat;
+    mix-blend-mode: screen;
+    opacity: 0.92;
 }
 
-/* Solid-Opacity Obsidian-Petrol Spine (Zero backdrop-filter Gaussian blur tax) */
+@media (max-width: 768px) {
+    .macro-environment[class*="theme-"]:not(.puddle-mode):not(.neon-room-mode):not(.argon-light)::after {
+        background-size: 165vw 165vw;
+        opacity: 0.78;
+    }
+}
+
+/* Floating Viewport Panel: Elevated Above the Centered Ring with Deep Ambient Cast Shadow (0% Blur Tax) */
 .macro-environment[class*="theme-"]:not(.argon-light) .glass-panel {
-    background: linear-gradient(180deg, rgba(13, 39, 51, 0.94) 0%, rgba(8, 24, 33, 0.96) 100%);
+    background: linear-gradient(180deg, rgba(13, 39, 51, 0.94) 0%, rgba(7, 22, 31, 0.97) 100%);
+    box-shadow:
+        0 42px 115px rgba(0, 0, 0, 0.94),
+        0 16px 40px rgba(0, 0, 0, 0.80),
+        0 0 0 1px color-mix(in srgb, var(--wing-accent, #FF6B2B) 28%, rgba(200, 138, 59, 0.24)),
+        inset 0 1px 0 rgba(255, 228, 196, 0.14);
 }
 
-/* 1. Ne-10 // 640.2 nm Pure Neon Vermilion & Raw Borosilicate Torus (Homepage Terminal & In The Works) */
+/* 1. Ne-10 // 640.2 nm Pure Neon Vermilion & Petrol-Teal Bleed (Homepage Terminal & In The Works) */
 .macro-environment.theme-ne10 {
     --wing-accent: #FF6B2B;
     --wing-soft: #FFE6CC;
     --wing-secondary: #C88A3B;
 }
 
-.macro-environment.theme-ne10:not(.puddle-mode):not(.neon-room-mode):not(.argon-light)::after {
+.macro-environment.theme-ne10:not(.puddle-mode):not(.neon-room-mode):not(.argon-light)::before {
     background:
-        radial-gradient(circle at 50% 18%, rgba(232, 69, 30, 0.14) 0%, transparent 46%),
-        radial-gradient(circle at 50% 52%, rgba(4, 10, 15, 0.34) 0%, rgba(3, 8, 13, 0.62) 76%, rgba(2, 5, 8, 0.84) 100%);
+        radial-gradient(circle at 50% 50%, #030609 0%, #04080c 30%, transparent 66%),
+        radial-gradient(ellipse at 4% 44%, rgba(232, 69, 30, 0.34) 0%, rgba(255, 107, 43, 0.12) 34%, transparent 62%),
+        radial-gradient(ellipse at 96% 52%, rgba(44, 229, 246, 0.24) 0%, rgba(16, 78, 99, 0.18) 38%, transparent 66%),
+        radial-gradient(ellipse at 50% 100%, rgba(200, 138, 59, 0.18) 0%, transparent 56%),
+        linear-gradient(180deg, #06131a 0%, #040b10 52%, #07161f 100%);
 }
 
-/* 2. As-33 // 449 nm Spectral Arsenic Blue-Cyan + Nevada Desert Hazard Vermilion (Area 33 & RenderSins) */
+/* 2. As-33 // 449 nm Spectral Arsenic Cyan + Nevada Hazard Vermilion Bleed (Area 33 & RenderSins) */
 .macro-environment.theme-as33 {
     --wing-accent: #FF5522;
     --wing-soft: #FFD0BA;
     --wing-secondary: #38E8FF;
 }
 
-.macro-environment.theme-as33:not(.argon-light)::after {
+.macro-environment.theme-as33:not(.argon-light)::before {
     background:
-        radial-gradient(circle at 20% 18%, rgba(255, 85, 34, 0.24) 0%, transparent 50%),
-        radial-gradient(circle at 82% 22%, rgba(56, 232, 255, 0.22) 0%, transparent 50%),
-        radial-gradient(circle at 50% 58%, rgba(6, 14, 20, 0.42) 0%, rgba(4, 10, 15, 0.72) 78%, rgba(2, 6, 10, 0.88) 100%);
+        radial-gradient(circle at 50% 50%, #030609 0%, #04080c 30%, transparent 66%),
+        radial-gradient(ellipse at 4% 46%, rgba(255, 85, 34, 0.36) 0%, rgba(232, 69, 30, 0.14) 36%, transparent 64%),
+        radial-gradient(ellipse at 96% 48%, rgba(56, 232, 255, 0.30) 0%, rgba(18, 94, 114, 0.18) 38%, transparent 66%),
+        radial-gradient(ellipse at 50% 100%, rgba(200, 138, 59, 0.18) 0%, transparent 56%),
+        linear-gradient(180deg, #081218 0%, #04090d 52%, #09161d 100%);
 }
 
-/* 3. K-19 // 404.4 nm Potassium Lilac-Violet + Keystone Emerald (Pre-Baked Zero-Shader Ring) */
+/* 3. K-19 // 404.4 nm Potassium Lilac-Violet + Keystone Emerald Bleed (Keystone Labs // IYKYK: Club 19) */
 .macro-environment.theme-k19 {
     --wing-accent: #B97CFF;
     --wing-soft: #EAD6FF;
@@ -4569,14 +4582,16 @@ body.nrl-dock-visible .rs-hud-bar {
 }
 
 .macro-environment.theme-k19:not(.argon-light)::before {
-    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-k19.jpg?v=2');
+    background:
+        radial-gradient(circle at 50% 50%, #04040a 0%, #06060f 30%, transparent 66%),
+        radial-gradient(ellipse at 4% 46%, rgba(185, 124, 255, 0.36) 0%, rgba(124, 58, 237, 0.16) 36%, transparent 66%),
+        radial-gradient(ellipse at 96% 50%, rgba(0, 255, 136, 0.22) 0%, rgba(16, 120, 82, 0.14) 36%, transparent 64%),
+        radial-gradient(ellipse at 50% 100%, rgba(139, 92, 246, 0.20) 0%, transparent 56%),
+        linear-gradient(180deg, #0a0918 0%, #05060d 52%, #0b0c1c 100%);
 }
 
 .macro-environment.theme-k19:not(.argon-light)::after {
-    background:
-        radial-gradient(circle at 22% 16%, rgba(185, 124, 255, 0.24) 0%, transparent 52%),
-        radial-gradient(circle at 80% 22%, rgba(0, 255, 136, 0.12) 0%, transparent 48%),
-        radial-gradient(circle at 50% 60%, rgba(12, 10, 26, 0.42) 0%, rgba(8, 9, 20, 0.72) 78%, rgba(4, 5, 12, 0.88) 100%);
+    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-k19.jpg?v=3');
 }
 
 .macro-environment.theme-k19:not(.argon-light) .retro-browser-window {
@@ -4594,7 +4609,7 @@ body.nrl-dock-visible .rs-hud-bar {
     border-color: rgba(185, 124, 255, 0.58);
 }
 
-/* 4. Si-14 // 413.1 nm Ionized Silicon Sapphire & Antique Brass (Pre-Baked Zero-Shader Ring) */
+/* 4. Si-14 // 413.1 nm Ionized Silicon Sapphire & Antique Brass Bleed (The Fold TF-14 & Tech Logs) */
 .macro-environment.theme-si14 {
     --wing-accent: #38BDF8;
     --wing-soft: #E0F2FE;
@@ -4602,18 +4617,19 @@ body.nrl-dock-visible .rs-hud-bar {
 }
 
 .macro-environment.theme-si14:not(.argon-light)::before {
-    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-si14.jpg?v=2');
+    background:
+        radial-gradient(circle at 50% 50%, #03070c 0%, #050a12 30%, transparent 66%),
+        radial-gradient(ellipse at 4% 46%, rgba(56, 189, 248, 0.34) 0%, rgba(14, 116, 144, 0.18) 38%, transparent 66%),
+        radial-gradient(ellipse at 96% 50%, rgba(200, 138, 59, 0.26) 0%, rgba(164, 102, 34, 0.14) 36%, transparent 64%),
+        radial-gradient(ellipse at 50% 100%, rgba(56, 189, 248, 0.20) 0%, transparent 56%),
+        linear-gradient(180deg, #061422 0%, #040b14 52%, #081828 100%);
 }
 
 .macro-environment.theme-si14:not(.argon-light)::after {
-    background:
-        radial-gradient(circle at 18% 16%, rgba(56, 189, 248, 0.24) 0%, transparent 50%),
-        radial-gradient(circle at 82% 20%, rgba(44, 229, 246, 0.18) 0%, transparent 48%),
-        radial-gradient(circle at 50% 88%, rgba(200, 138, 59, 0.14) 0%, transparent 56%),
-        radial-gradient(circle at 50% 56%, rgba(7, 18, 30, 0.40) 0%, rgba(4, 12, 22, 0.70) 78%, rgba(2, 7, 14, 0.88) 100%);
+    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-si14.jpg?v=3');
 }
 
-/* Corporate Paper Light Mode: Completely stand down the dark Neon Ring image */
+/* Corporate Paper Light Mode: Completely stand down the dark Neon Ring & screen blend */
 .macro-environment.argon-light[class*="theme-"] {
     background-color: #EEF4F8;
 }
