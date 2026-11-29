@@ -94,17 +94,17 @@
             id: 'club-19',
             side: 'left',
             slot: 1,
-            code: 'C-19',
-            title: 'Club 19',
-            sub: 'K-19 // Full Edits',
+            code: 'K-19',
+            title: 'Keystone Labs',
+            sub: 'K-19 // IYKYK: Club 19',
             accent: '#B97CFF',
             secondary: '#00FF88',
-            kicker: 'K-19 (404.4 NM POTASSIUM VIOLET) // KEYSTONE LABS // SCREENING HALL',
-            heading: 'Club 19: Full Finished Edits & RinderWins',
-            summary: 'Velvet-rope cinema lounge where full completed edits and music videos hold court, paired with our nested Club 19 "RinderWins" vault for singular zero-sin first-pass shots.',
+            kicker: 'K-19 (404.4 NM POTASSIUM VIOLET) // KEYSTONE LABS // IYKYK: CLUB 19',
+            heading: 'Keystone Labs (K-19): Club 19 & RinderWins',
+            summary: 'Brass lab plaque out front, velvet-rope Club 19 screening hall inside: home to full completed edits and music videos, plus our nested Club 19 "RinderWins" vault for singular zero-sin first-pass shots.',
             metrics: [
                 { label: 'ATOMIC #', val: 'K-19 (404 NM)' },
-                { label: 'MAIN STAGE', val: 'FULL EDITS' },
+                { label: 'INSIDE HALL', val: 'CLUB 19 EDITS' },
                 { label: 'CHILD VAULT', val: 'RINDERWINS' }
             ],
             bullets: [
@@ -113,7 +113,7 @@
                 'Child Vault Club 19 "RinderWins": Entry #01 ("7 Seconds to Heavom") 180-deg pass-through + 3 free prompts.'
             ],
             primaryHref: 'club-19/',
-            primaryLabel: 'ENTER CLUB 19',
+            primaryLabel: 'ENTER KEYSTONE LABS (K-19)',
             secondaryHref: 'club-19/rinderwins/',
             secondaryLabel: 'RINDERWINS VAULT'
         },
