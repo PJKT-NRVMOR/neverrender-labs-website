@@ -4590,10 +4590,6 @@ body.nrl-dock-visible .rs-hud-bar {
         linear-gradient(180deg, #0a0918 0%, #05060d 52%, #0b0c1c 100%);
 }
 
-.macro-environment.theme-k19:not(.argon-light)::after {
-    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-k19.jpg?v=3');
-}
-
 .macro-environment.theme-k19:not(.argon-light) .retro-browser-window {
     border-color: rgba(185, 124, 255, 0.45);
     box-shadow: 0 20px 55px rgba(0, 0, 0, 0.52), 0 0 30px rgba(185, 124, 255, 0.14);
@@ -4623,10 +4619,6 @@ body.nrl-dock-visible .rs-hud-bar {
         radial-gradient(ellipse at 96% 50%, rgba(200, 138, 59, 0.26) 0%, rgba(164, 102, 34, 0.14) 36%, transparent 64%),
         radial-gradient(ellipse at 50% 100%, rgba(56, 189, 248, 0.20) 0%, transparent 56%),
         linear-gradient(180deg, #061422 0%, #040b14 52%, #081828 100%);
-}
-
-.macro-environment.theme-si14:not(.argon-light)::after {
-    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-si14.jpg?v=3');
 }
 
 /* Corporate Paper Light Mode: Completely stand down the dark Neon Ring & screen blend */
