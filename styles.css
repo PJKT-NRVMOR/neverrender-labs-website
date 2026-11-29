@@ -4497,21 +4497,27 @@ body.nrl-dock-visible .rs-hud-bar {
    ========================================================================== */
 
 .macro-environment[class*="theme-"]:not(.puddle-mode):not(.neon-room-mode):not(.argon-light) {
-    background-color: #03080d;
+    background-color: #000000;
 }
 
-/* Layer 0: Static Pre-Graded Concentric Borosilicate Torus (0% Idle GPU, Zero Runtime Filter) */
+/* Layer 0: Static Pre-Graded 360-Deg Concentric Borosilicate Torus (0% Idle GPU, Zero Runtime Filter) */
 .macro-environment[class*="theme-"]:not(.puddle-mode):not(.neon-room-mode):not(.argon-light)::before {
     content: '';
     position: fixed;
     inset: 0;
     z-index: 0;
     pointer-events: none;
-    background-color: #03080d;
-    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-bg.jpg');
-    background-size: cover;
-    background-position: center 18%;
+    background-color: #000000;
+    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-bg.jpg?v=2');
+    background-size: clamp(1180px, 84vw, 1560px) clamp(1180px, 84vw, 1560px);
+    background-position: center center;
     background-repeat: no-repeat;
+}
+
+@media (max-width: 768px) {
+    .macro-environment[class*="theme-"]:not(.puddle-mode):not(.neon-room-mode):not(.argon-light)::before {
+        background-size: 140vw 140vw;
+    }
 }
 
 /* Layer 1: Atomic Emission Spectrum Optical Glaze & Edge Vignette */
@@ -4563,7 +4569,7 @@ body.nrl-dock-visible .rs-hud-bar {
 }
 
 .macro-environment.theme-k19:not(.argon-light)::before {
-    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-k19.jpg');
+    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-k19.jpg?v=2');
 }
 
 .macro-environment.theme-k19:not(.argon-light)::after {
@@ -4596,7 +4602,7 @@ body.nrl-dock-visible .rs-hud-bar {
 }
 
 .macro-environment.theme-si14:not(.argon-light)::before {
-    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-si14.jpg');
+    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-si14.jpg?v=2');
 }
 
 .macro-environment.theme-si14:not(.argon-light)::after {
