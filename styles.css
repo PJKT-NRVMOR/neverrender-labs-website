@@ -4492,7 +4492,59 @@ body.nrl-dock-visible .rs-hud-bar {
     color: #0F172A;
 }
 
-/* 1. Ne-10 // 640.2 nm Pure Neon Vermilion & Hammered Brass (Homepage Terminal & In The Works) */
+/* ==========================================================================
+   PART 2 // DYNAMIC NEON RING BOROSILICATE HUD BACKDROP (ALL ATOMIC WINGS)
+   ========================================================================== */
+
+@keyframes nrlRingBreath {
+    0%, 100% {
+        scale: 1.015;
+        opacity: 0.88;
+    }
+    50% {
+        scale: 1.055;
+        opacity: 1;
+    }
+}
+
+.macro-environment[class*="theme-"]:not(.puddle-mode):not(.neon-room-mode):not(.argon-light) {
+    background-color: #03080d;
+}
+
+/* Layer 0: Breathing Concentric Borosilicate Torus + Live Pointer/Scroll Parallax */
+.macro-environment[class*="theme-"]:not(.puddle-mode):not(.neon-room-mode):not(.argon-light)::before {
+    content: '';
+    position: fixed;
+    inset: -36px;
+    z-index: 0;
+    pointer-events: none;
+    background-color: #03080d;
+    background-image: url('WEBSITE_MEDIA/astackwork-neon-ring-bg.jpg');
+    background-size: cover;
+    background-position: center 18%;
+    background-repeat: no-repeat;
+    translate: var(--ring-px, 0px) var(--ring-py, 0px);
+    animation: nrlRingBreath 16s ease-in-out infinite;
+    will-change: transform, opacity;
+}
+
+/* Layer 1: Atomic Emission Spectrum Optical Glaze & Edge Vignette */
+.macro-environment[class*="theme-"]:not(.puddle-mode):not(.neon-room-mode):not(.argon-light)::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Translucent Obsidian-Petrol Spine so the breathing Neon Ring glows cleanly behind edges */
+.macro-environment[class*="theme-"]:not(.argon-light) .glass-panel {
+    background: linear-gradient(180deg, rgba(14, 42, 54, 0.90) 0%, rgba(8, 25, 34, 0.93) 100%);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+}
+
+/* 1. Ne-10 // 640.2 nm Pure Neon Vermilion & Raw Borosilicate Torus (Homepage Terminal & In The Works) */
 .macro-environment.theme-ne10 {
     --wing-accent: #FF6B2B;
     --wing-soft: #FFE6CC;
@@ -4500,11 +4552,13 @@ body.nrl-dock-visible .rs-hud-bar {
 }
 
 .macro-environment.theme-ne10:not(.puddle-mode):not(.neon-room-mode):not(.argon-light)::before {
+    filter: brightness(0.94) contrast(1.06) saturate(1.12);
+}
+
+.macro-environment.theme-ne10:not(.puddle-mode):not(.neon-room-mode):not(.argon-light)::after {
     background:
-        radial-gradient(circle at 50% 18%, rgba(232, 69, 30, 0.26) 0%, rgba(255, 107, 43, 0.08) 34%, transparent 58%),
-        radial-gradient(circle at 14% 22%, rgba(200, 138, 59, 0.16) 0%, transparent 45%),
-        radial-gradient(circle at 86% 24%, rgba(44, 229, 246, 0.18) 0%, transparent 46%),
-        linear-gradient(180deg, rgba(14, 34, 44, 0.94) 0%, rgba(9, 24, 33, 0.96) 54%, rgba(5, 12, 18, 0.98) 100%);
+        radial-gradient(circle at 50% 18%, rgba(232, 69, 30, 0.14) 0%, transparent 46%),
+        radial-gradient(circle at 50% 52%, rgba(4, 10, 15, 0.34) 0%, rgba(3, 8, 13, 0.62) 76%, rgba(2, 5, 8, 0.84) 100%);
 }
 
 /* 2. As-33 // 449 nm Spectral Arsenic Blue-Cyan + Nevada Desert Hazard Vermilion (Area 33 & RenderSins) */
@@ -4515,14 +4569,17 @@ body.nrl-dock-visible .rs-hud-bar {
 }
 
 .macro-environment.theme-as33:not(.argon-light)::before {
-    background:
-        radial-gradient(circle at 22% 16%, rgba(255, 85, 34, 0.24) 0%, transparent 48%),
-        radial-gradient(circle at 82% 20%, rgba(56, 232, 255, 0.22) 0%, transparent 48%),
-        radial-gradient(circle at 50% 88%, rgba(200, 138, 59, 0.14) 0%, transparent 55%),
-        linear-gradient(180deg, rgba(17, 34, 42, 0.94) 0%, rgba(11, 24, 32, 0.96) 52%, rgba(6, 13, 18, 0.98) 100%);
+    filter: hue-rotate(-6deg) brightness(0.86) contrast(1.08) saturate(1.16);
 }
 
-/* 3. K-19 // 404.4 nm Potassium Lilac-Violet Velvet-Rope Lounge + Keystone Emerald (Club 19 & RinderWins) */
+.macro-environment.theme-as33:not(.argon-light)::after {
+    background:
+        radial-gradient(circle at 20% 18%, rgba(255, 85, 34, 0.24) 0%, transparent 50%),
+        radial-gradient(circle at 82% 22%, rgba(56, 232, 255, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 50% 58%, rgba(6, 14, 20, 0.42) 0%, rgba(4, 10, 15, 0.72) 78%, rgba(2, 6, 10, 0.88) 100%);
+}
+
+/* 3. K-19 // 404.4 nm Potassium Lilac-Violet Velvet-Rope Lounge + Keystone Emerald (Keystone Labs // IYKYK: Club 19) */
 .macro-environment.theme-k19 {
     --wing-accent: #B97CFF;
     --wing-soft: #EAD6FF;
@@ -4530,11 +4587,14 @@ body.nrl-dock-visible .rs-hud-bar {
 }
 
 .macro-environment.theme-k19:not(.argon-light)::before {
+    filter: hue-rotate(68deg) brightness(0.84) contrast(1.10) saturate(1.22);
+}
+
+.macro-environment.theme-k19:not(.argon-light)::after {
     background:
-        radial-gradient(circle at 24% 16%, rgba(185, 124, 255, 0.24) 0%, transparent 50%),
-        radial-gradient(circle at 80% 20%, rgba(0, 255, 136, 0.15) 0%, transparent 46%),
-        radial-gradient(circle at 50% 86%, rgba(124, 58, 237, 0.18) 0%, transparent 58%),
-        linear-gradient(180deg, rgba(20, 24, 42, 0.94) 0%, rgba(13, 19, 34, 0.96) 52%, rgba(7, 10, 20, 0.98) 100%);
+        radial-gradient(circle at 22% 16%, rgba(185, 124, 255, 0.28) 0%, transparent 52%),
+        radial-gradient(circle at 80% 22%, rgba(0, 255, 136, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 50% 60%, rgba(14, 12, 28, 0.44) 0%, rgba(9, 10, 22, 0.74) 78%, rgba(5, 6, 14, 0.88) 100%);
 }
 
 .macro-environment.theme-k19:not(.argon-light) .retro-browser-window {
@@ -4560,11 +4620,49 @@ body.nrl-dock-visible .rs-hud-bar {
 }
 
 .macro-environment.theme-si14:not(.argon-light)::before {
+    filter: hue-rotate(16deg) brightness(0.86) contrast(1.06) saturate(1.12);
+}
+
+.macro-environment.theme-si14:not(.argon-light)::after {
     background:
-        radial-gradient(circle at 20% 16%, rgba(56, 189, 248, 0.28) 0%, transparent 48%),
-        radial-gradient(circle at 82% 20%, rgba(44, 229, 246, 0.22) 0%, transparent 48%),
-        radial-gradient(circle at 52% 88%, rgba(200, 138, 59, 0.14) 0%, transparent 56%),
-        linear-gradient(180deg, rgba(12, 34, 52, 0.94) 0%, rgba(9, 25, 40, 0.96) 52%, rgba(5, 14, 24, 0.98) 100%);
+        radial-gradient(circle at 18% 16%, rgba(56, 189, 248, 0.26) 0%, transparent 50%),
+        radial-gradient(circle at 82% 20%, rgba(44, 229, 246, 0.20) 0%, transparent 48%),
+        radial-gradient(circle at 50% 88%, rgba(200, 138, 59, 0.16) 0%, transparent 56%),
+        radial-gradient(circle at 50% 56%, rgba(7, 18, 30, 0.42) 0%, rgba(4, 12, 22, 0.72) 78%, rgba(2, 7, 14, 0.88) 100%);
+}
+
+/* Corporate Paper Light Mode: Completely stand down the dark Neon Ring image & animations */
+.macro-environment.argon-light[class*="theme-"] {
+    background-color: #EEF4F8;
+}
+
+.macro-environment.argon-light[class*="theme-"]::before {
+    inset: 0;
+    background:
+        radial-gradient(circle at 18% 12%, rgba(44, 229, 246, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 82% 18%, rgba(255, 107, 43, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, rgba(244, 248, 252, 0.96) 0%, rgba(232, 242, 248, 0.98) 100%);
+    animation: none;
+    filter: none;
+    translate: none;
+}
+
+.macro-environment.argon-light[class*="theme-"]::after {
+    display: none;
+    content: none;
+}
+
+.macro-environment.argon-light[class*="theme-"] .glass-panel {
+    background: #FFFFFF;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .macro-environment[class*="theme-"]::before {
+        animation: none;
+        translate: none;
+    }
 }
 
 .macro-environment.theme-si14:not(.argon-light) .retro-browser-window {
@@ -4716,7 +4814,14 @@ body:has(.macro-environment.neon-room-mode) {
     background: #000000;
     overflow: hidden;
     user-select: none;
-    transition: opacity 0.45s ease, visibility 0.45s ease;
+    transition: opacity 0.46s ease, visibility 0.46s ease, transform 0.48s cubic-bezier(0.22, 1, 0.36, 1), filter 0.32s ease;
+}
+
+.neon-room-shell.is-breaching {
+    transform: scale(1.16);
+    opacity: 0;
+    filter: brightness(1.38);
+    pointer-events: none;
 }
 
 .macro-environment:not(.neon-room-mode) .neon-room-shell {
@@ -5020,7 +5125,56 @@ body:has(.macro-environment.neon-room-mode) {
     max-width: 390px;
     padding: 0 14px;
     transition: opacity 0.55s ease, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+}
+
+.dormant-monolith .room-terminal-breach-btn {
     pointer-events: auto;
+}
+
+/* In Puddle Welcome Mat mode, split title into upper sky headroom & CTA below the meniscus rim so the Lichtenberg dome stays 100% open & touchable */
+.room-stage.puddle-view .dormant-monolith {
+    max-width: 520px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 14px 28px;
+}
+
+.room-stage.puddle-view .dormant-title {
+    font-size: clamp(1.55rem, 2.7vw, 2.35rem);
+    margin-bottom: 6px;
+}
+
+.room-stage.puddle-view .dormant-sub {
+    max-width: 440px;
+    margin: 0 auto auto;
+    font-size: 0.69rem;
+    color: rgba(206, 228, 236, 0.86);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.95);
+}
+
+.room-stage.puddle-view.is-mobile-layout .dormant-sub {
+    display: none;
+}
+
+.room-stage.puddle-view .puddle-cta {
+    border-color: rgba(255, 107, 43, 0.85);
+    background: rgba(12, 18, 24, 0.86);
+    color: #FFF4E8;
+    box-shadow: 0 0 24px rgba(232, 69, 30, 0.38), inset 0 1px 0 rgba(255, 224, 192, 0.25);
+    animation: nrlPuddlePulse 2.8s ease-in-out infinite;
+}
+
+@keyframes nrlPuddlePulse {
+    0%, 100% {
+        box-shadow: 0 0 18px rgba(232, 69, 30, 0.32), inset 0 1px 0 rgba(255, 224, 192, 0.2);
+    }
+    50% {
+        box-shadow: 0 0 32px rgba(255, 107, 43, 0.68), 0 0 12px rgba(44, 229, 246, 0.28);
+    }
 }
 
 .room-stage.deck-open .dormant-monolith {

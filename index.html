@@ -6,16 +6,16 @@
     <title>NeverRender Labs // Sovereign AI Systems, Luxury Commerce &amp; Generative Cinema</title>
     <meta name="description" content="NeverRender Labs (renderwithoutcode.com) - Sovereign AI Systems Architecture, Full-Stack Luxury Commerce, and Generative Cinema by Matthew Cole Wyatt.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=28">
+    <link rel="stylesheet" href="styles.css?v=29">
     <link rel="icon" type="image/svg+xml" href="favicon-svg.svg">
 </head>
 <body>
     <div class="macro-environment theme-ne10 neon-room-mode" id="macro-env">
-        <!-- Full-Screen Cryogenic Front Door: THE ROOM (Ne-10 // 27.1 K Liquid Neon) -->
+        <!-- Full-Screen Two-Part Front Door: THE ROOM (Ne-10 // Touch the Electrified Neon Puddle -> Neon Ring HUD) -->
         <div class="neon-room-shell" id="neon-room-shell">
-            <div class="room-stage" id="room-stage">
+            <div class="room-stage puddle-view" id="room-stage">
                 <canvas id="plate-canvas" aria-hidden="true"></canvas>
-                <canvas id="fx-canvas" aria-label="27.1 K Cryogenic Borosilicate Column Physics"></canvas>
+                <canvas id="fx-canvas" aria-label="Ne-10 Electrified Neon Meniscus Puddle - Touch to Breach"></canvas>
 
                 <header class="crown-hud">
                     <div class="crown-badge">
@@ -25,7 +25,7 @@
                     <div class="crown-right-group">
                         <div class="state-pill">
                             <span class="state-dot"></span>
-                            <span id="state-text">BREATHING IDLE // 27.1 K CRYO COLUMNS</span>
+                            <span id="state-text">HV MENISCUS LIVE // TOUCH PUDDLE TO BREACH</span>
                         </div>
                         <button type="button" class="lab-btn" data-enter-terminal>[ENTER TERMINAL &rarr;]</button>
                     </div>
@@ -37,12 +37,12 @@
                     <div class="dormant-monolith">
                         <div class="dormant-kicker">Ne-10 // 640.2 NM // ASTACKWORK NEON</div>
                         <h1 class="dormant-title">NEVERRENDER<br>LABS</h1>
-                        <p class="dormant-sub">
-                            27.1 K liquid Neon running down frosted borosilicate columns into the suspended meniscus bowl.
+                        <p class="dormant-sub" id="dormant-sub-copy">
+                            Electrified liquid-Neon meniscus dome fed by high-voltage copper. Touch the puddle to breach into the Neon Ring Terminal.
                         </p>
                         <div class="dormant-actions">
-                            <span class="dormant-hint">[ SELECT ANY SPHERE TO EXCITE TUBES &amp; PROJECT ]</span>
-                            <button type="button" class="room-terminal-breach-btn" data-enter-terminal>[&#9654; ENTER FULL STUDIO TERMINAL]</button>
+                            <button type="button" class="room-terminal-breach-btn puddle-cta" id="puddle-touch-btn">[&#9889; TOUCH THE PUDDLE TO BREACH]</button>
+                            <span class="dormant-hint">[ OR SELECT ANY ATOMIC ORB TO INSPECT WING ]</span>
                         </div>
                     </div>
 
@@ -60,11 +60,12 @@
                 </main>
 
                 <div class="physics-readout" id="physics-readout">
-                    Ne-10 // T: 27.1 K // BREATH: 0.00 // TIMESCALE: 1.00x [DELIBERATE FLOW]
+                    Ne-10 // HV MENISCUS: 640.2 NM // TOUCH PUDDLE -&gt; NEON RING HUD
                 </div>
 
                 <div class="lab-dock">
-                    <button type="button" class="lab-btn" id="btn-drip">[+ DRIP GLASS]</button>
+                    <button type="button" class="lab-btn" id="btn-chamber-view" title="Toggle between Electrified Neon Puddle and 27.1 K Cryo Columns">[VIEW: COLUMNS]</button>
+                    <button type="button" class="lab-btn" id="btn-drip">[+ SURGE / DRIP]</button>
                     <button type="button" class="lab-btn" id="btn-stasis">[&#10052; FREEZE FRAME]</button>
                     <button type="button" class="lab-btn" id="btn-clean">[CLEAN VIEW]</button>
                     <button type="button" class="lab-btn" data-enter-terminal>[TERMINAL]</button>
@@ -429,9 +430,9 @@
             </div>
         </div>
     </div>
-    <script src="neon-room.js?v=2"></script>
+    <script src="neon-room.js?v=3"></script>
     <script src="main.js?v=32"></script>
     <script src="neon-orrery.js?v=5"></script>
-    <script src="theme-fab.js?v=3"></script>
+    <script src="theme-fab.js?v=4"></script>
 </body>
 </html>

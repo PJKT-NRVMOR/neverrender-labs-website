@@ -474,9 +474,45 @@
             });
         }
 
-        /* Throttled scroll listener for tuck-in header bar */
+        /* Dynamic Neon Ring HUD Backdrop: zero-idle-CPU pointer & scroll depth parallax */
+        var ringTarget = macroEnv || backdropEl;
+        var ringReduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var ringPtrX = 0;
+        var ringPtrY = 0;
+        var ringRaf = false;
+
+        function applyRingParallax() {
+            ringRaf = false;
+            if (!ringTarget || ringReduceMotion) return;
+            var isOff = ringTarget.classList.contains('argon-light') ||
+                ringTarget.classList.contains('neon-room-mode') ||
+                ringTarget.classList.contains('puddle-mode');
+            if (isOff) return;
+            var scrollDrift = -Math.min(26, (window.scrollY || 0) * 0.024);
+            ringTarget.style.setProperty('--ring-px', ringPtrX.toFixed(1) + 'px');
+            ringTarget.style.setProperty('--ring-py', (ringPtrY + scrollDrift).toFixed(1) + 'px');
+        }
+
+        function scheduleRingParallax() {
+            if (!ringTarget || ringReduceMotion || ringRaf) return;
+            ringRaf = true;
+            window.requestAnimationFrame(applyRingParallax);
+        }
+
+        if (ringTarget && !ringReduceMotion && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+            window.addEventListener('pointermove', function (e) {
+                var nx = (e.clientX / Math.max(1, window.innerWidth)) - 0.5;
+                var ny = (e.clientY / Math.max(1, window.innerHeight)) - 0.5;
+                ringPtrX = -nx * 24;
+                ringPtrY = -ny * 16;
+                scheduleRingParallax();
+            }, { passive: true });
+        }
+
+        /* Throttled scroll listener for tuck-in header bar + Neon Ring vertical parallax */
         var ticking = false;
         window.addEventListener('scroll', function () {
+            scheduleRingParallax();
             if (ticking) return;
             ticking = true;
             window.requestAnimationFrame(function () {
@@ -485,6 +521,7 @@
             });
         }, { passive: true });
         syncDockVisibility();
+        scheduleRingParallax();
 
         /* Observe external toggles (header button, resume button, or puddle-mode transitions) */
         var observeTarget = macroEnv || document.body;

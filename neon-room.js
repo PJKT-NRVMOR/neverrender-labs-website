@@ -1,4 +1,4 @@
-/* NeverRender Labs // THE ROOM (Ne-10) - 27.1 K Cryogenic Borosilicate Front Door Engine (v5.0) */
+/* NeverRender Labs // THE ROOM (Ne-10) - Two-Part Electrified Neon Puddle -> Neon Ring HUD Engine (v5.1) */
 (() => {
     'use strict';
 
@@ -7,7 +7,7 @@
     const roomStage = document.getElementById('room-stage');
     if (!macroEnv || !studioShell || !roomStage) return;
 
-    /* Respect ?hud=1 (returning from subpages straight into the Studio Terminal Compendium) */
+    /* Respect ?hud=1 (returning from subpages straight into the Neon Ring Studio Terminal) */
     if (window.location.search.includes('hud=1')) {
         macroEnv.classList.remove('neon-room-mode');
     }
@@ -20,6 +20,7 @@
     const chamberInterior = document.getElementById('chamber-interior');
     const stateText = document.getElementById('state-text');
     const physicsReadout = document.getElementById('physics-readout');
+    const dormantSubCopy = document.getElementById('dormant-sub-copy');
 
     const deckKicker = document.getElementById('deck-kicker');
     const deckHeading = document.getElementById('deck-heading');
@@ -29,18 +30,45 @@
     const deckActions = document.getElementById('deck-actions');
     const releaseStasisBtn = document.getElementById('release-stasis-btn');
 
+    const btnChamberView = document.getElementById('btn-chamber-view');
     const btnDrip = document.getElementById('btn-drip');
     const btnStasis = document.getElementById('btn-stasis');
     const btnClean = document.getElementById('btn-clean');
+    const puddleTouchBtn = document.getElementById('puddle-touch-btn');
     const enterTerminalBtns = Array.from(document.querySelectorAll('[data-enter-terminal]'));
     const returnToRoomBtn = document.getElementById('return-to-room');
 
-    function enterTerminal() {
+    let chamberMode = 'puddle'; /* 'puddle' (Welcome Mat) | 'columns' (27.1 K Borosilicate Columns) */
+    let isBreaching = false;
+
+    function enterTerminalImmediate() {
+        isBreaching = false;
+        studioShell.classList.remove('is-breaching');
         macroEnv.classList.remove('neon-room-mode');
         window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
+    function breachFromPuddle(originX, originY) {
+        if (isBreaching || !macroEnv.classList.contains('neon-room-mode')) return;
+        isBreaching = true;
+        if (activeWing) clearSelection();
+
+        const cx = typeof originX === 'number' ? originX : puddleUtoX(PUDDLE_GEO.centerU);
+        const cy = typeof originY === 'number' ? originY : puddleVtoY(PUDDLE_GEO.centerV);
+        triggerPuddleSurge(cx, cy, '#FF6B2B', 1.45);
+        triggerPuddleSurge(cx, cy, '#2CE5F6', 1.15);
+
+        if (stateText) stateText.textContent = 'HV DISCHARGE BREACH // ENTERING NEON RING HUD';
+        studioShell.classList.add('is-breaching');
+
+        window.setTimeout(() => {
+            enterTerminalImmediate();
+        }, 460);
+    }
+
     function returnToRoom() {
+        isBreaching = false;
+        studioShell.classList.remove('is-breaching');
         const vp = document.getElementById('main-viewport');
         if (vp) vp.style.transform = '';
         macroEnv.classList.add('neon-room-mode');
@@ -49,8 +77,17 @@
 
     enterTerminalBtns.forEach((btn) => btn.addEventListener('click', (e) => {
         e.stopPropagation();
-        enterTerminal();
+        if (chamberMode === 'puddle') breachFromPuddle();
+        else enterTerminalImmediate();
     }));
+
+    if (puddleTouchBtn) {
+        puddleTouchBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (chamberMode === 'puddle') breachFromPuddle();
+            else enterTerminalImmediate();
+        });
+    }
 
     if (returnToRoomBtn) {
         returnToRoomBtn.addEventListener('click', (e) => {
@@ -231,7 +268,7 @@
        2. PROCEDURAL CARVED STONEWARE ORB TEXTURE RENDERER
        ========================================================================= */
     function hexToRgb(hex) {
-        const c = hex.replace('#', '');
+        const c = (hex || '#FF6B2B').replace('#', '');
         return {
             r: parseInt(c.slice(0, 2), 16) || 255,
             g: parseInt(c.slice(2, 4), 16) || 107,
@@ -347,9 +384,19 @@
     }
 
     /* =========================================================================
-       3. PHOTOGRAMMETRIC GEOMETRY OF THE 2.2K CRYOGENIC BOROSILICATE PLATE
+       3. DUAL MASTER PLATES: ELECTRIFIED NEON PUDDLE (PRIMARY) & CRYO COLUMNS
        ========================================================================= */
-    const MASTER_PLATE_SRC = 'WEBSITE_MEDIA/astackwork-neon-room-plate.jpg';
+    const PUDDLE_PLATE_SRC = 'WEBSITE_MEDIA/astackwork-neon-puddle.jpg';
+    const COLUMNS_PLATE_SRC = 'WEBSITE_MEDIA/astackwork-neon-room-plate.jpg';
+
+    const PUDDLE_GEO = {
+        tipU: 0.376,
+        tipV: 0.486,
+        centerU: 0.518,
+        centerV: 0.525,
+        rxU: 0.255,
+        ryV: 0.275
+    };
 
     const GEO = {
         leftOuterU:  0.280,
@@ -364,35 +411,70 @@
         bowlRxU:     0.084
     };
 
-    const plateImg = new Image();
-    let plateLoaded = false;
+    const puddleImg = new Image();
+    let puddleLoaded = false;
+    const columnsImg = new Image();
+    let columnsLoaded = false;
 
     let W = 1280;
     let H = 720;
     let isMobileLayout = false;
     let plateRect = { x: 0, y: 0, w: 1280, h: 720 };
+    let puddleRect = { x: 0, y: 0, w: 1280, h: 720 };
 
     function uToX(u) { return plateRect.x + u * plateRect.w; }
     function vToY(v) { return plateRect.y + v * plateRect.h; }
+    function puddleUtoX(u) { return puddleRect.x + u * puddleRect.w; }
+    function puddleVtoY(v) { return puddleRect.y + v * puddleRect.h; }
+
+    function isPointInPuddle(lx, ly) {
+        const cx = puddleUtoX(PUDDLE_GEO.centerU);
+        const cy = puddleVtoY(PUDDLE_GEO.centerV);
+        const rx = Math.max(90, PUDDLE_GEO.rxU * puddleRect.w * 1.12);
+        const ry = Math.max(70, PUDDLE_GEO.ryV * puddleRect.h * 1.18);
+        const dx = (lx - cx) / rx;
+        const dy = (ly - cy) / ry;
+        return (dx * dx + dy * dy) <= 1.0;
+    }
 
     function drawBasePlate() {
         plateCtx.clearRect(0, 0, W, H);
-        plateCtx.fillStyle = '#000000';
+        plateCtx.fillStyle = '#020609';
         plateCtx.fillRect(0, 0, W, H);
-        if (!plateLoaded) return;
 
-        const natW = plateImg.naturalWidth || 2200;
-        const natH = plateImg.naturalHeight || 1228;
+        if (chamberMode === 'puddle') {
+            if (!puddleLoaded) return;
+            plateCtx.drawImage(puddleImg, puddleRect.x, puddleRect.y, puddleRect.w, puddleRect.h);
+
+            /* Subtle top & bottom CinemaScope obsidian feather for razor-clean HUD legibility */
+            const topVignette = plateCtx.createLinearGradient(0, 0, 0, H * 0.34);
+            topVignette.addColorStop(0.0, 'rgba(2, 6, 9, 0.88)');
+            topVignette.addColorStop(0.65, 'rgba(2, 6, 9, 0.34)');
+            topVignette.addColorStop(1.0, 'rgba(2, 6, 9, 0)');
+            plateCtx.fillStyle = topVignette;
+            plateCtx.fillRect(0, 0, W, H * 0.34);
+
+            const botVignette = plateCtx.createLinearGradient(0, H * 0.78, 0, H);
+            botVignette.addColorStop(0.0, 'rgba(2, 6, 9, 0)');
+            botVignette.addColorStop(1.0, 'rgba(2, 6, 9, 0.82)');
+            plateCtx.fillStyle = botVignette;
+            plateCtx.fillRect(0, H * 0.78, W, H * 0.22);
+            return;
+        }
+
+        if (!columnsLoaded) return;
+        const natW = columnsImg.naturalWidth || 2200;
+        const natH = columnsImg.naturalHeight || 1228;
 
         if (!isMobileLayout) {
-            plateCtx.drawImage(plateImg, plateRect.x, plateRect.y, plateRect.w, plateRect.h);
+            plateCtx.drawImage(columnsImg, plateRect.x, plateRect.y, plateRect.w, plateRect.h);
         } else {
             if (plateRect.y > 0) {
                 const srcTopY = Math.floor(natH * 0.24);
                 const srcSliceH = Math.floor(natH * 0.44);
-                plateCtx.drawImage(plateImg, 0, srcTopY, natW, srcSliceH, plateRect.x, 0, plateRect.w, plateRect.y + 42);
+                plateCtx.drawImage(columnsImg, 0, srcTopY, natW, srcSliceH, plateRect.x, 0, plateRect.w, plateRect.y + 42);
             }
-            plateCtx.drawImage(plateImg, plateRect.x, plateRect.y, plateRect.w, plateRect.h);
+            plateCtx.drawImage(columnsImg, plateRect.x, plateRect.y, plateRect.w, plateRect.h);
             if (plateRect.y > 0) {
                 const seamGrad = plateCtx.createLinearGradient(0, plateRect.y - 20, 0, plateRect.y + 38);
                 seamGrad.addColorStop(0, 'rgba(0,0,0,0)');
@@ -442,7 +524,8 @@
             '<span class="orb-title">' + wing.title + '</span>' +
             '<span class="orb-sub">' + wing.sub + '</span>';
 
-        const onActivate = () => {
+        const onActivate = (e) => {
+            e.stopPropagation();
             if (activeWing && activeWing.id === wing.id) clearSelection();
             else selectWing(wing);
         };
@@ -452,8 +535,12 @@
 
         btn.addEventListener('mouseenter', () => {
             if (isStasisActive()) return;
-            const yStart = isMobileLayout ? H * 0.14 : vToY(0.24 + wing.slot * 0.24);
-            spawnExteriorDrip(wing.side, yStart, wing.accent, 4.8);
+            if (chamberMode === 'puddle') {
+                spawnLichtenbergBolt(wing.accent, 0.8);
+            } else {
+                const yStart = isMobileLayout ? H * 0.14 : vToY(0.24 + wing.slot * 0.24);
+                spawnExteriorDrip(wing.side, yStart, wing.accent, 4.8);
+            }
         });
 
         node.appendChild(btn);
@@ -479,13 +566,39 @@
 
         isMobileLayout = (W <= 900) || (W / H < 0.92);
         roomStage.classList.toggle('is-mobile-layout', isMobileLayout);
+        roomStage.classList.toggle('puddle-view', chamberMode === 'puddle');
 
-        const natW = plateImg.naturalWidth || 2200;
-        const natH = plateImg.naturalHeight || 1228;
+        /* Puddle CinemaScope Cover Framing (anchored cleanly on the Lichtenberg dome) */
+        const pNatW = puddleImg.naturalWidth || 1584;
+        const pNatH = puddleImg.naturalHeight || 672;
+        const pAspect = pNatW / pNatH;
+        const stageAspect = W / H;
+        if (isMobileLayout) {
+            /* Slightly wider zoom on portrait mobile so the full glowing dome + copper lead sit centered */
+            const drawH = H * 0.72;
+            const drawW = drawH * pAspect;
+            puddleRect = {
+                x: W * 0.5 - drawW * PUDDLE_GEO.centerU,
+                y: H * 0.53 - drawH * PUDDLE_GEO.centerV,
+                w: drawW,
+                h: drawH
+            };
+        } else if (stageAspect > pAspect) {
+            const drawW = W;
+            const drawH = drawW / pAspect;
+            puddleRect = { x: 0, y: (H - drawH) * 0.54, w: drawW, h: drawH };
+        } else {
+            const drawH = H;
+            const drawW = drawH * pAspect;
+            puddleRect = { x: W * 0.5 - drawW * PUDDLE_GEO.centerU, y: 0, w: drawW, h: drawH };
+        }
+
+        /* Columns Plate Framing */
+        const natW = columnsImg.naturalWidth || 2200;
+        const natH = columnsImg.naturalHeight || 1228;
         const imgAspect = natW / natH;
 
         if (!isMobileLayout) {
-            const stageAspect = W / H;
             if (stageAspect > imgAspect) {
                 const drawH = H;
                 const drawW = drawH * imgAspect;
@@ -502,48 +615,106 @@
             plateRect = { x: (W - drawW) * 0.5, y: Math.max(0, H - drawH), w: drawW, h: drawH };
         }
 
-        const cavityLeft = uToX(GEO.leftInnerU) + (isMobileLayout ? 10 : 18);
-        const cavityRight = uToX(GEO.rightInnerU) - (isMobileLayout ? 10 : 18);
-        const cavityTop = isMobileLayout ? 58 : Math.max(66, plateRect.y + plateRect.h * 0.08);
-        const bowlTopY = vToY(GEO.bowlTopV);
-        const cavityBottom = isMobileLayout
-            ? Math.max(cavityTop + 220, bowlTopY - 122)
-            : Math.max(cavityTop + 260, bowlTopY - 34);
+        if (chamberMode === 'puddle') {
+            const innerW = isMobileLayout ? Math.min(W - 24, 440) : Math.min(540, W * 0.50);
+            const innerTop = isMobileLayout ? 56 : 58;
+            const innerBot = isMobileLayout ? H - 140 : H - 62;
+            chamberInterior.style.left = ((W - innerW) * 0.5).toFixed(1) + 'px';
+            chamberInterior.style.top = innerTop.toFixed(1) + 'px';
+            chamberInterior.style.width = innerW.toFixed(1) + 'px';
+            chamberInterior.style.height = Math.max(220, innerBot - innerTop).toFixed(1) + 'px';
 
-        chamberInterior.style.left = cavityLeft.toFixed(1) + 'px';
-        chamberInterior.style.top = cavityTop.toFixed(1) + 'px';
-        chamberInterior.style.width = Math.max(200, cavityRight - cavityLeft).toFixed(1) + 'px';
-        chamberInterior.style.height = Math.max(200, cavityBottom - cavityTop).toFixed(1) + 'px';
-
-        if (!isMobileLayout) {
-            const slotsV = [0.25, 0.50, 0.75];
-            const leftU  = [0.150, 0.128, 0.155];
-            const rightU = [0.850, 0.872, 0.845];
-            orbNodes.forEach(({ wing, node }) => {
-                const u = wing.side === 'left' ? leftU[wing.slot] : rightU[wing.slot];
-                const x = Math.max(66, Math.min(W - 66, uToX(u)));
-                const y = Math.max(82, Math.min(H - 86, vToY(slotsV[wing.slot])));
-                node.style.left = x.toFixed(1) + 'px';
-                node.style.top = y.toFixed(1) + 'px';
-            });
+            if (!isMobileLayout) {
+                const slotsV = [0.26, 0.50, 0.74];
+                const leftX = Math.max(76, W * 0.085);
+                const rightX = Math.min(W - 76, W * 0.915);
+                orbNodes.forEach(({ wing, node }) => {
+                    const x = wing.side === 'left' ? leftX : rightX;
+                    const y = Math.max(88, Math.min(H - 88, H * slotsV[wing.slot]));
+                    node.style.left = x.toFixed(1) + 'px';
+                    node.style.top = y.toFixed(1) + 'px';
+                });
+            } else {
+                const mobileOrder = ['area-33', 'club-19', 'the-fold', 'in-the-works', 'characters', 'front-desk'];
+                const padX = 34;
+                const spanX = Math.max(180, W - padX * 2);
+                const arcBaseY = H - 86;
+                orbNodes.forEach(({ wing, node }) => {
+                    const i = mobileOrder.indexOf(wing.id);
+                    const frac = i / (mobileOrder.length - 1);
+                    const x = padX + frac * spanX;
+                    const curveDip = (1 - Math.abs(frac - 0.5) * 2) * 12;
+                    node.style.left = x.toFixed(1) + 'px';
+                    node.style.top = (arcBaseY + curveDip).toFixed(1) + 'px';
+                });
+            }
         } else {
-            const mobileOrder = ['area-33', 'club-19', 'the-fold', 'in-the-works', 'characters', 'front-desk'];
-            const padX = Math.max(34, uToX(GEO.leftInnerU) + 18);
-            const maxX = Math.min(W - 34, uToX(GEO.rightInnerU) - 18);
-            const spanX = Math.max(120, maxX - padX);
-            const arcBaseY = bowlTopY - 78;
+            const cavityLeft = uToX(GEO.leftInnerU) + (isMobileLayout ? 10 : 18);
+            const cavityRight = uToX(GEO.rightInnerU) - (isMobileLayout ? 10 : 18);
+            const cavityTop = isMobileLayout ? 58 : Math.max(66, plateRect.y + plateRect.h * 0.08);
+            const bowlTopY = vToY(GEO.bowlTopV);
+            const cavityBottom = isMobileLayout
+                ? Math.max(cavityTop + 220, bowlTopY - 122)
+                : Math.max(cavityTop + 260, bowlTopY - 34);
 
-            orbNodes.forEach(({ wing, node }) => {
-                const i = mobileOrder.indexOf(wing.id);
-                const frac = i / (mobileOrder.length - 1);
-                const x = padX + frac * spanX;
-                const curveDip = (1 - Math.abs(frac - 0.5) * 2) * 16;
-                node.style.left = x.toFixed(1) + 'px';
-                node.style.top = (arcBaseY + curveDip).toFixed(1) + 'px';
-            });
+            chamberInterior.style.left = cavityLeft.toFixed(1) + 'px';
+            chamberInterior.style.top = cavityTop.toFixed(1) + 'px';
+            chamberInterior.style.width = Math.max(200, cavityRight - cavityLeft).toFixed(1) + 'px';
+            chamberInterior.style.height = Math.max(200, cavityBottom - cavityTop).toFixed(1) + 'px';
+
+            if (!isMobileLayout) {
+                const slotsV = [0.25, 0.50, 0.75];
+                const leftU  = [0.150, 0.128, 0.155];
+                const rightU = [0.850, 0.872, 0.845];
+                orbNodes.forEach(({ wing, node }) => {
+                    const u = wing.side === 'left' ? leftU[wing.slot] : rightU[wing.slot];
+                    const x = Math.max(66, Math.min(W - 66, uToX(u)));
+                    const y = Math.max(82, Math.min(H - 86, vToY(slotsV[wing.slot])));
+                    node.style.left = x.toFixed(1) + 'px';
+                    node.style.top = y.toFixed(1) + 'px';
+                });
+            } else {
+                const mobileOrder = ['area-33', 'club-19', 'the-fold', 'in-the-works', 'characters', 'front-desk'];
+                const padX = Math.max(34, uToX(GEO.leftInnerU) + 18);
+                const maxX = Math.min(W - 34, uToX(GEO.rightInnerU) - 18);
+                const spanX = Math.max(120, maxX - padX);
+                const arcBaseY = bowlTopY - 78;
+
+                orbNodes.forEach(({ wing, node }) => {
+                    const i = mobileOrder.indexOf(wing.id);
+                    const frac = i / (mobileOrder.length - 1);
+                    const x = padX + frac * spanX;
+                    const curveDip = (1 - Math.abs(frac - 0.5) * 2) * 16;
+                    node.style.left = x.toFixed(1) + 'px';
+                    node.style.top = (arcBaseY + curveDip).toFixed(1) + 'px';
+                });
+            }
         }
 
         drawBasePlate();
+    }
+
+    function setChamberMode(nextMode) {
+        chamberMode = nextMode;
+        if (btnChamberView) {
+            btnChamberView.textContent = chamberMode === 'puddle' ? '[VIEW: COLUMNS]' : '[VIEW: PUDDLE]';
+        }
+        if (dormantSubCopy) {
+            dormantSubCopy.textContent = chamberMode === 'puddle'
+                ? 'Electrified liquid-Neon meniscus dome fed by high-voltage copper. Touch the puddle to breach into the Neon Ring Terminal.'
+                : '27.1 K liquid Neon running down frosted borosilicate columns into the suspended meniscus bowl.';
+        }
+        if (puddleTouchBtn) {
+            puddleTouchBtn.innerHTML = chamberMode === 'puddle'
+                ? '[&#9889; TOUCH THE PUDDLE TO BREACH]'
+                : '[&#9654; ENTER FULL STUDIO TERMINAL]';
+        }
+        if (!activeWing && !manualStasis && stateText) {
+            stateText.textContent = chamberMode === 'puddle'
+                ? 'HV MENISCUS LIVE // TOUCH PUDDLE TO BREACH'
+                : 'BREATHING IDLE // 27.1 K CRYO COLUMNS';
+        }
+        updateLayout();
     }
 
     function isStasisActive() { return Boolean(activeWing) || manualStasis; }
@@ -553,9 +724,13 @@
         manualStasis = false;
         if (btnStasis) btnStasis.classList.remove('active');
 
-        const yStart = isMobileLayout ? 72 : vToY(0.24 + wing.slot * 0.24);
-        spawnExteriorDrip(wing.side, yStart, wing.accent, 5.8);
-        triggerMeniscusBurst(wing.accent, 1.0);
+        if (chamberMode === 'puddle') {
+            triggerPuddleSurge(puddleUtoX(PUDDLE_GEO.centerU), puddleVtoY(PUDDLE_GEO.centerV), wing.accent, 1.0);
+        } else {
+            const yStart = isMobileLayout ? 72 : vToY(0.24 + wing.slot * 0.24);
+            spawnExteriorDrip(wing.side, yStart, wing.accent, 5.8);
+            triggerMeniscusBurst(wing.accent, 1.0);
+        }
 
         roomStage.style.setProperty('--active-accent', wing.accent);
         roomStage.classList.add('excited', 'deck-open');
@@ -566,7 +741,7 @@
             btn.classList.toggle('selected', match);
         });
 
-        stateText.textContent = 'TUBES EXCITED (' + wing.code + ') // ALIVE FREEZE-FRAME';
+        stateText.textContent = 'SECTOR LOCKED (' + wing.code + ') // ALIVE FREEZE-FRAME';
         deckKicker.textContent = '// ' + wing.kicker;
         deckHeading.textContent = wing.heading;
         deckSummary.textContent = wing.summary;
@@ -594,18 +769,21 @@
             btn.classList.remove('selected');
         });
 
-        stateText.textContent = 'BREATHING IDLE // 27.1 K CRYO COLUMNS';
+        stateText.textContent = chamberMode === 'puddle'
+            ? 'HV MENISCUS LIVE // TOUCH PUDDLE TO BREACH'
+            : 'BREATHING IDLE // 27.1 K CRYO COLUMNS';
     }
 
-    if (releaseStasisBtn) releaseStasisBtn.addEventListener('click', clearSelection);
+    if (releaseStasisBtn) releaseStasisBtn.addEventListener('click', (e) => { e.stopPropagation(); clearSelection(); });
     document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && macroEnv.classList.contains('neon-room-mode') && isStasisActive()) {
+        if (!macroEnv.classList.contains('neon-room-mode')) return;
+        if (e.key === 'Escape' && isStasisActive()) {
             clearSelection();
         }
     });
 
     /* =========================================================================
-       5. 27.1 K CRYOGENIC PHYSICS ENGINE (ZERO SHADOWBLUR + ADAPTIVE PACING)
+       5. DUAL PHYSICS ENGINE: HV LICHTENBERG PUDDLE + 27.1 K CRYO COLUMNS
        ========================================================================= */
     const drips = [];
     const satellites = [];
@@ -613,6 +791,8 @@
     const gasRibbons = [];
     const arcs = [];
     const iceGlints = [];
+    const puddleBolts = [];
+    const puddleRipples = [];
 
     for (let i = 0; i < 22; i++) {
         iceGlints.push({
@@ -624,6 +804,7 @@
         });
     }
 
+    let pointer = { x: -999, y: -999, overPuddle: false };
     let timeScale = 1.0;
     let excitation = 0.0;
     let activeRgb = { r: 255, g: 107, b: 43 };
@@ -631,6 +812,7 @@
     let realTime = 0;
     let breathLevel = 0;
     let nextAutoDrip = 1.1;
+    let nextAutoBolt = 0.7;
     let lastHudUpdate = 0;
     let lastFrameDraw = 0;
 
@@ -640,6 +822,63 @@
         if (cycle < 4.0) return 1.0 - 0.05 * Math.sin(((cycle - 2.2) / 1.8) * Math.PI);
         if (cycle < 6.0) return 0.5 + 0.5 * Math.cos(((cycle - 4.0) / 2.0) * Math.PI);
         return 0.0;
+    }
+
+    function buildBranchPath(x0, y0, x1, y1, steps, spread) {
+        const pts = [{ x: x0, y: y0 }];
+        for (let i = 1; i < steps; i++) {
+            const f = i / steps;
+            const env = Math.sin(f * Math.PI);
+            pts.push({
+                x: x0 + (x1 - x0) * f + (Math.random() - 0.5) * spread * env,
+                y: y0 + (y1 - y0) * f + (Math.random() - 0.5) * spread * env
+            });
+        }
+        pts.push({ x: x1, y: y1 });
+        return pts;
+    }
+
+    function spawnLichtenbergBolt(accentHex, intensity, targetX, targetY) {
+        const rgb = hexToRgb(accentHex || '#FF6B2B');
+        const tipX = puddleUtoX(PUDDLE_GEO.tipU);
+        const tipY = puddleVtoY(PUDDLE_GEO.tipV);
+        const domeX = puddleUtoX(PUDDLE_GEO.centerU);
+        const domeY = puddleVtoY(PUDDLE_GEO.centerV);
+        const rx = PUDDLE_GEO.rxU * puddleRect.w;
+        const ry = PUDDLE_GEO.ryV * puddleRect.h;
+
+        const angle = (Math.random() - 0.5) * 1.42;
+        const distFrac = 0.48 + Math.random() * 0.44;
+        const endX = typeof targetX === 'number' ? targetX : (domeX + Math.cos(angle) * rx * distFrac);
+        const endY = typeof targetY === 'number' ? targetY : (domeY + Math.sin(angle) * ry * distFrac);
+
+        const mainPts = buildBranchPath(tipX, tipY, endX, endY, 8, 22);
+        const forks = [];
+        for (let f = 0; f < 2; f++) {
+            const pivot = mainPts[2 + Math.floor(Math.random() * 4)];
+            const fx = pivot.x + (Math.random() * 0.55 + 0.15) * rx * 0.42;
+            const fy = pivot.y + (Math.random() - 0.5) * ry * 0.72;
+            forks.push(buildBranchPath(pivot.x, pivot.y, fx, fy, 4, 14));
+        }
+
+        puddleBolts.push({
+            main: mainPts,
+            forks: forks,
+            life: 1.0,
+            decay: 1.55 + Math.random() * 0.9,
+            width: 1.3 + (intensity || 0.7) * 1.1,
+            rgb: rgb
+        });
+    }
+
+    function triggerPuddleSurge(cx, cy, accentHex, intensity) {
+        const rgb = hexToRgb(accentHex || '#FF6B2B');
+        const maxR = Math.max(120, PUDDLE_GEO.rxU * puddleRect.w * (0.95 + (intensity || 1) * 0.35));
+        puddleRipples.push({ x: cx, y: cy, rx: 14, maxRx: maxR, life: 1.0, rgb: rgb });
+        const boltCount = 3 + Math.floor((intensity || 1) * 3);
+        for (let i = 0; i < boltCount; i++) {
+            spawnLichtenbergBolt(accentHex, intensity || 1.0);
+        }
     }
 
     function spawnExteriorDrip(side, startY, accentHex, radius) {
@@ -721,7 +960,7 @@
         const targetScale = stasisOn ? 0.022 : 1.0;
         timeScale += (targetScale - timeScale) * Math.min(1, dtReal * 5.8);
 
-        const targetExcite = stasisOn ? 1.0 : 0.0;
+        const targetExcite = stasisOn ? 1.0 : (pointer.overPuddle ? 0.45 : 0.0);
         excitation += (targetExcite - excitation) * Math.min(1, dtReal * 4.6);
 
         targetRgb = activeWing ? hexToRgb(activeWing.accent) : { r: 255, g: 107, b: 43 };
@@ -731,6 +970,40 @@
 
         const dt = dtReal * timeScale;
 
+        if (chamberMode === 'puddle') {
+            nextAutoBolt -= dt;
+            if (nextAutoBolt <= 0) {
+                nextAutoBolt = pointer.overPuddle ? (0.35 + Math.random() * 0.45) : (1.2 + Math.random() * 1.6);
+                const hex = activeWing ? activeWing.accent : (Math.random() < 0.72 ? '#FF5522' : '#FFB347');
+                if (pointer.overPuddle && !stasisOn) {
+                    spawnLichtenbergBolt(hex, 0.9, pointer.x, pointer.y);
+                } else {
+                    spawnLichtenbergBolt(hex, 0.65);
+                }
+            }
+
+            for (let i = puddleBolts.length - 1; i >= 0; i--) {
+                puddleBolts[i].life -= dt * puddleBolts[i].decay;
+                if (puddleBolts[i].life <= 0) puddleBolts.splice(i, 1);
+            }
+
+            for (let i = puddleRipples.length - 1; i >= 0; i--) {
+                const r = puddleRipples[i];
+                r.rx = Math.min(r.maxRx, r.rx + (r.maxRx - r.rx) * Math.min(1, dtReal * 4.2) + 45 * dtReal);
+                r.life -= dtReal * 1.15;
+                if (r.life <= 0) puddleRipples.splice(i, 1);
+            }
+
+            if (physicsReadout && realTime - lastHudUpdate > 0.25) {
+                lastHudUpdate = realTime;
+                physicsReadout.textContent =
+                    'Ne-10 // HV MENISCUS: 640.2 NM // PULSE: ' + breathLevel.toFixed(2) +
+                    (stasisOn ? ' [ALIVE STASIS]' : (pointer.overPuddle ? ' [READY: CLICK TO BREACH]' : ' [TOUCH PUDDLE -> NEON RING HUD]'));
+            }
+            return;
+        }
+
+        /* Columns Mode Physics */
         nextAutoDrip -= dt;
         if (nextAutoDrip <= 0) {
             nextAutoDrip = 3.0 + Math.random() * 2.4;
@@ -813,6 +1086,98 @@
         }
     }
 
+    function strokePolyline(pts, strokeStyle, width) {
+        if (!pts || pts.length < 2) return;
+        ctx.beginPath();
+        ctx.moveTo(pts[0].x, pts[0].y);
+        for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+        ctx.strokeStyle = strokeStyle;
+        ctx.lineWidth = width;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+    }
+
+    function renderPuddleFx(rC, gC, bC) {
+        const tipX = puddleUtoX(PUDDLE_GEO.tipU);
+        const tipY = puddleVtoY(PUDDLE_GEO.tipV);
+        const domeX = puddleUtoX(PUDDLE_GEO.centerU);
+        const domeY = puddleVtoY(PUDDLE_GEO.centerV);
+        const rx = PUDDLE_GEO.rxU * puddleRect.w;
+        const ry = PUDDLE_GEO.ryV * puddleRect.h;
+
+        /* 1. Breathing Copper Electrode Ignition Glow */
+        const pulse = 0.72 + breathLevel * 0.28 + excitation * 0.35 + 0.08 * Math.sin(realTime * 11.2);
+        const tipRad = Math.max(24, rx * 0.24) * pulse;
+        const tipGrad = ctx.createRadialGradient(tipX, tipY, 0, tipX, tipY, tipRad);
+        tipGrad.addColorStop(0.0, `rgba(255, 244, 224, ${Math.min(0.92, 0.42 * pulse)})`);
+        tipGrad.addColorStop(0.28, `rgba(${rC}, ${gC}, ${bC}, ${Math.min(0.68, 0.34 * pulse)})`);
+        tipGrad.addColorStop(1.0, `rgba(${rC}, ${gC}, ${bC}, 0)`);
+        ctx.fillStyle = tipGrad;
+        ctx.beginPath();
+        ctx.arc(tipX, tipY, tipRad, 0, Math.PI * 2);
+        ctx.fill();
+
+        /* 2. Soft Meniscus Dome Internal Luminescence */
+        const domeGrad = ctx.createRadialGradient(domeX, domeY, 0, domeX, domeY, rx * 1.05);
+        domeGrad.addColorStop(0.0, `rgba(${rC}, ${gC}, ${bC}, ${0.08 + breathLevel * 0.08 + excitation * 0.14})`);
+        domeGrad.addColorStop(0.62, `rgba(255, 140, 66, ${0.04 + breathLevel * 0.04})`);
+        domeGrad.addColorStop(1.0, 'rgba(44, 229, 246, 0)');
+        ctx.fillStyle = domeGrad;
+        ctx.beginPath();
+        ctx.ellipse(domeX, domeY, rx * 1.04, ry * 1.02, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        /* 3. Interactive Hover Rim Aura */
+        if (pointer.overPuddle && !isStasisActive()) {
+            const pGrad = ctx.createRadialGradient(pointer.x, pointer.y, 0, pointer.x, pointer.y, 68);
+            pGrad.addColorStop(0.0, 'rgba(255, 240, 220, 0.32)');
+            pGrad.addColorStop(0.4, `rgba(${rC}, ${gC}, ${bC}, 0.22)`);
+            pGrad.addColorStop(1.0, 'rgba(44, 229, 246, 0)');
+            ctx.fillStyle = pGrad;
+            ctx.beginPath();
+            ctx.arc(pointer.x, pointer.y, 68, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.strokeStyle = `rgba(${rC}, ${gC}, ${bC}, ${0.30 + 0.16 * Math.sin(realTime * 6.0)})`;
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.ellipse(domeX, domeY, rx * 1.01, ry * 1.01, 0, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+
+        /* 4. Live Branching Lichtenberg Plasma Bolts */
+        for (let i = 0; i < puddleBolts.length; i++) {
+            const b = puddleBolts[i];
+            const a = Math.max(0, b.life);
+            strokePolyline(b.main, `rgba(${b.rgb.r}, ${b.rgb.g}, ${b.rgb.b}, ${a * 0.24})`, b.width * 5.2);
+            strokePolyline(b.main, `rgba(${b.rgb.r}, ${b.rgb.g}, ${b.rgb.b}, ${a * 0.78})`, b.width * 1.8);
+            strokePolyline(b.main, `rgba(255, 245, 232, ${a * 0.92})`, Math.max(0.8, b.width * 0.65));
+
+            for (let f = 0; f < b.forks.length; f++) {
+                strokePolyline(b.forks[f], `rgba(${b.rgb.r}, ${b.rgb.g}, ${b.rgb.b}, ${a * 0.55})`, b.width * 1.1);
+                strokePolyline(b.forks[f], `rgba(255, 238, 214, ${a * 0.7})`, 0.7);
+            }
+        }
+
+        /* 5. Expanding High-Voltage Breach Shockwave Ripples */
+        for (let i = 0; i < puddleRipples.length; i++) {
+            const r = puddleRipples[i];
+            const a = Math.max(0, r.life);
+            ctx.strokeStyle = `rgba(${r.rgb.r}, ${r.rgb.g}, ${r.rgb.b}, ${a * 0.72})`;
+            ctx.lineWidth = 2.4;
+            ctx.beginPath();
+            ctx.ellipse(r.x, r.y, r.rx, r.rx * 0.44, 0, 0, Math.PI * 2);
+            ctx.stroke();
+
+            ctx.strokeStyle = `rgba(255, 244, 230, ${a * 0.45})`;
+            ctx.lineWidth = 1.0;
+            ctx.beginPath();
+            ctx.ellipse(r.x, r.y, r.rx * 0.86, r.rx * 0.38, 0, 0, Math.PI * 2);
+            ctx.stroke();
+        }
+    }
+
     function renderFrame(nowMs) {
         requestAnimationFrame(renderFrame);
         if (document.hidden || !macroEnv.classList.contains('neon-room-mode')) {
@@ -821,7 +1186,9 @@
         }
 
         const stasisNow = isStasisActive();
-        const isActiveMotion = (!stasisNow && (drips.length > 0 || satellites.length > 0 || arcs.length > 0)) || Math.abs(excitation - (stasisNow ? 1 : 0)) > 0.02;
+        const isActiveMotion = isBreaching || pointer.overPuddle ||
+            (!stasisNow && (puddleBolts.length > 0 || puddleRipples.length > 0 || drips.length > 0 || satellites.length > 0 || arcs.length > 0)) ||
+            Math.abs(excitation - (stasisNow ? 1 : 0)) > 0.02;
         const minIntervalMs = isActiveMotion ? 16 : 36;
         if (nowMs - lastFrameDraw < minIntervalMs) return;
         lastFrameDraw = nowMs;
@@ -831,20 +1198,26 @@
         stepPhysics(dtReal);
 
         ctx.clearRect(0, 0, W, H);
-
-        const lTubeX = uToX(GEO.leftTubeU);
-        const rTubeX = uToX(GEO.rightTubeU);
-        const bowlX  = uToX(GEO.bowlCenterU);
-        const bowlY  = vToY(GEO.bowlTopV);
-        const deepY  = vToY(GEO.bowlDeepV);
-        const bowlRx = Math.max(24, GEO.bowlRxU * plateRect.w);
-
         const rC = Math.round(activeRgb.r);
         const gC = Math.round(activeRgb.g);
         const bC = Math.round(activeRgb.b);
 
         ctx.save();
         ctx.globalCompositeOperation = 'lighter';
+
+        if (chamberMode === 'puddle') {
+            renderPuddleFx(rC, gC, bC);
+            ctx.restore();
+            return;
+        }
+
+        /* Columns Mode Renderer */
+        const lTubeX = uToX(GEO.leftTubeU);
+        const rTubeX = uToX(GEO.rightTubeU);
+        const bowlX  = uToX(GEO.bowlCenterU);
+        const bowlY  = vToY(GEO.bowlTopV);
+        const deepY  = vToY(GEO.bowlDeepV);
+        const bowlRx = Math.max(24, GEO.bowlRxU * plateRect.w);
 
         const tubeBreath = 0.08 + breathLevel * 0.24;
         const tubePower = tubeBreath + excitation * 0.92;
@@ -963,15 +1336,7 @@
             const pulse = isStasisActive() ? (1 + 0.16 * Math.sin(realTime * 5.8 + d.phase)) : 1.0;
 
             if (d.trail.length > 1) {
-                ctx.beginPath();
-                for (let k = 0; k < d.trail.length; k++) {
-                    if (k === 0) ctx.moveTo(d.trail[k].x, d.trail[k].y);
-                    else ctx.lineTo(d.trail[k].x, d.trail[k].y);
-                }
-                ctx.strokeStyle = `rgba(${d.rgb.r}, ${d.rgb.g}, ${d.rgb.b}, ${isStasisActive() ? 0.56 : 0.36})`;
-                ctx.lineWidth = d.r * 0.58;
-                ctx.lineCap = 'round';
-                ctx.stroke();
+                strokePolyline(d.trail, `rgba(${d.rgb.r}, ${d.rgb.g}, ${d.rgb.b}, ${isStasisActive() ? 0.56 : 0.36})`, d.r * 0.58);
             }
 
             const px = d.x + aliveJx;
@@ -994,67 +1359,115 @@
 
         for (let i = 0; i < arcs.length; i++) {
             const a = arcs[i];
-            ctx.beginPath();
-            for (let p = 0; p < a.pts.length; p++) {
-                if (p === 0) ctx.moveTo(a.pts[p].x, a.pts[p].y);
-                else ctx.lineTo(a.pts[p].x, a.pts[p].y);
-            }
-            ctx.strokeStyle = `rgba(44, 229, 246, ${a.life * 0.25})`; ctx.lineWidth = 9.0; ctx.stroke();
-            ctx.strokeStyle = `rgba(44, 229, 246, ${a.life * 0.88})`; ctx.lineWidth = 2.4; ctx.stroke();
-            ctx.strokeStyle = `rgba(255, 246, 238, ${a.life})`; ctx.lineWidth = 1.0; ctx.stroke();
+            strokePolyline(a.pts, `rgba(44, 229, 246, ${a.life * 0.25})`, 9.0);
+            strokePolyline(a.pts, `rgba(44, 229, 246, ${a.life * 0.88})`, 2.4);
+            strokePolyline(a.pts, `rgba(255, 246, 238, ${a.life})`, 1.0);
         }
 
         ctx.restore();
     }
 
+    /* Interactive Canvas Pointer & Touch-the-Puddle Breach */
+    fxCanvas.addEventListener('pointermove', (e) => {
+        if (chamberMode !== 'puddle' || !macroEnv.classList.contains('neon-room-mode')) return;
+        const rect = roomStage.getBoundingClientRect();
+        pointer.x = e.clientX - rect.left;
+        pointer.y = e.clientY - rect.top;
+        pointer.overPuddle = !activeWing && isPointInPuddle(pointer.x, pointer.y);
+        fxCanvas.style.cursor = pointer.overPuddle ? 'pointer' : 'crosshair';
+    });
+
+    fxCanvas.addEventListener('pointerleave', () => {
+        pointer.overPuddle = false;
+        fxCanvas.style.cursor = 'crosshair';
+    });
+
     fxCanvas.addEventListener('click', (e) => {
         const rect = roomStage.getBoundingClientRect();
         const lx = e.clientX - rect.left;
         const ly = e.clientY - rect.top;
+
+        if (activeWing) {
+            clearSelection();
+            return;
+        }
+
+        if (chamberMode === 'puddle') {
+            if (isPointInPuddle(lx, ly)) {
+                breachFromPuddle(lx, ly);
+            } else {
+                triggerPuddleSurge(lx, ly, '#FF6B2B', 0.85);
+            }
+            return;
+        }
+
         const side = lx < W * 0.5 ? 'left' : 'right';
         spawnExteriorDrip(side, Math.min(ly, vToY(0.72)), activeWing ? activeWing.accent : '#FF6B2B', 5.2);
     });
 
+    if (btnChamberView) {
+        btnChamberView.addEventListener('click', (e) => {
+            e.stopPropagation();
+            setChamberMode(chamberMode === 'puddle' ? 'columns' : 'puddle');
+        });
+    }
+
     if (btnDrip) {
-        btnDrip.addEventListener('click', () => {
-            spawnExteriorDrip(Math.random() < 0.5 ? 'left' : 'right', 18, activeWing ? activeWing.accent : '#FF6B2B', 5.6);
+        btnDrip.addEventListener('click', (e) => {
+            e.stopPropagation();
+            if (chamberMode === 'puddle') {
+                triggerPuddleSurge(puddleUtoX(PUDDLE_GEO.centerU), puddleVtoY(PUDDLE_GEO.centerV), activeWing ? activeWing.accent : '#FF6B2B', 1.1);
+            } else {
+                spawnExteriorDrip(Math.random() < 0.5 ? 'left' : 'right', 18, activeWing ? activeWing.accent : '#FF6B2B', 5.6);
+            }
         });
     }
 
     if (btnStasis) {
-        btnStasis.addEventListener('click', () => {
+        btnStasis.addEventListener('click', (e) => {
+            e.stopPropagation();
             if (activeWing) { clearSelection(); return; }
             manualStasis = !manualStasis;
             btnStasis.classList.toggle('active', manualStasis);
             roomStage.classList.toggle('excited', manualStasis);
             stateText.textContent = manualStasis
-                ? 'TUBES EXCITED // ALIVE FREEZE-FRAME'
-                : 'BREATHING IDLE // 27.1 K CRYO COLUMNS';
-            if (manualStasis) triggerMeniscusBurst('#FF6B2B', 0.9);
+                ? 'HIGH VOLTAGE LOCKED // ALIVE FREEZE-FRAME'
+                : (chamberMode === 'puddle' ? 'HV MENISCUS LIVE // TOUCH PUDDLE TO BREACH' : 'BREATHING IDLE // 27.1 K CRYO COLUMNS');
+            if (manualStasis) {
+                if (chamberMode === 'puddle') triggerPuddleSurge(puddleUtoX(PUDDLE_GEO.centerU), puddleVtoY(PUDDLE_GEO.centerV), '#FF6B2B', 0.9);
+                else triggerMeniscusBurst('#FF6B2B', 0.9);
+            }
         });
     }
 
     if (btnClean) {
-        btnClean.addEventListener('click', () => {
+        btnClean.addEventListener('click', (e) => {
+            e.stopPropagation();
             const on = roomStage.classList.toggle('clean-mode');
             btnClean.classList.toggle('active', on);
             btnClean.textContent = on ? '[SHOW HUD]' : '[CLEAN VIEW]';
         });
     }
 
-    plateImg.onload = () => {
-        plateLoaded = true;
+    puddleImg.onload = () => {
+        puddleLoaded = true;
         updateLayout();
     };
-    plateImg.src = MASTER_PLATE_SRC;
+    puddleImg.src = PUDDLE_PLATE_SRC;
+
+    columnsImg.onload = () => {
+        columnsLoaded = true;
+        if (chamberMode === 'columns') updateLayout();
+    };
+    columnsImg.src = COLUMNS_PLATE_SRC;
 
     const ro = new ResizeObserver(() => updateLayout());
     ro.observe(roomStage);
     window.addEventListener('resize', updateLayout);
 
-    updateLayout();
-    spawnExteriorDrip('left', 90, '#FF6B2B', 5.0);
-    spawnExteriorDrip('right', 210, '#38BDF8', 4.6);
+    setChamberMode('puddle');
+    spawnLichtenbergBolt('#FF5522', 0.9);
+    spawnLichtenbergBolt('#FFB347', 0.7);
 
     let lastMs = performance.now();
     requestAnimationFrame(renderFrame);
