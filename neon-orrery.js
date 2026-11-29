@@ -377,8 +377,8 @@
         function draw(ts) {
             window.requestAnimationFrame(draw);
 
-            var inPuddle = !!(macroEnv && macroEnv.classList.contains('puddle-mode'));
-            if (inPuddle || !isInView) {
+            var inImmersiveDoor = !!(macroEnv && (macroEnv.classList.contains('puddle-mode') || macroEnv.classList.contains('neon-room-mode')));
+            if (document.hidden || inImmersiveDoor || !isInView) {
                 lastTs = ts;
                 return;
             }

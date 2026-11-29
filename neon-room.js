@@ -40,11 +40,26 @@
 
     let chamberMode = 'puddle'; /* 'puddle' (Welcome Mat) | 'columns' (27.1 K Borosilicate Columns) */
     let isBreaching = false;
+    let rafId = null;
+
+    function stopLoop() {
+        if (rafId !== null) {
+            cancelAnimationFrame(rafId);
+            rafId = null;
+        }
+    }
+
+    function startLoop() {
+        if (rafId !== null || document.hidden || !macroEnv.classList.contains('neon-room-mode')) return;
+        lastMs = performance.now();
+        rafId = requestAnimationFrame(renderFrame);
+    }
 
     function enterTerminalImmediate() {
         isBreaching = false;
         studioShell.classList.remove('is-breaching');
         macroEnv.classList.remove('neon-room-mode');
+        stopLoop();
         window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
@@ -73,6 +88,7 @@
         if (vp) vp.style.transform = '';
         macroEnv.classList.add('neon-room-mode');
         updateLayout();
+        startLoop();
     }
 
     enterTerminalBtns.forEach((btn) => btn.addEventListener('click', (e) => {
@@ -1179,11 +1195,11 @@
     }
 
     function renderFrame(nowMs) {
-        requestAnimationFrame(renderFrame);
         if (document.hidden || !macroEnv.classList.contains('neon-room-mode')) {
-            lastMs = nowMs;
+            rafId = null;
             return;
         }
+        rafId = requestAnimationFrame(renderFrame);
 
         const stasisNow = isStasisActive();
         const isActiveMotion = isBreaching || pointer.overPuddle ||
@@ -1470,5 +1486,9 @@
     spawnLichtenbergBolt('#FFB347', 0.7);
 
     let lastMs = performance.now();
-    requestAnimationFrame(renderFrame);
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) stopLoop();
+        else startLoop();
+    });
+    startLoop();
 })();
