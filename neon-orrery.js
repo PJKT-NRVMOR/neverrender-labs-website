@@ -10,7 +10,7 @@
             shell: 'INNER SHELL (n=1)',
             label: 'AREA 33',
             title: 'Area 33 // Rindersin, Nevada',
-            desc: 'The Rinder-Files proving ground: 4 playable episodes, Granny Theft Jax, Russian Blair d\'Etat & free Drive Sweep.',
+            desc: 'The Rinder-Files proving ground: 5 playable episodes (NEW Ep. 05: Lyra, Lie To Me audio DSP & free .py), Granny Theft Jax & Drive Sweep.',
             href: 'area-33/',
             ring: 0,
             angle: 0.4,

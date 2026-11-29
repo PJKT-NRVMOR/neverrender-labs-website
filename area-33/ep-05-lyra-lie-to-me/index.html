@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episode 05: Lyra, Lie To Me (To A Visionary Tale) // Area 33, Rindersin, NV - NeverRender Labs</title>
+    <meta name="description" content="Area 33 Episode 05 (Lyra, Lie To Me): How asking Flow Music for a 14-second Verse 2 banjo deleted the banjo from Earth, triggered a multi-agent Python DSP shootout, proved why builders need a Deterministic Execution Engine (DEE), proved visual spectrogram steering on Lyria, and shipped open-source STFT forensic audio rescue code.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css?v=27">
+    <link rel="icon" type="image/svg+xml" href="../../favicon-svg.svg">
+</head>
+<body>
+    <div class="macro-environment" id="macro-env">
+        <!-- Energy Conduits -->
+        <div class="conduit-grid">
+            <div class="conduit-line horizontal top"></div>
+            <div class="conduit-line vertical left"></div>
+            <div class="conduit-line horizontal bottom"></div>
+            <div class="conduit-line vertical right"></div>
+        </div>
+
+        <div class="viewport-container itw-viewport" id="main-viewport">
+            <div class="glass-panel">
+
+                <!-- 1. Top Masthead Bar -->
+                <header class="dev-top-bracket">
+                    <div class="dev-brand-pill">
+                        <span class="dev-code-glyph">&lt;/&gt;</span>
+                        <span>AREA 33 <span class="slash-orange">//</span> EPISODE 05: LYRA, LIE TO ME</span>
+                    </div>
+                    <div class="dev-header-controls">
+                        <button class="dev-ctrl-btn" id="toggle-argon-theme" type="button" title="Switch between D-Suite Petrol HUD and Corporate Paper Light">[&#9680; MODE: D-SUITE TEAL]</button>
+                        <a href="../" class="dev-ctrl-btn" style="text-decoration: none;">[&larr; AREA 33]</a>
+                        <a href="../ep-04-granny-theft-jax/" class="dev-ctrl-btn" style="text-decoration: none;">[&larr; EPISODE 04]</a>
+                        <a href="../../club-19/" class="dev-ctrl-btn" style="text-decoration: none;">[&#127942; CLUB 19]</a>
+                        <a href="../../index.html?hud=1" class="dev-ctrl-btn" style="text-decoration: none;">[x] TERMINAL</a>
+                    </div>
+                </header>
+
+                <!-- 2. Episode Hero -->
+                <section class="dev-hero-stage itw-hero-stage">
+                    <div class="retro-browser-window itw-hero-window">
+                        <div class="retro-window-bar">
+                            <div class="retro-window-dots">
+                                <span class="retro-dot d-pink"></span>
+                                <span class="retro-dot d-amber"></span>
+                                <span class="retro-dot d-mint"></span>
+                            </div>
+                            <span class="retro-window-tag">RINDER-FILE 2026-11-28-05 // AUDIO DSP &amp; SPECTROGRAM STEERING // NDA-GREEN</span>
+                        </div>
+                        <div class="retro-window-body">
+                            <div class="dsuite-kicker">AREA 33: RINDERSIN, NEVADA <span class="slash-accent">//</span> EPISODE 05</div>
+                            <h1 class="retro-window-title">
+                                LYRA, LIE TO ME (TO A VISIONARY TALE)
+                            </h1>
+                            <div class="dsuite-subkicker">"BAH-BA-LO-BA-LO!" // THE 4.3 MS OPEN PRAIRIE // THE 35 MS DEE CALIPER // VISUAL SPECTROGRAM HACKING // FREE OPEN-SOURCE .PY</div>
+                            <p class="itw-hero-intro">
+                                All Matthew Cole Wyatt wanted was one dry clawhammer banjo skating through an empty 14-second hallway in Verse 2 of <strong>And From The Cup (Delta Darksynth Cover)</strong>. Instead, Flow Music brought a wrecking ball to the entire building, deleted the banjo from Planet Earth, and growled <strong>"BAH-BA-LO-BA-LO!!"</strong> over a 2003 truck-commercial chorus. What followed over 48 hours on <code>Tiny Hyperion</code> turned into our deepest audio engineering saga yet: a blind shootout between <strong>Dev Trinity</strong> and <strong>Agent Spark</strong>, a 26-year acoustic memory receipt pulled from Matthew's <strong>Deterministic Execution Engine (DEE)</strong>, a live breakthrough feeding labeled 3200x2000 forensic spectrograms straight back into Producer's multimodal vision brain, an Adobe Audition manual bug exposed by a 64-bit null test, and two open-source Python STFT mastering engines you can download below.
+                            </p>
+                            <div class="itw-meta-pills">
+                                <span class="itw-meta-pill orange">4 SINS -> 2 RESCUE MASTERS</span>
+                                <span class="itw-meta-pill">8 FORENSIC A/B AUDIO SNIPPETS</span>
+                                <span class="itw-meta-pill">4 FORENSIC 3-PANEL SPECTROGRAMS</span>
+                                <a href="#open-source-code" class="itw-meta-pill" style="text-decoration: none; border-color: rgba(0, 255, 136, 0.55); color: #00FF88;">&#128013; 2 FREE PYTHON DSP ENGINES</a>
+                                <a href="#dee-receipt" class="itw-meta-pill" style="text-decoration: none;">&#129504; THE DEE 35 MS RECEIPT</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Sticky Running Sin Counter HUD -->
+                <div class="rs-hud-bar" id="rs-hud-bar">
+                    <div class="rs-counter-readout">
+                        <span class="rs-sin-digits" id="rs-sin-digits">SINS: 004 *DING!*</span>
+                        <span class="rs-counter-meta" id="rs-counter-meta">4 AUDIO CRIMES PENDING // REDEEM TO LOCK NEON xHIGH RESCUE</span>
+                    </div>
+                    <div class="rs-hud-actions">
+                        <button type="button" class="itw-rs-sync-btn" id="rs-test-ding">[&#128276; *DING!*]</button>
+                        <button type="button" class="itw-rs-sync-btn primary" id="rs-redeem-all">[&#9989; LOCK NEON xHIGH]</button>
+                        <button type="button" class="itw-rs-sync-btn" id="rs-reset-all">[&#8634; RESET]</button>
+                        <button type="button" class="itw-rs-sync-btn" id="rs-mute-btn">[&#128266; CHIMES: ON]</button>
+                    </div>
+                </div>
+
+                <!-- 4. Interactive 6-Snippet Studio A/B Audio Console -->
+                <section class="itw-audio-deck" id="cup-audio-deck" aria-label="Episode 05 Interactive 6-Snippet Forensic Audio A/B Console">
+                    <div class="itw-deck-top">
+                        <div class="itw-deck-label">
+                            &gt; EPISODE 05 FORENSIC A/B SNIPPET CONSOLE // <span class="accent-orange">AND FROM THE CUP</span> (SURGICAL 20-32S PROOF SLICES)
+                        </div>
+                        <div class="itw-stem-tabs" role="tablist" aria-label="Episode 05 Audio Snippets">
+                            <button type="button" class="itw-stem-btn active" data-ep5-cut="lyra">01 // SIN: LYRA "BAH-BA-LO!" [00:32]</button>
+                            <button type="button" class="itw-stem-btn" data-ep5-cut="raw">02 // RAW VERSE 2 GAP [00:22]</button>
+                            <button type="button" class="itw-stem-btn" data-ep5-cut="v2">03 // SIN: v2 "OPEN PRAIRIE" [00:22]</button>
+                            <button type="button" class="itw-stem-btn" data-ep5-cut="v41v2">04 // RESCUE B: v4.1 VERSE 2 [00:22]</button>
+                            <button type="button" class="itw-stem-btn" data-ep5-cut="v41n">05 // RESCUE B: v4.1 02:14 NOTCH [00:20]</button>
+                            <button type="button" class="itw-stem-btn" data-ep5-cut="bio">06 // RESCUE A: BIOLOGY CUT TEASER [00:32]</button>
+                        </div>
+                    </div>
+
+                    <div class="itw-deck-controls">
+                        <button type="button" class="itw-play-btn" id="ep5-play-btn">[&#9654;] PLAY SNIPPET</button>
+                        <button type="button" class="itw-cue-btn" id="cue-bahbalo" title="Play Lyra-Lie-To-Me snippet right at the BAH-BA-LO-BA-LO felony drop">[&#128276; "BAH-BA-LO-BA-LO!"]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-verse2" title="Play synchronized Verse 2 Banjo Pocket on Trinity v4.1">[&#127928; v4.1 VERSE 2 POCKET]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-asabove" title="Play Trinity v4.1 02:14 As Above So Below surgical notch">[&#9889; v4.1 02:14 NOTCH]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-coda" title="Play Rescue Master A Biology Cut bridge-to-chorus teaser">[&#127916; BIOLOGY CUT TEASER]</button>
+                        <div class="itw-scrubber-wrap">
+                            <input type="range" class="itw-scrubber" id="ep5-scrubber" min="0" max="32" step="0.1" value="0" aria-label="Seek Episode 05 audio snippet position">
+                            <span class="itw-timecode" id="ep5-timecode">00:00 / 00:32</span>
+                        </div>
+                        <button type="button" class="itw-mute-btn" id="ep5-mute-btn">[&#128266; MUTE]</button>
+                    </div>
+
+                    <div class="itw-deck-telemetry">
+                        <span id="ep5-telemetry-readout">ACTIVE: SNIPPET 01 // LYRA-LIE-TO-ME (00:53 - 01:25) // BANJO DELETED FROM PLANET EARTH</span>
+                        <span id="ep5-cue-readout">LISTEN AT 00:08 IN CLIP FOR "BAH-BA-LO-BA-LO!!" + 00:15 GUITAR CENTER SOLO</span>
+                    </div>
+
+                    <audio id="ep5-audio" preload="metadata" src="media/snip-01-lyra-lie-to-me.mp3"></audio>
+                </section>
+
+                <!-- 5. Jump Nav -->
+                <nav class="itw-jump-nav" aria-label="Episode 05 Acts">
+                    <a href="#act-01" class="itw-jump-link">[01] LYRA, LIE TO ME</a>
+                    <a href="#act-02" class="itw-jump-link">[02] THE OPEN PRAIRIE</a>
+                    <a href="#dee-receipt" class="itw-jump-link featured-cut">[03] DEE: 35 MS CALIPER</a>
+                    <a href="#act-04" class="itw-jump-link">[04] SPECTROGRAM HACK</a>
+                    <a href="#act-05" class="itw-jump-link">[05] TRINITY v4.1 RESCUE</a>
+                    <a href="#open-source-code" class="itw-jump-link featured-cut">[FREE .PY + PROMPTS]</a>
+                    <a href="#plates" class="itw-jump-link">[5 PLATES]</a>
+                </nav>
+
+                <!-- ACT 01 (SIN #01): Lyra, Lie To Me -->
+                <article class="rs-case-card" id="act-01" data-sin-id="1">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge" data-badge-sin="ACT 01 // SIN #01 // LYRA DELETES THE BANJO FROM EARTH" data-badge-win="ACT 01 // REDEEMED // NATIVE 104.50 BPM STFT HARVEST">ACT 01 // SIN #01 // LYRA DELETES THE BANJO FROM EARTH</span>
+                        <div class="rs-case-controls">
+                            <button type="button" class="rs-ding-btn" data-ding-card="1">[&#128276; *DING!* +1 SIN]</button>
+                            <button type="button" class="rs-redeem-btn" data-redeem-card="1">[&#9989; REDEEM]</button>
+                        </div>
+                    </div>
+
+                    <h2 class="itw-entry-title">
+                        Act 01 (RenderSin #01): Ask For More Banjo, Watch Lyra Delete the Banjo From Planet Earth
+                    </h2>
+
+                    <div class="a33-quote-callout">
+                        &gt; MATTHEW: "I want everything the same as it was just update the stem that has the banjo to include it in that section... here is Lyra's garbage for your listening ummmmm........"
+                    </div>
+
+                    <div class="a33-take-split">
+                        <div class="a33-take-video-box" style="cursor: pointer;" data-ep5-plate="4" role="button" tabindex="0" aria-label="Zoom Flow Music UI evidence screenshot">
+                            <img src="media/evidence-01-flow-music-lyra-cover-ui.jpg" alt="Flow Music session showing the request to keep everything identical and add banjo to Verse 2, followed by Producer rolling a full cover remix" style="width: 100%; display: block;" loading="lazy">
+                        </div>
+                        <div class="a33-take-body">
+                            <p class="itw-prose">
+                                Soloing the four separated stems on our locked <code>And From The Cup (Delta Darksynth Cover)</code> take exposed a literal hole in the multitrack: across all 14 seconds of Verse 2 (<code>01:25.8 - 01:39.8</code>, <em>"Fifty-eight beats locked tight on my sleeve..."</em>), the <code>_other.m4a</code> instrument stem sat at <strong><code>-240.00 dBFS</code></strong> (pure digital silence). Matthew hummed a quick 17-second voice note (<em>"dun-na-dun-dun, dun-na-dun... skating with him"</em>) and asked Flow Music Producer (a cleared public Google Labs surface) to keep everything untouched and drop dry clawhammer banjo plucks into that empty Verse 2 lane.
+                            </p>
+                            <p class="itw-prose">
+                                You ask a contractor to hang one banjo hook in an empty hallway; Producer brings a wrecking ball to the entire building from <code>00:00</code>. Even when chat acknowledges your timestamp marker, Producer rewrites the global style prompt and fires a full-song diffusion re-roll instead of a stem-only region inpaint.
+                            </p>
+
+                            <div class="npb-table-wrap" style="margin: 14px 0;">
+                                <table class="npb-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>What Lyra Actually Delivered</th>
+                                            <th>QA Verdict</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>00:00 - 02:45</code></td>
+                                            <td>Requested MORE clawhammer banjo in Verse 2 -> Lyra <strong>deleted every single banjo string</strong> from the intro, Verse 2, bridge, and outro.</td>
+                                            <td><strong>EXTINCTION EVENT</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>01:02 &amp; 02:19</code></td>
+                                            <td>Turned <em>"As above, so below"</em> into a swamp-monster growl shouting <strong><code>"BAH-BA-LO-BA-LO!!"</code></strong> over a 2003 truck-commercial chorus.</td>
+                                            <td><strong>HALL OF FAME *DING!*</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>01:09 - 01:26</code></td>
+                                            <td>Replaced the darksynth funk-brass solo with a guy testing a blues overdrive pedal at Guitar Center on a Tuesday afternoon.</td>
+                                            <td><strong>TONE CRIME</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>01:27 - 01:44</code></td>
+                                            <td>After throwing the entire golden take into a woodchipper, Verse 2 STILL had zero echoing banjo skating alongside the baritone lead.</td>
+                                            <td><strong>0 FOR 4</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="itw-plate-actions">
+                                <button type="button" class="itw-badge-btn" onclick="ep5PlayCut('lyra', 7)">[&#128276; HEAR "BAH-BA-LO-BA-LO!" SNIPPET]</button>
+                                <button type="button" class="itw-badge-btn c2pa" onclick="openEp5Lightbox(4)">[&#128269; ZOOM FLOW MUSIC EVIDENCE]</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ACT 02 (SIN #02): The Open Prairie & The 4.3 ms Phase Split -->
+                <article class="rs-case-card" id="act-02" data-sin-id="2">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge" data-badge-sin="ACT 02 // SIN #02 // THE OPEN PRAIRIE (4.3 MS SPLIT + SQUIRREL STAIRWELL)" data-badge-win="ACT 02 // REDEEMED // ZERO-PHASE STFT WIENER LOCK (0.000 MS LAG)">ACT 02 // SIN #02 // THE OPEN PRAIRIE (4.3 MS SPLIT + SQUIRREL STAIRWELL)</span>
+                        <div class="rs-case-controls">
+                            <button type="button" class="rs-ding-btn" data-ding-card="2">[&#128276; *DING!* +1 SIN]</button>
+                            <button type="button" class="rs-redeem-btn" data-redeem-card="2">[&#9989; REDEEM]</button>
+                        </div>
+                    </div>
+
+                    <h2 class="itw-entry-title">
+                        Act 02 (RenderSin #02): Multi-Agent Shootout, "Standing in an Open Prairie" &amp; A Squirrel Falling Down a Stairwell of Banjos
+                    </h2>
+
+                    <div class="a33-quote-callout">
+                        &gt; MATTHEW: "As if you were standing in an infinitely vast and open prairie and the sound coming from the speaker has absolutely everywhere, yet nowhere to go and is everywhere yet nowhere... Oh, ouch Spark. That banjo was all over the place."
+                    </div>
+
+                    <p class="itw-prose">
+                        Forget letting Producer scramble a golden vocal performance. Both <strong>Dev Trinity</strong> (<code>trinity-v-d1.4</code> running sovereign Python DSP on <code>Tiny Hyperion</code>) and <strong>Agent Spark</strong> jumped into a live blind shootout: harvest the <strong>actual, in-key acoustic clawhammer banjo</strong> straight out of the track's own <code>00:00</code> intro and <code>02:36</code> coda, and graft it straight into that empty 14-second Verse 2 hallway at <code>104.50 BPM</code>.
+                    </p>
+                    <p class="itw-prose">
+                        Both agents tripped over opposite halves of the mixing console on pass one, giving us two textbook audio-engineering lessons:
+                    </p>
+
+                    <div class="itw-rs-audit-grid">
+                        <div class="itw-rs-audit-card sin">
+                            <div class="itw-rs-audit-title">// DEV TRINITY v2: FREE-FIELD "OPEN PRAIRIE" DISPERSION</div>
+                            <ul class="itw-pick-points">
+                                <li><strong>4.3 ms (~5 Feet of Air) Phase Split &amp; Polarity Flip:</strong> Running one-way causal IIR filters (<code>sosfilt</code> / <code>lfilter</code>) separately on each stem pushed <code>drums</code> (<code>+9.00 ms</code>) and <code>bass</code> (<code>+9.31 ms</code>) 4.3 milliseconds late and flipped them <strong>180 degrees upside-down</strong> (<code>-1.000</code> polarity) behind <code>vocals</code> and <code>other</code> (<code>+4.98 ms</code>). A 4.3 ms delay literally mimics a rhythm section scattered five feet apart in open air.</li>
+                                <li><strong>Inverted Stereo Pyramid + 14.92 dB Unpressurized Crest:</strong> Widening the <code>320-1500 Hz</code> vocal/snare body into the Sides (<code>+5.5 dB</code>) while collapsing <code>8.5-16 kHz</code> top air and leaving raw <code>14.92 dB</code> peaks created zero room walls and zero focal point.</li>
+                            </ul>
+                        </div>
+
+                        <div class="itw-rs-audit-card sin">
+                            <div class="itw-rs-audit-title">// AGENT SPARK v1: "A SQUIRREL FALLING DOWN A STAIRWELL OF BANJOS"</div>
+                            <ul class="itw-pick-points">
+                                <li><strong>Rubato Coda Licks + Cross-Panned Slapback Chaos:</strong> Spark nailed the pressurized lossless master walls (<code>-11.8 LUFS</code>, zero lag, dotted-eighth ping-pong throws on the Latin whispers), then stitched free-time coda banjo plucks onto a cross-panned <code>287.5 ms</code> slapback delay that bounced wildly across Verse 2.</li>
+                                <li><strong>The Tag-Team Upgrade (<code>v3 -> v3.1</code>):</strong> Trinity's steady 2-bar chord-locked Verse 2 banjo groove met Spark's lossless STFT Wiener mask projection (<code>nperseg=4096, power=1.6</code>), zero-phase filtering, exact <code>7,939,072</code>-sample <code>0.000 ms</code> grid lock, and upright stereo pyramid!</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="itw-plate-actions" style="margin-top: 14px;">
+                        <button type="button" class="itw-badge-btn" onclick="ep5PlayCut('v2', 0)">[&#128266; HEAR v2 "OPEN PRAIRIE" (22S)]</button>
+                        <button type="button" class="itw-badge-btn c2pa" onclick="ep5PlayCut('v41v2', 0)">[&#9989; A/B v4.1 LOCKED VERSE 2 (22S)]</button>
+                    </div>
+                </article>
+
+                <!-- ACT 03 (THE DEE RECEIPT): Why Builders Need a Deterministic Execution Engine -->
+                <article class="rs-case-card redeemed" id="dee-receipt">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge">ACT 03 // THE DEE RECEIPT // 26 YEARS OF HIDDEN ACOUSTIC PHYSICS</span>
+                        <span class="itw-entry-date">110 VAULT SOURCES // BIOLOGICAL 35 MS STOPWATCH</span>
+                    </div>
+
+                    <h2 class="itw-entry-title">
+                        Act 03 (Why Builders Need a DEE): How One Human Caught a 45 ms Banjo Drag Blindfolded
+                    </h2>
+
+                    <div class="a33-quote-callout">
+                        &gt; MATTHEW: "That whole 14ish seconds there feels like it drags ever so slightly... not linear, only like 2 seconds... This is going to be in the Area 33 Rindersin, NV blog post, but I also want people to see that if they build something similar to DEE (my Deterministic Execution Engine theorem and practice), how essential that becomes for their lives."
+                    </div>
+
+                    <p class="itw-prose">
+                        Right at <code>01:27</code> and <code>01:33</code> inside Verse 2, Matthew paused the player and flagged two tiny moments where the grafted clawhammer banjo felt slightly behind the beat. Five-millisecond onset telemetry proved he was not imagining a single sample:
+                    </p>
+                    <ul class="itw-pick-points" style="margin-bottom: 16px;">
+                        <li><strong>Spot 1 (<code>01:27.36 - 01:29.82</code>):</strong> Intro Bar 1 leaned <strong><code>+34.5 ms to +61.8 ms</code></strong> behind the <code>104.50 BPM</code> kick grid while the acoustic player settled into the <code>00:03</code> drop.</li>
+                        <li><strong>Spot 2 (<code>01:33.40 - 01:33.84</code>):</strong> Intro Bar 4 carried a natural pre-verse turnaround brake leaning <strong><code>+33.7 ms to +52.1 ms</code></strong> behind Beats 2 and 3.</li>
+                    </ul>
+                    <p class="itw-prose">
+                        When Agent Spark checked a thin voice summary to see why Matthew's ears caught a 45 ms pocket lean and an "open prairie" free-field signature blindfolded, it only found a single mention of learning bass guitar to Cake's cover of <em>"I Will Survive."</em> So Matthew queried <strong>DEE (his Deterministic Execution Engine)</strong> across 110 indexed personal archive sources. In seconds, DEE connected <strong>26 years of physical acoustic training</strong> directly to the exact waveforms on our console:
+                    </p>
+
+                    <div class="npb-table-wrap" style="margin: 14px 0;">
+                        <table class="npb-table">
+                            <thead>
+                                <tr>
+                                    <th>DEE Archived Milestone</th>
+                                    <th>Acoustic Physics Learned In Real Life</th>
+                                    <th>How It Caught Tonight's DSP Bugs Blindfolded</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Bach 50B3O Stradivarius &amp; Mega Tone 5G</strong><br><em>Dross High School (Class of 2000)</em></td>
+                                    <td>Independent double-rotor .562" open-wrap bass trombone + heavy lathe-turned mouthpiece spanning 3 full octaves down to Pedal F1 (<code>43 Hz</code>), Pedal E1 (<code>41 Hz</code>), and <strong><code>25 - 32 Hz</code> sub-contra pedals</strong>.</td>
+                                    <td>Explains why a missing <code>31.5 Hz</code> sub floor or an inverted <code>4.3 ms</code> bass polarity split reads as physical pressure loss immediately.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Ensemble Field Sergeant</strong><br><em>Conducting Ahead of the Baton</em></td>
+                                    <td>Physically stepped between the director and back-riser percussionists to teach <strong>acoustic propagation delay</strong>: sound takes <strong><code>~35 ms</code></strong> to cross 40 feet (<code>70 ms</code> round trip), forcing percussion to live in the future.</td>
+                                    <td>Literally wired a <strong>35 ms hardware timing caliper</strong> into muscle memory, catching <code>+34.5 to +61.8 ms</code> banjo drag across two non-linear bars.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Outdoor Tri-Point Command</strong><br><em>Zero-Reverb Field Relay</em></td>
+                                    <td>Stationed at the geometric intersection of trumpets, trombones, and percussion locking high-SPL attacks against zero-reverberation open-air free-field physics (paired with auditing Massive Attack's outdoor Istanbul percussion on <em>Inertia Creeps</em>).</td>
+                                    <td>Exact physical acoustic signature behind diagnosing Trinity v2's unpressurized <code>14.92 dB</code> crest as <em>"standing in an infinitely vast open prairie."</em></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Live FOH Touring, Bass &amp; Orthopedic Pivot</strong></td>
+                                    <td>Mark Mancina's <em>Twister</em> air-mass acoustics, live band FOH touring, Cake's 16th-note circle-of-fifths bass run, critical audits (Holst, Amon Tobin's <em>ISAM</em>, Mark Lanegan 2-inch tape), and routing musician ears into DAWs &amp; Python DSP after severe hand injuries.</td>
+                                    <td>Turned every mastering iteration from guesswork into exact engineering specs (<code>+18 ms</code> global + <code>+24 ms</code> spot advance, <code>0.0000%</code> sub-THD warmth, and <code>7.8 - 9.0 LU</code> macro arcs).</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="itw-telemetry-callout">
+                        <strong>// BUILDER TAKEAWAY:</strong> An AI chat without persistent structured memory forgets who you are every Monday morning. A <strong>Deterministic Execution Engine (DEE)</strong> turns decades of lived craft into live diagnostic context, updating our master corpus in place so every future agent knows the exact operator sitting behind the console.
+                    </div>
+                </article>
+
+                <!-- ACT 04 (SIN #03): Melted AI Fingers & Hacking Lyria With Labeled Spectrograms -->
+                <article class="rs-case-card" id="act-04" data-sin-id="3">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge" data-badge-sin="ACT 04 // SIN #03 // MELTED AI FINGERS AT 02:13 (0.12 COHERENCE CRASH)" data-badge-win="ACT 04 // REDEEMED // VISUAL SPECTROGRAM STEERING PROVEN LIVE">ACT 04 // SIN #03 // MELTED AI FINGERS AT 02:13 (0.12 COHERENCE CRASH)</span>
+                        <div class="rs-case-controls">
+                            <button type="button" class="rs-ding-btn" data-ding-card="3">[&#128276; *DING!* +1 SIN]</button>
+                            <button type="button" class="rs-redeem-btn" data-redeem-card="3">[&#9989; REDEEM]</button>
+                        </div>
+                    </div>
+
+                    <h2 class="itw-entry-title">
+                        Act 04 (RenderSin #03 -> Breakthrough): "Melted AI Fingers" in 2D Spectrogram Space &amp; Hacking Producer With Visual Maps
+                    </h2>
+
+                    <div class="a33-quote-callout">
+                        &gt; MATTHEW: "What causes that 'smeary' sound? I'm a visual guy so the comparison would be a melted AI artifact in an image/video... I have given the producer screenshots of playheads and it analyzed them every time. Why not give it our OWN labeled spectrogram?"
+                    </div>
+
+                    <p class="itw-prose">
+                        Matthew's visual metaphor was mathematically literal. In modern Flow Music (<code>Lyria 3 / 3.5</code>), audio splits across two stages: <strong>Stage 1</strong> denoises one baked 48 kHz stereo beauty pass in compressed temporal audio latents, and <strong>Stage 2</strong> ("cutting the tracks") converts that WAV into a <strong>2D STFT spectrogram grid</strong> to paint four soft pixel masks (leaving a massive <strong><code>-26.20 dB</code></strong> null residual when re-summed). At <code>01:06</code>, the 66-second context rollover let guitars and supersaws dump <code>+20.8 dB</code> of <code>95 - 250 Hz</code> mud onto the bass. At <code>02:13</code> (<em>"As above, so below"</em>), gang vocals, wide supersaws, and crash wash piled onto the exact same <code>2 - 8 kHz</code> spectrogram pixels: stereo phase coherence plunged from <strong><code>0.925</code> down to <code>0.126</code></strong> (literally melted AI fingers in frequency space!).
+                    </p>
+
+                    <div class="a33-take-split" style="margin: 16px 0;">
+                        <div class="a33-take-video-box win" style="cursor: pointer;" data-ep5-plate="0" role="button" tabindex="0" aria-label="Zoom And From The Cup 6-Callout Forensic Repair Blueprint">
+                            <img src="media/spec-01-cup-forensic-blueprint.jpg" alt="3-panel Solar Petrol forensic spectrogram blueprint for And From The Cup with callouts 1 through 6 marking Verse 1 clean pocket, 01:06 solo mud drift, Verse 2 banjo skate, 02:13 coherence crash, and dry banjo coda" style="width: 100%; display: block;" loading="lazy">
+                        </div>
+                        <div class="a33-take-body">
+                            <p class="itw-prose">
+                                Even though Flow Music's UI subtitle says <em>"Use image to inspire lyrics or cover art,"</em> Producer's front-end orchestrator is <strong>multimodal Gemini</strong>. So we built 3200x2000 3-panel Solar-Petrol diagnostic spectrograms with numbered callouts <code>[1]</code> through <code>[6]</code> and dropped them straight into <code>Upload -> Image</code> alongside the clean audio file via <code>Upload -> Audio</code>.
+                            </p>
+                            <div class="itw-rs-audit-card win">
+                                <div class="itw-rs-audit-title">// LIVE PROOF #1: NOCTURNO MARIACHI (V2 -> V3)</div>
+                                <ul class="itw-pick-points">
+                                    <li><strong>Producer Visually Read Every Callout Box:</strong> Dropped exact requested <code>-1.5 dB</code> headroom (<code>-14.1 -> -15.6 LUFS</code>, erasing the <code>2:52.1</code> <code>+0.1 dBTP</code> clip), tightened <code>[2] 0:18 - 0:32</code> surf-organ phase coherence by <strong><code>+27%</code></strong> (<code>0.482 -> 0.613</code>), widened <code>[3] 1:08 - 1:41</code> Sub-over-Mud clearance nearly <strong><code>5x</code></strong> (<code>+0.11 -> +0.52 dB</code>), and tucked the <code>[4]</code> trumpet bell pinch by <code>-0.52 dB</code>.</li>
+                                    <li><strong>Codec Ceiling Discovery:</strong> Exposed Lyria's internal <code>~16 kHz</code> latent ceiling inside 48 kHz WAV containers (<code>16 - 21 kHz</code> sits at <code>-133.9 dB/Hz</code>), proving why upstream spectrogram steering belongs paired with downstream Python harmonic air synthesis.</li>
+                                </ul>
+                            </div>
+                            <div class="itw-plate-actions" style="margin-top: 10px;">
+                                <button type="button" class="itw-badge-btn c2pa" onclick="openEp5Lightbox(0)">[&#128269; ZOOM CUP BLUEPRINT]</button>
+                                <button type="button" class="itw-badge-btn" onclick="openEp5Lightbox(3)">[&#128269; ZOOM MARIACHI BLUEPRINT]</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inline Nocturno Mariachi V2 vs V3 Mini Proof Console -->
+                    <div class="itw-rs-stage" style="margin-top: 16px;">
+                        <div class="itw-rs-controls">
+                            <div class="itw-video-kicker">
+                                <span class="indicator blink"></span>LIVE SPECTROGRAM-HACK AUDIO PROOF // NOCTURNO MARIACHI V2 (BEFORE) vs. V3 (AFTER)
+                            </div>
+                        </div>
+                        <div class="itw-rs-deck-grid">
+                            <div class="itw-rs-deck sin">
+                                <div class="itw-rs-deck-head">
+                                    <span>BEFORE // NOCTURNO MARIACHI V2 (30S SLICE)</span>
+                                    <span>01:06 - 01:36 // MUD CROSSOVER &amp; BELL PINCH</span>
+                                </div>
+                                <div style="padding: 14px;">
+                                    <audio class="ep5-inline-audio" controls preload="metadata" style="width: 100%;" src="media/snip-07-nocturno-mariachi-v2.mp3"></audio>
+                                </div>
+                                <div class="itw-rs-deck-foot">
+                                    <code>1:08-1:36</code> vihuela strums overtake sub/bass (<code>+0.11 dB</code> clearance) and <code>2.2-5.8 kHz</code> brass bells pinch hot.
+                                </div>
+                            </div>
+                            <div class="itw-rs-deck win">
+                                <div class="itw-rs-deck-head">
+                                    <span>AFTER // NOCTURNO MARIACHI V3 (30S SLICE)</span>
+                                    <span>01:06 - 01:36 // 5X CLEARANCE &amp; -0.52 DB TUCK</span>
+                                </div>
+                                <div style="padding: 14px;">
+                                    <audio class="ep5-inline-audio" controls preload="metadata" style="width: 100%;" src="media/snip-08-nocturno-mariachi-v3.mp3"></audio>
+                                </div>
+                                <div class="itw-rs-deck-foot">
+                                    Steered purely by the 6-callout spectrogram PNG: <code>5x</code> wider low-end clearance at <code>1:08</code>, smoother brass, and zero finale clipping.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="itw-rs-audit-grid" style="margin-top: 16px;">
+                        <div class="itw-rs-audit-card sin">
+                            <div class="itw-rs-audit-title">// BONUS AREA 33 BONUS *DING!*: SIMLISH STROKE &amp; CHIPTUNE</div>
+                            <p class="itw-prose" style="font-size: 0.88rem;">
+                                First pass on <em>And From The Cup</em> without pasting verbatim lyrics in Compose turned our Latin hook into <em>"In a pocketful of non-decisions"</em>, injected an accidental 16-bit arcade chiptune lead, and ended in a full Simlish stroke at <code>2:42</code>: <strong><code>"Fools of the em... ker-hitch... wordle fits blosk."</code></strong> Lesson locked: ALWAYS paste exact lyrics in the right-hand Compose rail when attaching a spectrogram PNG!
+                            </p>
+                        </div>
+                        <div class="itw-rs-audit-card win">
+                            <div class="itw-rs-audit-title">// RESCUE MASTER A: ADVANCED COMPOSE -> BIOLOGY CUT (9.0 LU LRA)</div>
+                            <p class="itw-prose" style="font-size: 0.88rem;">
+                                Locking exact lyrics in Compose birthed the <strong>9.1 LU LRA</strong> <em>Advanced Compose Repair Cut</em> (<code>0.828</code> gated bass pocket, <code>+72%</code> cleaner final chorus). Stripping full-band saturation below <code>240 Hz</code> dropped 50 Hz sub-THD from <code>5.3%</code> to <strong><code>0.00000%</code></strong>, and Matthew's own hands on Adobe Audition's rack produced <strong><code>(biology-cut)</code></strong> (<code>9.0 LU</code> LRA, <code>-3.7 dBTP</code>) that immediately brought the music video cut back to life behind his eyes. <em>Bonus 64-bit null catch:</em> Adobe's printed Help claims Stereo Expand <code>0 = Normal</code>, yet null telemetry proved Audition's VST actually maps <strong><code>0 = Mono, 100 = Normal, 300 = Wide</code></strong> with a <code>-2.50 dB</code> constant-power pad!
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ACT 05 (SIN #04 -> RESCUE B): Goodhart's Law in DSP -> Trinity v4.1 Neon xHigh -->
+                <article class="rs-case-card" id="act-05" data-sin-id="4">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge" data-badge-sin="ACT 05 // SIN #04 // GOODHART'S LAW TABLETOP &amp; 5.2 LU FLAT MIDDLE" data-badge-win="ACT 05 // REDEEMED // TRINITY v4.1 NEON xHIGH (7.80 LU LRA // 97% BIT-EXACT)">ACT 05 // SIN #04 // GOODHART'S LAW TABLETOP &amp; 5.2 LU FLAT MIDDLE</span>
+                        <div class="rs-case-controls">
+                            <button type="button" class="rs-ding-btn" data-ding-card="4">[&#128276; *DING!* +1 SIN]</button>
+                            <button type="button" class="rs-redeem-btn" data-redeem-card="4">[&#9989; REDEEM]</button>
+                        </div>
+                    </div>
+
+                    <h2 class="itw-entry-title">
+                        Act 05 (RenderSin #04 -> Rescue Master B): Fighting Goodhart's Law, Scrubbing Diffusion Fog &amp; Shipping Trinity v4.1 Neon xHigh
+                    </h2>
+
+                    <div class="a33-quote-callout">
+                        &gt; MATTHEW: "You know? It's not you.... it's the track! It gets smeary, that's how it rendered! *ding!* the Drums and Other stem... Pull a full analysis and three-panel spectrograph for Trinity's final. Every time someone open source wins, everyone wins (mostly lol)."
+                    </div>
+
+                    <p class="itw-prose">
+                        Next, we handed that exact same 6-callout spectrogram blueprint to <strong>Dev Trinity</strong> locally on <code>Tiny Hyperion</code> (no generative re-roll, zero lyric risk). Four rapid engineering iterations exposed every hidden trap in AI audio post-production:
+                    </p>
+                    <ul class="itw-pick-points" style="margin-bottom: 16px;">
+                        <li><strong>v1 (Goodhart's Law in DSP):</strong> Chasing a <code>0.68</code> phase-coherence score across the entire middle collapsed <code>2 - 8 kHz</code> stereo Side width by <code>-3.48 dB</code> into a flat 2D midrange tabletop and stacked the Verse 2 banjo <code>+3.63 dB</code> too hot.</li>
+                        <li><strong>v2 (Exposing the Baked-In AI Diffusion Fog):</strong> Lifting the midrange veil exposed the true native culprit baked inside the stems: <code>drums</code> spectral flatness hit <strong><code>0.478</code></strong> (continuous broadband white-noise crash haze) while <code>other</code> broadband fizz more than doubled (<strong><code>2.15x</code></strong>) between real guitar/synth harmonics.</li>
+                        <li><strong>v3 Neon xHigh (Dual-Resolution STFT Scrub):</strong> A <code>1024</code>-pt transient-vs-wash suppressor on <code>drums</code> + <code>4096</code>-pt harmonic-peak vs. broadband-fizz de-hazer on <code>other</code> cleared the haze, but uniform sub boost pinned the middle inside a <code>0.67 dB</code> RMS corridor (<code>5.20 LU</code> LRA).</li>
+                        <li><strong>v4 -> v4.1 Neon xHigh (The Rescue):</strong> Crossfaded the Solo de-hazer to <code>25%</code> wet + bloomed Solo Side width <code>+2.71 dB</code>, carved a <code>-2.2 dB</code> raised-cosine Verse instrument pocket (rocketing LRA from <code>5.20 LU</code> straight to <strong><code>7.80 LU</code></strong> at <code>-14.00 LUFS / -1.20 dBTP</code>), and applied a surgical <code>229,890</code>-sample micro-pocket across <code>02:11.6 - 02:16.4</code> (leaving <strong><code>97.10%</code></strong> of the master bit-identical and the dry banjo coda at <strong><code>r = +0.9993</code></strong>)!</li>
+                    </ul>
+
+                    <div class="a33-take-split" style="margin: 16px 0;">
+                        <div class="a33-take-video-box win" style="cursor: pointer;" data-ep5-plate="1" role="button" tabindex="0" aria-label="Zoom Trinity v4.1 Neon xHigh 3-Panel Forensic Audit">
+                            <img src="media/spec-02-trinity-v4-1-forensic-audit.jpg" alt="3-panel Solar Petrol forensic audit of Trinity v4.1 Neon xHigh showing restored 7.8 LU macro dynamic arc, wider solo, locked -1.20 dBTP ceiling, and 02:14 surgical notch" style="width: 100%; display: block;" loading="lazy">
+                        </div>
+                        <div class="a33-take-body">
+                            <div class="npb-table-wrap" style="margin: 0 0 12px 0;">
+                                <table class="npb-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Metric / Section</th>
+                                            <th>Raw Source</th>
+                                            <th>Trinity v3</th>
+                                            <th>Trinity v4.1 xHigh</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Integrated / LRA / True Peak</strong></td>
+                                            <td><code>-14.60</code> / <code>6.40 LU</code> / <code>+0.30</code></td>
+                                            <td><code>-13.50</code> / <code>5.20 LU</code> / <code>-1.60</code></td>
+                                            <td><strong><code>-14.00 LUFS</code> / <code>7.80 LU</code> / <code>-1.20 dBTP</code></strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Sample Lock &amp; DC Offset</strong></td>
+                                            <td><code>7,939,072</code></td>
+                                            <td><code>7,939,072</code></td>
+                                            <td><strong><code>7,939,072</code> (<code>delta 0</code>, <code>0.00000%</code> DC)</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Verse 1 &amp; 2 Dynamic Crest</strong></td>
+                                            <td><code>16.86</code> / <code>16.76 dB</code></td>
+                                            <td><code>13.76</code> / <code>13.62 dB</code></td>
+                                            <td><strong><code>16.31 dB</code> / <code>16.27 dB</code></strong> (<code>+2.6 dB</code> snap)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Solo Side Width (<code>1:07-1:26</code>)</strong></td>
+                                            <td><code>-29.64 dB</code></td>
+                                            <td><code>-29.92 dB</code></td>
+                                            <td><strong><code>-27.21 dB</code></strong> (<code>+2.71 dB</code> wider bloom)</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>02:14 Crash Glare &amp; Coherence</strong></td>
+                                            <td><code>0.12</code> crash</td>
+                                            <td><code>0.58</code></td>
+                                            <td><strong><code>-2.04 dB</code> crash cut // <code>0.54 - 0.68</code> lock</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>2:31 Dry Banjo Coda Fidelity</strong></td>
+                                            <td>Reference</td>
+                                            <td><code>r = +0.9993</code></td>
+                                            <td><strong><code>r = +0.9993</code></strong> (<code>21.19 dB</code> crest)</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="itw-plate-actions">
+                                <button type="button" class="itw-badge-btn c2pa" onclick="ep5PlayCut('v41n', 0)">[&#9654; HEAR v4.1 02:14 NOTCH (20S)]</button>
+                                <button type="button" class="itw-badge-btn" onclick="openEp5Lightbox(1)">[&#128269; ZOOM v4.1 AUDIT]</button>
+                                <button type="button" class="itw-badge-btn" onclick="openEp5Lightbox(2)">[&#128269; ZOOM COHERENCE TRACE]</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Honest Engineering Boundary & 3-Path Salvage Hierarchy -->
+                    <div class="itw-telemetry-callout">
+                        <strong>// HONEST ENGINEERING BOUNDARY (WHY THIS LIVES IN AREA 33, NOT CLUB 19):</strong> Even with <code>v4.1</code> jumping macro contrast to <code>7.80 LU</code> and raising <code>2 - 8 kHz</code> coherence 4.5x over the raw <code>0.12</code> crash, a subtle 1.5-second syllabic dip still survives at <code>02:14.0</code> (<em>"so below"</em>, <code>EnvMod = 0.215</code>) because Stage-1 latent synthesis fused the choir vowel and open crash cymbal inside the same time-frequency bins before Stage-2 stem demixing split them. Post-STFT DSP can scrub noise, yet it cannot invent harmonic phase that never existed in the latent render.
+                    </div>
+
+                    <div class="itw-rs-audit-grid" style="margin-top: 14px;">
+                        <div class="itw-rs-audit-card win">
+                            <div class="itw-rs-audit-title">// 3-PATH PRECISION SALVAGE HIERARCHY</div>
+                            <ul class="itw-pick-points">
+                                <li><strong>Path 1 - Donor Stem Fly-In (Highest Precision on a Locked Cut):</strong> Keep your locked master bed untouched, open the same Compose session to render one sparse vocal-forward donor take (zero crash, zero high synth pad), pull its clean <code>Vocals</code> stem, and comp only the 1.5-second phrase in Audition Multitrack with <code>20-40 ms</code> equal-power crossfades.</li>
+                                <li><strong>Path 2 - Local Mel-Band RoFormer + Spectral Partial Repair:</strong> Skip cloud 4-stem splitters and re-demix the unsplit WAV locally via BS-RoFormer / Mel-Band RoFormer, then brush out the vertical <code>6 - 14 kHz</code> crash spike in Audition's Spectral Frequency Display / SpectraLayers / iZotope RX.</li>
+                                <li><strong>Path 3 - Upstream Stage-1 Spectrogram Steering (Before Locking Arrangement):</strong> Feed an annotated forensic spectrogram PNG + verbatim lyrics in Compose before freezing the arrangement (how <em>Nocturno Mariachi V3</em> and <em>Biology Cut</em> landed <code>9.0 LU</code> LRA!).</li>
+                            </ul>
+                        </div>
+                        <div class="itw-rs-audit-card sin">
+                            <div class="itw-rs-audit-title">// TWO LOCKED MASTERS WALKING OUT OF THE BOOTH</div>
+                            <ul class="itw-pick-points">
+                                <li><strong>Master A (<code>biology-cut</code> // <code>9.0 LU</code> LRA):</strong> Visual spectrogram steering in Producer -> <code>0.00000%</code> sub-THD crystal pass -> Matthew's own Audition rack bringing the full music video picture cut back to life (<code>-3.7 dBTP</code> headroom ready for Premiere foley).</li>
+                                <li><strong>Master B (<code>trinity v4.1 neon-xhigh</code> // <code>7.8 LU</code> LRA):</strong> Exact <code>7,939,072</code>-sample zero-phase STFT rescue preserving 100% of the original performance, lyrics, Verse 2 banjo pocket, and untouched <code>r = +0.9993</code> dry coda.</li>
+                            </ul>
+                            <div class="itw-plate-actions" style="margin-top: 10px;">
+                                <button type="button" class="itw-badge-btn c2pa" onclick="ep5PlayCut('bio', 0)">[&#9654; HEAR BIOLOGY CUT TEASER (32S)]</button>
+                                <button type="button" class="itw-badge-btn" onclick="ep5PlayCut('v41v2', 0)">[&#9654; HEAR TRINITY v4.1 POCKET (22S)]</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ACT 06: OPEN-SOURCE PYTHON DSP TOOLKIT & SPECTROGRAM PROMPT VAULT -->
+                <section class="itw-entry-card" id="open-source-code">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">OPEN-SOURCE DSP VAULT // FREE PYTHON TOOLS &amp; SPECTROGRAM TEMPLATES</span>
+                        <span class="itw-entry-date">ZERO SECRETS // NUMPY + FFMPEG // ONE-CLICK DOWNLOAD</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Steal the Open-Source Python DSP Engines &amp; Visual Spectrogram Steering Prompts
+                    </h2>
+                    <p class="itw-prose">
+                        Every time open-source wins, builders win. Both zero-phase NumPy + FFmpeg mastering scripts below are 100% client-agnostic, tested on <code>48 kHz</code> audio, and free to drop straight into your own terminal alongside the exact visual spectrogram steering template that hacked Flow Music Producer live.
+                    </p>
+
+                    <div class="itw-rs-audit-grid" style="margin-bottom: 18px;">
+                        <div class="itw-rs-audit-card win">
+                            <div class="itw-rs-audit-title">// ENGINE 01: stft_forensic_stem_repair.py (v4.1 NEON xHIGH)</div>
+                            <p class="itw-prose" style="font-size: 0.86rem;">
+                                Zero-phase STFT Wiener beauty-pass projection, <code>1024</code>-pt drums transient-vs-wash scrubber, <code>4096</code>-pt harmonic-peak vs. broadband-fizz de-hazer with solo dry/wet crossfade, <code>185 Hz</code> low-end clearance, windowed <code>2 - 8 kHz</code> M/S coherence guard, raised-cosine verse pockets, localized <code>150 ms</code> micro-pocket splice, and <code>4x</code> FFT-oversampled zero-lag <code>-1.20 dBTP</code> limiter.
+                            </p>
+                            <div class="itw-plate-actions">
+                                <a href="code/stft_forensic_stem_repair.py" download class="itw-badge-btn c2pa">[&#11015; DOWNLOAD stft_forensic_stem_repair.py]</a>
+                                <a href="code/stft_forensic_stem_repair.py" target="_blank" rel="noopener" class="itw-badge-btn">[&#128196; VIEW SOURCE]</a>
+                            </div>
+                        </div>
+
+                        <div class="itw-rs-audit-card win">
+                            <div class="itw-rs-audit-title">// ENGINE 02: master_4stem_vocal_pocket.py (v3.2 SILK-TAPE)</div>
+                            <p class="itw-prose" style="font-size: 0.86rem;">
+                                4-stem lossless Wiener projection with real-time vocal-envelope dynamic pocket ducking, Upright Stereo Pyramid (mono sub <code>&lt;150 Hz</code>, centered mids, wide <code>&gt;6.5 kHz</code> air), auto <code>--light-master</code>, and <code>--silk-tape</code> 4x-oversampled asymmetric triode/oxide 2nd-order warmth + dynamic HF self-erasure at <code>0.00000%</code> DC offset.
+                            </p>
+                            <div class="itw-plate-actions">
+                                <a href="code/master_4stem_vocal_pocket.py" download class="itw-badge-btn c2pa">[&#11015; DOWNLOAD master_4stem_vocal_pocket.py]</a>
+                                <a href="code/master_4stem_vocal_pocket.py" target="_blank" rel="noopener" class="itw-badge-btn">[&#128196; VIEW SOURCE]</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="a33-code-card" style="margin-bottom: 18px;">
+                        <div class="a33-code-head">
+                            <span>CLI RECIPE 01 // RUN NEON xHIGH v4.1 STFT FORENSIC REPAIR LOCALLY</span>
+                            <button type="button" class="itw-rs-sync-btn primary" data-copy-target="ep5-cmd-1">[&#128203; COPY CLI]</button>
+                        </div>
+                        <pre class="a33-code-pre" id="ep5-cmd-1">python stft_forensic_stem_repair.py \
+  --stems-dir "./your_track_stems" \
+  --lossless-ref "./your_unsplit_beauty_pass.wav" \
+  --out "./your_track_repaired_v4_1.wav" \
+  --verse-windows "12,30;86,104" \
+  --solo-windows "66,86" \
+  --smear-windows "54,66;130,142" \
+  --coda-window "151,165.4" \
+  --micro-pocket "132.2,135.8" \
+  --target-lufs -14.0 \
+  --ceiling -1.2</pre>
+                    </div>
+
+                    <div class="a33-code-card">
+                        <div class="a33-code-head">
+                            <span>PROMPT TEMPLATE 02 // VISUAL SPECTROGRAM STEERING IN FLOW MUSIC PRODUCER</span>
+                            <button type="button" class="itw-rs-sync-btn primary" data-copy-target="ep5-prompt-2">[&#128203; COPY PROMPT]</button>
+                        </div>
+                        <pre class="a33-code-pre" id="ep5-prompt-2">[Start a NEW session -> Upload clean 16-bit WAV (&lt;40 MB) via Upload -> Audio, attach your 3-panel annotated spectrogram PNG via Upload -> Image, AND paste verbatim lyrics in the Compose Lyrics rail so zero syllables hallucinate:]
+
+Inspect callouts [1] through [6] and the bottom stem-clearance / phase-coherence graph on the attached forensic spectrogram, and render a repaired 48 kHz WAV cover keeping the exact lyrics, vocal attitude, tempo, and [6] dry acoustic coda untouched:
+
+1. Lock [1] Verse 1 as the low-end reference across the entire track: maintain that exact staccato gated bass pulse and clean 95 - 280 Hz separation through the [3] Solo and Chorus 2 (high-pass rhythm guitars and wide pads around 185 Hz so the bass never blurs into a continuous drone).
+2. In [4] Verse 2, weave dry acoustic plucks tight on the 16th-note grid alongside the lead vocal with warm natural 680 Hz body wood and zero behind-the-beat drag.
+3. De-smear [2] and [5] (where 2 - 8 kHz stereo phase coherence drops sharply): thin out competing wide crash-cymbal wash and high synth fizz at 2 - 8 kHz so lead vocals cut cleanly in front with &gt;0.60 phase coherence, and leave -1.5 dBFS True Peak headroom.</pre>
+                    </div>
+                </section>
+
+                <!-- ACT 07: 5-PLATE FORENSIC SPECTROGRAM & EVIDENCE LIGHTBOX GALLERY -->
+                <section class="itw-entry-card" id="plates">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">EPISODE 05 FORENSIC ARCHIVE // 5 HIGH-RES SPECTROGRAMS &amp; UI RECEIPTS</span>
+                        <span class="itw-entry-date">CLICK ANY PLATE TO INSPECT FULL-SIZE</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        The Five Forensic Spectrograms &amp; Studio Evidence Plates
+                    </h2>
+                    <div class="itw-aurora-grid">
+                        <div class="itw-aurora-card" data-ep5-plate="0" role="button" tabindex="0">
+                            <div class="itw-aurora-media">
+                                <span class="itw-plate-tag hero-orange">PLATE 01 // BLUEPRINT</span>
+                                <img src="media/spec-01-cup-forensic-blueprint.jpg" alt="And From The Cup 6-callout Solar Petrol forensic repair blueprint" loading="lazy">
+                            </div>
+                            <div class="itw-aurora-body">
+                                <div class="itw-aurora-title">Cup Forensic Repair Blueprint</div>
+                                <div class="itw-aurora-caption">6-callout map pinpointing 01:06 mud drift (+20.8 dB) and 02:13 coherence crash (0.12).</div>
+                            </div>
+                        </div>
+
+                        <div class="itw-aurora-card" data-ep5-plate="1" role="button" tabindex="0">
+                            <div class="itw-aurora-media">
+                                <span class="itw-plate-tag hero-orange">PLATE 02 // v4.1 AUDIT</span>
+                                <img src="media/spec-02-trinity-v4-1-forensic-audit.jpg" alt="Trinity v4.1 Neon xHigh 3-panel forensic spectrogram audit" loading="lazy">
+                            </div>
+                            <div class="itw-aurora-body">
+                                <div class="itw-aurora-title">Trinity v4.1 Forensic Audit</div>
+                                <div class="itw-aurora-caption">3200x2000 3-panel audit proving 7.80 LU restored arc, -1.20 dBTP lock, and 02:14 notch.</div>
+                            </div>
+                        </div>
+
+                        <div class="itw-aurora-card" data-ep5-plate="2" role="button" tabindex="0">
+                            <div class="itw-aurora-media">
+                                <span class="itw-plate-tag">PLATE 03 // PHASE TRACE</span>
+                                <img src="media/spec-03-trinity-v4-1-coherence-proof.jpg" alt="Magma spectrogram and 2-8 kHz stereo phase coherence red vs mint overlay" loading="lazy">
+                            </div>
+                            <div class="itw-aurora-body">
+                                <div class="itw-aurora-title">v4.1 Coherence Proof Trace</div>
+                                <div class="itw-aurora-caption">Red source crash vs. Mint v4.1 lock holding cleanly above the 0.60 target line.</div>
+                            </div>
+                        </div>
+
+                        <div class="itw-aurora-card" data-ep5-plate="3" role="button" tabindex="0">
+                            <div class="itw-aurora-media">
+                                <span class="itw-plate-tag">PLATE 04 // PROOF #1</span>
+                                <img src="media/spec-04-nocturno-mariachi-v2-blueprint.jpg" alt="Nocturno Mariachi V2 3-panel forensic spectrogram and phase diagnostic map" loading="lazy">
+                            </div>
+                            <div class="itw-aurora-body">
+                                <div class="itw-aurora-title">Nocturno Mariachi Blueprint</div>
+                                <div class="itw-aurora-caption">First live proof that Producer's multimodal vision reads labeled spectrogram boxes.</div>
+                            </div>
+                        </div>
+
+                        <div class="itw-aurora-card" data-ep5-plate="4" role="button" tabindex="0">
+                            <div class="itw-aurora-media">
+                                <span class="itw-plate-tag">PLATE 05 // SIN EVIDENCE</span>
+                                <img src="media/evidence-01-flow-music-lyra-cover-ui.jpg" alt="Cropped Flow Music chat receipt showing Producer rolling a full cover instead of updating one stem" loading="lazy">
+                            </div>
+                            <div class="itw-aurora-body">
+                                <div class="itw-aurora-title">The Wrecking-Ball Receipt</div>
+                                <div class="itw-aurora-caption">Asked for banjo in Verse 2 only -> Producer re-rolled a full cover deleting all banjos.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Episode Navigation Bar -->
+                <nav class="a33-ep-nav" aria-label="Area 33 Episode Navigation">
+                    <a href="../ep-04-granny-theft-jax/" class="itw-badge-btn">[&larr; PREV: EPISODE 04 - GRANNY THEFT JAX 21067]</a>
+                    <a href="../" class="itw-badge-btn c2pa">[&#8593; AREA 33 DIRECTORY]</a>
+                    <a href="../../club-19/ep-01-jaxs-keystone-win/" class="itw-badge-btn">[&#127942; CLUB 19: 7 SECONDS TO HEAVOM &rarr;]</a>
+                </nav>
+
+                <footer class="dev-bottom-bracket">
+                    <div>AREA 33 // <span class="orange-readout">RINDER-FILE 05: LYRA, LIE TO ME (TO A VISIONARY TALE)</span></div>
+                    <div>WORKSTATION: TINY HYPERION 6800U // <span class="orange-readout">NEVERRENDER LABS</span></div>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="itw-lightbox" id="itw-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="modal-backdrop" id="lightbox-backdrop"></div>
+        <div class="itw-lightbox-panel">
+            <header class="sys-header">
+                <div class="sys-id" id="lightbox-kicker">// AREA 33 EPISODE 05 INSPECTOR</div>
+                <button type="button" class="close-btn" id="lightbox-close">[X] CLOSE</button>
+            </header>
+            <div class="itw-lightbox-stage">
+                <img id="lightbox-img" src="" alt="">
+            </div>
+            <div class="itw-lightbox-footer">
+                <div class="itw-lightbox-meta">
+                    <div class="itw-lightbox-title" id="lightbox-title"></div>
+                    <div class="itw-lightbox-desc" id="lightbox-desc"></div>
+                </div>
+                <div class="itw-lightbox-controls">
+                    <button type="button" class="dev-ctrl-btn" id="lightbox-prev">[&larr; PREV]</button>
+                    <button type="button" class="dev-ctrl-btn" id="lightbox-next">[NEXT &rarr;]</button>
+                    <a id="lightbox-master-link" href="#" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#128737; OPEN FULL PLATE]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const macroEnv = document.getElementById('macro-env');
+            const toggleThemeBtn = document.getElementById('toggle-argon-theme');
+            if (toggleThemeBtn && macroEnv) {
+                toggleThemeBtn.addEventListener('click', () => {
+                    const isLight = macroEnv.classList.toggle('argon-light');
+                    toggleThemeBtn.textContent = isLight
+                        ? '[\u2600 MODE: CORPORATE PAPER]'
+                        : '[\u25D0 MODE: D-SUITE TEAL]';
+                });
+            }
+
+            // 6-Snippet Interactive Audio A/B Console (Synced Verse 2 A/B on raw/v2/v41v2)
+            const CUTS = {
+                lyra: {
+                    src: 'media/snip-01-lyra-lie-to-me.mp3',
+                    dur: 32,
+                    group: 'lyra',
+                    telemetry: 'ACTIVE: SNIPPET 01 // LYRA-LIE-TO-ME (00:53 - 01:25) // BANJO DELETED FROM PLANET EARTH',
+                    cue: 'LISTEN AT 00:08 IN CLIP FOR "BAH-BA-LO-BA-LO!!" + 00:15 GUITAR CENTER SOLO'
+                },
+                raw: {
+                    src: 'media/snip-02-raw-verse2-gap.mp3',
+                    dur: 22,
+                    group: 'v2sync',
+                    telemetry: 'ACTIVE: SNIPPET 02 // RAW VERSE 2 (01:24 - 01:46) // -240 DBFS EMPTY _OTHER STEM',
+                    cue: 'SYNCED A/B SLICE: SWITCH DIRECTLY TO SNIPPETS 03 OR 04 MID-PLAYBACK!'
+                },
+                v2: {
+                    src: 'media/snip-03-v2-open-prairie.mp3',
+                    dur: 22,
+                    group: 'v2sync',
+                    telemetry: 'ACTIVE: SNIPPET 03 // TRINITY v2 "OPEN PRAIRIE" (01:24 - 01:46) // +4.3 MS PHASE SPLIT',
+                    cue: 'SYNCED A/B SLICE: CAUSAL IIR INVERTED POLARITY + 14.92 DB UNPRESSURIZED CREST'
+                },
+                v41v2: {
+                    src: 'media/snip-04-v4-1-verse2-pocket.mp3',
+                    dur: 22,
+                    group: 'v2sync',
+                    telemetry: 'ACTIVE: SNIPPET 04 // TRINITY v4.1 NEON xHIGH (01:24 - 01:46) // 0.000 MS LOCKED POCKET',
+                    cue: 'SYNCED A/B SLICE: 104.50 BPM 16TH-NOTE BANJO SKATE (-9.11 DB UNDER VOCAL)'
+                },
+                v41n: {
+                    src: 'media/snip-05-v4-1-0214-notch.mp3',
+                    dur: 20,
+                    group: 'notch',
+                    telemetry: 'ACTIVE: SNIPPET 05 // TRINITY v4.1 02:14 NOTCH (02:06 - 02:26) // -14.00 LUFS // 7.80 LU LRA',
+                    cue: '00:08 IN CLIP: 97.10% BIT-EXACT MICRO-POCKET SHAVING -2.04 DB CRASH GLARE ON "SO BELOW"'
+                },
+                bio: {
+                    src: 'media/snip-06-biology-cut-teaser.mp3',
+                    dur: 32,
+                    group: 'bio',
+                    telemetry: 'ACTIVE: SNIPPET 06 // BIOLOGY CUT TEASER (01:46 - 02:18) // 9.0 LU LRA // -3.7 DBTP',
+                    cue: 'SPECTROGRAM HACK -> 0.00000% SUB-THD -> AUDITION BRIDGE-TO-CHORUS SLAM (FULL TRACK UNRELEASED)'
+                }
+            };
+
+            const audio = document.getElementById('ep5-audio');
+            const playBtn = document.getElementById('ep5-play-btn');
+            const muteBtnAudio = document.getElementById('ep5-mute-btn');
+            const scrubber = document.getElementById('ep5-scrubber');
+            const tcEl = document.getElementById('ep5-timecode');
+            const telEl = document.getElementById('ep5-telemetry-readout');
+            const cueEl = document.getElementById('ep5-cue-readout');
+            const cutBtns = Array.from(document.querySelectorAll('[data-ep5-cut]'));
+            const inlineAudios = Array.from(document.querySelectorAll('.ep5-inline-audio'));
+            let activeKey = 'lyra';
+
+            function fmtTime(sec) {
+                const s = Math.max(0, Math.floor(sec || 0));
+                return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(s % 60).padStart(2, '0');
+            }
+            function pauseInlines() {
+                inlineAudios.forEach((a) => { if (!a.paused) a.pause(); });
+            }
+            function loadCut(key, seekSec, autoPlay) {
+                const c = CUTS[key] || CUTS.lyra;
+                const changed = activeKey !== key;
+                activeKey = key;
+                cutBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-ep5-cut') === key));
+                telEl.textContent = c.telemetry;
+                cueEl.textContent = c.cue;
+                const applySeekAndPlay = () => {
+                    if (typeof seekSec === 'number') {
+                        try { audio.currentTime = Math.min(seekSec, Math.max(0, (audio.duration || c.dur) - 0.5)); } catch (_) {}
+                    }
+                    if (autoPlay) {
+                        pauseInlines();
+                        audio.play().catch(() => {});
+                    }
+                };
+                if (changed) {
+                    audio.src = c.src;
+                    audio.load();
+                    if (typeof seekSec === 'number' || autoPlay) {
+                        audio.addEventListener('loadedmetadata', applySeekAndPlay, { once: true });
+                    }
+                } else {
+                    applySeekAndPlay();
+                }
+            }
+            window.ep5PlayCut = (key, seekSec) => {
+                loadCut(key, seekSec, true);
+                const deck = document.getElementById('cup-audio-deck');
+                if (deck) deck.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            };
+
+            cutBtns.forEach((b) => {
+                b.addEventListener('click', () => {
+                    const nextKey = b.getAttribute('data-ep5-cut');
+                    const wasPlaying = !audio.paused;
+                    const sameSyncGroup = CUTS[activeKey].group === CUTS[nextKey].group;
+                    const t = sameSyncGroup ? (audio.currentTime || 0) : 0;
+                    loadCut(nextKey, t, wasPlaying);
+                });
+            });
+            playBtn.addEventListener('click', () => {
+                if (audio.paused) { pauseInlines(); audio.play().catch(() => {}); }
+                else { audio.pause(); }
+            });
+            muteBtnAudio.addEventListener('click', () => {
+                audio.muted = !audio.muted;
+                muteBtnAudio.textContent = audio.muted ? '[\uD83D\uDD07 MUTED]' : '[\uD83D\uDD0A MUTE]';
+            });
+            audio.addEventListener('play', () => {
+                pauseInlines();
+                playBtn.textContent = '[||] PAUSE SNIPPET';
+            });
+            audio.addEventListener('pause', () => { playBtn.textContent = '[\u25B6] PLAY SNIPPET'; });
+            audio.addEventListener('loadedmetadata', () => {
+                scrubber.max = audio.duration || 32;
+                tcEl.textContent = fmtTime(audio.currentTime) + ' / ' + fmtTime(audio.duration);
+            });
+            audio.addEventListener('timeupdate', () => {
+                scrubber.value = audio.currentTime;
+                tcEl.textContent = fmtTime(audio.currentTime) + ' / ' + fmtTime(audio.duration || 32);
+            });
+            scrubber.addEventListener('input', () => {
+                audio.currentTime = Number(scrubber.value) || 0;
+            });
+            inlineAudios.forEach((ia) => {
+                ia.addEventListener('play', () => {
+                    if (!audio.paused) audio.pause();
+                    inlineAudios.forEach((other) => { if (other !== ia && !other.paused) other.pause(); });
+                });
+            });
+
+            document.getElementById('cue-bahbalo').addEventListener('click', () => loadCut('lyra', 7, true));
+            document.getElementById('cue-verse2').addEventListener('click', () => loadCut('v41v2', 0, true));
+            document.getElementById('cue-asabove').addEventListener('click', () => loadCut('v41n', 6, true));
+            document.getElementById('cue-coda').addEventListener('click', () => loadCut('bio', 0, true));
+
+            // Copy buttons for Open-Source CLI & Spectrogram Prompt Cards
+            document.querySelectorAll('[data-copy-target]').forEach((btn) => {
+                const origLabel = btn.textContent;
+                btn.addEventListener('click', () => {
+                    const pre = document.getElementById(btn.getAttribute('data-copy-target'));
+                    if (!pre) return;
+                    const text = pre.textContent;
+                    const done = () => {
+                        btn.textContent = '[\u2705 COPIED!]';
+                        setTimeout(() => { btn.textContent = origLabel; }, 2200);
+                    };
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(text).then(done).catch(done);
+                    } else {
+                        const ta = document.createElement('textarea');
+                        ta.value = text;
+                        document.body.appendChild(ta);
+                        ta.select();
+                        document.execCommand('copy');
+                        document.body.removeChild(ta);
+                        done();
+                    }
+                });
+            });
+
+            // Zero-KB Web Audio *ding!* & RenderWin Engine
+            let audioCtx = null;
+            let chimesMuted = false;
+            function getAudio() {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) audioCtx = new AC();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+                return audioCtx;
+            }
+            function playDing() {
+                if (chimesMuted) return;
+                const ctx = getAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                [[2093, 0.22, 0.6], [4186, 0.1, 0.35], [5274, 0.05, 0.22]].forEach(([freq, peak, dec]) => {
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    g.gain.setValueAtTime(0.0001, now);
+                    g.gain.exponentialRampToValueAtTime(peak, now + 0.005);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + dec);
+                    osc.connect(g);
+                    g.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + dec + 0.05);
+                });
+            }
+            function playWin() {
+                if (chimesMuted) return;
+                const ctx = getAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.055);
+                    g.gain.setValueAtTime(0.0001, now + i * 0.055);
+                    g.gain.exponentialRampToValueAtTime(0.11, now + i * 0.055 + 0.015);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.055 + 0.45);
+                    osc.connect(g);
+                    g.connect(ctx.destination);
+                    osc.start(now + i * 0.055);
+                    osc.stop(now + i * 0.055 + 0.5);
+                });
+            }
+
+            const hudBar = document.getElementById('rs-hud-bar');
+            const digitsEl = document.getElementById('rs-sin-digits');
+            const metaEl = document.getElementById('rs-counter-meta');
+            const muteBtn = document.getElementById('rs-mute-btn');
+            const cards = Array.from(document.querySelectorAll('.rs-case-card[data-sin-id]'));
+            const redeemedSet = new Set();
+            let bonusSins = 0;
+
+            function popDigits() {
+                digitsEl.classList.remove('pop');
+                void digitsEl.offsetWidth;
+                digitsEl.classList.add('pop');
+            }
+            function syncHud() {
+                const active = (cards.length - redeemedSet.size) + bonusSins;
+                const padded = String(Math.max(0, active)).padStart(3, '0');
+                if (active <= 0) {
+                    hudBar.classList.add('all-redeemed');
+                    digitsEl.textContent = 'SINS: 000 // NEON xHIGH LOCKED!';
+                    metaEl.textContent = 'ALL 4 AUDIO SINS REDEEMED // OPEN-SOURCE .PY + BIOLOGY CUT SHIPPED';
+                } else {
+                    hudBar.classList.remove('all-redeemed');
+                    digitsEl.textContent = 'SINS: ' + padded + ' *DING!*';
+                    metaEl.textContent = active + ' AUDIO CRIME' + (active === 1 ? '' : 'S') + ' ACTIVE // REDEEM TO LOCK NEON xHIGH RESCUE';
+                }
+                cards.forEach((card) => {
+                    const id = card.getAttribute('data-sin-id');
+                    const isRed = redeemedSet.has(id);
+                    card.classList.toggle('redeemed', isRed);
+                    const badge = card.querySelector('.rs-sin-badge');
+                    if (badge) badge.textContent = isRed ? badge.getAttribute('data-badge-win') : badge.getAttribute('data-badge-sin');
+                    const btn = card.querySelector('.rs-redeem-btn');
+                    if (btn) btn.textContent = isRed ? '[\u21A9 RE-SIN]' : '[\u2705 REDEEM]';
+                });
+            }
+
+            document.querySelectorAll('[data-ding-card]').forEach((btn) => {
+                btn.addEventListener('click', () => { bonusSins += 1; playDing(); syncHud(); popDigits(); });
+            });
+            document.querySelectorAll('[data-redeem-card]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-redeem-card');
+                    if (redeemedSet.has(id)) { redeemedSet.delete(id); playDing(); }
+                    else { redeemedSet.add(id); playWin(); }
+                    syncHud(); popDigits();
+                });
+            });
+            document.getElementById('rs-test-ding').addEventListener('click', () => { bonusSins += 1; playDing(); syncHud(); popDigits(); });
+            document.getElementById('rs-redeem-all').addEventListener('click', () => {
+                bonusSins = 0;
+                cards.forEach((c) => redeemedSet.add(c.getAttribute('data-sin-id')));
+                playWin(); syncHud(); popDigits();
+            });
+            document.getElementById('rs-reset-all').addEventListener('click', () => {
+                bonusSins = 0; redeemedSet.clear(); playDing(); syncHud(); popDigits();
+            });
+            muteBtn.addEventListener('click', () => {
+                chimesMuted = !chimesMuted;
+                muteBtn.textContent = chimesMuted ? '[\uD83D\uDD07 CHIMES: OFF]' : '[\uD83D\uDD0A CHIMES: ON]';
+            });
+            syncHud();
+
+            // Lightbox for all 5 Episode 05 Plates
+            const ep5Plates = [
+                { kicker: 'PLATE 01 // 6-CALLOUT FORENSIC BLUEPRINT', title: 'And From The Cup // Forensic Repair Blueprint (3200x2000)', desc: 'Three-panel Solar-Petrol spectrogram mapping [1] Verse 1 clean pocket, [2] Chorus 1 smear, [3] 01:06 solo mud drift (+20.8 dB), [4] Verse 2 banjo skate, [5] 02:13 coherence crash (0.12), and [6] dry banjo coda.', src: 'media/spec-01-cup-forensic-blueprint.jpg' },
+                { kicker: 'PLATE 02 // FINAL NEON xHIGH AUDIT', title: 'Trinity v4.1 Neon xHigh // 3-Panel Forensic Audit (3200x2000)', desc: 'Sample-accurate 7,939,072-sample STFT rescue proof: -14.00 LUFS, 7.80 LU LRA (+2.60 LU over v3), -1.20 dBTP ceiling, +2.71 dB wider Solo Side bloom, and 97.10% bit-identical 02:14 micro-pocket.', src: 'media/spec-02-trinity-v4-1-forensic-audit.jpg' },
+                { kicker: 'PLATE 03 // PHASE COHERENCE PROOF', title: 'Trinity v4.1 // Magma Spectrogram & 2-8 kHz Coherence Trace', desc: 'Direct Red (raw source 0.12 collapse at 02:13) vs. Mint (Trinity v4.1 holding above the 0.60 target floor across Callouts 2 and 5 while letting Callout 3 Solo breathe wide).', src: 'media/spec-03-trinity-v4-1-coherence-proof.jpg' },
+                { kicker: 'PLATE 04 // VISUAL STEERING PROOF #1', title: 'Nocturno Mariachi (V2) // Forensic Spectrogram & Phase Map', desc: 'First live proof that Flow Music Producer visually reads labeled spectrogram boxes: V3 hit exact -1.5 dB headroom, +27% tighter organ phase, and 5x wider low-end clearance.', src: 'media/spec-04-nocturno-mariachi-v2-blueprint.jpg' },
+                { kicker: 'PLATE 05 // RENDERSIN #01 RECEIPT', title: 'Flow Music Session Receipt ("Update Only The Banjo Stem")', desc: 'Cropped studio evidence of requesting a single Verse 2 banjo update and watching Producer launch a full Cover re-roll that erased the banjo from Earth.', src: 'media/evidence-01-flow-music-lyra-cover-ui.jpg' }
+            ];
+            const lb = document.getElementById('itw-lightbox');
+            let lbIdx = 0;
+            function showEp5Lb(i) {
+                lbIdx = (i + ep5Plates.length) % ep5Plates.length;
+                const p = ep5Plates[lbIdx];
+                document.getElementById('lightbox-kicker').textContent = '// ' + p.kicker + ' [' + (lbIdx + 1) + '/' + ep5Plates.length + ']';
+                document.getElementById('lightbox-img').src = p.src;
+                document.getElementById('lightbox-img').alt = p.title;
+                document.getElementById('lightbox-title').textContent = p.title;
+                document.getElementById('lightbox-desc').textContent = p.desc;
+                document.getElementById('lightbox-master-link').href = p.src;
+                lb.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            window.openEp5Lightbox = showEp5Lb;
+            function closeLb() { lb.classList.remove('active'); document.body.style.overflow = ''; }
+            document.querySelectorAll('[data-ep5-plate]').forEach((el) => {
+                el.addEventListener('click', () => showEp5Lb(Number(el.getAttribute('data-ep5-plate')) || 0));
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        showEp5Lb(Number(el.getAttribute('data-ep5-plate')) || 0);
+                    }
+                });
+            });
+            document.getElementById('lightbox-close').addEventListener('click', closeLb);
+            document.getElementById('lightbox-backdrop').addEventListener('click', closeLb);
+            document.getElementById('lightbox-prev').addEventListener('click', () => showEp5Lb(lbIdx - 1));
+            document.getElementById('lightbox-next').addEventListener('click', () => showEp5Lb(lbIdx + 1));
+            document.addEventListener('keydown', (e) => {
+                if (!lb.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLb();
+                if (e.key === 'ArrowLeft') showEp5Lb(lbIdx - 1);
+                if (e.key === 'ArrowRight') showEp5Lb(lbIdx + 1);
+            });
+        })();
+    </script>
+    <script src="../../theme-fab.js?v=2"></script>
+</body>
+</html>
