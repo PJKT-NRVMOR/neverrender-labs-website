@@ -6,11 +6,11 @@
         /* Inner Shell (n = 1 // 2 Core Twin-Universe Electrons) */
         {
             id: 'area-33',
-            code: 'As-33',
+            code: 'Ne-01',
             shell: 'INNER SHELL (n=1)',
             label: 'AREA 33',
-            title: 'Area 33 (A-33 // As-33) // Rindersin, Nevada',
-            desc: 'Desolate desert proving range -> Proving Grounds (5 episodes, NEW Ep. 05: Lyra, Lie To Me + free .py) & nested RenderSins.',
+            title: 'Area 33 // Rindersin, Nevada',
+            desc: 'The Rinder-Files proving ground: 5 playable episodes (NEW Ep. 05: Lyra, Lie To Me audio DSP & free .py), Granny Theft Jax & Drive Sweep.',
             href: 'area-33/',
             ring: 0,
             angle: 0.4,
@@ -21,48 +21,48 @@
         },
         {
             id: 'club-19',
-            code: 'K-19',
+            code: 'Ne-02',
             shell: 'INNER SHELL (n=1)',
-            label: 'KEYSTONE LABS',
-            title: 'Keystone Labs (K-19) // IYKYK: Club 19',
-            desc: '404.4 nm Potassium violet lab front hiding the Club 19 velvet-rope screening hall (WAWYS, Servitude, LIGNITE) + child RinderWins vault.',
+            label: 'CLUB 19',
+            title: 'Club 19 // Keystone Labs (RinderWins)',
+            desc: 'Velvet-rope vault of zero-sin first-pass victories: Jax\'s Keystone Win ("7 Seconds to Heavom") + 3 open-source prompts.',
             href: 'club-19/',
             ring: 0,
             angle: 3.54,
             speed: 0.34,
-            color: '#B97CFF',
-            glow: 'rgba(185, 124, 255, 0.88)',
+            color: '#00FF88',
+            glow: 'rgba(0, 255, 136, 0.85)',
             radius: 7.5
         },
         /* Outer Shell (n = 2 // 8 Full-Octet Studio Wing Electrons) */
         {
-            id: 'the-fold',
-            code: 'Si-14',
-            shell: 'OUTER SHELL (n=2)',
-            label: 'THE FOLD',
-            title: 'The Fold (TF-14 // Si-14) // Research & Community',
-            desc: '413.1 nm Silicon manifold: Neon Physics Benchmarks (Parts 1 & 2), open-source .py patchbay, whitepapers & community boards.',
-            href: 'the-fold/',
-            ring: 1,
-            angle: 0.9,
-            speed: 0.24,
-            color: '#38BDF8',
-            glow: 'rgba(56, 189, 248, 0.88)',
-            radius: 6.8
-        },
-        {
             id: 'in-the-works',
-            code: 'Ne-10',
+            code: 'Ne-03',
             shell: 'OUTER SHELL (n=2)',
             label: 'IN THE WORKS',
             title: 'In The Works // Outpost Cruise Night Devblog',
             desc: 'Streaming debut 9:16 music video "We Are What You See" + lossless audio deck, 4x5 Aurora plates & parallax audits.',
             href: 'in-the-works.html',
             ring: 1,
-            angle: 4.05,
+            angle: 0.9,
             speed: 0.24,
             color: '#FF6B2B',
             glow: 'rgba(255, 107, 43, 0.85)',
+            radius: 6.5
+        },
+        {
+            id: 'rendersins',
+            code: 'Ne-04',
+            shell: 'OUTER SHELL (n=2)',
+            label: 'RENDERSINS',
+            title: 'RenderSins *ding!* // Hall of Shame & Fixes',
+            desc: 'Every generative cinema physics crime caught on camera with interactive zero-KB Web Audio *ding!* counter.',
+            href: 'rendersins.html',
+            ring: 1,
+            angle: 4.05,
+            speed: 0.24,
+            color: '#FF3B30',
+            glow: 'rgba(255, 59, 48, 0.85)',
             radius: 6.5
         },
         {
@@ -377,8 +377,8 @@
         function draw(ts) {
             window.requestAnimationFrame(draw);
 
-            var inImmersiveDoor = !!(macroEnv && (macroEnv.classList.contains('puddle-mode') || macroEnv.classList.contains('neon-room-mode')));
-            if (document.hidden || inImmersiveDoor || !isInView) {
+            var inPuddle = !!(macroEnv && macroEnv.classList.contains('puddle-mode'));
+            if (inPuddle || !isInView) {
                 lastTs = ts;
                 return;
             }

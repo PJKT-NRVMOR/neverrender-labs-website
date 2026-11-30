@@ -114,21 +114,12 @@
             '  color: #FFFFFF;',
             '}',
             '.nrl-dock-link.is-club19 {',
-            '  border-color: rgba(185, 124, 255, 0.55);',
-            '  color: #D8B4FE;',
+            '  border-color: rgba(0, 255, 136, 0.45);',
+            '  color: #86EFAC;',
             '}',
             '.nrl-dock-link.is-club19.is-active {',
-            '  border-color: #B97CFF;',
-            '  background: rgba(185, 124, 255, 0.22);',
-            '  color: #FFFFFF;',
-            '}',
-            '.nrl-dock-link.is-thefold {',
-            '  border-color: rgba(56, 189, 248, 0.55);',
-            '  color: #7DD3FC;',
-            '}',
-            '.nrl-dock-link.is-thefold.is-active {',
-            '  border-color: #38BDF8;',
-            '  background: rgba(56, 189, 248, 0.22);',
+            '  border-color: #00FF88;',
+            '  background: rgba(0, 255, 136, 0.2);',
             '  color: #FFFFFF;',
             '}',
             '.nrl-scroll-dock.is-light .nrl-dock-link {',
@@ -147,14 +138,9 @@
             '  background: #FFF7ED;',
             '}',
             '.nrl-scroll-dock.is-light .nrl-dock-link.is-club19 {',
-            '  border-color: #7C3AED;',
-            '  color: #6D28D9;',
-            '  background: #F5F3FF;',
-            '}',
-            '.nrl-scroll-dock.is-light .nrl-dock-link.is-thefold {',
-            '  border-color: #0284C7;',
-            '  color: #0369A1;',
-            '  background: #F0F9FF;',
+            '  border-color: #059669;',
+            '  color: #047857;',
+            '  background: #ECFDF5;',
             '}',
             '.nrl-scroll-dock.is-light .nrl-dock-link.is-active {',
             '  background: #0F172A;',
@@ -280,9 +266,8 @@
 
     function detectSection() {
         var p = (window.location.pathname || '').toLowerCase();
-        if (p.indexOf('/club-19') !== -1 || p.indexOf('/k-19') !== -1 || p.indexOf('/keystone-labs') !== -1) return 'club19';
+        if (p.indexOf('/club-19') !== -1) return 'club19';
         if (p.indexOf('/area-33') !== -1) return 'area33';
-        if (p.indexOf('/the-fold') !== -1 || p.indexOf('/tf-14') !== -1) return 'thefold';
         if (p.indexOf('in-the-works') !== -1) return 'works';
         if (p.indexOf('rendersins') !== -1) return 'sins';
         if (p.indexOf('tech-logs') !== -1 || p.indexOf('neon-physics') !== -1) return 'logs';
@@ -319,11 +304,8 @@
                         '<a class="nrl-dock-link' + (active === 'area33' ? ' is-active' : '') + '" href="' + rootPrefix + 'area-33/">' +
                             '<span class="nrl-dock-label-full">AREA 33</span><span class="nrl-dock-label-short">A-33</span>' +
                         '</a>' +
-                        '<a class="nrl-dock-link is-club19' + (active === 'club19' ? ' is-active' : '') + '" href="' + rootPrefix + 'club-19/" title="Keystone Labs (K-19) // IYKYK: Club 19">' +
-                            '<span class="nrl-dock-label-full">KEYSTONE LABS</span><span class="nrl-dock-label-short">K-19</span>' +
-                        '</a>' +
-                        '<a class="nrl-dock-link is-thefold' + (active === 'thefold' ? ' is-active' : '') + '" href="' + rootPrefix + 'the-fold/" title="The Fold (TF-14 // Si-14) // Benchmarks, Patchbay &amp; Whitepapers">' +
-                            '<span class="nrl-dock-label-full">THE FOLD</span><span class="nrl-dock-label-short">TF-14</span>' +
+                        '<a class="nrl-dock-link is-club19' + (active === 'club19' ? ' is-active' : '') + '" href="' + rootPrefix + 'club-19/">' +
+                            '<span class="nrl-dock-label-full">CLUB 19</span><span class="nrl-dock-label-short">C-19</span>' +
                         '</a>' +
                         '<a class="nrl-dock-link' + (active === 'works' ? ' is-active' : '') + '" href="' + rootPrefix + 'in-the-works.html">' +
                             '<span class="nrl-dock-label-full">IN THE WORKS</span><span class="nrl-dock-label-short">WORKS</span>' +
@@ -367,28 +349,17 @@
         }
 
         function syncDockVisibility() {
-            var inImmersiveDoor = !!(macroEnv && (macroEnv.classList.contains('puddle-mode') || macroEnv.classList.contains('neon-room-mode')));
-            var shouldShow = !inImmersiveDoor && window.scrollY > SCROLL_THRESHOLD;
+            var inPuddle = !!(macroEnv && macroEnv.classList.contains('puddle-mode'));
+            var shouldShow = !inPuddle && window.scrollY > SCROLL_THRESHOLD;
             dock.classList.toggle('is-visible', shouldShow);
             document.body.classList.toggle('nrl-dock-visible', shouldShow);
-        }
-
-        function getDarkModeLabel() {
-            var target = macroEnv || backdropEl;
-            if (target) {
-                if (target.classList.contains('theme-k19')) return '[\u25D0 MODE: K-19 DARK]';
-                if (target.classList.contains('theme-as33')) return '[\u25D0 MODE: As-33 DARK]';
-                if (target.classList.contains('theme-si14')) return '[\u25D0 MODE: Si-14 DARK]';
-                if (target.classList.contains('theme-ne10')) return '[\u25D0 MODE: Ne-10 DARK]';
-            }
-            return '[\u25D0 MODE: D-SUITE TEAL]';
         }
 
         function syncControls(isLight) {
             if (headerToggleBtn) {
                 headerToggleBtn.textContent = isLight
                     ? '[\u2600 MODE: CORPORATE PAPER]'
-                    : getDarkModeLabel();
+                    : '[\u25D0 MODE: D-SUITE TEAL]';
             }
             if (resumeToggleBtn && resumeThemeLabel) {
                 if (isLight) {
@@ -474,7 +445,7 @@
             });
         }
 
-        /* Throttled scroll listener for tuck-in header bar (0% idle GPU, zero pointermove repaints) */
+        /* Throttled scroll listener for tuck-in header bar */
         var ticking = false;
         window.addEventListener('scroll', function () {
             if (ticking) return;

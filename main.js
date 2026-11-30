@@ -1,14 +1,18 @@
 document.addEventListener('DOMContentLoaded', () => {
     // Typewriter effect for terminal
     const terminalText = [
-        "ASTACKWORK NEON v5.0 ONLINE // PERIODIC STACK: Ne-10 · Si-14 · K-19 · As-33...",
-        "AREA 33 (As-33) // EP-05 LYRA LIE TO ME LIVE: SPECTROGRAM STEERING + 2 FREE STFT .PY ENGINES...",
-        "KEYSTONE LABS (K-19) // IYKYK: CLUB 19 FULL FINISHED EDITS + RINDERWINS VAULT...",
-        "THE FOLD (TF-14 // Si-14) // PHYSICS BENCHMARKS PTS 1 & 2, PATCHBAY & COMMUNITY BOARDS...",
-        "DEBUT 9:16 PREMIERE // WE ARE WHAT YOU SEE (OUTPOST CRUISE NIGHT // -14.4 LUFS)...",
-        "COMMERCE FOUNDRY // HEADLESS REST API, AEO SCHEMA & 99.5% CRM ENGINE...",
-        "GOOGLE LABS FLOW // RETRO-TERM 80 COMMUNITY GALLERY FEATURED...",
-        "MODEL KERNEL // GEMINI 4 NEON (EXTRA) // SOVEREIGN HARDWARE TINY HYPERION 6800U..."
+        "SYSTEM ONLINE // NEVERRENDER LABS STUDIO COMPENDIUM (NOV 2026)...",
+        "AREA 33 // EP-03 RUSSIAN BLAIR D'ETAT LIVE: 14S 360 EGGBEATER + FLOW-OMNI ORBIT PROTOCOL...",
+        "RENDERSINS *DING!* ARCHIVE LIVE // 4 CANONICAL PHYSICS FELONIES & FIXES...",
+        "IN THE WORKS: ENTRY #06 // WAWYS RENDERSIN VS. RENDERWIN + 5-PLATE AURORA VAULT LIVE...",
+        "BENCHMARK LIVE: GEMINI 4 NEON EXTRA 3-LAYER PHYSICS & 6800U BUS PROOF...",
+        "AUDIO CONSOLE: WE ARE WHAT YOU SEE (WAWYS // NRL MASTER) + SERVITUDE LIVE...",
+        "COMMERCE FOUNDRY: HEADLESS REST API, AEO SCHEMA & 99.5% CRM ENGINE...",
+        "GOOGLE LABS FLOW: RETRO-TERM 80 COMMUNITY GALLERY FEATURED...",
+        "MODEL KERNEL: GEMINI 4 NEON (EXTRA) // D-SUITE PETROL & SOLAR HUD...",
+        "MCP GATEWAY: @BEELINK-NEEDLECASTING STREAMABLE-HTTP ACTIVE...",
+        "AUDIO ARCHITECTURE: YOUTUBE MUSIC VERIFIED // LIDO DI ANTHROPOLIS MASTERED...",
+        "HARDWARE TELEMETRY: TINY HYPERION AMD RYZEN 7 6800U (52.8W UNLOCKED)..."
     ];
     
     let textIndex = 0;
@@ -35,8 +39,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function type() {
         if (!typewriterEl) return;
-        // Skip DOM mutations while the terminal is hidden in neon-room-mode or puddle-mode
-        if (macroEnv && (macroEnv.classList.contains('puddle-mode') || macroEnv.classList.contains('neon-room-mode'))) {
+        // Skip DOM mutations while the terminal is hidden in puddle-mode
+        if (macroEnv && macroEnv.classList.contains('puddle-mode')) {
             setTimeout(type, 600);
             return;
         }

@@ -6,71 +6,17 @@
     <title>NeverRender Labs // Sovereign AI Systems, Luxury Commerce &amp; Generative Cinema</title>
     <meta name="description" content="NeverRender Labs (renderwithoutcode.com) - Sovereign AI Systems Architecture, Full-Stack Luxury Commerce, and Generative Cinema by Matthew Cole Wyatt.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=32">
+    <link rel="stylesheet" href="styles.css?v=27">
     <link rel="icon" type="image/svg+xml" href="favicon-svg.svg">
 </head>
 <body>
-    <div class="macro-environment theme-ne10 neon-room-mode" id="macro-env">
-        <!-- Full-Screen Two-Part Front Door: THE ROOM (Ne-10 // Touch the Electrified Neon Puddle -> Neon Ring HUD) -->
-        <div class="neon-room-shell" id="neon-room-shell">
-            <div class="room-stage puddle-view" id="room-stage">
-                <canvas id="plate-canvas" aria-hidden="true"></canvas>
-                <canvas id="fx-canvas" aria-label="Ne-10 Electrified Neon Meniscus Puddle - Touch to Breach"></canvas>
-
-                <header class="crown-hud">
-                    <div class="crown-badge">
-                        <span class="ne-stamp">Ne 10</span>
-                        <span>NEVERRENDER LABS // THE ROOM (ASTACKWORK NEON v5.0)</span>
-                    </div>
-                    <div class="crown-right-group">
-                        <div class="state-pill">
-                            <span class="state-dot"></span>
-                            <span id="state-text">HV MENISCUS LIVE // TOUCH PUDDLE TO BREACH</span>
-                        </div>
-                        <button type="button" class="lab-btn" data-enter-terminal>[ENTER TERMINAL &rarr;]</button>
-                    </div>
-                </header>
-
-                <nav class="orb-layer" id="orb-layer" aria-label="NeverRender Labs Atomic Wing Spheres"></nav>
-
-                <main class="chamber-interior" id="chamber-interior">
-                    <div class="dormant-monolith">
-                        <div class="dormant-kicker">Ne-10 // 640.2 NM // ASTACKWORK NEON</div>
-                        <h1 class="dormant-title">NEVERRENDER<br>LABS</h1>
-                        <p class="dormant-sub" id="dormant-sub-copy">
-                            Electrified liquid-Neon meniscus dome fed by high-voltage copper. Touch the puddle to breach into the Neon Ring Terminal.
-                        </p>
-                        <div class="dormant-actions">
-                            <button type="button" class="room-terminal-breach-btn puddle-cta" id="puddle-touch-btn">[&#9889; TOUCH THE PUDDLE TO BREACH]</button>
-                            <span class="dormant-hint">[ OR SELECT ANY ATOMIC ORB TO INSPECT WING ]</span>
-                        </div>
-                    </div>
-
-                    <section class="page-content-deck" id="page-content-deck" aria-live="polite">
-                        <div class="deck-top-row">
-                            <span class="deck-kicker" id="deck-kicker">// WING TELEMETRY</span>
-                            <button type="button" class="release-stasis-btn" id="release-stasis-btn">[&#9654; RELEASE STASIS]</button>
-                        </div>
-                        <h2 class="deck-heading" id="deck-heading">Wing Title</h2>
-                        <p class="deck-summary" id="deck-summary"></p>
-                        <div class="deck-metrics" id="deck-metrics"></div>
-                        <ul class="deck-list" id="deck-list"></ul>
-                        <div class="deck-actions" id="deck-actions"></div>
-                    </section>
-                </main>
-
-                <div class="physics-readout" id="physics-readout">
-                    Ne-10 // HV MENISCUS: 640.2 NM // TOUCH PUDDLE -&gt; NEON RING HUD
-                </div>
-
-                <div class="lab-dock">
-                    <button type="button" class="lab-btn" id="btn-chamber-view" title="Toggle between Electrified Neon Puddle and 27.1 K Cryo Columns">[VIEW: COLUMNS]</button>
-                    <button type="button" class="lab-btn" id="btn-drip">[+ SURGE / DRIP]</button>
-                    <button type="button" class="lab-btn" id="btn-stasis">[&#10052; FREEZE FRAME]</button>
-                    <button type="button" class="lab-btn" id="btn-clean">[CLEAN VIEW]</button>
-                    <button type="button" class="lab-btn" data-enter-terminal>[TERMINAL]</button>
-                </div>
-            </div>
+    <div class="macro-environment puddle-mode" id="macro-env">
+        <!-- Floating Anamorphic Stage (WebGL Puddle) -->
+        <div class="anamorphic-stage" id="anamorphic-stage">
+            <div class="background-plate"></div>
+            <canvas id="argon-puddle-canvas"></canvas>
+            <div class="anamorphic-streak"></div>
+            <div class="anamorphic-vignette"></div>
         </div>
 
         <!-- Energy Conduits -->
@@ -81,19 +27,28 @@
             <div class="conduit-line vertical right"></div>
         </div>
 
-        <!-- Central Astackwork Neon v5.0 Studio Compendium Terminal Viewport -->
+        <!-- Puddle Immersion HUD Prompt (Visible before breaching into Viewport) -->
+        <div class="puddle-hud-overlay" id="puddle-hud">
+            <div class="puddle-brand-whisper">NEVERRENDER LABS // ARGON &amp; LIGNITE SLOUGH</div>
+            <button class="puddle-breach-prompt" id="puddle-breach-btn" type="button">
+                <span class="pulse-ring"></span>
+                <span class="prompt-label">[ TOUCH THE IRIDESCENT PUDDLE // CLICK TO ENTER RECEPTION ]</span>
+            </button>
+        </div>
+
+        <!-- Central Google Dev Blog // D-Suite HUD Viewport -->
         <div class="viewport-container" id="main-viewport">
             <div class="glass-panel">
 
                 <!-- 1. Top HUD Masthead Bar -->
                 <header class="dev-top-bracket">
                     <div class="dev-brand-pill">
-                        <span class="nrl-elem-tile">Ne<sup>10</sup></span>
-                        <span>NEVERRENDER LABS <span class="slash-orange">//</span> ASTACKWORK NEON v5.0</span>
+                        <span class="dev-code-glyph">&lt;/&gt;</span>
+                        <span>NEVERRENDER LABS <span class="slash-orange">//</span> STUDIO COMPENDIUM</span>
                     </div>
                     <div class="dev-header-controls">
-                        <button class="dev-ctrl-btn" id="toggle-argon-theme" type="button" title="Switch between Ne-10 Dark HUD and Corporate Paper Light">[&#9680; MODE: Ne-10 DARK]</button>
-                        <button class="dev-ctrl-btn" id="return-to-room" type="button" title="Return to 27.1 K Liquid Neon Chamber">[Ne-10 THE ROOM]</button>
+                        <button class="dev-ctrl-btn" id="toggle-argon-theme" type="button" title="Switch between D-Suite Petrol HUD and Corporate Paper Light">[◐ MODE: D-SUITE TEAL]</button>
+                        <button class="dev-ctrl-btn" id="return-to-puddle" type="button" title="Return to Interactive Iridescent Puddle">[≈ PUDDLE]</button>
                     </div>
                 </header>
 
@@ -199,14 +154,14 @@
                         <a href="card/index.html"><span class="hl-lavender">Digital Executive Card (.VCF)</span></a>.
                     </p>
                     <div class="dev-btn-row">
-                        <a href="area-33/" class="dev-action-btn btn-amber">[As-33] AREA 33 // PROVING GROUNDS</a>
-                        <a href="club-19/" class="dev-action-btn btn-primary" title="Keystone Labs (K-19) // IYKYK: Club 19">[K-19] KEYSTONE LABS // FULL EDITS</a>
-                        <a href="the-fold/" class="dev-action-btn btn-primary">[Si-14] THE FOLD (TF-14) // RESEARCH</a>
-                        <a href="in-the-works.html" class="dev-action-btn btn-amber">[Ne-10] IN THE WORKS // DEVBLOG</a>
-                        <a href="front-desk.html" class="dev-action-btn btn-primary">[24/7] AI FRONT DESK</a>
-                        <a href="card/index.html" class="dev-action-btn btn-lavender">[&#129706;] DIGITAL CARD &amp; CONTACT</a>
-                        <a href="resume.html" class="dev-action-btn btn-periwinkle">[&#128196;] EXECUTIVE RESUME</a>
-                        <a href="argon.html" class="dev-action-btn btn-periwinkle">[Ar-18] LEGACY ARGON ARCHIVE</a>
+                        <a href="club-19/" class="dev-action-btn btn-primary">[&#127942;] CLUB 19 // RINDERWINS</a>
+                        <a href="area-33/" class="dev-action-btn btn-amber">[&#128760;] AREA 33 // RINDERSIN, NV</a>
+                        <a href="in-the-works.html" class="dev-action-btn btn-amber">[&#127916;] IN THE WORKS // DEVBLOG</a>
+                        <a href="rendersins.html" class="dev-action-btn btn-amber">[&#128276;] RENDERSINS *DING!*</a>
+                        <a href="front-desk.html" class="dev-action-btn btn-primary">[⚡] 24/7 AI FRONT DESK</a>
+                        <a href="https://labs.google/fx/tools/flow/shared/tool/c718f343-2e2f-4ae8-92bd-6f68f13b1c45" target="_blank" rel="noopener" class="dev-action-btn btn-amber">[★] GOOGLE LABS FLOW FEATURE</a>
+                        <a href="card/index.html" class="dev-action-btn btn-lavender">[🪪] DIGITAL CARD &amp; CONTACT</a>
+                        <a href="resume.html" class="dev-action-btn btn-periwinkle">[📄] EXECUTIVE RESUME</a>
                     </div>
                 </section>
 
@@ -235,20 +190,19 @@
                         </div>
                     </article>
 
-                    <!-- Feed Item 00B: Keystone Labs (K-19) // IYKYK: Club 19 -->
+                    <!-- Feed Item 00B: Club 19 // Keystone Labs (RinderWins) -->
                     <article class="dev-feed-item">
-                        <div class="dev-play-bullet" title="Keystone Labs K-19 // IYKYK Club 19">&#9654;</div>
+                        <div class="dev-play-bullet" title="Club 19 Keystone Labs RinderWins">&#9654;</div>
                         <div class="dev-feed-content">
                             <h3 class="dev-feed-title">
-                                KEYSTONE LABS (K-19) // IYKYK: Club 19 Screening Hall (Full Edits) &amp; Nested RinderWins Vault
+                                NEW // Club 19: Keystone Labs (RinderWins) - Entry #01: Jax's Keystone Win ("7 Seconds to Heavom")
                             </h3>
                             <p class="dev-feed-desc">
-                                Glowing in Potassium 404.4 nm lilac-violet across the midnight desert from Area 33, <strong>Keystone Labs (K-19)</strong> carries a classified lab plaque out front and hides the velvet-rope <strong>Club 19</strong> cinema hall inside for full finished edits and premieres (<em>We Are What You See</em>, <em>Attention Is Servitude</em>, and <em>LIGNITE</em>), plus its nested child vault <strong>Club 19 "RinderWins"</strong> honoring singular zero-sin first-pass shots like Entry #01 ("7 Seconds to Heavom").
+                                Across the midnight desert from Area 33 stands Club 19 // Keystone Labs, our zero-sin velvet-rope archive of first-pass certified RinderWins. Inaugural Entry #01 locks an unbroken 7-second 180-degree interior-to-hood windshield pass-through stunt powered by Rinderfiles Law 4, plus the Perimeter Skyline Redline pass, 3 graded 9:16 cockpit plates, and all 3 open-source copy-paste prompts.
                             </p>
                             <div class="dev-feed-links">
-                                <a href="club-19/" class="dev-inline-link">&#127942; Enter Keystone Labs (K-19 // Club 19)</a>
-                                <a href="club-19/rinderwins/" class="dev-inline-link">&#9889; Club 19 "RinderWins" Vault</a>
-                                <a href="club-19/ep-01-jaxs-keystone-win/" class="dev-inline-link">&#9654; ENTRY #01: 7 Seconds to Heavom</a>
+                                <a href="club-19/" class="dev-inline-link">&#127942; Enter Club 19 // Keystone Labs</a>
+                                <a href="club-19/ep-01-jaxs-keystone-win/" class="dev-inline-link">&#9654; NEW ENTRY #01: 7 Seconds to Heavom</a>
                                 <a href="club-19/ep-01-jaxs-keystone-win/#prompts" class="dev-inline-link">&#128203; Steal the 3 Open-Source Prompts</a>
                             </div>
                         </div>
@@ -259,14 +213,13 @@
                         <div class="dev-play-bullet amber" title="Area 33 Rindersin NV Directory">&#9654;</div>
                         <div class="dev-feed-content">
                             <h3 class="dev-feed-title">
-                                AREA 33 (A-33 // As-33) // Rindersin, Nevada: Proving Grounds &amp; RenderSins *ding!* Archive
+                                Area 33 // Rindersin, Nevada: The Rinder-Files Directory &amp; RenderSins *ding!* Archive
                             </h3>
                             <p class="dev-feed-desc">
-                                Declassified proving range for real generative cinema &amp; audio anomalies and deterministic fixes: NEW Episode 05 (Lyra, Lie To Me - "BAH-BA-LO-BA-LO!", the 4.3 ms Open Prairie phase split, Matthew's 26-year DEE 35 ms acoustic caliper receipt, live visual spectrogram steering on Lyria, and 2 downloadable open-source Python STFT mastering scripts), Episode 04 (Granny Theft Jax 21067), Episode 03 (Russian Blair d'Etat &amp; 14s 360 eggbeater), Episode 02 (Jax-Ellington &amp; Draft Parade), Episode 01 (Bassakwards Jaxwards), plus our free Google Drive Context Sweep builder template.
+                                Declassified proving ground for real generative cinema &amp; audio anomalies and deterministic fixes: NEW Episode 05 (Lyra, Lie To Me - "BAH-BA-LO-BA-LO!", the 4.3 ms Open Prairie phase split, Matthew's 26-year DEE 35 ms acoustic caliper receipt, live visual spectrogram steering on Lyria, and 2 downloadable open-source Python STFT mastering scripts), Episode 04 (Granny Theft Jax 21067), Episode 03 (Russian Blair d'Etat &amp; 14s 360 eggbeater), Episode 02 (Jax-Ellington &amp; Draft Parade), Episode 01 (Bassakwards Jaxwards), plus our free Google Drive Context Sweep builder template.
                             </p>
                             <div class="dev-feed-links">
                                 <a href="area-33/" class="dev-inline-link">&#128760; Enter Area 33 // Rindersin, NV</a>
-                                <a href="area-33/proving-grounds/" class="dev-inline-link">&#9889; Proving Grounds (Ep. 01-05)</a>
                                 <a href="area-33/ep-05-lyra-lie-to-me/" class="dev-inline-link">&#9654; NEW EP-05: Lyra, Lie To Me (Audio DSP + Free .PY)</a>
                                 <a href="area-33/ep-04-granny-theft-jax/" class="dev-inline-link">&#9889; EP-04: Granny Theft Jax 21067 (Stargate Breach)</a>
                                 <a href="area-33/ep-03-russian-blair-detat/" class="dev-inline-link">&#9889; EP-03: Russian Blair d'Etat (7 Acts)</a>
@@ -279,22 +232,21 @@
                         </div>
                     </article>
 
-                    <!-- Feed Item 00: The Fold (TF-14 // Si-14) - Physics Benchmarks, Patchbay & Research -->
+                    <!-- Feed Item 00: Gemini 4 Neon Extra Physics, 6800U Bus & DSP Benchmark (Parts 1 & 2) -->
                     <article class="dev-feed-item">
-                        <div class="dev-play-bullet" title="The Fold TF-14 Benchmarks Patchbay and Whitepapers">&#9654;</div>
+                        <div class="dev-play-bullet" title="Gemini 4 Neon Extra Benchmark Parts 1 & 2">&#9654;</div>
                         <div class="dev-feed-content">
                             <h3 class="dev-feed-title">
-                                THE FOLD (TF-14 // Si-14) // Neon Physics Stress Benchmarks (Pts 1 &amp; 2), Open Patchbay &amp; Whitepapers
+                                NEW PART 2 // Making Gemini 4 Neon Extra Stop and Think: 5m 54s Red Trilemma, 1052N Anamorphic &amp; 6800U Bus Stress Test
                             </h3>
                             <p class="dev-feed-desc">
-                                Pillar 3 of the NeverRender Periodic Stack, glowing in ionized Silicon 413.1 nm sapphire-cyan: home to the complete Gemini 4 Neon Extra stress-test benchmarks (Part 2 5m 54s Red Trilemma / 1052N Anamorphic / 6800U VCN 3.0 bus + Part 1 2m 47s RF-cavity / KV / Haas DSP), open-source Python DSP &amp; Drive utilities, the 5-part technical compendium, and studio community boards.
+                                Part 2 doubled Part 1's compute wall (5m 54s across 4 live spec lookups + 2 Python solvers): unedited 8m 24s Antigravity capture plus KaTeX-rendered proofs covering the InGaN Red Trilemma Auger paradox (-8.8x on semi-polar 20-21), One Times Square 1052N oblique frustum (7.46x top stretch) + ACES 1.3 RGC &amp; 65^3 tetrahedral black crush, and Ryzen 7 6800U VCN 3.0 4K60 bus drop ceilings (27.96 GB/s HDR vs. 58.56 GB/s NV12).
                             </p>
                             <div class="dev-feed-links">
-                                <a href="the-fold/" class="dev-inline-link">&#9883; Enter The Fold (TF-14 // Si-14)</a>
-                                <a href="neon-physics-benchmark-pt2.html" class="dev-inline-link">&#9889; Part 2 Benchmark (5m 54s)</a>
+                                <a href="neon-physics-benchmark-pt2.html" class="dev-inline-link">&#9889; NEW: Read Part 2 Benchmark (5m 54s)</a>
                                 <a href="neon-physics-benchmark-pt2.html#live-capture" class="dev-inline-link">&#9654; Watch 8m 24s Part 2 Capture</a>
                                 <a href="TECH_LOGS/neon-physics-benchmark/2026-11-24-gemini-neon-extra-part2-physics-verification.md" target="_blank" rel="noopener" class="dev-inline-link">&#128196; Part 2 Clean Proof (.MD)</a>
-                                <a href="neon-physics-benchmark.html" class="dev-inline-link">&#128187; Part 1 Benchmark (2m 47s)</a>
+                                <a href="neon-physics-benchmark.html" class="dev-inline-link">&#128187; Read Part 1 (2m 47s Run)</a>
                             </div>
                         </div>
                     </article>
@@ -393,7 +345,7 @@
                 <!-- 6. Bottom HUD Footer -->
                 <footer class="dev-bottom-bracket">
                     <div>COMPUTE: TINY HYPERION (AMD RYZEN 7 6800U) <span class="orange-readout">// SAN DIEGO, CA</span></div>
-                    <div>PERIODIC STACK: <span class="orange-readout">Ne-10 · Si-14 · K-19 · As-33</span> // <a href="argon.html" style="color: var(--color-hud-cyan); text-decoration: none;">[Ar-18 LEGACY]</a></div>
+                    <div>PALETTE: <span class="orange-readout">D-SUITE PETROL &amp; SOLAR HUD v4.1</span></div>
                 </footer>
 
             </div>
@@ -430,9 +382,8 @@
             </div>
         </div>
     </div>
-    <script src="neon-room.js?v=4"></script>
-    <script src="main.js?v=32"></script>
-    <script src="neon-orrery.js?v=6"></script>
-    <script src="theme-fab.js?v=5"></script>
+    <script src="main.js?v=30"></script>
+    <script src="neon-orrery.js?v=3"></script>
+    <script src="theme-fab.js?v=2"></script>
 </body>
 </html>
