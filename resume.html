@@ -1,805 +1,879 @@
 <!DOCTYPE html>
-<html lang="en" class="dark">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matthew Cole Wyatt | NeverRender Labs Resume</title>
+    <title>Matthew Cole Wyatt // Executive Resume (H-1) - NeverRender Labs</title>
+    <meta name="description" content="Executive Resume for Matthew Cole Wyatt, Founder & Principal Systems Architect at NeverRender Labs: Motion Design, Code-Driven Motion (After Effects, HTML5 Canvas, SVG, FFmpeg), Narrative AI Cinema, Python STFT Audio DSP, and Multi-Agent Systems.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=35">
     <link rel="icon" type="image/svg+xml" href="favicon-svg.svg">
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Press+Start+2P&family=Space+Grotesk:wght@300;400;500;600;700&family=VT323&display=swap" rel="stylesheet">
-    
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        mono: ['"JetBrains Mono"', 'monospace'],
-                        sans: ['"Space Grotesk"', 'sans-serif'],
-                        pixel: ['"Press Start 2P"', 'monospace'],
-                        terminal: ['"VT323"', 'monospace']
-                    },
-                    colors: {
-                        crt: {
-                            bg: '#123544',
-                            panel: '#102E3C',
-                            border: '#1A4E62',
-                            accent: '#2CE5F6',
-                            magenta: '#FF6B2B',
-                            violet: '#FF8C42',
-                            purple: '#0B222D',
-                            cyan: '#67E8F9',
-                            dim: '#8BA8B8'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
-
     <style>
-        /* Force browser print engine to render background graphics & colors accurately */
-        *, *::before, *::after {
-            -webkit-print-color-adjust: exact !important;
-            print-color-adjust: exact !important;
-            color-adjust: exact !important;
+        .res-contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 8px 14px;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 5px;
+            background: rgba(4, 12, 18, 0.78);
+            border: 1px solid rgba(255, 77, 141, 0.28);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
         }
-
-        /* Base NeverRender Labs v4.1 D-Suite Petrol-Teal & Solar HUD Theme */
-        body {
-            background-color: #123544;
-            background-image:
-                radial-gradient(circle at 50% 18%, rgba(255, 107, 43, 0.20) 0%, transparent 48%),
-                radial-gradient(circle at 16% 18%, rgba(44, 229, 246, 0.24) 0%, transparent 45%),
-                radial-gradient(circle at 84% 22%, rgba(44, 229, 246, 0.20) 0%, transparent 46%),
-                linear-gradient(180deg, #123544 0%, #102E3C 52%, #0B222D 100%);
-            background-attachment: fixed;
-            color: #F4FAFC;
-            font-family: 'Space Grotesk', sans-serif;
-            overflow-x: hidden;
-            transition: background-color 0.2s ease, color 0.2s ease;
+        .res-contact-item {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
         }
-
-        /* D-Suite HUD Text Glows */
-        .glow-cyan {
-            text-shadow: 0 0 10px rgba(44, 229, 246, 0.45);
+        .res-contact-label {
+            font-size: 0.60rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #FF8BB6;
+            font-weight: 700;
         }
-        .glow-magenta {
-            text-shadow: 0 0 10px rgba(255, 107, 43, 0.45);
+        .res-contact-item a,
+        .res-contact-val {
+            color: #E2F4FA;
+            text-decoration: none;
+            font-weight: 700;
         }
-        .glow-violet {
-            text-shadow: 0 0 10px rgba(255, 140, 66, 0.45);
+        .res-contact-item a:hover {
+            color: #38BDF8;
+            text-decoration: underline;
         }
-
-        /* D-Suite HUD Containers (Dark Mode) */
-        .term-box {
-            position: relative;
-            background: rgba(16, 46, 60, 0.94);
-            border: 1.5px solid rgba(44, 229, 246, 0.42);
-            box-shadow:
-                0 12px 32px rgba(4, 14, 20, 0.45),
-                inset 0 0 18px rgba(44, 229, 246, 0.05),
-                4px 4px 0px rgba(6, 15, 21, 0.9);
-            transition: all 0.2s ease;
+        .res-ethos-box {
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 5px;
+            border: 1px solid rgba(56, 189, 248, 0.34);
+            border-left: 3px solid #FF4D8D;
+            background: rgba(6, 18, 26, 0.86);
+            font-size: 0.90rem;
+            line-height: 1.62;
+            color: #DCEEF5;
         }
-
-        .term-box::before {
-            content: '';
-            position: absolute;
-            top: -2px; left: -2px;
-            width: 12px; height: 12px;
-            border-top: 3px solid #2CE5F6;
-            border-left: 3px solid #2CE5F6;
+        .res-ethos-box strong {
+            color: #FFFFFF;
         }
-
-        .term-box::after {
-            content: '';
-            position: absolute;
-            bottom: -2px; right: -2px;
-            width: 12px; height: 12px;
-            border-bottom: 3px solid #FF6B2B;
-            border-right: 3px solid #FF6B2B;
+        .res-stack-wrap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 14px;
         }
-
-        /* 8-Bit Pixel Badges */
-        .pixel-badge {
-            font-family: 'Press Start 2P', monospace;
-            font-size: 9px;
-            letter-spacing: -0.5px;
-            padding: 4px 8px;
-            border: 2px solid currentColor;
-            box-shadow: 2px 2px 0px currentColor;
+        .res-stack-chip {
             display: inline-flex;
             align-items: center;
-            gap: 4px;
+            padding: 4px 9px;
+            border-radius: 3px;
+            font-family: var(--font-mono);
+            font-size: 0.66rem;
+            font-weight: 700;
+            letter-spacing: 0.04em;
+            border: 1px solid rgba(56, 189, 248, 0.35);
+            background: rgba(7, 20, 29, 0.90);
+            color: #B9E6FA;
+        }
+        .res-stack-chip.is-motion {
+            border-color: rgba(255, 77, 141, 0.52);
+            color: #FFC1D8;
+            background: rgba(255, 77, 141, 0.12);
+        }
+        .res-stack-chip.is-code {
+            border-color: rgba(52, 211, 153, 0.48);
+            color: #A7F3D0;
+            background: rgba(52, 211, 153, 0.10);
+        }
+        .res-pillar-list {
+            margin: 8px 0 0;
+            padding-left: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            font-size: 0.84rem;
+            line-height: 1.54;
+            color: #BED4DE;
+        }
+        .res-pillar-list strong {
+            color: #F4FAFC;
+        }
+        .res-project-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            margin-top: 16px;
+        }
+        .res-project-card {
+            padding: 18px 20px;
+            border-radius: 6px;
+            background: rgba(7, 20, 28, 0.86);
+            border: 1px solid rgba(255, 77, 141, 0.28);
+            border-left: 3px solid #FF4D8D;
+        }
+        .res-project-card.is-cyan {
+            border-color: rgba(56, 189, 248, 0.30);
+            border-left-color: #38BDF8;
+        }
+        .res-project-card.is-mint {
+            border-color: rgba(52, 211, 153, 0.30);
+            border-left-color: #34D399;
+        }
+        .res-project-card.is-violet {
+            border-color: rgba(185, 124, 255, 0.34);
+            border-left-color: #B97CFF;
+        }
+        .res-project-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px 14px;
+            margin-bottom: 8px;
+        }
+        .res-project-title {
+            margin: 0;
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #F4FAFC;
+        }
+        .res-project-tag {
+            font-family: var(--font-mono);
+            font-size: 0.64rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            padding: 2px 8px;
+            border-radius: 3px;
+            border: 1px solid rgba(255, 77, 141, 0.45);
+            color: #FFC1D8;
+            background: rgba(255, 77, 141, 0.12);
+        }
+        .res-project-card.is-cyan .res-project-tag {
+            border-color: rgba(56, 189, 248, 0.45);
+            color: #BAE6FD;
+            background: rgba(56, 189, 248, 0.12);
+        }
+        .res-project-card.is-mint .res-project-tag {
+            border-color: rgba(52, 211, 153, 0.45);
+            color: #A7F3D0;
+            background: rgba(52, 211, 153, 0.12);
+        }
+        .res-project-card.is-violet .res-project-tag {
+            border-color: rgba(185, 124, 255, 0.48);
+            color: #E9D5FF;
+            background: rgba(185, 124, 255, 0.14);
+        }
+        .res-project-desc {
+            margin: 0 0 12px;
+            font-size: 0.87rem;
+            line-height: 1.60;
+            color: #C3D9E3;
+        }
+        .res-project-desc strong {
+            color: #FFFFFF;
+        }
+        .res-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .res-role {
+            position: relative;
+            padding: 16px 18px 16px 20px;
+            border-radius: 5px;
+            background: rgba(6, 18, 26, 0.82);
+            border: 1px solid rgba(147, 176, 188, 0.22);
+            border-left: 3px solid #38BDF8;
+        }
+        .res-role.is-primary {
+            border-left-color: #FF4D8D;
+            border-color: rgba(255, 77, 141, 0.28);
+            border-left-width: 3px;
+        }
+        .res-role-top {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 6px 14px;
+            margin-bottom: 4px;
+        }
+        .res-role-title {
+            margin: 0;
+            font-family: var(--font-mono);
+            font-size: 0.90rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            letter-spacing: 0.02em;
+        }
+        .res-role-dates {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #FF9BC0;
+            letter-spacing: 0.06em;
             text-transform: uppercase;
         }
-
-        .pixel-chip {
-            font-family: 'VT323', monospace;
-            font-size: 16px;
-            background: rgba(11, 34, 45, 0.95);
-            border: 1.5px solid rgba(44, 229, 246, 0.42);
-            box-shadow: 2px 2px 0px rgba(6, 15, 21, 0.95);
-            padding: 2px 9px;
-            display: inline-block;
+        .res-role-org {
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            color: #7DD3FC;
+            margin-bottom: 8px;
+        }
+        .res-role ul {
+            margin: 0;
+            padding-left: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            font-size: 0.86rem;
+            line-height: 1.56;
+            color: #C3D9E3;
+        }
+        .res-role li strong {
+            color: #FFFFFF;
+        }
+        .res-verify-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 10px 16px;
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 5px;
+            background: rgba(4, 12, 18, 0.80);
+            border: 1px solid rgba(56, 189, 248, 0.28);
+            font-family: var(--font-mono);
+            font-size: 0.74rem;
+            line-height: 1.65;
+            color: #BED4DE;
+        }
+        .res-verify-grid strong {
+            color: #FF8BB6;
+            display: block;
+            font-size: 0.64rem;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+        .res-verify-grid a {
+            color: #7DD3FC;
+            text-decoration: none;
+        }
+        .res-verify-grid a:hover {
+            color: #FFFFFF;
+            text-decoration: underline;
         }
 
-        /* ==================================================== */
-        /* 🕹️ CLEAN LIGHT "CORPORATE HACKER" THEME              */
-        /* ==================================================== */
-        body.light-theme {
-            background-color: #EDF4F7;
-            background-image: none;
-            color: #0B222D;
+        /* Corporate Paper Light Mode Overrides */
+        .macro-environment.argon-light .res-contact-grid,
+        .macro-environment.argon-light .res-verify-grid {
+            background: #F8FAFC;
+            border-color: #CBD5E1;
+            color: #334155;
         }
-
-        body.light-theme .term-box {
-            background: #FAFCFE;
-            border: 2px solid #123544;
-            box-shadow: 4px 4px 0px #123544;
-            color: #0B222D;
+        .macro-environment.argon-light .res-contact-label,
+        .macro-environment.argon-light .res-verify-grid strong {
+            color: #BE185D;
         }
-
-        body.light-theme .term-box::before {
-            border-top: 3px solid #0090B8;
-            border-left: 3px solid #0090B8;
-            box-shadow: none;
+        .macro-environment.argon-light .res-contact-item a,
+        .macro-environment.argon-light .res-contact-val {
+            color: #0F172A;
         }
-
-        body.light-theme .term-box::after {
-            border-bottom: 3px solid #FF6B2B;
-            border-right: 3px solid #FF6B2B;
-            box-shadow: none;
+        .macro-environment.argon-light .res-verify-grid a {
+            color: #0369A1;
         }
-
-        body.light-theme .glow-cyan,
-        body.light-theme .glow-magenta,
-        body.light-theme .glow-violet {
-            text-shadow: none !important;
+        .macro-environment.argon-light .res-ethos-box {
+            background: #F8FAFC;
+            border-color: #CBD5E1;
+            border-left-color: #DB2777;
+            color: #1E293B;
         }
-
-        body.light-theme h1,
-        body.light-theme h2,
-        body.light-theme h3 {
-            color: #0f172a !important;
+        .macro-environment.argon-light .res-ethos-box strong,
+        .macro-environment.argon-light .res-pillar-list strong,
+        .macro-environment.argon-light .res-project-title,
+        .macro-environment.argon-light .res-project-desc strong,
+        .macro-environment.argon-light .res-role-title,
+        .macro-environment.argon-light .res-role li strong {
+            color: #0F172A;
         }
-
-        body.light-theme .text-white {
-            color: #0f172a !important;
+        .macro-environment.argon-light .res-stack-chip {
+            background: #F1F5F9;
+            border-color: #94A3B8;
+            color: #0F172A;
         }
-
-        body.light-theme .text-slate-300,
-        body.light-theme .text-slate-400 {
-            color: #334155 !important;
+        .macro-environment.argon-light .res-stack-chip.is-motion {
+            background: #FDF2F8;
+            border-color: #DB2777;
+            color: #9D174D;
         }
-
-        body.light-theme .bg-slate-900\/60,
-        body.light-theme .bg-slate-900\/50,
-        body.light-theme .bg-slate-950\/80 {
-            background-color: #f8fafc !important;
-            border-color: #cbd5e1 !important;
+        .macro-environment.argon-light .res-stack-chip.is-code {
+            background: #ECFDF5;
+            border-color: #059669;
+            color: #065F46;
         }
-
-        body.light-theme .pixel-chip {
-            background: #ffffff !important;
-            border: 2px solid #0f172a !important;
-            box-shadow: 2px 2px 0px #0f172a !important;
-            color: #0f172a !important;
+        .macro-environment.argon-light .res-pillar-list,
+        .macro-environment.argon-light .res-project-desc,
+        .macro-environment.argon-light .res-role ul {
+            color: #334155;
         }
-
-        body.light-theme .tagline-box {
-            background-color: #F0F6FA !important;
-            border: 2px dashed #FF6B2B !important;
-            color: #123544 !important;
+        .macro-environment.argon-light .res-project-card,
+        .macro-environment.argon-light .res-role {
+            background: #FFFFFF;
+            border-color: #CBD5E1;
         }
+        .macro-environment.argon-light .res-project-card { border-left-color: #DB2777; }
+        .macro-environment.argon-light .res-project-card.is-cyan { border-left-color: #0284C7; }
+        .macro-environment.argon-light .res-project-card.is-mint { border-left-color: #059669; }
+        .macro-environment.argon-light .res-project-card.is-violet { border-left-color: #7C3AED; }
+        .macro-environment.argon-light .res-project-tag {
+            background: #FDF2F8;
+            border-color: #DB2777;
+            color: #9D174D;
+        }
+        .macro-environment.argon-light .res-project-card.is-cyan .res-project-tag {
+            background: #F0F9FF;
+            border-color: #0284C7;
+            color: #075985;
+        }
+        .macro-environment.argon-light .res-project-card.is-mint .res-project-tag {
+            background: #ECFDF5;
+            border-color: #059669;
+            color: #065F46;
+        }
+        .macro-environment.argon-light .res-project-card.is-violet .res-project-tag {
+            background: #F5F3FF;
+            border-color: #7C3AED;
+            color: #5B21B6;
+        }
+        .macro-environment.argon-light .res-role.is-primary { border-left-color: #DB2777; }
+        .macro-environment.argon-light .res-role-dates { color: #BE185D; }
+        .macro-environment.argon-light .res-role-org { color: #0369A1; }
 
-        /* ==================================================== */
-        /* 🖨️ DEEP PETROL-OBSIDIAN + D-SUITE PRINT ENGINE       */
-        /* ==================================================== */
+        /* Clean Solar Petrol Executive Print Engine */
         @media print {
-            .no-print { display: none !important; }
-            
-            body { 
-                background: #ffffff !important; 
+            * {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+            @page {
+                size: letter portrait;
+                margin: 0.38in;
+            }
+            .no-print,
+            .conduit-grid,
+            .dev-top-bracket,
+            .nrl-nav-rail,
+            .nrl-breadcrumb,
+            .a33-ep-nav,
+            .dev-bottom-bracket,
+            .nrl-scroll-dock {
+                display: none !important;
+            }
+            body,
+            .macro-environment,
+            .macro-environment::before {
+                background: #FFFFFF !important;
                 background-image: none !important;
-                color: #0B222D !important; 
+                color: #0B222D !important;
                 padding: 0 !important;
                 margin: 0 !important;
             }
-
-            .term-box { 
-                background: #ffffff !important; 
-                border: 1.5px solid #123544 !important; 
-                box-shadow: 3px 3px 0px #123544 !important;
-                color: #0B222D !important; 
-                break-inside: avoid !important;
-                page-break-inside: avoid !important;
-                margin-bottom: 1rem !important;
-                padding: 1.25rem !important;
+            .viewport-container,
+            .viewport-container.itw-viewport {
+                max-width: 100% !important;
+                width: 100% !important;
+                padding: 0 !important;
+                margin: 0 !important;
             }
-
-            .term-box::before {
-                border-top: 3px solid #0090b8 !important;
-                border-left: 3px solid #0090b8 !important;
+            .glass-panel {
+                background: #FFFFFF !important;
+                border: none !important;
                 box-shadow: none !important;
+                padding: 0 !important;
             }
-
-            .term-box::after {
-                border-bottom: 3px solid #FF6B2B !important;
-                border-right: 3px solid #FF6B2B !important;
+            .retro-browser-window,
+            .itw-entry-card {
+                background: #FFFFFF !important;
+                border: 1px solid #CBD5E1 !important;
                 box-shadow: none !important;
+                margin-bottom: 10px !important;
+                padding: 12px 14px !important;
+                break-inside: avoid;
             }
-
-            h1, h3, h4, strong, .text-white { 
-                color: #0B222D !important; 
-                text-shadow: none !important;
+            .retro-window-bar {
+                background: #0B222D !important;
+                color: #FFFFFF !important;
+                border-bottom: 2px solid #FF6B2B !important;
             }
-
-            h2 {
-                color: #EA581E !important;
-                text-shadow: none !important;
-            }
-
-            p, span, li, .text-slate-300, .text-slate-400 { 
-                color: #163D4F !important; 
-                text-shadow: none !important;
-            }
-
-            .bg-slate-900\/60,
-            .bg-slate-900\/50,
-            .bg-slate-950\/80 {
-                background: #F4FAFC !important;
-                border: 1px solid #0090b8 !important;
-            }
-
-            .pixel-chip {
-                background: #F4FAFC !important;
-                border: 1.5px solid #0090b8 !important;
-                box-shadow: 1.5px 1.5px 0px #123544 !important;
+            .retro-window-title,
+            .itw-entry-title,
+            .nrl-sector-title,
+            .res-project-title,
+            .res-role-title,
+            strong {
                 color: #0B222D !important;
+                text-shadow: none !important;
             }
-
-            .pixel-badge {
-                border-color: #EA581E !important;
-                box-shadow: 1.5px 1.5px 0px #123544 !important;
-                color: #EA581E !important;
-                background: #FFF4EE !important;
+            .dsuite-kicker,
+            .dsuite-subkicker,
+            .itw-entry-badge,
+            .nrl-sector-kicker,
+            .res-role-dates,
+            .res-contact-label {
+                color: #C2410C !important;
             }
-
-            .tagline-box {
-                background: #F0F6FA !important;
-                border: 1.5px dashed #123544 !important;
+            .res-ethos-box,
+            .res-contact-grid,
+            .res-verify-grid,
+            .nrl-sector-card,
+            .res-project-card,
+            .res-role {
+                background: #F8FAFC !important;
+                border-color: #CBD5E1 !important;
+                color: #163D4F !important;
+                break-inside: avoid;
+            }
+            .res-pillar-list,
+            .res-project-desc,
+            .res-role ul,
+            .res-contact-item a,
+            .res-verify-grid a {
+                color: #163D4F !important;
+            }
+            .res-stack-chip,
+            .res-project-tag,
+            .nrl-wavelength-pill {
+                background: #F1F5F9 !important;
+                border: 1px solid #0090B8 !important;
                 color: #0B222D !important;
-            }
-
-            @page {
-                margin: 0.35in;
-                size: letter portrait;
             }
         }
     </style>
 </head>
-<body class="antialiased min-h-screen py-4 sm:py-8 px-2 sm:px-6 md:px-12">
+<body>
+    <div class="macro-environment theme-h1" id="macro-env">
+        <!-- Energy Conduits -->
+        <div class="conduit-grid">
+            <div class="conduit-line horizontal top"></div>
+            <div class="conduit-line vertical left"></div>
+            <div class="conduit-line horizontal bottom"></div>
+            <div class="conduit-line vertical right"></div>
+        </div>
 
-    <!-- Top Control Bar (Hidden on Print) -->
-    <header class="max-w-5xl mx-auto mb-6 no-print">
-        <div class="flex flex-wrap items-center justify-between gap-4 p-3 bg-[#0B222D]/95 border border-[#2CE5F6]/45 rounded-md text-xs font-mono shadow-lg">
-            <div class="flex flex-wrap items-center gap-3">
-                <a href="index.html?hud=1" class="px-2.5 py-1 bg-[#FF6B2B]/15 hover:bg-[#FF6B2B] border border-crt-magenta text-[#FF6B2B] hover:text-[#06090E] font-pixel text-[8px] transition shadow-[2px_2px_0px_#000]">
-                    ◄ TERMINAL
-                </a>
-                <span class="pixel-badge text-crt-accent border-crt-accent bg-[#102E3C]">
-                    <span class="w-2 h-2 rounded-none bg-crt-accent animate-pulse"></span>
-                    D-SUITE v4.2 // CARBON ACTIVE
-                </span>
-                <a href="front-desk.html" class="hidden sm:inline-flex items-center gap-1 font-pixel text-[8px] text-[#FF8C42] hover:text-crt-accent transition">
-                    ⚡ 24/7 AI FRONT DESK
-                </a>
-            </div>
+        <div class="viewport-container itw-viewport" id="main-viewport">
+            <div class="glass-panel">
 
-            <!-- Theme & Print Controls -->
-            <div class="flex flex-wrap items-center gap-2">
-                <!-- Theme Toggle Button -->
-                <button onclick="toggleTheme()" id="btn-theme-toggle" class="px-3 py-1 rounded-sm bg-[#102E3C] text-[#2CE5F6] border border-[#2CE5F6]/50 font-bold transition flex items-center gap-1.5 shadow-[2px_2px_0px_#000]">
-                    <span>🕹️ Theme:</span>
-                    <span id="theme-label" class="text-crt-magenta font-pixel text-[8px]">D-SUITE // TEAL</span>
-                </button>
+                <!-- 1. Top Masthead Bar -->
+                <header class="dev-top-bracket">
+                    <div class="dev-brand-pill">
+                        <span class="nrl-elem-tile" title="Hydrogen - Atomic Number 1 - 656.3 nm Balmer-Alpha Rose">H<sup>1</sup></span>
+                        <span>HYDROGEN OPS <span class="slash-orange">//</span> EXECUTIVE RESUME (TERMINAL v6.0)</span>
+                    </div>
+                    <div class="dev-header-controls">
+                        <button class="dev-ctrl-btn" id="toggle-argon-theme" type="button" title="Switch between H-1 Dark HUD and Corporate Paper Light">[&#9680; MODE: H-1 DARK]</button>
+                        <a href="Matthew_Cole_Wyatt_NeverRender_Labs_Resume.pdf" download class="dev-ctrl-btn" style="text-decoration: none;">[&#11015; STUDIO PDF]</a>
+                        <button class="dev-ctrl-btn" type="button" onclick="window.print()">[&#128424; PRINT / PDF]</button>
+                        <a href="h-1/" class="dev-ctrl-btn" style="text-decoration: none;">[&larr; H-1 OPS]</a>
+                    </div>
+                </header>
 
-                <div class="h-4 w-px bg-[#1A4E62] mx-1 hidden sm:block"></div>
+                <!-- 1B. Unified Switchboard Nav Rail -->
+                <nav class="nrl-nav-rail" aria-label="Studio Sector Switchboard">
+                    <div class="nrl-wing-tabs">
+                        <a href="index.html" class="nrl-wing-tab" style="--tab-color: #FF5522;">
+                            <span class="tab-dot" style="background: #FF5522;"></span>Ne-10 TERMINAL
+                        </a>
+                        <a href="area-33/" class="nrl-wing-tab" style="--tab-color: #38E8FF;">
+                            <span class="tab-dot" style="background: #38E8FF;"></span>As-33 AREA 33
+                        </a>
+                        <a href="club-19/" class="nrl-wing-tab" style="--tab-color: #B97CFF;">
+                            <span class="tab-dot" style="background: #B97CFF;"></span>K-19 KEYSTONE
+                        </a>
+                        <a href="si-14/" class="nrl-wing-tab" style="--tab-color: #38BDF8;">
+                            <span class="tab-dot" style="background: #38BDF8;"></span>Si-14 NEON LAB
+                        </a>
+                        <a href="the-fold/" class="nrl-wing-tab" style="--tab-color: #34D399;">
+                            <span class="tab-dot" style="background: #34D399;"></span>TF-14 THE FOLD
+                        </a>
+                        <a href="in-the-works.html" class="nrl-wing-tab" style="--tab-color: #FF6B2B;">
+                            <span class="tab-dot" style="background: #FF6B2B;"></span>ITW DEVBLOG
+                        </a>
+                        <a href="h-1/" class="nrl-wing-tab active" style="--tab-color: #FF4D8D;">
+                            <span class="tab-dot" style="background: #FF4D8D;"></span>H-1 OPS
+                        </a>
+                    </div>
+                </nav>
 
-                <!-- Direct Vector PDF Download -->
-                <a href="Matthew_Cole_Wyatt_NeverRender_Labs_Resume.pdf" download class="px-3 py-1 bg-[#102E3C] hover:bg-[#163D4F] text-[#FF8C42] border border-crt-magenta/70 rounded-sm transition flex items-center gap-1.5 font-pixel text-[8px] font-bold shadow-[2px_2px_0px_#000]">
-                    <span>⬇ STUDIO PDF</span>
-                </a>
+                <!-- 1C. Breadcrumb Path -->
+                <div class="nrl-breadcrumb">
+                    <div class="nrl-breadcrumb-path">
+                        <span>&gt;</span>
+                        <a href="index.html">TERMINAL</a>
+                        <span class="bc-sep">/</span>
+                        <a href="h-1/">H-1 HYDROGEN OPS</a>
+                        <span class="bc-sep">/</span>
+                        <span class="bc-current">EXECUTIVE RESUME</span>
+                    </div>
+                    <span>656.3 NM BALMER-ALPHA ROSE // SOLAR PETROL v6.0 // DEC 2026</span>
+                </div>
 
-                <!-- Export PDF / Print Button -->
-                <button onclick="printResume()" class="px-3.5 py-1 bg-[#FF6B2B] hover:bg-[#FF8C42] text-white rounded-sm transition flex items-center gap-1.5 font-pixel text-[8px] font-bold shadow-[2px_2px_0px_#000]">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
-                    PRINT / PDF
-                </button>
+                <!-- 2. Hero Executive Dossier -->
+                <section class="dev-hero-stage itw-hero-stage">
+                    <div class="retro-browser-window itw-hero-window">
+                        <div class="retro-window-bar">
+                            <div class="retro-window-dots">
+                                <span class="retro-dot d-pink"></span>
+                                <span class="retro-dot d-amber"></span>
+                                <span class="retro-dot d-mint"></span>
+                            </div>
+                            <span class="retro-window-tag">SYSTEM_NODE: 01 // MATTHEW_COLE_WYATT // TERMINAL v6.0 // DEC 2026</span>
+                        </div>
+                        <div class="retro-window-body">
+                            <div class="dsuite-kicker">NEVERRENDER LABS <span class="slash-accent">//</span> FOUNDER &amp; PRINCIPAL ARCHITECT</div>
+                            <h1 class="retro-window-title">
+                                MATTHEW COLE WYATT
+                            </h1>
+                            <div class="dsuite-subkicker">LEAD AI ANIMATION EDITOR, MOTION &amp; VISUAL SYNTHESIS DIRECTOR, AND AGENTIC SYSTEMS ARCHITECT</div>
+
+                            <div class="itw-meta-pills" style="margin-top: 12px;">
+                                <span class="nrl-wavelength-pill">&#9733; GOOGLE LABS FEATURED (RETRO-TERM 80)</span>
+                                <span class="nrl-wavelength-pill">C2PA + 100% DATA SOVEREIGNTY</span>
+                                <span class="nrl-wavelength-pill">OCEANSIDE &amp; SAN DIEGO, CA // REMOTE</span>
+                            </div>
+
+                            <div class="res-contact-grid">
+                                <div class="res-contact-item">
+                                    <span class="res-contact-label">&gt; Direct Line</span>
+                                    <a href="tel:7603100706">760.310.0706</a>
+                                </div>
+                                <div class="res-contact-item">
+                                    <span class="res-contact-label">&gt; Studio Mail</span>
+                                    <a href="mailto:creator@renderwithoutcode.com">creator@renderwithoutcode.com</a>
+                                </div>
+                                <div class="res-contact-item">
+                                    <span class="res-contact-label">&gt; Portfolio Switchboard</span>
+                                    <a href="https://renderwithoutcode.com/" target="_blank" rel="noopener">renderwithoutcode.com</a>
+                                </div>
+                                <div class="res-contact-item">
+                                    <span class="res-contact-label">&gt; Channels &amp; Code</span>
+                                    <a href="https://www.instagram.com/neverrenderlabs/" target="_blank" rel="noopener">@NeverRenderLabs</a>
+                                </div>
+                            </div>
+
+                            <div class="res-ethos-box">
+                                Over 15 years of mission-critical technical operations, secure logistics, and hardware diagnostics paired with <strong>motion design, code-driven motion pipelines, narrative AI animation editing, optical continuity engineering, and multi-agent orchestration</strong>. A <strong>Google Labs Featured</strong> director and creative technologist who resolves off-model drift, garbled AI audio, and production bottlenecks via Adobe After Effects, HTML5 Canvas, SVG, FFmpeg, Python STFT DSP, deterministic keyframes, C2PA provenance, and <strong>100% client data sovereignty</strong>.
+                            </div>
+
+                            <div class="res-stack-wrap" aria-label="Core Technical Stack">
+                                <span class="res-stack-chip is-motion">Adobe After Effects</span>
+                                <span class="res-stack-chip is-motion">Kinetic Typography</span>
+                                <span class="res-stack-chip is-motion">2.5D Parallax</span>
+                                <span class="res-stack-chip is-motion">Tracked Composites</span>
+                                <span class="res-stack-chip is-code">HTML5 Canvas</span>
+                                <span class="res-stack-chip is-code">SVG Motion</span>
+                                <span class="res-stack-chip is-code">FFmpeg</span>
+                                <span class="res-stack-chip">Premiere Pro</span>
+                                <span class="res-stack-chip">Lightroom C2PA</span>
+                                <span class="res-stack-chip">Photoshop</span>
+                                <span class="res-stack-chip">Google Flow (Veo / Omni)</span>
+                                <span class="res-stack-chip">Antigravity IDE</span>
+                                <span class="res-stack-chip">Gemini 4 Carbon &amp; Neon</span>
+                                <span class="res-stack-chip is-code">Python STFT Audio DSP &amp; CV</span>
+                                <span class="res-stack-chip">Unreal Engine 5 &amp; Blender</span>
+                                <span class="res-stack-chip">Dual-Layer NotebookLM RAG</span>
+                                <span class="res-stack-chip">WireGuard VPN // Ryzen 7 6800U</span>
+                            </div>
+
+                            <div class="itw-plate-actions no-print" style="margin-top: 16px;">
+                                <a href="Matthew_Cole_Wyatt_NeverRender_Labs_Resume.pdf" download class="itw-badge-btn c2pa">[&#11015; DOWNLOAD SOLAR PETROL PDF]</a>
+                                <button type="button" onclick="window.print()" class="itw-badge-btn">[&#128424; PRINT / SAVE LETTER PDF]</button>
+                                <a href="card/index.html" class="itw-badge-btn">[&#129706; DIGITAL CARD (.VCF)]</a>
+                                <a href="front-desk.html" class="itw-badge-btn">[&#9889; 24/7 AI FRONT DESK]</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Core Architectural Pillars -->
+                <section class="itw-entry-card" id="core-pillars">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">CORE ARCHITECTURAL PILLARS // MOTION, MEDIA &amp; SOVEREIGN AI</span>
+                        <span class="itw-entry-date">3 ACTIVE DOMAINS</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Motion Design, Code-Driven Visuals &amp; Agentic Engineering
+                    </h2>
+
+                    <div class="nrl-sector-grid">
+                        <!-- Pillar 01 -->
+                        <div class="nrl-sector-card">
+                            <div>
+                                <div class="nrl-sector-kicker">[01] MOTION DESIGN &amp; GENERATIVE CINEMA</div>
+                                <h3 class="nrl-sector-title">After Effects, Code Motion &amp; Continuity</h3>
+                                <ul class="res-pillar-list">
+                                    <li><strong>Motion &amp; Compositing:</strong> Adobe After Effects, kinetic typography, 2.5D parallax rigs, tracked composites, and deterministic bookend keyframe locking across Veo, Flow, and Omni pipelines.</li>
+                                    <li><strong>Code-Driven Motion:</strong> Programmatic HTML5 Canvas visuals, vector SVG animation, FFmpeg batch rendering, and <code>2048x2048</code> 3-angle character turnaround rigs.</li>
+                                    <li><strong>Optical Grading &amp; C2PA:</strong> Custom Lightroom halation LUTs, physical camera/lens simulation, Python planar homography CV, and C2PA cryptographic signing.</li>
+                                    <li><strong>Forensic Multi-Stem Audio DSP:</strong> Custom Python zero-phase STFT stem separation and vocal-pocket mastering (<code>48 kHz</code>, <code>-14.0 LUFS</code> ITU-R BS.1770-4) finished in Premiere Pro.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Pillar 02 -->
+                        <div class="nrl-sector-card">
+                            <div>
+                                <div class="nrl-sector-kicker">[02] AGENTIC SYSTEMS &amp; BENCHMARKING</div>
+                                <h3 class="nrl-sector-title">Orchestration, Stress Labs &amp; Open Code</h3>
+                                <ul class="res-pillar-list">
+                                    <li><strong>Multi-Agent Fleet Design:</strong> D-Suite and Antigravity IDE orchestration (Gemini 4 Carbon &amp; Neon), custom reusable skills, living voice-corpus guardrails, and lean context architecture.</li>
+                                    <li><strong>Frontier Model Stress-Testing (Si-14):</strong> Multi-trap optoelectronic, oblique-frustum, color-science, and bare-metal bus benchmarks audited against closed-form Python solvers.</li>
+                                    <li><strong>Dual-Layer AI Concierge (DEE):</strong> Air-gapped public NotebookLM front desks paired with private operational intelligence vaults and strict zero-PII boundaries.</li>
+                                    <li><strong>Open-Source Engineering (TF-14):</strong> Public Python STFT audio utilities, zero-delete Google Drive context sweep automation, and reproducible generative camera protocols.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Pillar 03 -->
+                        <div class="nrl-sector-card">
+                            <div>
+                                <div class="nrl-sector-kicker">[03] SOVEREIGN INFRASTRUCTURE &amp; OPS</div>
+                                <h3 class="nrl-sector-title">Bare-Metal Compute &amp; Chain-of-Custody</h3>
+                                <ul class="res-pillar-list">
+                                    <li><strong>Local-First Hardware Optimization:</strong> Bare-metal AMD Ryzen 7 6800U APU media rendering, VCN 3.0 bus-ceiling verification, and zero-lag static web architecture (<code>TERMINAL v6.0</code>).</li>
+                                    <li><strong>Network &amp; Data Sovereignty:</strong> Encrypted WireGuard VPN isolation, offline local sandboxes, two-tree Git governance, and 100% client data ownership with zero vendor lock-in.</li>
+                                    <li><strong>Web &amp; Headless Automation:</strong> Responsive HTML/CSS/JS engineering, Python REST API pipelines, structured schema, and automated print-ready vector PDF foundries.</li>
+                                    <li><strong>Mission-Critical Reliability:</strong> Over 15 years across Federal Reserve vault balancing, NEC field RF diagnostics, and high-acuity clinical-legal compliance dockets.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. Featured Projects & Live Production Deployments -->
+                <section class="itw-entry-card" id="featured-projects">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">FEATURED PROJECTS &amp; LIVE PRODUCTION DEPLOYMENTS</span>
+                        <span class="itw-entry-date">VERIFIED ON RENDERWITHOUTCODE.COM</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Shipped AI Cinema, Frontier Benchmarks &amp; Sovereign Pipelines
+                    </h2>
+
+                    <div class="res-project-stack">
+                        <!-- Project 1 -->
+                        <article class="res-project-card is-violet">
+                            <div class="res-project-top">
+                                <h3 class="res-project-title">WAWYS Anthology, Area 33 (As-33) &amp; Keystone Labs (K-19) // AI Cinema, Motion &amp; STFT DSP</h3>
+                                <span class="res-project-tag">SHIPPED AI CINEMA // NOV - DEC 2026</span>
+                            </div>
+                            <p class="res-project-desc">
+                                Directed, animated, composited, and mastered original narrative AI releases (<strong>We Are What You See</strong>, <strong>To Jax, With Servitude</strong>, and <strong>From NeverRender: With Sludge, Jackson</strong>) combining <code>2048x2048</code> 3-angle character turnarounds, Adobe After Effects kinetic typography and tracked composites, C2PA-signed Lightroom color plates, and custom Python zero-phase STFT audio stem repair (<code>stft_forensic_stem_repair.py v4.1</code> and <code>master_4stem_vocal_pocket.py v3.2</code>) at <code>48 kHz</code> / <code>-14.4 LUFS</code>, driving <strong>46.9% organic YouTube Search discovery</strong> across the <strong>TERMINAL v6.0</strong> web chassis.
+                            </p>
+                            <div class="itw-plate-actions no-print">
+                                <a href="club-19/" class="itw-badge-btn c2pa">[K-19 // WATCH FINISHED EDITS]</a>
+                                <a href="area-33/proving-grounds/" class="itw-badge-btn">[As-33 // PROVING GROUNDS EP. 01-05]</a>
+                                <a href="in-the-works.html" class="itw-badge-btn">[ITW // PRODUCTION DEVBLOG]</a>
+                            </div>
+                        </article>
+
+                        <!-- Project 2 -->
+                        <article class="res-project-card is-cyan">
+                            <div class="res-project-top">
+                                <h3 class="res-project-title">Si-14 Neon Stress-Test Lab &amp; The Fold (TF-14) // Frontier Benchmarks &amp; Open-Source Code</h3>
+                                <span class="res-project-tag">PYTHON VERIFIED // DEC 2026</span>
+                            </div>
+                            <p class="res-project-desc">
+                                Architected a dedicated frontier reasoning torture-test chamber (<strong>Si-14</strong>) documenting unedited multi-minute compute walls (<strong>Gemini 4 Neon Extra Part 2: 5m 54s</strong> and <strong>Part 1: 2m 47s</strong>) across semi-polar InGaN/AlInGaP optoelectronics, One Times Square 1052N oblique anamorphic frustum stretch (<code>7.46x</code>), ACES 1.3 RGC color math, and AMD Ryzen 7 6800U VCN 3.0 memory ceilings (<code>27.96 GB/s</code> vs. <code>58.56 GB/s</code>), paired with independently verified Python solvers and open-sourced STFT DSP and agent workflow code inside <strong>The Fold (TF-14)</strong>.
+                            </p>
+                            <div class="itw-plate-actions no-print">
+                                <a href="si-14/" class="itw-badge-btn c2pa">[Si-14 // OPEN NEON STRESS LAB]</a>
+                                <a href="the-fold/" class="itw-badge-btn">[TF-14 // OPEN-SOURCE CODE BUCKET]</a>
+                            </div>
+                        </article>
+
+                        <!-- Project 3 -->
+                        <article class="res-project-card is-mint">
+                            <div class="res-project-top">
+                                <h3 class="res-project-title">RETRO-TERM 80 &amp; 5-Part Research Compendium // Google Labs &amp; BBC/NatGeo Validation</h3>
+                                <span class="res-project-tag">&#9733; GOOGLE LABS FEATURED // 2026</span>
+                            </div>
+                            <p class="res-project-desc">
+                                Selected as <strong>1 of 19 featured tools</strong> on the official <strong>Google Labs Flow Community Gallery</strong> for <strong>RETRO-TERM 80</strong>, a browser-native GPU phosphor matrix and magnetic-tape visual processor built with custom HTML5/CSS/JS shaders. Published a <strong>5-Part Research Compendium</strong> and <strong>6 Open-Source NotebookLM Vaults</strong> anchoring generative video synthesis to real camera physics and optics, earning organic recognition from award-winning BBC/PBS National Geographic Wildlife Cinematographer <strong>Vianet Djenguet</strong>.
+                            </p>
+                            <div class="itw-plate-actions no-print">
+                                <a href="https://labs.google/fx/tools/flow/shared/tool/c718f343-2e2f-4ae8-92bd-6f68f13b1c45" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#9733; VIEW RETRO-TERM 80 ON GOOGLE LABS]</a>
+                                <a href="notebook-research.html" class="itw-badge-btn">[&#128214; EXPLORE 5-PART COMPENDIUM]</a>
+                            </div>
+                        </article>
+
+                        <!-- Project 4 -->
+                        <article class="res-project-card">
+                            <div class="res-project-top">
+                                <h3 class="res-project-title">Computer-Vision Studio Pipeline &amp; Dual-Layer AI Concierge (DEE) // Sovereign Client Systems</h3>
+                                <span class="res-project-tag">CV + AIR-GAPPED RAG // ACTIVE OPS</span>
+                            </div>
+                            <p class="res-project-desc">
+                                Engineered a local Python computer-vision imaging suite executing planar homography perspective rectification, automated glass-reflection cleanup, studio backdrop compositing, and C2PA provenance signing while preserving 100% of original subject pixel fidelity. Paired the pipeline with a dual-layer <strong>NotebookLM + Gemini 4</strong> autonomous 24/7 curatorial front desk prototype and living multimodal voice-corpus guardrails with strict client data sovereignty.
+                            </p>
+                            <div class="itw-plate-actions no-print">
+                                <a href="front-desk.html" class="itw-badge-btn c2pa">[&#9889; LAUNCH 24/7 AI FRONT DESK]</a>
+                                <a href="tech-logs.html" class="itw-badge-btn">[&#128196; READ SRE TECH LOGS]</a>
+                            </div>
+                        </article>
+                    </div>
+                </section>
+
+                <!-- 5. Professional Experience & Infrastructure Chronology -->
+                <section class="itw-entry-card" id="experience">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">PROFESSIONAL EXPERIENCE &amp; INFRASTRUCTURE CHRONOLOGY</span>
+                        <span class="itw-entry-date">2003 - PRESENT (15+ YEARS)</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Studio Leadership, Multimodal Evaluation &amp; Field Engineering
+                    </h2>
+
+                    <div class="res-timeline">
+                        <!-- Role 1 -->
+                        <div class="res-role is-primary">
+                            <div class="res-role-top">
+                                <h3 class="res-role-title">PRINCIPAL AI SYSTEMS ARCHITECT &amp; LEAD VISUAL DIRECTOR</h3>
+                                <span class="res-role-dates">2025 - PRESENT</span>
+                            </div>
+                            <div class="res-role-org">NeverRender Labs // Founder, Lead Motion Editor &amp; Principal Systems Architect (Oceanside &amp; San Diego, CA)</div>
+                            <ul>
+                                <li>Direct narrative AI cinema, Adobe After Effects compositing (kinetic typography, 2.5D parallax, tracked composites), code-driven HTML5 Canvas / SVG / FFmpeg motion workflows, C2PA optical grading (Lightroom / Photoshop), and 48 kHz multi-stem Premiere Pro finishing across original studio releases (46.9% organic YouTube Search reach).</li>
+                                <li>Engineered open-source Python STFT spectral audio repair pipelines (<code>stft_forensic_stem_repair.py</code>, <code>master_4stem_vocal_pocket.py</code>) and local computer-vision suites for planar homography perspective rectification, studio compositing, and cryptographic provenance verification.</li>
+                                <li>Architected the D-Suite multi-agent fleet (Gemini 4 Carbon &amp; Neon across Antigravity IDE and Xeon Linux cloud agents) paired with dual-layer air-gapped NotebookLM reception vaults (<code>DEE</code>), living voice-corpus skills, and the zero-lag <code>TERMINAL v6.0</code> web switchboard.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Role 2 -->
+                        <div class="res-role is-primary">
+                            <div class="res-role-top">
+                                <h3 class="res-role-title">INDEPENDENT AI EVALUATION &amp; MULTIMODAL PIPELINE CONTRACTOR</h3>
+                                <span class="res-role-dates">JUNE 2024 - PRESENT</span>
+                            </div>
+                            <div class="res-role-org">Remote Contractor // Frontier Multimodal Evaluation &amp; Systems Red-Teaming</div>
+                            <ul>
+                                <li>Stress-test and evaluate frontier video, vision, audio, and reasoning models across temporal character continuity, motion physics, browser actuation, prompt adherence, and token-efficiency benchmarks backed by deterministic Python verification.</li>
+                                <li>Operate a WireGuard-isolated AMD Ryzen 7 6800U workstation executing multi-track audio/video diagnostics, parallel FFmpeg media chunking, STFT spectral waveform verification, and cloud-decoupled generative media workflows.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Role 3 -->
+                        <div class="res-role">
+                            <div class="res-role-top">
+                                <h3 class="res-role-title">CARE LOGISTICS &amp; COMPLIANCE SYSTEMS COORDINATOR</h3>
+                                <span class="res-role-dates">2011 - 2024</span>
+                            </div>
+                            <div class="res-role-org">Family Caregiver &amp; Authorized Representative // Oceanside, CA</div>
+                            <ul>
+                                <li>Directed 13 years of household operations, fiduciary accounting, and multi-agency benefit coordination across county CalSAWS and state MEDS regulatory frameworks.</li>
+                                <li>Built structured audio-to-text transcription and audit logging pipelines to verify care-plan compliance, compiling 113-page clinical-legal evidence dockets and coordinating high-acuity crisis de-escalation.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Role 4 -->
+                        <div class="res-role">
+                            <div class="res-role-top">
+                                <h3 class="res-role-title">RETAIL OPERATIONS, COURIER &amp; LOGISTICS SPECIALIST</h3>
+                                <span class="res-role-dates">MAY 2021 - JUNE 2024</span>
+                            </div>
+                            <div class="res-role-org">Target, Uber, Schnucks // Midwest Division</div>
+                            <ul>
+                                <li>Sustained top-tier service ratings and fulfillment velocity through structured inventory auditing, register balancing, calm customer de-escalation, and time-critical route optimization.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Role 5 -->
+                        <div class="res-role">
+                            <div class="res-role-top">
+                                <h3 class="res-role-title">FIELD SERVICE SPECIALIST II</h3>
+                                <span class="res-role-dates">MAY 2007 - FEB 2009</span>
+                            </div>
+                            <div class="res-role-org">DISH Network // San Diego, CA &amp; Saint Charles, MO</div>
+                            <ul>
+                                <li>Managed autonomous daily field routes completing NEC-compliant electrical installations, line-of-sight RF diagnostics, and on-site hardware repairs that eliminated repeat dispatches.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Role 6 -->
+                        <div class="res-role">
+                            <div class="res-role-top">
+                                <h3 class="res-role-title">ATM LEAD &amp; SECURE LOGISTICS</h3>
+                                <span class="res-role-dates">SEPT 2003 - FEB 2007</span>
+                            </div>
+                            <div class="res-role-org">Loomis, Fargo &amp; Co. // San Diego, CA &amp; Ballwin, MO</div>
+                            <ul>
+                                <li>Commanded Federal Reserve cash transit, dual-custody vault balancing, commercial ATM electromechanical diagnostics and modular repairs, and new-hire audit training under strict federal chain-of-custody regulations.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. Verification Endpoints -->
+                <section class="itw-entry-card" id="verification-endpoints">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">VERIFICATION ENDPOINTS &amp; PRODUCTION ARCHITECTURE</span>
+                        <span class="itw-entry-date">SOLAR PETROL v6.0 // LIVE ROUTES</span>
+                    </div>
+                    <div class="res-verify-grid">
+                        <div>
+                            <strong>Periodic Switchboard</strong>
+                            <a href="index.html">renderwithoutcode.com</a> | <a href="area-33/">area-33/</a> | <a href="club-19/">club-19/</a> | <a href="si-14/">si-14/</a> | <a href="the-fold/">the-fold/</a>
+                        </div>
+                        <div>
+                            <strong>Shipped AI Cinema &amp; Google Labs</strong>
+                            <a href="https://youtu.be/WK-aAoh7Vpg" target="_blank" rel="noopener">youtu.be/WK-aAoh7Vpg</a> | <a href="https://youtu.be/WeXq97CMTcQ" target="_blank" rel="noopener">youtu.be/WeXq97CMTcQ</a> | <a href="https://labs.google/fx/tools/flow/shared/tool/c718f343-2e2f-4ae8-92bd-6f68f13b1c45" target="_blank" rel="noopener">RETRO-TERM 80</a>
+                        </div>
+                        <div>
+                            <strong>Hydrogen Ops (H-1) &amp; Vaults</strong>
+                            <a href="h-1/">h-1/</a> | <a href="front-desk.html">front-desk.html</a> | <a href="card/index.html">card/</a> | <a href="notebook-research.html">notebook-research.html</a>
+                        </div>
+                        <div>
+                            <strong>Sovereign Compute &amp; Standards</strong>
+                            Tiny Hyperion (AMD Ryzen 7 6800U) // WireGuard VPN // C2PA Provenance + Air-Gapped RAG
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. Cross-Sector Navigation -->
+                <nav class="a33-ep-nav no-print" aria-label="NeverRender Labs Periodic Sector Navigation">
+                    <a href="h-1/" class="itw-badge-btn c2pa">[&larr; H-1 HYDROGEN OPS]</a>
+                    <a href="club-19/" class="itw-badge-btn">[K-19 // KEYSTONE LABS]</a>
+                    <a href="area-33/" class="itw-badge-btn">[As-33 // AREA 33]</a>
+                    <a href="si-14/" class="itw-badge-btn">[Si-14 // SILICON NEON LAB]</a>
+                    <a href="the-fold/" class="itw-badge-btn">[TF-14 // THE FOLD]</a>
+                    <a href="index.html" class="itw-badge-btn">[Ne-10 // TERMINAL]</a>
+                </nav>
+
+                <!-- 8. Bottom HUD Footer -->
+                <footer class="dev-bottom-bracket">
+                    <div>SECTOR: HYDROGEN OPS (H-1 // EXECUTIVE RESUME) // <span class="orange-readout">656.3 NM BALMER-ALPHA // TERMINAL v6.0</span></div>
+                    <div>WORKSTATION: TINY HYPERION 6800U // <span class="orange-readout">NEVERRENDER LABS // DEC 2026</span></div>
+                </footer>
+
             </div>
         </div>
-    </header>
-
-    <!-- Main Resume Container -->
-    <main class="max-w-5xl mx-auto space-y-6">
-
-        <!-- Header Card -->
-        <section class="term-box p-6 sm:p-8 rounded-none">
-            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b-2 border-cyan-500/20 pb-6">
-                <div>
-                    <div class="font-pixel text-[9px] text-crt-magenta glow-magenta tracking-wider mb-2 flex flex-wrap items-center gap-2">
-                        <span class="text-crt-accent">▶</span> SYSTEM_NODE: 01 // MATTHEW_COLE_WYATT
-                        <span class="ml-1 pixel-badge text-fuchsia-300 border-crt-magenta bg-fuchsia-950/40 text-[8px]">★ GOOGLE LABS FEATURED</span>
-                    </div>
-                    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white glow-cyan font-sans">
-                        Matthew Cole Wyatt
-                    </h1>
-                    <div class="text-base sm:text-lg font-mono text-crt-accent mt-1 flex flex-wrap items-center gap-2 font-bold">
-                        <span>Agentic Systems Architect, Full-Stack E-Commerce Director &amp; Lead of Visual Synthesis</span>
-                        <span class="text-xs px-2 py-0.5 border border-crt-magenta text-fuchsia-300 font-pixel text-[8px]">GEMINI 4 CARBON</span>
-                    </div>
-                    <p class="text-xs sm:text-sm text-slate-400 mt-2 font-mono">
-                        Oceanside &amp; San Diego, CA | Remote &amp; Worldwide Operations
-                    </p>
-                </div>
-
-                <!-- Contact Links & Verification HUD -->
-                <div class="font-mono text-xs space-y-2 text-slate-300">
-                    <div class="flex items-center gap-2">
-                        <span class="text-crt-magenta font-bold font-pixel text-[8px]">&gt; PHONE:</span>
-                        <a href="tel:7603100706" class="hover:text-crt-accent font-bold transition">760.310.0706</a>
-                    </div>
-                    <div class="flex items-center gap-2 whitespace-nowrap">
-                        <span class="text-crt-magenta font-bold font-pixel text-[8px] shrink-0">&gt; EMAIL:</span>
-                        <a href="mailto:creator@renderwithoutcode.com" class="hover:text-crt-accent underline decoration-cyan-500/40 transition">
-                            creator@renderwithoutcode.com
-                        </a>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-crt-magenta font-bold font-pixel text-[8px]">&gt; WEB:</span>
-                        <a href="https://renderwithoutcode.com/" target="_blank" rel="noopener" class="hover:text-crt-accent underline decoration-cyan-500/40 transition">
-                            renderwithoutcode.com
-                        </a>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <span class="text-crt-magenta font-bold font-pixel text-[8px]">&gt; SOCIAL:</span>
-                        <a href="https://www.instagram.com/neverrenderlabs/" target="_blank" rel="noopener" class="hover:text-crt-accent underline decoration-cyan-500/40 transition">
-                            @NeverRenderLabs
-                        </a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Tagline Mission -->
-            <div class="tagline-box mt-6 font-mono text-xs sm:text-sm text-cyan-100/95 bg-gradient-to-r from-fuchsia-950/35 via-[#0d1329]/80 to-cyan-950/35 p-4 border-2 border-fuchsia-500/40 flex items-start gap-2.5">
-                <span class="font-pixel text-crt-magenta text-[10px] mt-0.5">★</span>
-                <span>"Over 15 years of mission-critical operations, secure logistics, and systems infrastructure paired with autonomous multi-agent AI orchestration, enterprise REST API automation, and real-time 3D/generative media synthesis. A Google Labs Featured technologist who builds cloud-decoupled, local-first pipelines and high-converting luxury commerce engines with 100% client data sovereignty."</span>
-            </div>
-
-            <!-- Active Tech Stack & Agentic Tooling Matrix -->
-            <div class="mt-5 pt-4 border-t border-cyan-500/20 flex flex-wrap gap-2">
-                <span class="pixel-chip text-cyan-300">Google Antigravity IDE + Cloud Agents</span>
-                <span class="pixel-chip text-fuchsia-300">Gemini 4 Carbon &amp; Flash</span>
-                <span class="pixel-chip text-purple-300">Dual-Layer NotebookLM RAG</span>
-                <span class="pixel-chip text-cyan-300">WooCommerce &amp; WP REST API v3</span>
-                <span class="pixel-chip text-fuchsia-300">Omnisend API // E.164 SMS &amp; MMS</span>
-                <span class="pixel-chip text-purple-300">Meta Commerce ($0.12 CPC)</span>
-                <span class="pixel-chip text-cyan-300">Python CV // C2PA Provenance</span>
-                <span class="pixel-chip text-fuchsia-300">FLUX // Photoshop AI // OCIO LUTs</span>
-                <span class="pixel-chip text-purple-300">Unreal Engine 5 &amp; Blender</span>
-                <span class="pixel-chip text-slate-300">WireGuard VPN // Ryzen 6800U APU</span>
-            </div>
-        </section>
-
-        <!-- Core Infrastructure & Technical Competencies -->
-        <section class="term-box p-6 sm:p-8 rounded-none">
-            <h2 class="text-xs font-pixel text-crt-magenta glow-magenta tracking-wider uppercase mb-6 flex items-center gap-2">
-                <span class="w-2.5 h-2.5 bg-crt-magenta inline-block shadow-[0_0_8px_#ff2ae5]"></span>
-                Core Architectural Pillars
-            </h2>
-
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-                <!-- Pillar 1: Agentic Commerce & CRM Systems -->
-                <div class="p-5 bg-slate-900/60 border-2 border-fuchsia-500/30 rounded-none hover:border-crt-magenta transition space-y-3">
-                    <div class="font-mono text-fuchsia-300 text-sm font-bold flex items-center gap-2 pb-2 border-b border-fuchsia-500/20">
-                        <span class="font-pixel text-[8px] text-crt-magenta">[01]</span> AGENTIC COMMERCE &amp; API AUTOMATION
-                    </div>
-                    <ul class="text-slate-300 text-xs leading-relaxed font-sans space-y-2">
-                        <li>• <strong class="text-white">Dual-Layer AI Concierge:</strong> Air-gapped public NotebookLM front desks paired with private operational intelligence vaults.</li>
-                        <li>• <strong class="text-white">Full-Stack Catalog Pipelines:</strong> Automated WooCommerce REST API publishing, Yoast SEO/AEO schema, and Meta Shop checkout routing.</li>
-                        <li>• <strong class="text-white">High-Deliverability CRM:</strong> Multi-source ETL deduplication, E.164 carrier normalization, and 99.5% True Delivered email/MMS campaigns.</li>
-                        <li>• <strong class="text-white">Client Data Sovereignty:</strong> Zero vendor lock-in; self-contained local CSV/XLSX master ledgers and auditable REST pipelines.</li>
-                    </ul>
-                </div>
-
-                <!-- Pillar 2: Generative AI & Media Systems -->
-                <div class="p-5 bg-slate-900/60 border-2 border-cyan-500/30 rounded-none hover:border-crt-accent transition space-y-3">
-                    <div class="font-mono text-cyan-300 text-sm font-bold flex items-center gap-2 pb-2 border-b border-cyan-500/20">
-                        <span class="font-pixel text-[8px] text-crt-accent">[02]</span> GENERATIVE AI &amp; VISUAL SYNTHESIS
-                    </div>
-                    <ul class="text-slate-300 text-xs leading-relaxed font-sans space-y-2">
-                        <li>• <strong class="text-white">Computer-Vision Grading:</strong> Automated perspective homography rectification, glass reflection cleanup, and studio backdrop compositing.</li>
-                        <li>• <strong class="text-white">Context Engineering:</strong> Custom multi-agent memory layouts, living voice-corpus skills, and quadratic token-tax elimination.</li>
-                        <li>• <strong class="text-white">Cinematic Pipelines:</strong> Real-time 3D (Unreal Engine / Blender), physical optical lens simulation, and custom OCIO color LUTs.</li>
-                        <li>• <strong class="text-white">Audio &amp; Video Synthesis:</strong> Parallel ffmpeg speech chunking, multi-agent transcription, and Google Lyria 3 / Flow production.</li>
-                    </ul>
-                </div>
-
-                <!-- Pillar 3: Infrastructure & Local Security -->
-                <div class="p-5 bg-slate-900/60 border-2 border-purple-500/30 rounded-none hover:border-purple-400 transition space-y-3">
-                    <div class="font-mono text-purple-300 text-sm font-bold flex items-center gap-2 pb-2 border-b border-purple-500/20">
-                        <span class="font-pixel text-[8px] text-purple-400">[03]</span> INFRASTRUCTURE &amp; LOCAL SECURITY
-                    </div>
-                    <ul class="text-slate-300 text-xs leading-relaxed font-sans space-y-2">
-                        <li>• <strong class="text-white">Hardware Optimization:</strong> Local-first model execution and multi-threaded AMD Ryzen 6800U APU rendering pipelines.</li>
-                        <li>• <strong class="text-white">Network Security:</strong> Encrypted WireGuard VPN tunnels, custom loopback routing, and strict PII quarantine controls.</li>
-                        <li>• <strong class="text-white">Data Resiliency:</strong> Redundant local storage arrays, offline sandboxes, and automated Git/Drive synchronization grids.</li>
-                        <li>• <strong class="text-white">Forensic Chain-of-Custody:</strong> Electromechanical hardware diagnostics, federal vault balancing, and clinical-legal audit systems.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Featured Projects & Disruptive Innovations -->
-        <section class="term-box p-6 sm:p-8 rounded-none">
-            <h2 class="text-xs font-pixel text-crt-magenta glow-magenta tracking-wider uppercase mb-6 flex items-center gap-2">
-                <span class="w-2.5 h-2.5 bg-crt-magenta inline-block shadow-[0_0_8px_#ff2ae5]"></span>
-                Featured Projects &amp; Live Production Deployments
-            </h2>
-
-            <div class="space-y-5">
-                <!-- Project 1: Full-Stack Luxury Retail & Omnichannel CRM Engine -->
-                <div class="p-5 bg-slate-900/50 border-2 border-fuchsia-500/50 rounded-none">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <h3 class="font-mono text-base sm:text-lg font-bold text-white glow-magenta">
-                            Full-Stack Luxury Retail &amp; Omnichannel CRM Engine // Enterprise Production Deployment (Nov 2026)
-                        </h3>
-                        <span class="pixel-badge text-fuchsia-300 border-crt-magenta bg-fuchsia-950/40 text-[8px]">
-                            ★ ENTERPRISE COMMERCE STACK
-                        </span>
-                    </div>
-                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed font-sans mb-3">
-                        Architected the end-to-end digital commerce transformation for a Southern California fine art and European antiques showroom. Engineered a custom ETL deduplication pipeline scrubbing <strong class="text-white">2,900+ multi-source customer records</strong> into <strong class="text-white">1,783 active collector profiles</strong> and <strong class="text-white">625+ carrier-verified E.164 SMS/MMS subscribers</strong>; scaled a <strong class="text-white">90+ high-ticket asset WooCommerce catalog</strong> via headless Python/REST automation with C2PA provenance and 100% green Yoast SEO/AEO schema; and resolved Meta Commerce checkout bottlenecks via a server-side PHP cart router and custom TSV shipping feed override. Custom HTML circulars and Meta ad campaigns achieved a <strong class="text-white">99.5% True Delivered rate</strong>, <strong class="text-white">48.9% open rate</strong>, <strong class="text-white">$0.12 Cost-Per-Click (270 link clicks)</strong>, and generated <strong class="text-white">$7,000 in live customer carts within hours</strong> of Sunday broadcast dispatch.
-                    </p>
-                    <div class="font-mono text-xs text-cyan-300 pt-2 border-t border-cyan-500/20 flex flex-wrap items-center justify-between gap-3">
-                        <div class="flex flex-wrap items-center gap-4">
-                            <span class="text-fuchsia-300 font-bold">✓ Stack:</span>
-                            <span class="text-slate-300 font-sans">Headless Python REST v3 + Omnisend API + Meta Commerce + C2PA + JSON-LD Edge Schema</span>
-                        </div>
-                        <span class="text-slate-500 text-[10px]">Southern California</span>
-                    </div>
-                </div>
-
-                <!-- Project 2: Dual-Layer AI Concierge (DEE) & Computer-Vision Studio Pipeline -->
-                <div class="p-5 bg-slate-900/50 border-2 border-cyan-500/40 rounded-none">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <h3 class="font-mono text-base sm:text-lg font-bold text-white glow-cyan">
-                            Dual-Layer AI Concierge (DEE) &amp; Computer-Vision Catalog Pipeline // Active Client Ops
-                        </h3>
-                        <span class="pixel-badge text-cyan-300 border-crt-accent bg-cyan-950/40 text-[8px]">
-                            GEMINI 4 CARBON + CV
-                        </span>
-                    </div>
-                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed font-sans mb-3">
-                        Designed and deployed a dual-layer <strong class="text-white">NotebookLM + Gemini 4 Carbon</strong> architecture pairing a public-facing 24/7 AI Curatorial Front Desk with an air-gapped operational intelligence vault (<code class="text-cyan-300">DEE</code>) and living multimodal voice-corpus skills that ingest client phone calls, SMS redlines, and showroom walkthroughs with zero AI writing tells. Built an accompanying local Python computer-vision suite executing planar homography perspective rectification, automated storefront window frosting, and warm parchment studio compositing while preserving 100% of the original artwork and patina pixel fidelity.
-                    </p>
-                    <div class="font-mono text-xs text-cyan-300 pt-2 border-t border-cyan-500/20 flex flex-wrap items-center justify-between gap-2">
-                        <a href="front-desk.html" class="inline-flex items-center gap-1.5 underline decoration-cyan-500 hover:text-white transition font-bold">
-                            <span>▶ Launch 24/7 AI Front Desk Prototype</span>
-                        </a>
-                        <span class="text-slate-500 text-[10px]">Zero-PII Air-Gapped RAG Architecture</span>
-                    </div>
-                </div>
-
-                <!-- Project 3: Google Labs Spotlight -->
-                <div class="p-5 bg-slate-900/50 border-2 border-purple-500/35 rounded-none">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <h3 class="font-mono text-base sm:text-lg font-bold text-white glow-violet">
-                            RETRO-TERM 80 // Selected by Google Labs Community Gallery (July 2026)
-                        </h3>
-                        <span class="pixel-badge text-purple-300 border-purple-400 bg-purple-950/40 text-[8px]">
-                            ★ OFFICIAL GOOGLE FEATURE
-                        </span>
-                    </div>
-                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed font-sans mb-3">
-                        Designed and compiled a browser-native image and video terminal processor executing brutalist visual styles, phosphor matrix rendering, and magnetic tape distortion effects directly on client-side GPUs via custom CSS/JS. Completed the entire build and deployment loop through natural-language orchestration matrices.
-                    </p>
-                    <div class="font-mono text-xs text-cyan-300 pt-2 border-t border-cyan-500/20 flex items-center justify-between">
-                        <a href="https://labs.google/fx/tools/flow/shared/tool/c718f343-2e2f-4ae8-92bd-6f68f13b1c45" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 underline decoration-cyan-500 hover:text-white transition font-bold">
-                            <span>▶ View Live Tool on Google Labs Flow</span>
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
-                        </a>
-                        <span class="text-slate-500 text-[10px]">labs.google</span>
-                    </div>
-                </div>
-
-                <!-- Project 4: Generative Cinematics (Vianet Djenguet Validation) -->
-                <div class="p-5 bg-slate-900/50 border-2 border-cyan-500/30 rounded-none">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <h3 class="font-mono text-base sm:text-lg font-bold text-white glow-cyan">
-                            Generative Cinematics &amp; Research Compendium // NeverRender Labs Media Pipeline
-                        </h3>
-                        <span class="pixel-badge text-cyan-300 border-crt-accent bg-cyan-950/40 text-[8px]">
-                            BBC / NATGEO VALIDATED
-                        </span>
-                    </div>
-                    <p class="text-slate-300 text-xs sm:text-sm leading-relaxed font-sans mb-3">
-                        Developed an offline, cloud-decoupled synthetic media rendering factory and published a 5-Part Master Research Compendium plus 6 Open-Source NotebookLM vaults covering Agentic Content Workflows, Physics-Informed World Models, and Virtual Production. Architected camera physics, sensor noise, and anamorphic lens simulation within AI video engines, earning organic validation from award-winning BBC/PBS National Geographic Wildlife Cinematographer <strong class="text-white">Vianet Djenguet</strong>.
-                    </p>
-                    <div class="font-mono text-xs text-cyan-300 pt-2 border-t border-cyan-500/20 flex flex-wrap items-center justify-between gap-2">
-                        <div>
-                            <span class="text-fuchsia-300 font-bold">✓ Impact:</span> <span class="text-slate-300 font-sans">Anchors generative video synthesis to physical camera optics while open-sourcing the studio's research repositories.</span>
-                        </div>
-                        <a href="notebook-research.html" class="inline-flex items-center gap-1.5 underline decoration-cyan-500 hover:text-white transition font-bold">
-                            <span>▶ Explore Research Repo</span>
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Professional Experience & Infrastructure Chronology -->
-        <section class="term-box p-6 sm:p-8 rounded-none">
-            <h2 class="text-xs font-pixel text-crt-magenta glow-magenta tracking-wider uppercase mb-6 flex items-center gap-2">
-                <span class="w-2.5 h-2.5 bg-crt-magenta inline-block shadow-[0_0_8px_#ff2ae5]"></span>
-                Professional Experience &amp; Infrastructure Chronology
-            </h2>
-
-            <div class="space-y-6">
-                <!-- Role 1: NeverRender Labs -->
-                <div class="relative pl-6 border-l-3 border-crt-magenta">
-                    <div class="absolute -left-[7px] top-0 w-3 h-3 bg-crt-magenta border-2 border-slate-950 shadow-[0_0_8px_#ff2ae5]"></div>
-                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-                        <h3 class="font-mono text-base font-bold text-white">PRINCIPAL AI SYSTEMS ARCHITECT &amp; TECHNICAL DIRECTOR</h3>
-                        <span class="pixel-badge text-fuchsia-300 border-crt-magenta bg-fuchsia-950/30 text-[8px]">2025 - PRESENT</span>
-                    </div>
-                    <div class="font-mono text-xs text-fuchsia-300 mb-2 font-bold">NeverRender Labs // Founder &amp; Principal Systems Architect (Oceanside &amp; San Diego, CA)</div>
-                    <ul class="list-disc list-inside text-xs text-slate-300 space-y-1.5 font-sans">
-                        <li>Lead full-stack digital infrastructure, WooCommerce/WordPress REST API automation, Meta Commerce ad and catalog synchronization ($0.12 CPC), and Omnisend CRM architecture (2,900+ scrubbed records, $7,000 live broadcast carts) for luxury retail clientele.</li>
-                        <li>Engineered custom Python computer-vision pipelines for perspective rectification, storefront glass frosting, C2PA cryptographic provenance signing, and unified gallery backdrop compositing across 90+ high-value fine art and antique assets.</li>
-                        <li>Built dual-layer NotebookLM + Gemini 4 Carbon autonomous reception vaults (<code class="text-cyan-300">DEE</code>) and Xeon Linux cloud-agent pipelines alongside living voice-corpus copywriting skills with strict AI-tell sanitization.</li>
-                    </ul>
-                </div>
-
-                <!-- Role 2: Independent AI Evaluation -->
-                <div class="relative pl-6 border-l-3 border-crt-accent">
-                    <div class="absolute -left-[7px] top-0 w-3 h-3 bg-crt-accent border-2 border-slate-950 shadow-[0_0_8px_#00e5ff]"></div>
-                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-                        <h3 class="font-mono text-base font-bold text-white">INDEPENDENT AI EVALUATION &amp; DIGITAL MEDIA CONTRACTOR</h3>
-                        <span class="pixel-badge text-cyan-300 border-crt-accent bg-cyan-950/30 text-[8px]">JUNE 2024 - PRESENT</span>
-                    </div>
-                    <div class="font-mono text-xs text-cyan-300 mb-2 font-bold">Remote Contractor // Frontier Multimodal Evaluation</div>
-                    <ul class="list-disc list-inside text-xs text-slate-300 space-y-1.5 font-sans">
-                        <li>Stress-test and evaluate frontier language and vision models across technical reasoning, agentic browser control, prompt compliance, and token-efficiency benchmarks.</li>
-                        <li>Maintain dedicated secure workstation utilizing custom WireGuard VPN tunnels and local AMD Ryzen 6800U APU multi-threaded rendering pipelines.</li>
-                        <li>Execute automated multi-track audio/video asset management pipelines and custom generative media synthesis.</li>
-                    </ul>
-                </div>
-
-                <!-- Role 3 -->
-                <div class="relative pl-6 border-l-3 border-purple-400">
-                    <div class="absolute -left-[7px] top-0 w-3 h-3 bg-purple-400 border-2 border-slate-950 shadow-[0_0_8px_#c084fc]"></div>
-                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-                        <h3 class="font-mono text-base font-bold text-white">CARE LOGISTICS &amp; COMPLIANCE SYSTEMS COORDINATOR</h3>
-                        <span class="pixel-badge text-purple-300 border-purple-400 bg-purple-950/30 text-[8px]">2011 - 2024</span>
-                    </div>
-                    <div class="font-mono text-xs text-purple-300 mb-2 font-bold">Family Caregiver &amp; Authorized Representative // Oceanside, CA</div>
-                    <ul class="list-disc list-inside text-xs text-slate-300 space-y-1.5 font-sans">
-                        <li>Managed long-term household logistics, fiduciary accounting, and multi-agency benefit coordination across county CalSAWS and state MEDS systems.</li>
-                        <li>Built high-fidelity background logging systems integrating audio-to-text transcription to audit plan-level care compliance, compiling unassailable 113-page clinical-legal evidence payloads for state regulatory dockets.</li>
-                        <li>Coordinated high-acuity crisis de-escalation, medical schedules, and physical therapy adaptive overrides under demanding environmental constraints.</li>
-                    </ul>
-                </div>
-
-                <!-- Role 4 -->
-                <div class="relative pl-6 border-l-3 border-slate-600">
-                    <div class="absolute -left-[7px] top-0 w-3 h-3 bg-slate-500 border-2 border-slate-950 shadow-[1px_1px_0px_#000]"></div>
-                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-                        <h3 class="font-mono text-base font-bold text-white">RETAIL OPERATIONS, COURIER &amp; LOGISTICS SPECIALIST</h3>
-                        <span class="pixel-badge text-slate-400 border-slate-600 text-[8px]">MAY 2021 - JUNE 2024</span>
-                    </div>
-                    <div class="font-mono text-xs text-slate-400 mb-2 font-bold">Target, Uber, Schnucks // Midwest Division</div>
-                    <ul class="list-disc list-inside text-xs text-slate-300 space-y-1.5 font-sans">
-                        <li>Maintained top-tier service ratings and transaction velocity through structured inventory auditing, register balancing, and route optimization.</li>
-                        <li>Resolved customer escalations calmly in high-volume retail environments and executed secure transit for time-sensitive deliveries.</li>
-                    </ul>
-                </div>
-
-                <!-- Role 5 -->
-                <div class="relative pl-6 border-l-3 border-slate-600">
-                    <div class="absolute -left-[7px] top-0 w-3 h-3 bg-slate-500 border-2 border-slate-950 shadow-[1px_1px_0px_#000]"></div>
-                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-                        <h3 class="font-mono text-base font-bold text-white">FIELD SERVICE SPECIALIST II</h3>
-                        <span class="pixel-badge text-slate-400 border-slate-600 text-[8px]">MAY 2007 - FEB 2009</span>
-                    </div>
-                    <div class="font-mono text-xs text-slate-400 mb-2 font-bold">DISH Network // San Diego, CA &amp; Saint Charles, MO</div>
-                    <ul class="list-disc list-inside text-xs text-slate-300 space-y-1.5 font-sans">
-                        <li>Managed autonomous daily field routes, completing electrical installations and line-of-sight RF diagnostics in strict compliance with NEC standards.</li>
-                        <li>Solved complex signal and hardware failures on-site, educating clients on system operation to maintain high trust and eliminate repeat dispatches.</li>
-                    </ul>
-                </div>
-
-                <!-- Role 6 -->
-                <div class="relative pl-6 border-l-3 border-slate-600">
-                    <div class="absolute -left-[7px] top-0 w-3 h-3 bg-slate-500 border-2 border-slate-950 shadow-[1px_1px_0px_#000]"></div>
-                    <div class="flex flex-wrap items-center justify-between gap-1 mb-1">
-                        <h3 class="font-mono text-base font-bold text-white">ATM LEAD &amp; SECURE LOGISTICS</h3>
-                        <span class="pixel-badge text-slate-400 border-slate-600 text-[8px]">SEPT 2003 - FEB 2007</span>
-                    </div>
-                    <div class="font-mono text-xs text-slate-400 mb-2 font-bold">Loomis, Fargo &amp; Co. // San Diego, CA &amp; Ballwin, MO</div>
-                    <ul class="list-disc list-inside text-xs text-slate-300 space-y-1.5 font-sans">
-                        <li>Commanded high-value Federal Reserve cash transit and vault balancing protocols under strict federal chain-of-custody regulations.</li>
-                        <li>Performed on-site electromechanical diagnostics, troubleshooting, and modular hardware repairs on commercial ATM terminals.</li>
-                        <li>Trained incoming personnel on balancing math, dual-custody lock protocols, and audit verification standards.</li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- Specialized Mission Cover Letters & Track Selector (No-Print) -->
-        <section class="term-box p-6 sm:p-8 rounded-none no-print">
-            <div class="flex flex-wrap items-center justify-between gap-4 mb-4 pb-3 border-b-2 border-cyan-500/20">
-                <div>
-                    <h2 class="text-xs font-pixel text-crt-magenta glow-magenta tracking-wider uppercase flex items-center gap-2">
-                        <span class="w-2.5 h-2.5 bg-crt-magenta inline-block shadow-[0_0_8px_#ff2ae5]"></span>
-                        Specialized Mission Cover Letters // 4 Active Tracks
-                    </h2>
-                    <p class="text-xs text-slate-400 font-mono mt-1">Select a specialization track to view and copy tailored operational cover letters.</p>
-                </div>
-            </div>
-
-            <!-- Track Tabs -->
-            <div class="flex flex-wrap gap-2 mb-4">
-                <button onclick="switchTrack('commerce')" id="tab-commerce" class="px-3.5 py-2 rounded-none bg-fuchsia-950/70 border-2 border-crt-magenta text-fuchsia-200 font-mono text-xs font-bold transition flex items-center gap-1.5 shadow-[2px_2px_0px_#000]">
-                    <span>🏛️</span> Track 1: Agentic Commerce &amp; AI Architect
-                </button>
-                <button onclick="switchTrack('video')" id="tab-video" class="px-3.5 py-2 rounded-none bg-slate-900 border-2 border-slate-800 hover:border-cyan-500/50 text-slate-400 font-mono text-xs font-bold transition flex items-center gap-1.5">
-                    <span>🎬</span> Track 2: AI Technical Director (Video)
-                </button>
-                <button onclick="switchTrack('prompt')" id="tab-prompt" class="px-3.5 py-2 rounded-none bg-slate-900 border-2 border-slate-800 hover:border-cyan-500/50 text-slate-400 font-mono text-xs font-bold transition flex items-center gap-1.5">
-                    <span>🧠</span> Track 3: Prompt &amp; RAG Architect
-                </button>
-                <button onclick="switchTrack('ops')" id="tab-ops" class="px-3.5 py-2 rounded-none bg-slate-900 border-2 border-slate-800 hover:border-cyan-500/50 text-slate-400 font-mono text-xs font-bold transition flex items-center gap-1.5">
-                    <span>🛡️</span> Track 4: IRL Systems &amp; Operations
-                </button>
-            </div>
-
-            <!-- Track 1 Content: Agentic Commerce & Full-Stack AI Architect -->
-            <div id="track-content-commerce" class="p-5 bg-slate-950/80 border border-cyan-500/30 font-mono text-xs text-slate-300 space-y-3">
-                <div class="flex items-center justify-between border-b border-cyan-500/20 pb-2">
-                    <span class="text-crt-magenta font-bold font-pixel text-[8px]">&gt; MISSION: AGENTIC COMMERCE &amp; FULL-STACK AI SYSTEMS ARCHITECT</span>
-                    <button onclick="copyCoverLetter('commerce')" class="px-2.5 py-1 bg-fuchsia-900 hover:bg-fuchsia-800 border border-crt-magenta text-white font-pixel text-[8px] transition">
-                        📋 COPY TEXT
-                    </button>
-                </div>
-                <div class="font-sans text-xs leading-relaxed space-y-2 text-slate-300">
-                    <p>Dear Hiring Team,</p>
-                    <p>High-ticket retail and service businesses rarely suffer from a lack of inventory or expertise; they get bottlenecked by fragmented customer data, manual catalog uploads, and generic AI copy that erodes brand trust. I solve this by architecting end-to-end, API-driven commerce and CRM pipelines that automate the heavy lifting while keeping a human sign-off gate on every client-facing touchpoint.</p>
-                    <ul class="list-disc list-inside space-y-1 text-slate-400">
-                        <li><strong class="text-white">Full-Stack Luxury Retail Transformation:</strong> Scrubbed 2,900+ legacy customer records into 1,783 active collector profiles and 625+ carrier-verified E.164 SMS/MMS contacts across a unified Omnisend + WooCommerce + Meta Commerce stack, achieving a 99.5% True Delivered rate, 48.9% open rate, $0.12 Meta CPC (270 link clicks), and $7,000 in live customer carts within hours of Sunday launch.</li>
-                        <li><strong class="text-white">Dual-Layer AI Concierge &amp; Voice Sovereignty:</strong> Deployed air-gapped NotebookLM + Gemini 4 Carbon reception systems alongside custom voice-corpus skills that preserve authentic founder tone with zero AI tells.</li>
-                        <li><strong class="text-white">Computer-Vision Catalog Automation:</strong> Built Python homography perspective rectification and studio compositing pipelines that turn raw showroom photos into publication-ready WooCommerce, Meta Shop, and MMS assets in seconds.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Track 2 Content: Video -->
-            <div id="track-content-video" class="p-5 bg-slate-950/80 border border-cyan-500/30 font-mono text-xs text-slate-300 space-y-3 hidden">
-                <div class="flex items-center justify-between border-b border-cyan-500/20 pb-2">
-                    <span class="text-crt-accent font-bold font-pixel text-[8px]">&gt; MISSION: AI TECHNICAL DIRECTOR &amp; GENERATIVE VIDEO LEAD</span>
-                    <button onclick="copyCoverLetter('video')" class="px-2.5 py-1 bg-cyan-900 hover:bg-cyan-800 border border-crt-accent text-white font-pixel text-[8px] transition">
-                        📋 COPY TEXT
-                    </button>
-                </div>
-                <div class="font-sans text-xs leading-relaxed space-y-2 text-slate-300">
-                    <p>Dear Hiring Team,</p>
-                    <p>Traditional video post-production pipelines are bottlenecked by rendering latency, server overhead, and rigid editing timelines. I help creative studios solve this by orchestrating cloud-decoupled, local-first synthetic media factories entirely through natural language and lightweight scripting.</p>
-                    <p>As a Generative Technical Director, my ethos is "zero-code, high-fidelity." I leverage advanced context engineering and multi-model diffusion loops (FLUX, Photoshop AI, Blender/Unreal, and local LLMs) to generate cinematic, commercial-grade visual streams with near-zero latency.</p>
-                    <ul class="list-disc list-inside space-y-1 text-slate-400">
-                        <li><strong class="text-white">Cinematic Validation:</strong> Developed the NeverRender Labs pipeline, simulating physical camera optics, sensor grain, and anamorphic lens geometry inside AI video engines, earning organic validation from BBC/PBS National Geographic Wildlife Cinematographer Vianet Djenguet.</li>
-                        <li><strong class="text-white">Brutalist Visual Innovation:</strong> Engineered RETRO-TERM 80, an interactive terminal video processor officially selected and featured in the Google Labs Community Gallery.</li>
-                        <li><strong class="text-white">Local Pipeline Resiliency:</strong> Build and operate custom, multi-threaded rendering terminals (AMD Ryzen 6800U APU) over encrypted WireGuard VPN tunnels.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Track 3 Content: Prompt & RAG -->
-            <div id="track-content-prompt" class="p-5 bg-slate-950/80 border border-cyan-500/30 font-mono text-xs text-slate-300 space-y-3 hidden">
-                <div class="flex items-center justify-between border-b border-cyan-500/20 pb-2">
-                    <span class="text-crt-magenta font-bold font-pixel text-[8px]">&gt; MISSION: PROMPT ARCHITECT &amp; MULTIMODAL EVALUATION LEAD</span>
-                    <button onclick="copyCoverLetter('prompt')" class="px-2.5 py-1 bg-fuchsia-900 hover:bg-fuchsia-800 border border-crt-magenta text-white font-pixel text-[8px] transition">
-                        📋 COPY TEXT
-                    </button>
-                </div>
-                <div class="font-sans text-xs leading-relaxed space-y-2 text-slate-300">
-                    <p>Dear Hiring Team,</p>
-                    <p>I operate on a clear technical thesis: the most powerful programming language is natural language paired with deterministic context architecture. With over 15 years of experience in systems infrastructure, secure logistics, and database coordination, I design multi-agent workflows, dual-layer NotebookLM RAG vaults, and context-handoff protocols that force frontier models to compile publication-grade outputs without quadratic token bloat.</p>
-                    <ul class="list-disc list-inside space-y-1 text-slate-400">
-                        <li><strong class="text-white">Google Labs Recognition:</strong> Designed and compiled RETRO-TERM 80, selected for the Google Labs Community Gallery and executed strictly through natural-language orchestration.</li>
-                        <li><strong class="text-white">Dual-Layer RAG &amp; Voice Corpora:</strong> Authored the 5-Part NeverRender Labs Master Research Compendium and deployed live multimodal voice-ingestion skills that continuously sharpen brand cadence from call audio and redlines.</li>
-                        <li><strong class="text-white">Systematic Red-Teaming:</strong> Stress-test frontier LLM and Agentic Vision pipelines across complex DOM/REST execution, logical compliance, and strict privacy boundaries.</li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Track 4 Content: IRL Ops -->
-            <div id="track-content-ops" class="p-5 bg-slate-950/80 border border-cyan-500/30 font-mono text-xs text-slate-300 space-y-3 hidden">
-                <div class="flex items-center justify-between border-b border-cyan-500/20 pb-2">
-                    <span class="text-purple-300 font-bold font-pixel text-[8px]">&gt; MISSION: IRL SYSTEMS &amp; ESCALATION OPERATIONS LEAD</span>
-                    <button onclick="copyCoverLetter('ops')" class="px-2.5 py-1 bg-purple-900 hover:bg-purple-800 border border-purple-400 text-white font-pixel text-[8px] transition">
-                        📋 COPY TEXT
-                    </button>
-                </div>
-                <div class="font-sans text-xs leading-relaxed space-y-2 text-slate-300">
-                    <p>Dear Hiring Team,</p>
-                    <p>With a 15-year background spanning high-value secure asset logistics, complex electromechanical field diagnostics, and multi-agency clinical-legal database coordination, I bring calm, methodical problem-solving to mission-critical operations.</p>
-                    <ul class="list-disc list-inside space-y-1 text-slate-400">
-                        <li><strong class="text-white">Secure Logistics &amp; ATM Operations (Loomis, Fargo &amp; Co.):</strong> Commanded high-value Federal Reserve cash transits and vault-balancing protocols under strict federal regulatory compliance.</li>
-                        <li><strong class="text-white">RF Diagnostics &amp; Field Engineering (DISH Network):</strong> Managed autonomous daily field routes, solving complex RF signaling failures in compliance with NEC standards.</li>
-                        <li><strong class="text-white">Systemic Multi-Agency Coordination:</strong> Engineered a custom background-logging network to audit, document, and resolve complex state health, housing, and regulatory dockets across fragmented databases.</li>
-                    </ul>
-                    <p class="text-slate-400 italic">"Progress Over Disability: Bounded Physical Envelope, Unbounded Cognitive Velocity."</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- Footer Terminal Bar -->
-        <footer class="pt-4 pb-12 text-center font-mono text-xs text-slate-500 no-print">
-            <p class="font-pixel text-[8px] text-cyan-500/60">&gt; NEVERRENDER LABS // AGENT_TRINITY_GEMINI_4_CARBON_v4.2 // NOV 2026</p>
-        </footer>
-
-    </main>
+    </div>
 
     <script>
-        function toggleTheme() {
-            const body = document.body;
-            const html = document.documentElement;
-            const label = document.getElementById('theme-label');
-            const isLight = body.classList.toggle('light-theme');
-
-            if (isLight) {
-                html.classList.remove('dark');
-                label.textContent = "8-BIT LIGHT";
-                label.className = "text-sky-600 font-pixel text-[8px]";
-            } else {
-                html.classList.add('dark');
-                label.textContent = "D-SUITE // TEAL";
-                label.className = "text-crt-magenta font-pixel text-[8px]";
-            }
-        }
-
-        function switchTrack(track) {
-            const tracks = ['commerce', 'video', 'prompt', 'ops'];
-            tracks.forEach(t => {
-                const content = document.getElementById(`track-content-${t}`);
-                const tab = document.getElementById(`tab-${t}`);
-                if (t === track) {
-                    content.classList.remove('hidden');
-                    tab.className = "px-3.5 py-2 rounded-none bg-fuchsia-950/70 border-2 border-crt-magenta text-fuchsia-200 font-mono text-xs font-bold transition flex items-center gap-1.5 shadow-[2px_2px_0px_#000]";
-                } else {
-                    content.classList.add('hidden');
-                    tab.className = "px-3.5 py-2 rounded-none bg-slate-900 border-2 border-slate-800 hover:border-cyan-500/50 text-slate-400 font-mono text-xs font-bold transition flex items-center gap-1.5";
-                }
-            });
-        }
-
-        function copyCoverLetter(track) {
-            const el = document.getElementById(`track-content-${track}`);
-            if (el) {
-                const text = el.innerText.replace("📋 COPY TEXT", "").trim();
-                navigator.clipboard.writeText(text).then(() => {
-                    alert("✔ Cover letter text copied to clipboard!");
+        (() => {
+            const macroEnv = document.getElementById('macro-env');
+            const toggleThemeBtn = document.getElementById('toggle-argon-theme');
+            if (toggleThemeBtn && macroEnv) {
+                toggleThemeBtn.addEventListener('click', () => {
+                    const isLight = macroEnv.classList.toggle('argon-light');
+                    toggleThemeBtn.textContent = isLight
+                        ? '[\u2600 MODE: CORPORATE PAPER]'
+                        : '[\u25D0 MODE: H-1 DARK]';
                 });
             }
-        }
-
-        function printResume() {
-            window.print();
-        }
+        })();
     </script>
     <script src="theme-fab.js?v=36"></script>
 </body>
