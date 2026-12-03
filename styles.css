@@ -4469,6 +4469,15 @@ body.nrl-dock-visible .rs-hud-bar {
     --wing-glow-alt: rgba(255, 179, 71, 0.20);
 }
 
+/* Hydrogen Ops (H-1 // Admin, Front Desk, Card & Resume): 656.3 nm Balmer-Alpha Rose + 486.1 nm Balmer-Beta Cyan */
+.macro-environment.theme-h1 {
+    --wing-accent: #FF4D8D;
+    --wing-secondary: #38BDF8;
+    --wing-soft: #FFE0EC;
+    --wing-glow: rgba(255, 77, 141, 0.28);
+    --wing-glow-alt: rgba(56, 189, 248, 0.22);
+}
+
 /* Clean Lofi-Hacker Discharge Backdrop (0% Idle GPU, zero scroll repaint, zero backdrop blur) */
 .macro-environment[class*="theme-"] {
     perspective: none;
@@ -4794,7 +4803,8 @@ body.nrl-dock-visible .rs-hud-bar {
 .nrl-wing-door.door-k19  { --door-accent: #B97CFF; --door-secondary: #00FF88; }
 .nrl-wing-door.door-si14 { --door-accent: #38BDF8; --door-secondary: #FF5522; }
 .nrl-wing-door.door-tf14 { --door-accent: #34D399; --door-secondary: #2CE5F6; }
-.nrl-wing-door.door-itw  { --door-accent: #FF6B2B; --door-secondary: #FFB347; grid-column: 1 / -1; }
+.nrl-wing-door.door-itw  { --door-accent: #FF6B2B; --door-secondary: #FFB347; }
+.nrl-wing-door.door-h1   { --door-accent: #FF4D8D; --door-secondary: #38BDF8; }
 
 .nrl-door-top {
     display: flex;

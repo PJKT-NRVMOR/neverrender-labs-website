@@ -6,7 +6,7 @@
     <title>NeverRender Labs // Studio Terminal (Ne-10)</title>
     <meta name="description" content="NeverRender Labs (renderwithoutcode.com) - Sovereign AI Systems Architecture, Generative Cinema, Model Stress Benchmarks & Open-Source Code by Matthew Cole Wyatt.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=34">
+    <link rel="stylesheet" href="styles.css?v=35">
     <link rel="icon" type="image/svg+xml" href="favicon-svg.svg">
 </head>
 <body>
@@ -19,8 +19,8 @@
             <div class="conduit-line vertical right"></div>
         </div>
 
-        <!-- Central Lofi-Hacker Studio Terminal Viewport (No Landing Gate) -->
-        <div class="viewport-container" id="main-viewport">
+        <!-- Central Lofi-Hacker Studio Terminal Viewport (No Landing Gate, Unified Width) -->
+        <div class="viewport-container itw-viewport" id="main-viewport">
             <div class="glass-panel">
 
                 <!-- 1. Top HUD Masthead Bar -->
@@ -56,17 +56,15 @@
                         <a href="in-the-works.html" class="nrl-wing-tab" style="--tab-color: #FF6B2B;">
                             <span class="tab-dot" style="background: #FF6B2B;"></span>ITW DEVBLOG
                         </a>
-                    </div>
-                    <div class="nrl-ops-inline">
-                        <a href="front-desk.html">Front Desk</a>
-                        <a href="card/index.html">Card</a>
-                        <a href="resume.html">Resume</a>
+                        <a href="h-1/" class="nrl-wing-tab" style="--tab-color: #FF4D8D;">
+                            <span class="tab-dot" style="background: #FF4D8D;"></span>H-1 OPS
+                        </a>
                     </div>
                 </nav>
 
                 <!-- 2. Clean Lofi-Hacker Hero Window -->
-                <section class="dev-hero-stage" style="padding: 8px 0 18px;">
-                    <div class="retro-browser-window">
+                <section class="dev-hero-stage itw-hero-stage" style="padding: 8px 0 18px;">
+                    <div class="retro-browser-window itw-hero-window">
                         <div class="retro-window-bar">
                             <div class="retro-window-dots">
                                 <span class="retro-dot d-pink"></span>
@@ -212,28 +210,45 @@
                                     <span class="nrl-door-tile">ITW</span>
                                     <span class="nrl-door-spec">SOLAR AMBER // ACTIVE PRODUCTION FLOOR</span>
                                 </div>
-                                <h2 class="nrl-door-title">In The Works // Outpost Cruise Night &amp; NRL 21067 SD ("Super Dross")</h2>
+                                <h2 class="nrl-door-title">In The Works // Outpost Cruise Night</h2>
                                 <p class="nrl-door-desc">
-                                    Open-hood production devblog tracking active studio builds in real time: Entry #07 debut 9:16 music video stage with 7 chapter jump cues, Entry #06 RenderSin vs. RenderWin dual-deck teardown, 4-stem master audio console, and graded Aurora plates.
+                                    Open-hood devblog tracking NRL 21067 SD ("Super Dross") in real time: Entry #07 debut 9:16 music video stage, Entry #06 RenderSin vs. RenderWin audit, and 4-stem master console.
                                 </p>
+                                <div class="nrl-route-tree">
+                                    <div><span class="tree-branch">&boxvr;&boxh;</span> <span class="tree-role">Stage:</span> Entry #07 "We Are What You See" (7-Chapter Deck)</div>
+                                    <div><span class="tree-branch">&boxur;&boxh;</span> <span class="tree-role">Deck:</span> 4-Stem Lossless Audio Console &amp; Graded Plates</div>
+                                </div>
                             </div>
                             <div class="nrl-door-actions">
-                                <a href="in-the-works.html" class="nrl-door-btn">[OPEN IN THE WORKS &rarr;]</a>
-                                <a href="in-the-works.html#wawys-music-video" class="nrl-door-btn secondary">[&#9654; ENTRY #07: WAWYS STAGE]</a>
-                                <a href="in-the-works.html#audio-deck" class="nrl-door-btn secondary">[&#9835; 4-STEM AUDIO CONSOLE]</a>
+                                <a href="in-the-works.html" class="nrl-door-btn">[OPEN ITW &rarr;]</a>
+                                <a href="in-the-works.html#wawys-music-video" class="nrl-door-btn secondary">[&#9654; ENTRY #07]</a>
+                                <a href="in-the-works.html#audio-deck" class="nrl-door-btn secondary">[&#9835; AUDIO DECK]</a>
                             </div>
                         </article>
-                    </div>
-                </section>
 
-                <!-- 5. Compact Operator & Studio Ops Utility Dock -->
-                <section class="nrl-ops-dock" aria-label="Operator Utility Channels">
-                    <span class="nrl-ops-dock-label">// STUDIO OPS &amp; DIRECT CONTACT</span>
-                    <div class="nrl-ops-dock-links">
-                        <a href="front-desk.html" class="dev-ctrl-btn" style="text-decoration: none;">[&#9889; 24/7 AI FRONT DESK]</a>
-                        <a href="card/index.html" class="dev-ctrl-btn" style="text-decoration: none;">[&#129706; DIGITAL CARD (.VCF)]</a>
-                        <a href="resume.html" class="dev-ctrl-btn" style="text-decoration: none;">[&#128196; EXECUTIVE RESUME]</a>
-                        <a href="mailto:creator@renderwithoutcode.com" class="dev-ctrl-btn" style="text-decoration: none;">[&#9993; CREATOR@RENDERWITHOUTCODE.COM]</a>
+                        <!-- WING 6: H-1 // HYDROGEN OPS (ADMIN & STUDIO SUPPLY) -->
+                        <article class="nrl-wing-door door-h1">
+                            <div>
+                                <div class="nrl-door-top">
+                                    <span class="nrl-door-tile">H<sup>1</sup></span>
+                                    <span class="nrl-door-spec">656.3 NM BALMER-ALPHA ROSE // ADMIN SUPPLY</span>
+                                </div>
+                                <h2 class="nrl-door-title">Hydrogen Ops (H-1) // Admin &amp; Supply</h2>
+                                <p class="nrl-door-desc">
+                                    Element #1 supply hub keeping admin clean and out of the creative trenches: autonomous 24/7 AI reception, digital contact card, operator resume, and direct studio channels.
+                                </p>
+                                <div class="nrl-route-tree">
+                                    <div><span class="tree-branch">&boxvr;&boxh;</span> <span class="tree-role">Hub (/h-1/):</span> Studio Admin Supply &amp; Direct Dispatch</div>
+                                    <div><span class="tree-branch">&boxur;&boxh;</span> <span class="tree-role">Children:</span> 24/7 AI Front Desk, Digital Card (.VCF) &amp; Executive Resume</div>
+                                </div>
+                            </div>
+                            <div class="nrl-door-actions">
+                                <a href="h-1/" class="nrl-door-btn">[ENTER H-1 &rarr;]</a>
+                                <a href="front-desk.html" class="nrl-door-btn secondary">[&#9889; FRONT DESK]</a>
+                                <a href="card/index.html" class="nrl-door-btn secondary">[&#129706; CARD]</a>
+                                <a href="resume.html" class="nrl-door-btn secondary">[&#128196; RESUME]</a>
+                            </div>
+                        </article>
                     </div>
                 </section>
 
@@ -354,7 +369,7 @@
             </div>
         </div>
     </div>
-    <script src="main.js?v=34"></script>
-    <script src="theme-fab.js?v=34"></script>
+    <script src="main.js?v=35"></script>
+    <script src="theme-fab.js?v=35"></script>
 </body>
 </html>

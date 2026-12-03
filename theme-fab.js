@@ -158,6 +158,15 @@
             '  background: rgba(255, 107, 43, 0.22);',
             '  color: #FFFFFF;',
             '}',
+            '.nrl-dock-link.is-h1 {',
+            '  border-color: rgba(255, 77, 141, 0.50);',
+            '  color: #FF9BC0;',
+            '}',
+            '.nrl-dock-link.is-h1.is-active {',
+            '  border-color: #FF4D8D;',
+            '  background: rgba(255, 77, 141, 0.22);',
+            '  color: #FFFFFF;',
+            '}',
             '.nrl-dock-link.is-active {',
             '  border-color: #2CE5F6;',
             '  background: rgba(44, 229, 246, 0.2);',
@@ -312,6 +321,7 @@
 
     function detectSection() {
         var p = (window.location.pathname || '').toLowerCase();
+        if (p.indexOf('/h-1') !== -1 || p.indexOf('front-desk') !== -1 || p.indexOf('/card') !== -1 || p.indexOf('resume') !== -1) return 'h1';
         if (p.indexOf('/club-19') !== -1 || p.indexOf('/k-19') !== -1 || p.indexOf('/keystone-labs') !== -1) return 'k19';
         if (p.indexOf('/area-33') !== -1 || p.indexOf('rendersins') !== -1) return 'as33';
         if (p.indexOf('/si-14') !== -1 || p.indexOf('neon-physics') !== -1) return 'si14';
@@ -363,6 +373,9 @@
                         '</a>' +
                         '<a class="nrl-dock-link is-itw' + (active === 'itw' ? ' is-active' : '') + '" href="' + rootPrefix + 'in-the-works.html">' +
                             '<span class="nrl-dock-label-full">IN THE WORKS</span><span class="nrl-dock-label-short">ITW</span>' +
+                        '</a>' +
+                        '<a class="nrl-dock-link is-h1' + (active === 'h1' ? ' is-active' : '') + '" href="' + rootPrefix + 'h-1/">' +
+                            '<span class="nrl-dock-label-full">H-1 OPS</span><span class="nrl-dock-label-short">H-1</span>' +
                         '</a>' +
                     '</nav>' +
                     '<div class="nrl-dock-actions">' +

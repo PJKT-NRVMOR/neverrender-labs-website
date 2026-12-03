@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NeverRender Labs // Autonomous Front Desk &amp; 24/7 AI Reception Prototype</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=34">
+    <link rel="stylesheet" href="styles.css?v=35">
     <link rel="icon" type="image/svg+xml" href="favicon-svg.svg">
     <style>
         .frontdesk-container {
@@ -258,7 +258,7 @@
     </style>
 </head>
 <body>
-    <div class="macro-environment theme-ne10" id="macro-env">
+    <div class="macro-environment theme-h1" id="macro-env">
         <div class="conduit-grid">
             <div class="conduit-line horizontal top"></div>
             <div class="conduit-line vertical left"></div>
@@ -271,12 +271,15 @@
                 
                 <header class="header-nav">
                     <div>
-                        <div class="sys-status" style="margin-bottom: 4px; font-family: var(--font-mono); font-size: 0.72rem; color: var(--color-solar-orange); letter-spacing: 1.2px;">
-                            // NODE: AUTONOMOUS_FRONT_DESK // LIVE PROTOTYPE
+                        <div class="sys-status" style="margin-bottom: 4px; font-family: var(--font-mono); font-size: 0.72rem; color: #FF4D8D; letter-spacing: 1.2px;">
+                            // H-1 CHILD 01 // AUTONOMOUS_FRONT_DESK // LIVE PROTOTYPE
                         </div>
-                        <h1 style="font-size: 1.35rem; font-weight: 900; letter-spacing: 1.5px; color: var(--color-pure-white); font-family: var(--font-primary);">NEVERRENDER LABS // FRONT DESK</h1>
+                        <h1 style="font-size: 1.35rem; font-weight: 900; letter-spacing: 1.5px; color: var(--color-pure-white); font-family: var(--font-primary);">H-1 HYDROGEN OPS // 24/7 AI FRONT DESK</h1>
                     </div>
-                    <button class="back-btn" onclick="window.location.href='index.html'">[&larr; TERMINAL]</button>
+                    <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                        <button class="back-btn" onclick="window.location.href='h-1/'">[&larr; H-1 OPS]</button>
+                        <button class="back-btn" onclick="window.location.href='index.html'">[x] TERMINAL</button>
+                    </div>
                 </header>
 
                 <div class="nrl-nav-rail" style="padding: 12px 28px; margin-bottom: 0;">
@@ -287,10 +290,7 @@
                         <a href="si-14/" class="nrl-wing-tab" style="--tab-color: #38BDF8;"><span class="tab-dot" style="background: #38BDF8;"></span>Si-14 NEON LAB</a>
                         <a href="the-fold/" class="nrl-wing-tab" style="--tab-color: #34D399;"><span class="tab-dot" style="background: #34D399;"></span>TF-14 THE FOLD</a>
                         <a href="in-the-works.html" class="nrl-wing-tab" style="--tab-color: #FF6B2B;"><span class="tab-dot" style="background: #FF6B2B;"></span>ITW DEVBLOG</a>
-                    </div>
-                    <div class="nrl-ops-inline">
-                        <a href="card/index.html">Card</a>
-                        <a href="resume.html">Resume</a>
+                        <a href="h-1/" class="nrl-wing-tab active" style="--tab-color: #FF4D8D;"><span class="tab-dot" style="background: #FF4D8D;"></span>H-1 OPS</a>
                     </div>
                 </div>
 
@@ -363,6 +363,6 @@
     </div>
 
     <script src="main.js?v=17"></script>
-    <script src="theme-fab.js?v=34"></script>
+    <script src="theme-fab.js?v=35"></script>
 </body>
 </html>
