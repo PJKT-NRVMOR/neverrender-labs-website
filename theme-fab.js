@@ -4,8 +4,8 @@
 
     var STORAGE_KEY = 'nrl-theme-mode';
     var SCROLL_THRESHOLD = 110;
-    var SUN_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>';
-    var MOON_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>';
+    var SUN_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2"></path><path d="M12 20v2"></path><path d="m4.93 4.93 1.41 1.41"></path><path d="m17.66 17.66 1.41 1.41"></path><path d="M2 12h2"></path><path d="M20 12h2"></path><path d="m6.34 17.66-1.41 1.41"></path><path d="m19.07 4.93-1.41 1.41"></path></svg>';
+    var MOON_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path></svg>';
     var UP_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"></path></svg>';
 
     var scriptSrc = (document.currentScript && document.currentScript.getAttribute('src')) || '';
@@ -187,15 +187,35 @@
             '  color: #C2410C;',
             '  background: #FFF7ED;',
             '}',
+            '.nrl-scroll-dock.is-light .nrl-dock-link.is-as33 {',
+            '  border-color: #0891B2;',
+            '  color: #0E7490;',
+            '  background: #ECFEFF;',
+            '}',
             '.nrl-scroll-dock.is-light .nrl-dock-link.is-k19 {',
             '  border-color: #7C3AED;',
             '  color: #6D28D9;',
             '  background: #F5F3FF;',
             '}',
+            '.nrl-scroll-dock.is-light .nrl-dock-link.is-si14 {',
+            '  border-color: #0284C7;',
+            '  color: #0369A1;',
+            '  background: #F0F9FF;',
+            '}',
             '.nrl-scroll-dock.is-light .nrl-dock-link.is-tf14 {',
             '  border-color: #059669;',
             '  color: #047857;',
             '  background: #ECFDF5;',
+            '}',
+            '.nrl-scroll-dock.is-light .nrl-dock-link.is-itw {',
+            '  border-color: #D97706;',
+            '  color: #B45309;',
+            '  background: #FFFBEB;',
+            '}',
+            '.nrl-scroll-dock.is-light .nrl-dock-link.is-h1 {',
+            '  border-color: #DB2777;',
+            '  color: #BE185D;',
+            '  background: #FDF2F8;',
             '}',
             '.nrl-scroll-dock.is-light .nrl-dock-link.is-active {',
             '  background: #0F172A;',
@@ -243,8 +263,8 @@
             '  color: #0F172A;',
             '}',
             '.nrl-dock-theme-btn {',
-            '  gap: 6px;',
-            '  padding: 0 12px 0 10px;',
+            '  width: 34px;',
+            '  padding: 0;',
             '  border: 1.5px solid rgba(44, 229, 246, 0.72);',
             '  background: rgba(11, 34, 45, 0.92);',
             '  color: #F0FAFD;',
@@ -300,16 +320,22 @@
             '}',
             '.nrl-dock-desktop-only { display: inline-flex; }',
             '.nrl-dock-label-short { display: none; }',
-            '@media (max-width: 640px) {',
-            '  .nrl-scroll-dock { padding: max(6px, env(safe-area-inset-top)) 8px 6px 8px; }',
-            '  .nrl-dock-nav { gap: 4px; }',
-            '  .nrl-dock-link { height: 34px; padding: 0 7px; font-size: 0.63rem; letter-spacing: 0.02em; }',
+            '@media (max-width: 900px) {',
             '  .nrl-dock-desktop-only { display: none; }',
             '  .nrl-dock-label-full { display: none; }',
             '  .nrl-dock-label-short { display: inline; }',
-            '  .nrl-dock-theme-btn { height: 34px; padding: 0 9px 0 8px; font-size: 0.64rem; gap: 5px; }',
+            '}',
+            '@media (max-width: 640px) {',
+            '  .nrl-scroll-dock { padding: max(6px, env(safe-area-inset-top)) 7px 6px 7px; }',
+            '  .nrl-dock-inner { gap: 6px; }',
+            '  .nrl-dock-nav { gap: 3.5px; }',
+            '  .nrl-dock-link { height: 32px; padding: 0 6.5px; font-size: 0.62rem; letter-spacing: 0.015em; }',
+            '  .nrl-dock-top-btn, .nrl-dock-theme-btn { width: 32px; height: 32px; }',
             '}',
             '@media (max-width: 440px) {',
+            '  .nrl-scroll-dock { padding: max(6px, env(safe-area-inset-top)) 6px 6px 6px; }',
+            '  .nrl-dock-nav { gap: 3px; }',
+            '  .nrl-dock-link { padding: 0 5.5px; font-size: 0.60rem; letter-spacing: 0.01em; }',
             '  .nrl-dock-top-btn { display: none; }',
             '}',
             '@media print {',
@@ -453,8 +479,7 @@
                 );
                 dockThemeBtn.title = isLight ? 'Switch to Dark Mode' : 'Switch to Light Mode (Outdoor Daylight)';
                 dockThemeBtn.innerHTML =
-                    '<span class="nrl-dock-icon">' + (isLight ? MOON_SVG : SUN_SVG) + '</span>' +
-                    '<span>' + (isLight ? 'DARK' : 'LIGHT') + '</span>';
+                    '<span class="nrl-dock-icon">' + (isLight ? MOON_SVG : SUN_SVG) + '</span>';
             }
             syncDockVisibility();
         }
