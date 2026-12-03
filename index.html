@@ -3,22 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NeverRender Labs // Sovereign AI Systems, Luxury Commerce &amp; Generative Cinema</title>
-    <meta name="description" content="NeverRender Labs (renderwithoutcode.com) - Sovereign AI Systems Architecture, Full-Stack Luxury Commerce, and Generative Cinema by Matthew Cole Wyatt.">
+    <title>NeverRender Labs // Studio Terminal (Ne-10)</title>
+    <meta name="description" content="NeverRender Labs (renderwithoutcode.com) - Sovereign AI Systems Architecture, Generative Cinema, Model Stress Benchmarks & Open-Source Code by Matthew Cole Wyatt.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=27">
+    <link rel="stylesheet" href="styles.css?v=34">
     <link rel="icon" type="image/svg+xml" href="favicon-svg.svg">
 </head>
 <body>
-    <div class="macro-environment puddle-mode" id="macro-env">
-        <!-- Floating Anamorphic Stage (WebGL Puddle) -->
-        <div class="anamorphic-stage" id="anamorphic-stage">
-            <div class="background-plate"></div>
-            <canvas id="argon-puddle-canvas"></canvas>
-            <div class="anamorphic-streak"></div>
-            <div class="anamorphic-vignette"></div>
-        </div>
-
+    <div class="macro-environment theme-ne10" id="macro-env">
         <!-- Energy Conduits -->
         <div class="conduit-grid">
             <div class="conduit-line horizontal top"></div>
@@ -27,50 +19,53 @@
             <div class="conduit-line vertical right"></div>
         </div>
 
-        <!-- Puddle Immersion HUD Prompt (Visible before breaching into Viewport) -->
-        <div class="puddle-hud-overlay" id="puddle-hud">
-            <div class="puddle-brand-whisper">NEVERRENDER LABS // ARGON &amp; LIGNITE SLOUGH</div>
-            <button class="puddle-breach-prompt" id="puddle-breach-btn" type="button">
-                <span class="pulse-ring"></span>
-                <span class="prompt-label">[ TOUCH THE IRIDESCENT PUDDLE // CLICK TO ENTER RECEPTION ]</span>
-            </button>
-        </div>
-
-        <!-- Central Google Dev Blog // D-Suite HUD Viewport -->
+        <!-- Central Lofi-Hacker Studio Terminal Viewport (No Landing Gate) -->
         <div class="viewport-container" id="main-viewport">
             <div class="glass-panel">
 
                 <!-- 1. Top HUD Masthead Bar -->
                 <header class="dev-top-bracket">
                     <div class="dev-brand-pill">
-                        <span class="dev-code-glyph">&lt;/&gt;</span>
-                        <span>NEVERRENDER LABS <span class="slash-orange">//</span> STUDIO COMPENDIUM</span>
+                        <span class="nrl-elem-tile" title="Neon - Atomic Number 10 - 640.2 nm Gas-Discharge">Ne<sup>10</sup></span>
+                        <span>NEVERRENDER LABS <span class="slash-orange">//</span> STUDIO TERMINAL</span>
                     </div>
                     <div class="dev-header-controls">
-                        <button class="dev-ctrl-btn" id="toggle-argon-theme" type="button" title="Switch between D-Suite Petrol HUD and Corporate Paper Light">[◐ MODE: D-SUITE TEAL]</button>
-                        <button class="dev-ctrl-btn" id="return-to-puddle" type="button" title="Return to Interactive Iridescent Puddle">[≈ PUDDLE]</button>
+                        <button class="dev-ctrl-btn" id="toggle-argon-theme" type="button" title="Switch between Dark Terminal HUD and Corporate Paper Light">[&#9680; MODE: D-SUITE TEAL]</button>
+                        <a href="argon.html" class="dev-ctrl-btn" style="text-decoration: none;" title="Retired Argon Era Museum Artifact">[Ar-18 LEGACY]</a>
                     </div>
                 </header>
 
-                <!-- 2. Hero Stage: Solar Orange Portal Ring + 4 Cyan HUD Telemetry Boxes + Central Window -->
-                <section class="dev-hero-stage">
-                    <div class="iso-chip chip-mint">
-                        <span class="hud-label">EVENT LOG:</span>
-                        <span class="hud-val">0-LATENCY</span>
+                <!-- 1B. Unified Terminal-to-Pages Wing Switchboard Rail -->
+                <nav class="nrl-nav-rail" aria-label="Studio Sector Switchboard">
+                    <div class="nrl-wing-tabs">
+                        <a href="index.html" class="nrl-wing-tab active" style="--tab-color: #FF5522;">
+                            <span class="tab-dot" style="background: #FF5522;"></span>Ne-10 TERMINAL
+                        </a>
+                        <a href="area-33/" class="nrl-wing-tab" style="--tab-color: #38E8FF;">
+                            <span class="tab-dot" style="background: #38E8FF;"></span>As-33 AREA 33
+                        </a>
+                        <a href="club-19/" class="nrl-wing-tab" style="--tab-color: #B97CFF;">
+                            <span class="tab-dot" style="background: #B97CFF;"></span>K-19 KEYSTONE
+                        </a>
+                        <a href="si-14/" class="nrl-wing-tab" style="--tab-color: #38BDF8;">
+                            <span class="tab-dot" style="background: #38BDF8;"></span>Si-14 NEON LAB
+                        </a>
+                        <a href="the-fold/" class="nrl-wing-tab" style="--tab-color: #34D399;">
+                            <span class="tab-dot" style="background: #34D399;"></span>TF-14 THE FOLD
+                        </a>
+                        <a href="in-the-works.html" class="nrl-wing-tab" style="--tab-color: #FF6B2B;">
+                            <span class="tab-dot" style="background: #FF6B2B;"></span>ITW DEVBLOG
+                        </a>
                     </div>
-                    <div class="iso-chip chip-amber">
-                        <span class="hud-label">STREAMABLE-HTTP:</span>
-                        <span class="hud-val">PORT 8765</span>
+                    <div class="nrl-ops-inline">
+                        <a href="front-desk.html">Front Desk</a>
+                        <a href="card/index.html">Card</a>
+                        <a href="resume.html">Resume</a>
                     </div>
-                    <div class="iso-chip chip-periwinkle">
-                        <span class="hud-label">MCP NEEDLECAST:</span>
-                        <span class="hud-val">ACTIVE</span>
-                    </div>
-                    <div class="iso-chip chip-lavender">
-                        <span class="hud-label">RUN RATE:</span>
-                        <span class="hud-val">MAXIMUM</span>
-                    </div>
+                </nav>
 
+                <!-- 2. Clean Lofi-Hacker Hero Window -->
+                <section class="dev-hero-stage" style="padding: 8px 0 18px;">
                     <div class="retro-browser-window">
                         <div class="retro-window-bar">
                             <div class="retro-window-dots">
@@ -78,16 +73,16 @@
                                 <span class="retro-dot d-amber"></span>
                                 <span class="retro-dot d-mint"></span>
                             </div>
-                            <span class="retro-window-tag">GEMINI 4 NEON // TINY HYPERION 6800U</span>
+                            <span class="retro-window-tag">Ne-10 // 640.2 NM // TINY HYPERION 6800U // TERMINAL v6.0</span>
                         </div>
                         <div class="retro-window-body">
-                            <div class="dsuite-kicker">SOVEREIGN AI STUDIO <span class="slash-accent">//</span></div>
+                            <div class="dsuite-kicker">SOVEREIGN AI STUDIO <span class="slash-accent">//</span> PERIODIC SWITCHBOARD</div>
                             <h1 class="retro-window-title">
                                 NEVERRENDER LABS
                             </h1>
-                            <div class="dsuite-subkicker">HOT PATH ARCHITECTURE // ZERO AGENCY LAG</div>
+                            <div class="dsuite-subkicker">HOT PATH ARCHITECTURE // ZERO AGENCY LAG // LOFI HACKER CHASSIS</div>
                             <p class="retro-window-sub">
-                                No Code. No Pulp. All Pixels. Deterministic AI pipelines, luxury e-commerce architecture &amp; generative cinema.
+                                No Code. No Pulp. All Pixels. Choose a sector below to route straight into the proving grounds, finished cinema vault, Neon model torture tests, open-source code bucket, or live production floor.
                             </p>
                         </div>
                     </div>
@@ -110,242 +105,219 @@
                     </div>
                 </div>
 
-                <!-- 3B. Interactive Ne-10 Brass & Borosilicate Orbital Site Map (2 Inner + 8 Outer Shell Nodes) -->
-                <section class="ne-orrery-card" aria-label="Interactive Ne-10 Orbital Site Map">
-                    <div class="ne-orrery-head">
-                        <div class="ne-orrery-brand">
-                            <span class="ne-periodic-tile">Ne<sup>10</sup></span>
-                            <span>ORBITAL STUDIO MAP // HOVER OR TAP ANY NODE</span>
-                        </div>
-                        <button type="button" class="dev-ctrl-btn" id="ne-orrery-pause" style="padding: 4px 10px; font-size: 0.66rem;">[&#9208; FREEZE ORBIT]</button>
+                <!-- 4. Primary Terminal Switchboard: 4 Periodic Sectors + ITW Bay -->
+                <section class="nrl-switchboard-section" aria-label="Primary Studio Sectors">
+                    <div class="nrl-switchboard-header">
+                        <span>// SECTOR SWITCHBOARD [SELECT WING TO ENTER]</span>
+                        <span>DISCHARGE-ACCENTED ROUTES // PARENT -&gt; CHILD</span>
                     </div>
-                    <div class="ne-orrery-stage" id="ne-orrery-stage">
-                        <canvas id="ne-orrery-canvas" aria-label="Interactive 10-node Neon atomic navigation map"></canvas>
-                        <div class="ne-orrery-tooltip" id="ne-orrery-tooltip" aria-hidden="true"></div>
-                    </div>
-                    <div class="ne-orrery-readout">
-                        <div class="ne-readout-info">
-                            <div class="ne-readout-kicker">
-                                <span class="ne-readout-dot" id="ne-readout-dot"></span>
-                                <span id="ne-readout-code">Ne-01 // INNER SHELL (n=1)</span>
+
+                    <div class="nrl-switchboard-grid">
+                        <!-- WING 1: As-33 // AREA 33 -->
+                        <article class="nrl-wing-door door-as33">
+                            <div>
+                                <div class="nrl-door-top">
+                                    <span class="nrl-door-tile">As<sup>33</sup></span>
+                                    <span class="nrl-door-spec">449 NM ARSENIC CYAN // HAZARD VERMILION</span>
+                                </div>
+                                <h2 class="nrl-door-title">Area 33 (A-33) // Rindersin, NV</h2>
+                                <p class="nrl-door-desc">
+                                    Desolate Nevada proving range where bleeding-edge generative cinema and audio tech breaks on camera, gets dissected on the shop floor, and turns into deterministic wins.
+                                </p>
+                                <div class="nrl-route-tree">
+                                    <div><span class="tree-branch">&boxvr;&boxh;</span> <span class="tree-role">Parent (/area-33/):</span> Rindersin, NV Range Directory</div>
+                                    <div><span class="tree-branch">&boxur;&boxh;</span> <span class="tree-role">Child (/area-33/proving-grounds/):</span> Where We Overcame Challenges (Ep. 01-05 + RenderSins *ding!*)</div>
+                                </div>
                             </div>
-                            <div class="ne-readout-title" id="ne-readout-title">Area 33 // Rindersin, Nevada</div>
-                            <div class="ne-readout-desc" id="ne-readout-desc">The Rinder-Files proving ground: 5 playable episodes (NEW Ep. 05: Lyra, Lie To Me audio DSP &amp; free .py), Granny Theft Jax &amp; Drive Sweep.</div>
-                        </div>
-                        <a href="area-33/" class="dev-action-btn btn-amber" id="ne-readout-link" style="text-decoration: none;">[ENTER AREA 33 &rarr;]</a>
+                            <div class="nrl-door-actions">
+                                <a href="area-33/" class="nrl-door-btn">[ENTER As-33 &rarr;]</a>
+                                <a href="area-33/proving-grounds/" class="nrl-door-btn secondary">[PROVING GROUNDS]</a>
+                                <a href="rendersins.html" class="nrl-door-btn secondary">[RENDERSINS *DING!*]</a>
+                            </div>
+                        </article>
+
+                        <!-- WING 2: K-19 // KEYSTONE LABS (CLUB 19) -->
+                        <article class="nrl-wing-door door-k19">
+                            <div>
+                                <div class="nrl-door-top">
+                                    <span class="nrl-door-tile">K<sup>19</sup></span>
+                                    <span class="nrl-door-spec">404.4 NM POTASSIUM VIOLET // EMERALD</span>
+                                </div>
+                                <h2 class="nrl-door-title">Keystone Labs (K-19) // IYKYK: Club 19</h2>
+                                <p class="nrl-door-desc">
+                                    Velvet-rope screening hall across the desert highway from Area 33. Full finished cinema edits and mastered music videos upstairs; singular zero-sin first-pass victories inside the child vault.
+                                </p>
+                                <div class="nrl-route-tree">
+                                    <div><span class="tree-branch">&boxvr;&boxh;</span> <span class="tree-role">Parent (/club-19/):</span> Full Finished Edits &amp; Premieres (WAWYS, Servitude, 13-Track Vault)</div>
+                                    <div><span class="tree-branch">&boxur;&boxh;</span> <span class="tree-role">Child (/club-19/rinderwins/):</span> Singular RinderWins (Entry #01: 7 Seconds to Heavom)</div>
+                                </div>
+                            </div>
+                            <div class="nrl-door-actions">
+                                <a href="club-19/" class="nrl-door-btn">[ENTER K-19 &rarr;]</a>
+                                <a href="club-19/rinderwins/" class="nrl-door-btn secondary">[RINDERWINS CHILD]</a>
+                                <button type="button" class="nrl-door-btn secondary" id="view-archives" style="cursor: pointer;">[&#9654; 13-TRACK VAULT]</button>
+                            </div>
+                        </article>
+
+                        <!-- WING 3: Si-14 // SILICON NEON LAB (MODEL STRESS TESTS) -->
+                        <article class="nrl-wing-door door-si14">
+                            <div>
+                                <div class="nrl-door-top">
+                                    <span class="nrl-door-tile">Si<sup>14</sup></span>
+                                    <span class="nrl-door-spec">413.1 NM SILICON SAPPHIRE // NEON CORAL</span>
+                                </div>
+                                <h2 class="nrl-door-title">Silicon Lab (Si-14) // Neon Stress-Test Wing</h2>
+                                <p class="nrl-door-desc">
+                                    Dedicated model torture chamber for making frontier models stop and think: live unedited captures, closed-form Python verification solvers, and multi-trap physics benchmarks.
+                                </p>
+                                <div class="nrl-route-tree">
+                                    <div><span class="tree-branch">&boxvr;&boxh;</span> <span class="tree-role">Hub (/si-14/):</span> Frontier Model &amp; Hardware Stress-Test Index</div>
+                                    <div><span class="tree-branch">&boxur;&boxh;</span> <span class="tree-role">Runs:</span> Gemini 4 Neon xHigh Part 2 (5m 54s Red Trilemma / 1052N / 6800U) &amp; Part 1 (2m 47s)</div>
+                                </div>
+                            </div>
+                            <div class="nrl-door-actions">
+                                <a href="si-14/" class="nrl-door-btn">[ENTER Si-14 &rarr;]</a>
+                                <a href="neon-physics-benchmark-pt2.html" class="nrl-door-btn secondary">[PART 2: 5M 54S]</a>
+                                <a href="neon-physics-benchmark.html" class="nrl-door-btn secondary">[PART 1: 2M 47S]</a>
+                            </div>
+                        </article>
+
+                        <!-- WING 4: TF-14 // THE FOLD (WHITEPAPERS, TECH LOGS & OPEN-SOURCE CODE) -->
+                        <article class="nrl-wing-door door-tf14">
+                            <div>
+                                <div class="nrl-door-top">
+                                    <span class="nrl-door-tile">TF<sup>14</sup></span>
+                                    <span class="nrl-door-spec">-14.0 LUFS // PHOSPHOR MINT &amp; CYAN</span>
+                                </div>
+                                <h2 class="nrl-door-title">The Fold (TF-14) // Code, Research &amp; Whitepapers</h2>
+                                <p class="nrl-door-desc">
+                                    NeverRender Labs' open-source engineering manifold and builder gathering ground: whitepapers, SRE tech logs, the 5-part research compendium, and our main downloadable code bucket.
+                                </p>
+                                <div class="nrl-route-tree">
+                                    <div><span class="tree-branch">&boxvr;&boxh;</span> <span class="tree-role">Hub (/the-fold/):</span> Open-Source .PY Bucket, Whitepapers &amp; Community Boards</div>
+                                    <div><span class="tree-branch">&boxur;&boxh;</span> <span class="tree-role">Archives:</span> SRE Tech Logs, 5-Part Research Compendium, STFT Engines &amp; Drive Sweep</div>
+                                </div>
+                            </div>
+                            <div class="nrl-door-actions">
+                                <a href="the-fold/" class="nrl-door-btn">[ENTER TF-14 &rarr;]</a>
+                                <a href="tech-logs.html" class="nrl-door-btn secondary">[TECH LOGS]</a>
+                                <a href="notebook-research.html" class="nrl-door-btn secondary">[5-PART RESEARCH]</a>
+                            </div>
+                        </article>
+
+                        <!-- WING 5: ITW // IN THE WORKS (ACTIVE PRODUCTION BAY) -->
+                        <article class="nrl-wing-door door-itw">
+                            <div>
+                                <div class="nrl-door-top">
+                                    <span class="nrl-door-tile">ITW</span>
+                                    <span class="nrl-door-spec">SOLAR AMBER // ACTIVE PRODUCTION FLOOR</span>
+                                </div>
+                                <h2 class="nrl-door-title">In The Works // Outpost Cruise Night &amp; NRL 21067 SD ("Super Dross")</h2>
+                                <p class="nrl-door-desc">
+                                    Open-hood production devblog tracking active studio builds in real time: Entry #07 debut 9:16 music video stage with 7 chapter jump cues, Entry #06 RenderSin vs. RenderWin dual-deck teardown, 4-stem master audio console, and graded Aurora plates.
+                                </p>
+                            </div>
+                            <div class="nrl-door-actions">
+                                <a href="in-the-works.html" class="nrl-door-btn">[OPEN IN THE WORKS &rarr;]</a>
+                                <a href="in-the-works.html#wawys-music-video" class="nrl-door-btn secondary">[&#9654; ENTRY #07: WAWYS STAGE]</a>
+                                <a href="in-the-works.html#audio-deck" class="nrl-door-btn secondary">[&#9835; 4-STEM AUDIO CONSOLE]</a>
+                            </div>
+                        </article>
                     </div>
-                    <div class="ne-orrery-pills" id="ne-orrery-pills" aria-label="Direct orbital node selector"></div>
                 </section>
 
-                <!-- 4. Cyan Wireframe Spotlight Card (Google Dev Blog Structure + D-Suite HUD) -->
-                <section class="dev-bracket-card">
-                    <span class="dev-pill-badge">STUDIO ARCHITECTURE &amp; LIVE SYSTEMS //</span>
-                    <h2 class="dev-card-title">
-                        Built to solve your hardest creative, catalog &amp; systems engineering problems
-                    </h2>
-                    <p class="dev-card-copy">
-                        NeverRender Labs replaces bloated agency layers with sovereign edge compute, Streamable-HTTP MCP agent swarms, and broadcast-compliant 4K post-production. Follow our active studio build inside
-                        <a href="in-the-works.html"><span class="hl-amber">In the Works: Outpost Cruise Night (NRL 21067 SD)</span></a>,
-                        explore our official
-                        <a href="https://labs.google/fx/tools/flow/shared/tool/c718f343-2e2f-4ae8-92bd-6f68f13b1c45" target="_blank" rel="noopener"><span class="hl-lavender">Google Labs Flow Feature (RETRO-TERM 80)</span></a>,
-                        test our
-                        <a href="front-desk.html"><span class="hl-periwinkle">24/7 Autonomous AI Front Desk</span></a>,
-                        or save our direct contact via the
-                        <a href="card/index.html"><span class="hl-lavender">Digital Executive Card (.VCF)</span></a>.
-                    </p>
-                    <div class="dev-btn-row">
-                        <a href="club-19/" class="dev-action-btn btn-primary">[&#127942;] CLUB 19 // RINDERWINS</a>
-                        <a href="area-33/" class="dev-action-btn btn-amber">[&#128760;] AREA 33 // RINDERSIN, NV</a>
-                        <a href="in-the-works.html" class="dev-action-btn btn-amber">[&#127916;] IN THE WORKS // DEVBLOG</a>
-                        <a href="rendersins.html" class="dev-action-btn btn-amber">[&#128276;] RENDERSINS *DING!*</a>
-                        <a href="front-desk.html" class="dev-action-btn btn-primary">[⚡] 24/7 AI FRONT DESK</a>
-                        <a href="https://labs.google/fx/tools/flow/shared/tool/c718f343-2e2f-4ae8-92bd-6f68f13b1c45" target="_blank" rel="noopener" class="dev-action-btn btn-amber">[★] GOOGLE LABS FLOW FEATURE</a>
-                        <a href="card/index.html" class="dev-action-btn btn-lavender">[🪪] DIGITAL CARD &amp; CONTACT</a>
-                        <a href="resume.html" class="dev-action-btn btn-periwinkle">[📄] EXECUTIVE RESUME</a>
+                <!-- 5. Compact Operator & Studio Ops Utility Dock -->
+                <section class="nrl-ops-dock" aria-label="Operator Utility Channels">
+                    <span class="nrl-ops-dock-label">// STUDIO OPS &amp; DIRECT CONTACT</span>
+                    <div class="nrl-ops-dock-links">
+                        <a href="front-desk.html" class="dev-ctrl-btn" style="text-decoration: none;">[&#9889; 24/7 AI FRONT DESK]</a>
+                        <a href="card/index.html" class="dev-ctrl-btn" style="text-decoration: none;">[&#129706; DIGITAL CARD (.VCF)]</a>
+                        <a href="resume.html" class="dev-ctrl-btn" style="text-decoration: none;">[&#128196; EXECUTIVE RESUME]</a>
+                        <a href="mailto:creator@renderwithoutcode.com" class="dev-ctrl-btn" style="text-decoration: none;">[&#9993; CREATOR@RENDERWITHOUTCODE.COM]</a>
                     </div>
                 </section>
 
-                <!-- 5. Latest from NeverRender Labs Feed -->
+                <!-- 6. Curated Latest Dispatches Feed (Clean & High-Signal) -->
                 <h2 class="dev-section-heading">
-                    LATEST FROM <span class="hl-amber">NEVERRENDER LABS</span>
+                    LATEST <span class="hl-amber">DISPATCHES</span>
                 </h2>
 
                 <div class="dev-feed-list">
-                    <!-- Feed Item 00C: Official Debut Vertical Music Video Premiere -->
+                    <!-- Dispatch 01: WAWYS Premiere (K-19 + ITW) -->
                     <article class="dev-feed-item">
-                        <div class="dev-play-bullet amber" title="We Are What You See Official Music Video">&#9654;</div>
+                        <div class="dev-play-bullet amber" title="We Are What You See Premiere">&#9654;</div>
                         <div class="dev-feed-content">
                             <h3 class="dev-feed-title">
-                                PREMIERE // Debut Full-Length Music Video: "We Are What You See" (Outpost Cruise Night)
+                                [K-19 // ITW] Debut Full-Length Music Video: "We Are What You See" (Outpost Cruise Night)
                             </h3>
                             <p class="dev-feed-desc">
-                                Our first full-length vertical music video is now live on YouTube and streaming zero-KB inside the studio: 2 minutes and 42 seconds of 1080x1920 24fps neon-noir synthwave starring Jax (Unit 0) and NRL 21067 SD ("Super Dross"), continuous VR Mobius warp transitions, the 360-degree Midnight Drift, the Club 19 180-degree windshield pass-through stunt, and the Fog Bridge sax solo (-14.4 LUFS, -2.4 dBFS true peak).
+                                2m 42s of 1080x1920 24fps neon-noir synthwave starring Jax (Unit 0) and NRL 21067 SD ("Super Dross"), continuous VR Mobius warp transitions, the 360-degree Midnight Drift, the Club 19 180-degree windshield pass-through stunt, and the Fog Bridge sax solo (-14.4 LUFS, -2.4 dBFS true peak).
                             </p>
                             <div class="dev-feed-links">
-                                <a href="in-the-works.html#wawys-music-video" class="dev-inline-link">&#127916; Stream 9:16 Stage + 7 Chapter Cues</a>
-                                <button type="button" class="dev-inline-link" data-open-archive-track="0">&#9654; Play Inside Studio Modal</button>
-                                <a href="https://youtube.com/shorts/MNsWd_qygUo" target="_blank" rel="noopener" class="dev-inline-link">&#8599; Watch on YouTube</a>
-                                <a href="club-19/ep-01-jaxs-keystone-win/" class="dev-inline-link">&#127942; Club 19: 180-Deg Stunt Breakdown</a>
+                                <a href="club-19/" class="dev-inline-link">&#127942; Screen Inside K-19 Keystone Labs</a>
+                                <a href="in-the-works.html#wawys-music-video" class="dev-inline-link">&#127916; 9:16 Stage + 7 Chapter Cues</a>
+                                <button type="button" class="dev-inline-link" data-open-archive-track="0">&#9654; Play in Studio Modal</button>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Feed Item 00B: Club 19 // Keystone Labs (RinderWins) -->
+                    <!-- Dispatch 02: Ep. 05 Lyra, Lie To Me (As-33 + TF-14) -->
                     <article class="dev-feed-item">
-                        <div class="dev-play-bullet" title="Club 19 Keystone Labs RinderWins">&#9654;</div>
+                        <div class="dev-play-bullet" title="Area 33 Episode 05">&#9654;</div>
                         <div class="dev-feed-content">
                             <h3 class="dev-feed-title">
-                                NEW // Club 19: Keystone Labs (RinderWins) - Entry #01: Jax's Keystone Win ("7 Seconds to Heavom")
+                                [As-33 // TF-14] Episode 05: "Lyra, Lie To Me" Audio DSP Shootout &amp; Free Python STFT Engines
                             </h3>
                             <p class="dev-feed-desc">
-                                Across the midnight desert from Area 33 stands Club 19 // Keystone Labs, our zero-sin velvet-rope archive of first-pass certified RinderWins. Inaugural Entry #01 locks an unbroken 7-second 180-degree interior-to-hood windshield pass-through stunt powered by Rinderfiles Law 4, plus the Perimeter Skyline Redline pass, 3 graded 9:16 cockpit plates, and all 3 open-source copy-paste prompts.
+                                Ask Flow Music for a 14-second Verse 2 banjo and watch it shout "BAH-BA-LO-BA-LO!!". Features the 4.3 ms Open Prairie phase split, Matthew's 26-year DEE 35 ms propagation caliper receipt, spectrogram steering on Lyria, and 2 downloadable open-source Python STFT rescue scripts.
                             </p>
                             <div class="dev-feed-links">
-                                <a href="club-19/" class="dev-inline-link">&#127942; Enter Club 19 // Keystone Labs</a>
-                                <a href="club-19/ep-01-jaxs-keystone-win/" class="dev-inline-link">&#9654; NEW ENTRY #01: 7 Seconds to Heavom</a>
-                                <a href="club-19/ep-01-jaxs-keystone-win/#prompts" class="dev-inline-link">&#128203; Steal the 3 Open-Source Prompts</a>
+                                <a href="area-33/ep-05-lyra-lie-to-me/" class="dev-inline-link">&#9654; Open Ep. 05 in Area 33</a>
+                                <a href="the-fold/#code-bucket" class="dev-inline-link">&#128013; Grab Free .PY Scripts in The Fold</a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Feed Item 00A: Area 33 // Rindersin, NV & RenderSins Archive -->
+                    <!-- Dispatch 03: Neon Extra Benchmark Part 2 (Si-14) -->
                     <article class="dev-feed-item">
-                        <div class="dev-play-bullet amber" title="Area 33 Rindersin NV Directory">&#9654;</div>
+                        <div class="dev-play-bullet" title="Silicon Lab Benchmark Part 2">&#9654;</div>
                         <div class="dev-feed-content">
                             <h3 class="dev-feed-title">
-                                Area 33 // Rindersin, Nevada: The Rinder-Files Directory &amp; RenderSins *ding!* Archive
+                                [Si-14] Making Gemini 4 Neon Extra Stop and Think: Part 2 (5m 54s Red Trilemma, 1052N &amp; 6800U Bus)
                             </h3>
                             <p class="dev-feed-desc">
-                                Declassified proving ground for real generative cinema &amp; audio anomalies and deterministic fixes: NEW Episode 05 (Lyra, Lie To Me - "BAH-BA-LO-BA-LO!", the 4.3 ms Open Prairie phase split, Matthew's 26-year DEE 35 ms acoustic caliper receipt, live visual spectrogram steering on Lyria, and 2 downloadable open-source Python STFT mastering scripts), Episode 04 (Granny Theft Jax 21067), Episode 03 (Russian Blair d'Etat &amp; 14s 360 eggbeater), Episode 02 (Jax-Ellington &amp; Draft Parade), Episode 01 (Bassakwards Jaxwards), plus our free Google Drive Context Sweep builder template.
+                                Unedited 8m 24s Antigravity capture plus KaTeX-rendered Python proofs covering the InGaN Red Trilemma Auger paradox (-8.8x on semi-polar 20-21), One Times Square 1052N oblique frustum (7.46x top stretch), ACES 1.3 RGC black crush, and Ryzen 7 6800U VCN 3.0 4K60 bus ceilings.
                             </p>
                             <div class="dev-feed-links">
-                                <a href="area-33/" class="dev-inline-link">&#128760; Enter Area 33 // Rindersin, NV</a>
-                                <a href="area-33/ep-05-lyra-lie-to-me/" class="dev-inline-link">&#9654; NEW EP-05: Lyra, Lie To Me (Audio DSP + Free .PY)</a>
-                                <a href="area-33/ep-04-granny-theft-jax/" class="dev-inline-link">&#9889; EP-04: Granny Theft Jax 21067 (Stargate Breach)</a>
-                                <a href="area-33/ep-03-russian-blair-detat/" class="dev-inline-link">&#9889; EP-03: Russian Blair d'Etat (7 Acts)</a>
-                                <a href="area-33/ep-03-russian-blair-detat/#protocol" class="dev-inline-link">&#128220; Flow-Omni Orbit Protocol</a>
-                                <a href="area-33/ep-02-jax-ellington-draft-parade/" class="dev-inline-link">&#9889; EP-02: Jax-Ellington &amp; Draft Parade</a>
-                                <a href="area-33/ep-01-bassakwards-jaxwards/" class="dev-inline-link">&#9889; EP-01: Bassakwards Jaxwards</a>
-                                <a href="area-33/drive-sweep-template/" class="dev-inline-link">&#128194; Free Drive Organizer Template</a>
-                                <a href="rendersins.html" class="dev-inline-link">&#128276; RenderSins *ding!* Hall of Fame</a>
+                                <a href="si-14/" class="dev-inline-link">&#9889; Enter Si-14 Neon Stress-Test Lab</a>
+                                <a href="neon-physics-benchmark-pt2.html" class="dev-inline-link">&#128187; Read Part 2 Benchmark</a>
+                                <a href="neon-physics-benchmark.html" class="dev-inline-link">&#128187; Read Part 1 (2m 47s)</a>
                             </div>
                         </div>
                     </article>
 
-                    <!-- Feed Item 00: Gemini 4 Neon Extra Physics, 6800U Bus & DSP Benchmark (Parts 1 & 2) -->
+                    <!-- Dispatch 04: Club 19 RinderWins Entry #01 (K-19 Child) -->
                     <article class="dev-feed-item">
-                        <div class="dev-play-bullet" title="Gemini 4 Neon Extra Benchmark Parts 1 & 2">&#9654;</div>
+                        <div class="dev-play-bullet mint" title="Club 19 RinderWins Entry 01">&#9654;</div>
                         <div class="dev-feed-content">
                             <h3 class="dev-feed-title">
-                                NEW PART 2 // Making Gemini 4 Neon Extra Stop and Think: 5m 54s Red Trilemma, 1052N Anamorphic &amp; 6800U Bus Stress Test
+                                [K-19 Child] Club 19 RinderWins Entry #01: Jax's Keystone Win ("7 Seconds to Heavom")
                             </h3>
                             <p class="dev-feed-desc">
-                                Part 2 doubled Part 1's compute wall (5m 54s across 4 live spec lookups + 2 Python solvers): unedited 8m 24s Antigravity capture plus KaTeX-rendered proofs covering the InGaN Red Trilemma Auger paradox (-8.8x on semi-polar 20-21), One Times Square 1052N oblique frustum (7.46x top stretch) + ACES 1.3 RGC &amp; 65^3 tetrahedral black crush, and Ryzen 7 6800U VCN 3.0 4K60 bus drop ceilings (27.96 GB/s HDR vs. 58.56 GB/s NV12).
+                                Unbroken 7-second 180-degree interior-to-hood windshield pass-through stunt powered by Rinderfiles Law 4, plus the Perimeter Skyline Redline pass, 3 graded 9:16 cockpit plates, and all 3 open-source copy-paste prompts.
                             </p>
                             <div class="dev-feed-links">
-                                <a href="neon-physics-benchmark-pt2.html" class="dev-inline-link">&#9889; NEW: Read Part 2 Benchmark (5m 54s)</a>
-                                <a href="neon-physics-benchmark-pt2.html#live-capture" class="dev-inline-link">&#9654; Watch 8m 24s Part 2 Capture</a>
-                                <a href="TECH_LOGS/neon-physics-benchmark/2026-11-24-gemini-neon-extra-part2-physics-verification.md" target="_blank" rel="noopener" class="dev-inline-link">&#128196; Part 2 Clean Proof (.MD)</a>
-                                <a href="neon-physics-benchmark.html" class="dev-inline-link">&#128187; Read Part 1 (2m 47s Run)</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Feed Item 0: Live Production Devblog (In the Works) -->
-                    <article class="dev-feed-item">
-                        <div class="dev-play-bullet amber" title="In the Works Devblog">&#9654;</div>
-                        <div class="dev-feed-content">
-                            <h3 class="dev-feed-title">
-                                Follow Along: Outpost Cruise Night &amp; NRL 21067 SD ("Super Dross") Production Blog
-                            </h3>
-                            <p class="dev-feed-desc">
-                                Watch Entry #07 (our debut 9:16 "We Are What You See" music video with 7 interactive chapter jump cues), inspect Entry #06 (WAWYS RenderSin vs. RenderWin dual-deck prompt physics teardown &amp; 5-plate 4x5 Aurora vault), stream the full 1080p24 "Attention Is Servitude" visualizer cut live, plus 6-panel CAD specs, 23 graded plates, and our 4-track studio master console.
-                            </p>
-                            <div class="dev-feed-links">
-                                <a href="in-the-works.html#wawys-music-video" class="dev-inline-link">&#9654; Entry #07: WAWYS Official Music Video</a>
-                                <a href="in-the-works.html#wawys-rendersin" class="dev-inline-link">&#9889; Entry #06: RenderSin vs. RenderWin</a>
-                                <a href="in-the-works.html#servitude-video" class="dev-inline-link">&#9654; Watch Attention Is Servitude (1080p24 Cut)</a>
-                                <a href="in-the-works.html" class="dev-inline-link">&#127916; Open In the Works Devblog</a>
-                                <a href="in-the-works.html#audio-deck" class="dev-inline-link">&#9835; Stream WAWYS &amp; Servitude (4-Stem Console)</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Feed Item 1: Cinema & Audio Vault -->
-                    <article class="dev-feed-item">
-                        <div class="dev-play-bullet" title="Play Media">&#9654;</div>
-                        <div class="dev-feed-content">
-                            <h3 class="dev-feed-title">
-                                Stream 4K generative cinema &amp; lossless audio in the Studio Archive Vault
-                            </h3>
-                            <p class="dev-feed-desc">
-                                Watch 13 mastered narrative, music video &amp; visualizer reels including <em>We Are What You See (Outpost Cruise Night)</em>, <em>Attention Is Servitude</em>, <em>House of Macau (We Gamble It For You Wholesale)</em>, <em>Lido di Anthropolis (Singles Night)</em>, and <em>The Stagecoach</em>, mastered to ITU-R BS.1770-4 compliance.
-                            </p>
-                            <div class="dev-feed-links">
-                                <button type="button" class="dev-inline-link" id="view-archives">&#9654; Launch 13-Track Studio Video Player</button>
-                                <a href="https://www.flowmusic.app/NeverRenderLabs" target="_blank" rel="noopener" class="dev-inline-link">&#9835; Flow Music Profile</a>
-                                <a href="https://www.instagram.com/neverrenderlabs/" target="_blank" rel="noopener" class="dev-inline-link">&#9673; Instagram (@neverrenderlabs)</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Feed Item 2: Autonomous Front Desk -->
-                    <article class="dev-feed-item">
-                        <div class="dev-play-bullet mint" title="AI Reception">&#9654;</div>
-                        <div class="dev-feed-content">
-                            <h3 class="dev-feed-title">
-                                Deploy a 24/7 autonomous reception &amp; concierge with air-gapped data sovereignty
-                            </h3>
-                            <p class="dev-feed-desc">
-                                Powered by Google Gemini 4 Carbon and NotebookLM, our dual-layer concierge fields off-hours client inquiries, cross-references technical dossiers, and keeps private telemetry strictly quarantined.
-                            </p>
-                            <div class="dev-feed-links">
-                                <a href="front-desk.html" class="dev-inline-link">&#9889; Open Front Desk Architecture</a>
-                                <a href="https://notebook.google.com/notebook/8f1ea112-fb7c-4720-a4f2-0c208f16b435" target="_blank" rel="noopener" class="dev-inline-link">&#128214; Launch Live NotebookLM Concierge</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Feed Item 3: Characters & Still Edits -->
-                    <article class="dev-feed-item">
-                        <div class="dev-play-bullet lavender" title="Character & Still Vaults">&#9654;</div>
-                        <div class="dev-feed-content">
-                            <h3 class="dev-feed-title">
-                                Inspect character identity locking, AOT XML prompt schemas &amp; 16-bit color plates
-                            </h3>
-                            <p class="dev-feed-desc">
-                                Browse the <em>8-Bit Theater District</em> subject dossiers and high-contrast anamorphic still plates graded with our custom 60/30/10 LUT pipeline and 12% bottom luma crush.
-                            </p>
-                            <div class="dev-feed-links">
-                                <a href="characters.html" class="dev-inline-link">&#129516; Subject &amp; Character Archives</a>
-                                <a href="still-edits.html" class="dev-inline-link">&#127912; Still Edits Gallery</a>
-                            </div>
-                        </div>
-                    </article>
-
-                    <!-- Feed Item 4: Tech Logs & Research Repo -->
-                    <article class="dev-feed-item">
-                        <div class="dev-play-bullet amber" title="Tech Logs & Research">&#9654;</div>
-                        <div class="dev-feed-content">
-                            <h3 class="dev-feed-title">
-                                Read the 5-Part Master Research Compendium, Veo prompt patches &amp; SRE Tech Logs
-                            </h3>
-                            <p class="dev-feed-desc">
-                                Deep-dive into our 5-part technical omnibus covering agentic orchestration, 3D Gaussian splatting, spatial audio dynamics, YouTube Music algorithmic telemetry, and multi-agent QA.
-                            </p>
-                            <div class="dev-feed-links">
-                                <a href="tech-logs.html" class="dev-inline-link">&#128187; Open Tech Logs</a>
-                                <a href="notebook-research.html" class="dev-inline-link">&#128218; Research Deposit Repo</a>
-                                <a href="mailto:creator@renderwithoutcode.com" id="contact-creator" class="dev-inline-link">&#9993; creator@renderwithoutcode.com</a>
+                                <a href="club-19/rinderwins/" class="dev-inline-link">&#127942; Open RinderWins Child Vault</a>
+                                <a href="club-19/ep-01-jaxs-keystone-win/" class="dev-inline-link">&#9654; Watch Entry #01 Breakdown</a>
                             </div>
                         </div>
                     </article>
                 </div>
 
-                <!-- 6. Bottom HUD Footer -->
+                <!-- 7. Bottom HUD Footer -->
                 <footer class="dev-bottom-bracket">
                     <div>COMPUTE: TINY HYPERION (AMD RYZEN 7 6800U) <span class="orange-readout">// SAN DIEGO, CA</span></div>
-                    <div>PALETTE: <span class="orange-readout">D-SUITE PETROL &amp; SOLAR HUD v4.1</span></div>
+                    <div>CHASSIS: <span class="orange-readout">TERMINAL v6.0 // ATOMIC DISCHARGE ACCENTS</span></div>
                 </footer>
 
             </div>
@@ -357,7 +329,7 @@
         <div class="modal-backdrop"></div>
         <div class="modal-content glass-panel extended-modal">
             <header class="sys-header">
-                <div class="sys-id">// ARCHIVE_PLAYBACK // 4K MASTER VAULT</div>
+                <div class="sys-id">// K-19 ARCHIVE_PLAYBACK // 4K MASTER VAULT</div>
                 <button class="close-btn" id="close-modal">[X] CLOSE</button>
             </header>
             <div class="archive-layout">
@@ -382,8 +354,7 @@
             </div>
         </div>
     </div>
-    <script src="main.js?v=30"></script>
-    <script src="neon-orrery.js?v=3"></script>
-    <script src="theme-fab.js?v=2"></script>
+    <script src="main.js?v=34"></script>
+    <script src="theme-fab.js?v=34"></script>
 </body>
 </html>

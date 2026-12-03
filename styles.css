@@ -4406,3 +4406,717 @@ body.nrl-dock-visible .rs-hud-bar {
         padding: 5px 8px;
     }
 }
+
+/* ==========================================================================
+   V6.0 // LOFI-HACKER TERMINAL & ATOMIC DISCHARGE GLOW ARCHITECTURE
+   Zero landing goo / zero glass-insulator plate. Crisp terminal chassis
+   accented cleanly by each sector's real atomic emission discharge spectrum.
+   ========================================================================== */
+
+/* --- 1. Atomic Emission Spectrum Theme Tokens (Dark Terminal Chassis) --- */
+
+/* Terminal Core: Ne-10 // 640.2 nm Neon Vermilion + Petrol Cyan */
+.macro-environment.theme-ne10 {
+    --wing-accent: #FF5522;
+    --wing-secondary: #2CE5F6;
+    --wing-soft: #FFE6CC;
+    --wing-glow: rgba(255, 85, 34, 0.28);
+    --wing-glow-alt: rgba(44, 229, 246, 0.22);
+}
+
+/* Area 33 (A-33 // As-33): 449 nm Spectral Arsenic Cyan + Desert Hazard Vermilion */
+.macro-environment.theme-as33 {
+    --wing-accent: #38E8FF;
+    --wing-secondary: #FF5522;
+    --wing-soft: #D6FAFF;
+    --wing-glow: rgba(56, 232, 255, 0.26);
+    --wing-glow-alt: rgba(255, 85, 34, 0.24);
+}
+
+/* Keystone Labs (K-19 // IYKYK: Club 19): 404.4 nm Potassium Lilac-Violet + Zero-Sin Emerald */
+.macro-environment.theme-k19 {
+    --wing-accent: #B97CFF;
+    --wing-secondary: #00FF88;
+    --wing-soft: #EFE2FF;
+    --wing-glow: rgba(185, 124, 255, 0.28);
+    --wing-glow-alt: rgba(0, 255, 136, 0.20);
+}
+
+/* Silicon Lab (Si-14 // Neon Model Stress-Test Wing): 413.1 nm Ionized Silicon Sapphire + Neon Coral */
+.macro-environment.theme-si14 {
+    --wing-accent: #38BDF8;
+    --wing-secondary: #FF5522;
+    --wing-soft: #E0F2FE;
+    --wing-glow: rgba(56, 189, 248, 0.28);
+    --wing-glow-alt: rgba(255, 85, 34, 0.22);
+}
+
+/* The Fold (TF-14 // Whitepapers, Tech Logs, Research & Open-Source Code): Phosphor Terminal Mint + Cyan */
+.macro-environment.theme-tf14 {
+    --wing-accent: #34D399;
+    --wing-secondary: #2CE5F6;
+    --wing-soft: #D1FAE5;
+    --wing-glow: rgba(52, 211, 153, 0.26);
+    --wing-glow-alt: rgba(44, 229, 246, 0.20);
+}
+
+/* In The Works (ITW // Production Devblog): Solar Construction Amber + Gold */
+.macro-environment.theme-itw {
+    --wing-accent: #FF6B2B;
+    --wing-secondary: #FFB347;
+    --wing-soft: #FFEAD5;
+    --wing-glow: rgba(255, 107, 43, 0.28);
+    --wing-glow-alt: rgba(255, 179, 71, 0.20);
+}
+
+/* Clean Lofi-Hacker Discharge Backdrop (0% Idle GPU, zero raster plate) */
+.macro-environment[class*="theme-"]:not(.argon-light) {
+    background-color: #04090d;
+    background-image:
+        radial-gradient(ellipse 65% 42% at 6% 8%, var(--wing-glow) 0%, transparent 62%),
+        radial-gradient(ellipse 58% 44% at 94% 92%, var(--wing-glow-alt) 0%, transparent 64%),
+        linear-gradient(180deg, #050c12 0%, #03070b 52%, #061017 100%);
+    background-attachment: fixed;
+}
+
+.macro-environment[class*="theme-"]:not(.argon-light) .conduit-line {
+    background: color-mix(in srgb, var(--wing-accent) 24%, transparent);
+    box-shadow: 0 0 8px color-mix(in srgb, var(--wing-accent) 18%, transparent);
+}
+
+.macro-environment[class*="theme-"]:not(.argon-light) .glass-panel {
+    background: rgba(6, 15, 22, 0.92);
+    border: 1px solid color-mix(in srgb, var(--wing-accent) 26%, rgba(147, 176, 188, 0.22));
+    border-top: 2px solid var(--wing-accent);
+    box-shadow:
+        0 24px 64px rgba(0, 0, 0, 0.62),
+        0 0 36px color-mix(in srgb, var(--wing-accent) 12%, transparent);
+}
+
+.macro-environment.argon-light[class*="theme-"] .glass-panel {
+    border-top: 2px solid #0F172A;
+    box-shadow: 0 18px 46px rgba(15, 23, 42, 0.10);
+}
+
+/* Discharge Accent Harmonization Inside Sub-Page Panels */
+.macro-environment[class*="theme-"]:not(.argon-light) .retro-browser-window {
+    border-color: color-mix(in srgb, var(--wing-accent) 44%, rgba(147, 176, 188, 0.22));
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.50), 0 0 28px color-mix(in srgb, var(--wing-accent) 12%, transparent);
+}
+
+.macro-environment[class*="theme-"]:not(.argon-light) .dsuite-kicker,
+.macro-environment[class*="theme-"]:not(.argon-light) .itw-entry-badge {
+    color: var(--wing-soft);
+    border-color: color-mix(in srgb, var(--wing-accent) 46%, transparent);
+}
+
+.macro-environment[class*="theme-"]:not(.argon-light) .itw-entry-card {
+    border-color: color-mix(in srgb, var(--wing-accent) 24%, rgba(147, 176, 188, 0.2));
+}
+
+.macro-environment[class*="theme-"]:not(.argon-light) .a33-ep-card.featured {
+    border-color: color-mix(in srgb, var(--wing-accent) 56%, transparent);
+}
+
+.macro-environment[class*="theme-"]:not(.argon-light) .terminal-box {
+    border-color: color-mix(in srgb, var(--wing-accent) 36%, rgba(44, 229, 246, 0.24));
+}
+
+/* --- 2. Etched Periodic Element Tiles & Wavelength Pills --- */
+.nrl-elem-tile {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 2px;
+    padding: 2px 7px;
+    border-radius: 3px;
+    border: 1px solid color-mix(in srgb, var(--wing-accent, #FF5522) 65%, rgba(200, 138, 59, 0.5));
+    background: color-mix(in srgb, var(--wing-accent, #FF5522) 16%, rgba(6, 14, 20, 0.94));
+    color: var(--wing-accent, #FF5522);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    box-shadow: 0 0 12px color-mix(in srgb, var(--wing-accent, #FF5522) 22%, transparent);
+}
+
+.nrl-elem-tile sup {
+    font-size: 0.55rem;
+    color: var(--wing-soft, #FFE6CC);
+    font-weight: 700;
+}
+
+.macro-environment.argon-light .nrl-elem-tile {
+    background: #F1F5F9;
+    border-color: #0F172A;
+    color: #0F172A;
+    box-shadow: none;
+}
+
+.macro-environment.argon-light .nrl-elem-tile sup {
+    color: #475569;
+}
+
+.nrl-wavelength-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 9px;
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    border: 1px solid color-mix(in srgb, var(--wing-accent, #FF5522) 55%, rgba(147, 176, 188, 0.35));
+    background: color-mix(in srgb, var(--wing-accent, #FF5522) 12%, rgba(6, 14, 20, 0.88));
+    color: var(--wing-soft, #FFE6CC);
+}
+
+.macro-environment.argon-light .nrl-wavelength-pill {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+    color: #0F172A;
+}
+
+/* --- 3. Unified Terminal-to-Pages Top Switchboard & Breadcrumb Rail --- */
+.nrl-nav-rail {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding-bottom: 12px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid color-mix(in srgb, var(--wing-accent, #2CE5F6) 24%, rgba(147, 176, 188, 0.2));
+}
+
+.nrl-wing-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.nrl-wing-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    border: 1px solid rgba(147, 176, 188, 0.28);
+    background: rgba(8, 22, 31, 0.78);
+    color: #C7DEE8;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.nrl-wing-tab .tab-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.nrl-wing-tab:hover {
+    color: #FFFFFF;
+    border-color: var(--tab-color, var(--wing-accent, #2CE5F6));
+    background: color-mix(in srgb, var(--tab-color, #2CE5F6) 14%, rgba(8, 22, 31, 0.92));
+}
+
+.nrl-wing-tab.active {
+    color: #FFFFFF;
+    border-color: var(--tab-color, var(--wing-accent, #FF5522));
+    background: color-mix(in srgb, var(--tab-color, #FF5522) 20%, rgba(6, 16, 24, 0.96));
+    box-shadow: 0 0 14px color-mix(in srgb, var(--tab-color, #FF5522) 28%, transparent);
+}
+
+.macro-environment.argon-light .nrl-wing-tab {
+    background: #F8FAFC;
+    border-color: #CBD5E1;
+    color: #334155;
+}
+
+.macro-environment.argon-light .nrl-wing-tab:hover,
+.macro-environment.argon-light .nrl-wing-tab.active {
+    background: #0F172A;
+    border-color: #0F172A;
+    color: #FFFFFF;
+    box-shadow: none;
+}
+
+.nrl-breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 14px;
+    padding: 8px 12px;
+    margin-bottom: 18px;
+    border-radius: 4px;
+    background: rgba(4, 12, 18, 0.78);
+    border: 1px solid color-mix(in srgb, var(--wing-accent, #2CE5F6) 24%, rgba(147, 176, 188, 0.18));
+    font-family: var(--font-mono);
+    font-size: 0.70rem;
+    letter-spacing: 0.05em;
+    color: #93B0BC;
+}
+
+.nrl-breadcrumb-path {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+.nrl-breadcrumb-path a {
+    color: #C7DEE8;
+    text-decoration: none;
+}
+
+.nrl-breadcrumb-path a:hover {
+    color: var(--wing-accent, #2CE5F6);
+    text-decoration: underline;
+}
+
+.nrl-breadcrumb-path .bc-sep {
+    color: rgba(147, 176, 188, 0.5);
+}
+
+.nrl-breadcrumb-path .bc-current {
+    color: var(--wing-accent, #FF5522);
+    font-weight: 700;
+}
+
+.nrl-ops-inline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.nrl-ops-inline a {
+    color: #93B0BC;
+    text-decoration: none;
+    font-size: 0.66rem;
+    text-transform: uppercase;
+}
+
+.nrl-ops-inline a:hover {
+    color: #FFFFFF;
+}
+
+.macro-environment.argon-light .nrl-breadcrumb {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+    color: #475569;
+}
+
+.macro-environment.argon-light .nrl-breadcrumb-path a,
+.macro-environment.argon-light .nrl-ops-inline a {
+    color: #334155;
+}
+
+.macro-environment.argon-light .nrl-breadcrumb-path .bc-current {
+    color: #0F172A;
+}
+
+/* --- 4. Terminal Switchboard Wing Doors (Clean 2x2 Periodic Grid + ITW Bay) --- */
+.nrl-switchboard-section {
+    margin: 22px 0 26px;
+}
+
+.nrl-switchboard-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 14px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #93B0BC;
+}
+
+.nrl-switchboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.nrl-wing-door {
+    --door-accent: #2CE5F6;
+    --door-secondary: #FF5522;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 18px 20px;
+    border-radius: 6px;
+    background:
+        radial-gradient(ellipse 80% 60% at 100% 0%, color-mix(in srgb, var(--door-accent) 13%, transparent) 0%, transparent 70%),
+        rgba(7, 19, 27, 0.88);
+    border: 1px solid color-mix(in srgb, var(--door-accent) 34%, rgba(147, 176, 188, 0.2));
+    border-left: 3px solid var(--door-accent);
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.nrl-wing-door:hover {
+    transform: translateY(-2px);
+    border-color: var(--door-accent);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.44), 0 0 22px color-mix(in srgb, var(--door-accent) 16%, transparent);
+}
+
+.nrl-wing-door.door-as33 { --door-accent: #38E8FF; --door-secondary: #FF5522; }
+.nrl-wing-door.door-k19  { --door-accent: #B97CFF; --door-secondary: #00FF88; }
+.nrl-wing-door.door-si14 { --door-accent: #38BDF8; --door-secondary: #FF5522; }
+.nrl-wing-door.door-tf14 { --door-accent: #34D399; --door-secondary: #2CE5F6; }
+.nrl-wing-door.door-itw  { --door-accent: #FF6B2B; --door-secondary: #FFB347; grid-column: 1 / -1; }
+
+.nrl-door-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.nrl-door-tile {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 3px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid color-mix(in srgb, var(--door-accent) 65%, transparent);
+    background: color-mix(in srgb, var(--door-accent) 16%, rgba(4, 12, 18, 0.94));
+    color: var(--door-accent);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+}
+
+.nrl-door-tile sup {
+    font-size: 0.58rem;
+    color: #E2F4FA;
+}
+
+.nrl-door-spec {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: color-mix(in srgb, var(--door-accent) 82%, #FFFFFF);
+}
+
+.nrl-door-title {
+    margin: 4px 0 6px;
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: #F4FAFC;
+    letter-spacing: -0.01em;
+}
+
+.nrl-door-desc {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.54;
+    color: #BED4DE;
+}
+
+.nrl-route-tree {
+    margin: 6px 0 0;
+    padding: 10px 12px;
+    border-radius: 4px;
+    background: rgba(3, 9, 14, 0.78);
+    border: 1px solid rgba(147, 176, 188, 0.16);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    line-height: 1.65;
+    color: #9EC0CE;
+}
+
+.nrl-route-tree .tree-branch {
+    color: var(--door-accent);
+    font-weight: 700;
+}
+
+.nrl-route-tree .tree-role {
+    color: #E2F4FA;
+    font-weight: 700;
+}
+
+.nrl-door-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 2px;
+}
+
+.nrl-door-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border-radius: 4px;
+    border: 1px solid color-mix(in srgb, var(--door-accent) 55%, transparent);
+    background: color-mix(in srgb, var(--door-accent) 16%, rgba(6, 16, 24, 0.92));
+    color: #FFFFFF;
+    font-family: var(--font-mono);
+    font-size: 0.70rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.nrl-door-btn:hover {
+    background: var(--door-accent);
+    border-color: var(--door-accent);
+    color: #04090d;
+}
+
+.nrl-door-btn.secondary {
+    border-color: color-mix(in srgb, var(--door-secondary) 48%, rgba(147, 176, 188, 0.3));
+    background: rgba(7, 20, 28, 0.78);
+    color: #D7ECF4;
+}
+
+.nrl-door-btn.secondary:hover {
+    background: var(--door-secondary);
+    border-color: var(--door-secondary);
+    color: #04090d;
+}
+
+/* Light mode overrides for Switchboard */
+.macro-environment.argon-light .nrl-wing-door {
+    background: #FFFFFF;
+    border-color: #CBD5E1;
+    border-left-color: #0F172A;
+}
+
+.macro-environment.argon-light .nrl-door-title {
+    color: #0F172A;
+}
+
+.macro-environment.argon-light .nrl-door-desc {
+    color: #334155;
+}
+
+.macro-environment.argon-light .nrl-door-spec {
+    color: #475569;
+}
+
+.macro-environment.argon-light .nrl-door-tile {
+    background: #F1F5F9;
+    border-color: #0F172A;
+    color: #0F172A;
+}
+
+.macro-environment.argon-light .nrl-door-tile sup {
+    color: #475569;
+}
+
+.macro-environment.argon-light .nrl-route-tree {
+    background: #F8FAFC;
+    border-color: #E2E8F0;
+    color: #475569;
+}
+
+.macro-environment.argon-light .nrl-route-tree .tree-branch,
+.macro-environment.argon-light .nrl-route-tree .tree-role {
+    color: #0F172A;
+}
+
+.macro-environment.argon-light .nrl-door-btn {
+    background: #0F172A;
+    border-color: #0F172A;
+    color: #FFFFFF;
+}
+
+.macro-environment.argon-light .nrl-door-btn.secondary {
+    background: #F1F5F9;
+    border-color: #CBD5E1;
+    color: #0F172A;
+}
+
+/* --- 5. Reusable Sector Grids & Club 19 Screening Room --- */
+.nrl-sector-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.nrl-sector-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px;
+    border-radius: 6px;
+    background: rgba(7, 20, 28, 0.84);
+    border: 1px solid color-mix(in srgb, var(--wing-accent, #2CE5F6) 34%, rgba(147, 176, 188, 0.22));
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.nrl-sector-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--wing-accent, #FF6B2B);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+}
+
+.macro-environment.argon-light .nrl-sector-card {
+    background: #FFFFFF;
+    border-color: #CBD5E1;
+}
+
+.nrl-sector-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--wing-accent, #FF6B2B);
+    text-transform: uppercase;
+}
+
+.nrl-sector-title {
+    font-size: 1.06rem;
+    font-weight: 800;
+    color: #F4FAFC;
+    margin: 4px 0 6px;
+}
+
+.macro-environment.argon-light .nrl-sector-title {
+    color: #0F172A;
+}
+
+.nrl-sector-desc {
+    font-size: 0.86rem;
+    line-height: 1.56;
+    color: #BED4DE;
+}
+
+.macro-environment.argon-light .nrl-sector-desc {
+    color: #334155;
+}
+
+.c19-screening-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+    margin-top: 16px;
+}
+
+.c19-screen-card {
+    background: rgba(8, 12, 24, 0.88);
+    border: 1px solid rgba(185, 124, 255, 0.34);
+    border-radius: 6px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.macro-environment.argon-light .c19-screen-card {
+    background: #FFFFFF;
+    border-color: #CBD5E1;
+}
+
+.c19-embed-16x9 {
+    position: relative;
+    width: 100%;
+    padding-bottom: 56.25%;
+    background: #000000;
+}
+
+.c19-embed-16x9 iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.c19-screen-body {
+    padding: 14px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.c19-screen-kicker {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: #D8B4FE;
+    text-transform: uppercase;
+}
+
+.c19-screen-title {
+    font-size: 1.02rem;
+    font-weight: 800;
+    color: #F4FAFC;
+    margin: 0;
+}
+
+.c19-screen-desc {
+    font-size: 0.84rem;
+    line-height: 1.52;
+    color: #BED4DE;
+    margin: 0;
+}
+
+.macro-environment.argon-light .c19-screen-title { color: #0F172A; }
+.macro-environment.argon-light .c19-screen-kicker { color: #6D28D9; }
+.macro-environment.argon-light .c19-screen-desc { color: #334155; }
+
+/* Operator Utility Dock Strip on Terminal */
+.nrl-ops-dock {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 16px;
+    padding: 12px 16px;
+    margin: 0 0 24px;
+    border-radius: 6px;
+    background: rgba(5, 14, 21, 0.82);
+    border: 1px dashed rgba(147, 176, 188, 0.30);
+    font-family: var(--font-mono);
+    font-size: 0.70rem;
+}
+
+.nrl-ops-dock-label {
+    color: #93B0BC;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.nrl-ops-dock-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.macro-environment.argon-light .nrl-ops-dock {
+    background: #F8FAFC;
+    border-color: #CBD5E1;
+}
+
+@media (max-width: 820px) {
+    .nrl-switchboard-grid {
+        grid-template-columns: 1fr;
+    }
+    .nrl-wing-door.door-itw {
+        grid-column: auto;
+    }
+}
+

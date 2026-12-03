@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NeverRender Labs - Tech Logs</title>
-    <link rel="stylesheet" href="styles.css?v=25">
+    <link rel="stylesheet" href="styles.css?v=34">
     <link rel="icon" type="image/svg+xml" href="favicon-svg.svg">
     <style>
         .log-gallery {
@@ -91,7 +91,7 @@
 </head>
 <body>
     <!-- Background plate for bokeh/blur -->
-    <div class="macro-environment subpage-backdrop"></div>
+    <div class="macro-environment theme-tf14 subpage-backdrop" id="macro-env"></div>
     
     <!-- Energy Conduits -->
     <div class="conduit-grid">
@@ -106,10 +106,28 @@
             
             <div class="header-nav">
                 <div>
-                    <h1 class="chromatic-aberration" style="font-size: 2rem; margin-bottom: 5px;">TECH LOGS</h1>
-                    <p class="subtitle" style="font-size: 0.9rem;">RESTRICTED ACCESS: CLEARANCE GRANTED</p>
+                    <h1 class="chromatic-aberration" style="font-size: 2rem; margin-bottom: 5px;">TF-14 // SRE TECH LOGS</h1>
+                    <p class="subtitle" style="font-size: 0.9rem;">THE FOLD ARCHIVE // RESTRICTED ACCESS: CLEARANCE GRANTED</p>
                 </div>
-                <button class="back-btn" onclick="window.location.href='index.html?hud=1'">[x] RETURN TO TERMINAL</button>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                    <button class="back-btn" onclick="window.location.href='the-fold/'">[&larr; TF-14 THE FOLD]</button>
+                    <button class="back-btn" onclick="window.location.href='index.html'">[x] TERMINAL</button>
+                </div>
+            </div>
+            <div class="nrl-nav-rail" style="padding: 12px 28px; margin-bottom: 0;">
+                <div class="nrl-wing-tabs">
+                    <a href="index.html" class="nrl-wing-tab" style="--tab-color: #FF5522;"><span class="tab-dot" style="background: #FF5522;"></span>Ne-10 TERMINAL</a>
+                    <a href="area-33/" class="nrl-wing-tab" style="--tab-color: #38E8FF;"><span class="tab-dot" style="background: #38E8FF;"></span>As-33 AREA 33</a>
+                    <a href="club-19/" class="nrl-wing-tab" style="--tab-color: #B97CFF;"><span class="tab-dot" style="background: #B97CFF;"></span>K-19 KEYSTONE</a>
+                    <a href="si-14/" class="nrl-wing-tab" style="--tab-color: #38BDF8;"><span class="tab-dot" style="background: #38BDF8;"></span>Si-14 NEON LAB</a>
+                    <a href="the-fold/" class="nrl-wing-tab active" style="--tab-color: #34D399;"><span class="tab-dot" style="background: #34D399;"></span>TF-14 THE FOLD</a>
+                    <a href="in-the-works.html" class="nrl-wing-tab" style="--tab-color: #FF6B2B;"><span class="tab-dot" style="background: #FF6B2B;"></span>ITW DEVBLOG</a>
+                </div>
+                <div class="nrl-ops-inline">
+                    <a href="front-desk.html">Front Desk</a>
+                    <a href="card/index.html">Card</a>
+                    <a href="resume.html">Resume</a>
+                </div>
             </div>
 
             <div style="overflow-y: auto; flex-grow: 1;">
@@ -403,6 +421,6 @@
             </div>
         </div>
     </div>
-    <script src="theme-fab.js?v=2"></script>
+    <script src="theme-fab.js?v=34"></script>
 </body>
 </html>

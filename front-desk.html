@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>NeverRender Labs // Autonomous Front Desk &amp; 24/7 AI Reception Prototype</title>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css?v=25">
+    <link rel="stylesheet" href="styles.css?v=34">
     <link rel="icon" type="image/svg+xml" href="favicon-svg.svg">
     <style>
         .frontdesk-container {
@@ -258,7 +258,7 @@
     </style>
 </head>
 <body>
-    <div class="macro-environment">
+    <div class="macro-environment theme-ne10" id="macro-env">
         <div class="conduit-grid">
             <div class="conduit-line horizontal top"></div>
             <div class="conduit-line vertical left"></div>
@@ -276,8 +276,23 @@
                         </div>
                         <h1 style="font-size: 1.35rem; font-weight: 900; letter-spacing: 1.5px; color: var(--color-pure-white); font-family: var(--font-primary);">NEVERRENDER LABS // FRONT DESK</h1>
                     </div>
-                    <button class="back-btn" onclick="window.location.href='index.html?hud=1'">[x] RETURN TO TERMINAL</button>
+                    <button class="back-btn" onclick="window.location.href='index.html'">[&larr; TERMINAL]</button>
                 </header>
+
+                <div class="nrl-nav-rail" style="padding: 12px 28px; margin-bottom: 0;">
+                    <div class="nrl-wing-tabs">
+                        <a href="index.html" class="nrl-wing-tab" style="--tab-color: #FF5522;"><span class="tab-dot" style="background: #FF5522;"></span>Ne-10 TERMINAL</a>
+                        <a href="area-33/" class="nrl-wing-tab" style="--tab-color: #38E8FF;"><span class="tab-dot" style="background: #38E8FF;"></span>As-33 AREA 33</a>
+                        <a href="club-19/" class="nrl-wing-tab" style="--tab-color: #B97CFF;"><span class="tab-dot" style="background: #B97CFF;"></span>K-19 KEYSTONE</a>
+                        <a href="si-14/" class="nrl-wing-tab" style="--tab-color: #38BDF8;"><span class="tab-dot" style="background: #38BDF8;"></span>Si-14 NEON LAB</a>
+                        <a href="the-fold/" class="nrl-wing-tab" style="--tab-color: #34D399;"><span class="tab-dot" style="background: #34D399;"></span>TF-14 THE FOLD</a>
+                        <a href="in-the-works.html" class="nrl-wing-tab" style="--tab-color: #FF6B2B;"><span class="tab-dot" style="background: #FF6B2B;"></span>ITW DEVBLOG</a>
+                    </div>
+                    <div class="nrl-ops-inline">
+                        <a href="card/index.html">Card</a>
+                        <a href="resume.html">Resume</a>
+                    </div>
+                </div>
 
                 <div class="frontdesk-container">
                     
@@ -348,6 +363,6 @@
     </div>
 
     <script src="main.js?v=17"></script>
-    <script src="theme-fab.js?v=2"></script>
+    <script src="theme-fab.js?v=34"></script>
 </body>
 </html>
