@@ -4469,14 +4469,28 @@ body.nrl-dock-visible .rs-hud-bar {
     --wing-glow-alt: rgba(255, 179, 71, 0.20);
 }
 
-/* Clean Lofi-Hacker Discharge Backdrop (0% Idle GPU, zero raster plate) */
+/* Clean Lofi-Hacker Discharge Backdrop (0% Idle GPU, zero scroll repaint, zero backdrop blur) */
+.macro-environment[class*="theme-"] {
+    perspective: none;
+}
+
 .macro-environment[class*="theme-"]:not(.argon-light) {
+    background-color: #04090d;
+    isolation: isolate;
+}
+
+.macro-environment[class*="theme-"]:not(.argon-light)::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    transform: translateZ(0);
     background-color: #04090d;
     background-image:
         radial-gradient(ellipse 65% 42% at 6% 8%, var(--wing-glow) 0%, transparent 62%),
         radial-gradient(ellipse 58% 44% at 94% 92%, var(--wing-glow-alt) 0%, transparent 64%),
         linear-gradient(180deg, #050c12 0%, #03070b 52%, #061017 100%);
-    background-attachment: fixed;
 }
 
 .macro-environment[class*="theme-"]:not(.argon-light) .conduit-line {
@@ -4485,7 +4499,9 @@ body.nrl-dock-visible .rs-hud-bar {
 }
 
 .macro-environment[class*="theme-"]:not(.argon-light) .glass-panel {
-    background: rgba(6, 15, 22, 0.92);
+    background: rgba(6, 15, 22, 0.95);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     border: 1px solid color-mix(in srgb, var(--wing-accent) 26%, rgba(147, 176, 188, 0.22));
     border-top: 2px solid var(--wing-accent);
     box-shadow:
