@@ -20,3 +20,5 @@ club-19-rinderwins/
 *.dng
 WEBSITE_MEDIA/lignite-argon-puddle.png
 WEBSITE_MEDIA/lignite-argon-puddle-v2.jpg
+*.log
+neon-lab/*/

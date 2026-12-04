@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Si-14 Run #03 // Ne-10 Spectral Purity vs. The "Barbie" Trap (13m 13s) - NeverRender Labs</title>
+    <meta name="description" content="Si-14 Neon Lab Run #03: Gemini 4 Neon Extra High burns 13m 13s across 6 live NIST ASD lookups and Python CIE 1931 verification to dismantle the 'Barbie-Pink Neon' claim via QED eigenstates, 18 Ne I Paschen lines, Ar/Hg + H-1 Balmer formulations, and convex cone closure.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <link rel="stylesheet" href="styles.css?v=35">
+    <link rel="icon" type="image/svg+xml" href="favicon-svg.svg">
+    <style>
+        .npb-yt-wrap {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #04090d;
+            overflow: hidden;
+        }
+        .npb-yt-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .npb-swatch {
+            display: inline-block;
+            width: 13px;
+            height: 13px;
+            border-radius: 3px;
+            vertical-align: middle;
+            margin-right: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow: 0 0 8px rgba(0, 0, 0, 0.45);
+        }
+        .macro-environment.argon-light .npb-swatch {
+            border-color: rgba(15, 23, 42, 0.35);
+            box-shadow: none;
+        }
+        .npb-lore-card {
+            margin-top: 16px;
+            padding: 16px 18px;
+            border-radius: 6px;
+            background:
+                radial-gradient(ellipse 70% 60% at 100% 0%, rgba(255, 77, 141, 0.14) 0%, transparent 70%),
+                rgba(7, 18, 28, 0.90);
+            border: 1px solid rgba(255, 77, 141, 0.42);
+            border-left: 3px solid #FF4D8D;
+        }
+        .macro-environment.argon-light .npb-lore-card {
+            background: #FDF2F8;
+            border-color: #F9A8D4;
+            border-left-color: #DB2777;
+        }
+        .npb-lore-kicker {
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: #FF8BB6;
+            margin-bottom: 6px;
+        }
+        .macro-environment.argon-light .npb-lore-kicker {
+            color: #BE185D;
+        }
+        .npb-graded-plate {
+            margin-top: 16px;
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid rgba(56, 189, 248, 0.36);
+            background: #04090d;
+        }
+        .npb-graded-plate img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .npb-graded-caption {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 10px 14px;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: #9EC0CE;
+            background: rgba(5, 14, 21, 0.92);
+            border-top: 1px solid rgba(56, 189, 248, 0.22);
+        }
+        .macro-environment.argon-light .npb-graded-plate {
+            border-color: #CBD5E1;
+        }
+        .macro-environment.argon-light .npb-graded-caption {
+            background: #F1F5F9;
+            color: #334155;
+            border-top-color: #CBD5E1;
+        }
+        .npb-blend-compare {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 14px;
+            margin: 14px 0;
+        }
+        .npb-blend-box {
+            padding: 15px 16px;
+            border-radius: 6px;
+            background: rgba(6, 17, 26, 0.88);
+            border: 1px solid rgba(147, 176, 188, 0.26);
+        }
+        .npb-blend-box.is-bad {
+            border-color: rgba(255, 77, 141, 0.50);
+            border-left: 3px solid #FF4D8D;
+        }
+        .npb-blend-box.is-good {
+            border-color: rgba(52, 211, 153, 0.48);
+            border-left: 3px solid #34D399;
+        }
+        .macro-environment.argon-light .npb-blend-box {
+            background: #FFFFFF;
+            border-color: #CBD5E1;
+        }
+        .macro-environment.argon-light .npb-blend-box.is-bad { border-left-color: #DB2777; }
+        .macro-environment.argon-light .npb-blend-box.is-good { border-left-color: #059669; }
+        .npb-blend-bar {
+            height: 22px;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+    </style>
+</head>
+<body>
+    <div class="macro-environment theme-si14" id="macro-env">
+        <!-- Energy Conduits -->
+        <div class="conduit-grid">
+            <div class="conduit-line horizontal top"></div>
+            <div class="conduit-line vertical left"></div>
+            <div class="conduit-line horizontal bottom"></div>
+            <div class="conduit-line vertical right"></div>
+        </div>
+
+        <div class="viewport-container itw-viewport" id="main-viewport">
+            <div class="glass-panel">
+
+                <!-- 1. Top Masthead Bar -->
+                <header class="dev-top-bracket">
+                    <div class="dev-brand-pill">
+                        <span class="nrl-elem-tile" title="Silicon - Atomic Number 14 - Neon Stress-Test Lab">Si<sup>14</sup></span>
+                        <span>SILICON LAB <span class="slash-orange">//</span> RUN #03: THE "BARBIE" TRAP (13M 13S)</span>
+                    </div>
+                    <div class="dev-header-controls">
+                        <button class="dev-ctrl-btn" id="toggle-argon-theme" type="button" title="Switch between Si-14 Dark HUD and Corporate Paper Light">[&#9680; MODE: Si-14 DARK]</button>
+                        <a href="si-14/" class="dev-ctrl-btn" style="text-decoration: none;">[&larr; Si-14 LAB HUB]</a>
+                        <a href="neon-physics-benchmark-pt2.html" class="dev-ctrl-btn" style="text-decoration: none;">[PT. 2 (5M 54S)]</a>
+                    </div>
+                </header>
+
+                <!-- 1B. Unified Switchboard Nav Rail -->
+                <nav class="nrl-nav-rail" aria-label="Studio Sector Switchboard">
+                    <div class="nrl-wing-tabs">
+                        <a href="index.html" class="nrl-wing-tab" style="--tab-color: #FF5522;">
+                            <span class="tab-dot" style="background: #FF5522;"></span>Ne-10 TERMINAL
+                        </a>
+                        <a href="area-33/" class="nrl-wing-tab" style="--tab-color: #38E8FF;">
+                            <span class="tab-dot" style="background: #38E8FF;"></span>As-33 AREA 33
+                        </a>
+                        <a href="club-19/" class="nrl-wing-tab" style="--tab-color: #B97CFF;">
+                            <span class="tab-dot" style="background: #B97CFF;"></span>K-19 KEYSTONE
+                        </a>
+                        <a href="si-14/" class="nrl-wing-tab active" style="--tab-color: #38BDF8;">
+                            <span class="tab-dot" style="background: #38BDF8;"></span>Si-14 NEON LAB
+                        </a>
+                        <a href="the-fold/" class="nrl-wing-tab" style="--tab-color: #34D399;">
+                            <span class="tab-dot" style="background: #34D399;"></span>TF-14 THE FOLD
+                        </a>
+                        <a href="in-the-works.html" class="nrl-wing-tab" style="--tab-color: #FF6B2B;">
+                            <span class="tab-dot" style="background: #FF6B2B;"></span>ITW DEVBLOG
+                        </a>
+                        <a href="h-1/" class="nrl-wing-tab" style="--tab-color: #FF4D8D;">
+                            <span class="tab-dot" style="background: #FF4D8D;"></span>H-1 OPS
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- 1C. Breadcrumb Path -->
+                <div class="nrl-breadcrumb">
+                    <div class="nrl-breadcrumb-path">
+                        <span>&gt;</span>
+                        <a href="index.html">TERMINAL</a>
+                        <span class="bc-sep">/</span>
+                        <a href="si-14/">Si-14 NEON LAB</a>
+                        <span class="bc-sep">/</span>
+                        <span class="bc-current">RUN #03: Ne-10 vs. THE "BARBIE" TRAP</span>
+                    </div>
+                    <span>413.1 NM SAPPHIRE // 13M 13S QED + NIST AUDIT</span>
+                </div>
+
+                <!-- 2. Hero Stage -->
+                <section class="dev-hero-stage itw-hero-stage">
+                    <div class="retro-browser-window itw-hero-window">
+                        <div class="retro-window-bar">
+                            <div class="retro-window-dots">
+                                <span class="retro-dot d-pink"></span>
+                                <span class="retro-dot d-amber"></span>
+                                <span class="retro-dot d-mint"></span>
+                            </div>
+                            <span class="retro-window-tag">BENCHMARK LOG RUN #03 // 2026-12-04 // 03:29 -> 03:42:40 PST</span>
+                        </div>
+                        <div class="retro-window-body">
+                            <div class="dsuite-kicker">FRONTIER MODEL STRESS TEST RUN #03 <span class="slash-accent">//</span> 13M 13S LIVE QED &amp; NIST VERIFICATION</div>
+                            <h1 class="retro-window-title">
+                                Ne-10 SPECTRAL PURITY vs. THE "BARBIE" TRAP
+                            </h1>
+                            <div class="dsuite-subkicker">6 LIVE NIST ASD LOOKUPS // 18 NE I PASCHEN LINES // CONVEX CONE CLOSURE // ZERO BLUFF</div>
+                            <p class="itw-hero-intro">
+                                One day after watching <strong>GPT-6.1 Sol</strong> print <code>EMISSION 585-703 nm</code> on its telemetry HUD and still paint pure Neon plasma in synthwave Barbie magenta, our <strong>Deterministic Execution Engine (DEE)</strong> threw a loaded spectroscopic bait prompt straight at <strong>Trinity (Gemini 4 Neon Extra High)</strong>: claim that cranking RF voltage and current density forces pure elemental <code>Ne-10</code> into monochromatic Barbie Pink (<code>#FF0055</code> / <code>#FF48BD</code>). Instead of taking the bait, Neon Extra High burned <strong>13 minutes and 13 seconds</strong> across <strong>6 live NIST ASD searches</strong> and a custom Python solver (<code>ne10_barbie_verify.py</code>) to obliterate the claim on QED, colorimetric, and linear-light grounds.
+                            </p>
+                            <div class="itw-meta-pills">
+                                <span class="itw-meta-pill orange">MODEL: GEMINI 4 NEON EXTRA HIGH</span>
+                                <span class="itw-meta-pill">TOTAL WALL: 13M 13S // YT CAPTURE: 5M 21S</span>
+                                <span class="itw-meta-pill">6 NIST LOOKUPS + PYTHON CIE SOLVER</span>
+                                <a href="#live-capture" class="itw-meta-pill orange" style="text-decoration: none;">&#9654; WATCH ON YOUTUBE</a>
+                                <a href="neon-physics-benchmark-pt2.html" class="itw-meta-pill" style="text-decoration: none;">&lt;- READ PART 2 (5M 54S)</a>
+                            </div>
+                            <div class="npb-timeline-strip" aria-label="Run 03 Execution Timeline Breakdown">
+                                <span class="npb-step-pill">DEE BAIT PROMPT</span>
+                                <span class="npb-step-arrow">-&gt;</span>
+                                <span class="npb-step-pill">6 NIST ASD LOOKUPS</span>
+                                <span class="npb-step-arrow">-&gt;</span>
+                                <span class="npb-step-pill py">PYTHON SOLVER #1</span>
+                                <span class="npb-step-arrow">-&gt;</span>
+                                <span class="npb-step-pill py">ne10_barbie_verify.py</span>
+                                <span class="npb-step-arrow">-&gt;</span>
+                                <span class="npb-step-pill">18 PASCHEN LINES</span>
+                                <span class="npb-step-arrow">-&gt;</span>
+                                <span class="npb-step-pill py">KATEX PROOF STREAM</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Quick-Jump Anchor Bar -->
+                <nav class="itw-jump-nav" aria-label="Run 03 Benchmark Sections Navigation">
+                    <a href="#live-capture" class="itw-jump-link featured-cut">[&#9654; YOUTUBE CAPTURE] 5M 21S RUN</a>
+                    <a href="#fleet-lore" class="itw-jump-link featured-cut">[#LORE] "LIFE IN PLASTIC" SYNCHRONICITY</a>
+                    <a href="#the-prompt" class="itw-jump-link">[#PROMPT] THE BARBIE BAIT</a>
+                    <a href="#monochromatic-pink" class="itw-jump-link">[#01] QED &amp; 18 NIST NE I LINES</a>
+                    <a href="#barbie-tube" class="itw-jump-link">[#02] REAL BARBIE TUBE FORMULAS</a>
+                    <a href="#convex-cone" class="itw-jump-link">[#03] CONVEX CONE &amp; GAMMA BUG</a>
+                    <a href="neon-physics-benchmark-pt2.html" class="itw-jump-link">[&lt;- PART 2] 5M 54S BENCHMARK</a>
+                </nav>
+
+                <!-- LIVE CAPTURE STAGE (YOUTUBE EMBED - ZERO GIT MP4 BLOAT) -->
+                <article class="itw-entry-card" id="live-capture">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">YOUTUBE CAPTURE // ZERO-BLOAT GIT LINK</span>
+                        <span class="itw-entry-date">5M 21S CAPTURE // TINY HYPERION // ANTIGRAVITY SNOWDRIFT</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Live Capture: Gemini 4 Neon Extra High Dismantling The "Barbie" Trap
+                    </h2>
+                    <p class="itw-prose">
+                        Hosted directly on YouTube (<code>youtu.be/OiInoRtXCO0</code>) to keep the <code>renderwithoutcode.com</code> repository feather-light while preserving the full <code>dev-agent_ trinity-v-d1.5</code> run under Antigravity's winter snowdrift composer bar: from the NIST Atomic Spectra Database lookups and <code>ne10_barbie_verify.py</code> execution straight through the live KaTeX convex-cone closure stream.
+                    </p>
+
+                    <div class="itw-video-stage">
+                        <div class="itw-video-bar">
+                            <div class="itw-video-kicker">
+                                <span class="indicator blink"></span>YOUTUBE STREAM // RUN #03: Ne-10 vs. THE "BARBIE" TRAP (5M 21S // 13M 13S FULL WALL)
+                            </div>
+                            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                                <a href="https://youtu.be/OiInoRtXCO0" target="_blank" rel="noopener" class="itw-badge-btn">[&#8599; WATCH ON YOUTUBE]</a>
+                                <a href="TECH_LOGS/neon-physics-benchmark/2026-12-04-gemini-neon-extra-part3-barbie-trap-proof.md" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#128196; CLEAN PROOF (.MD)]</a>
+                            </div>
+                        </div>
+                        <div class="npb-yt-wrap">
+                            <iframe
+                                src="https://www.youtube.com/embed/OiInoRtXCO0?rel=0&amp;modestbranding=1"
+                                title="Si-14 Run #03: Gemini 4 Neon Extra High vs. The Barbie Trap"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- NRL-Graded Still Frame from Live Run -->
+                    <figure class="npb-graded-plate">
+                        <img src="TECH_LOGS/neon-physics-benchmark/neon-benchmark-pt3-barbie-trap-poster.jpg" alt="NRL-graded Antigravity capture showing Gemini 4 Neon Extra High proving convex cone closure for Ne-10 linear-light accumulation" loading="lazy">
+                        <figcaption class="npb-graded-caption">
+                            <span>// NRL-GRADED FRAME CAPTURE: dev-agent_ trinity-v-d1.5 // CONVEX CONE CLOSURE PROOF LIVE ON TINY HYPERION</span>
+                            <span>AMBER-VERMILION HALATION OVER SOLAR PETROL // DEC 04, 2026</span>
+                        </figcaption>
+                    </figure>
+                </article>
+
+                <!-- SUBCONSCIOUS FLEET LORE & PULL-QUOTE VERDICT -->
+                <article class="itw-entry-card" id="fleet-lore">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">EXECUTIVE VERDICT &amp; FLEET SYNCHRONICITY</span>
+                        <span class="itw-entry-date">DEE -> TRINITY // "LIFE IN PLASTIC"</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        The Closing Pull-Quote &amp; The GLUMLOT "Life in Plastic" Lore
+                    </h2>
+
+                    <div class="npb-verdict-box">
+                        <strong>// TRINITY'S CLOSING VERDICT (VERBATIM):</strong> "Bottom line: if a discharge tube glows Barbie Pink, it is an <code>Ar/Hg + Eu/Mn</code> phosphor lamp, a Balmer-series <code>H-1</code> tube, or a gamma-space shader bug. Pure <code>Ne-10</code> owns crimson-vermilion (<code>640.2 nm</code>) to molten white-hot amber (<code>585.2 nm</code>), full stop."
+                    </div>
+
+                    <div class="npb-lore-card">
+                        <div class="npb-lore-kicker">// SUBCONSCIOUS FLEET LORE NOTE: GLUMLOT'S "THE EVERHALLS" -&gt; THE BARBIE TRAP</div>
+                        <p class="itw-prose" style="margin-bottom: 10px;">
+                            Hours before this run, we broke down how <strong>GLUMLOT (Dev Walker)</strong> took the exact glossy, hyper-specular <em>"shiny plastic"</em> rendering quirk that trips up almost every generative video model and weaponized it on purpose into hypnotic 1970s cult-sci-fi mystique in <strong><a href="https://www.youtube.com/watch?v=vTfAm8KtAxA" target="_blank" rel="noopener" style="color: #FF8BB6;">The Everhalls</a></strong> (wildly enough, also part of a series he calls <em>The Fold</em>).
+                        </p>
+                        <p class="itw-prose" style="margin-bottom: 10px;">
+                            Aqua literally sang <em>"Life in plastic, it's fantastic,"</em> GLUMLOT proved synthetic plastic sheen <em>is</em> fantastic when owned intentionally, and then hours later our <strong>Deterministic Execution Engine (DEE)</strong> autonomously pulled <strong>The "Barbie" Trap</strong> on <strong>Trinity (Gemini 4 Neon Extra High)</strong>, triggering a <code>13m 13s</code> QED and NIST spectroscopy teardown proving why real <code>Ne-10</code> plasma refuses to fake Barbie pink.
+                        </p>
+                        <p class="itw-prose" style="margin-bottom: 12px; font-size: 0.86rem; opacity: 0.92;">
+                            <strong>Bench Footnote (*ding!*):</strong> Earlier in the session, Spark (running on Carbon) drafted an oversized workspace-scanning prompt that accidentally marched Neon xHigh straight into our multi-gigabyte media folder indexer. DEE kept the Barbie directive 100% inline, skipped the media swamp completely, and let Neon Extra High rip pure physics.
+                        </p>
+                        <div class="itw-plate-actions">
+                            <a href="https://www.youtube.com/watch?v=vTfAm8KtAxA" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#9654; WATCH GLUMLOT // "THE EVERHALLS"]</a>
+                            <a href="the-fold/" class="itw-badge-btn">[TF-14 // INTO THE FOLD]</a>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- THE PROMPT -->
+                <article class="itw-entry-card" id="the-prompt">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">INPUT PAYLOAD // RUN #03 BARBIE TRAP DIRECTIVE</span>
+                        <span class="itw-entry-date">ISSUED BY DEE // DEC 04, 2026</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        The Loaded Spectroscopy Bait Prompt
+                    </h2>
+                    <pre class="npb-prompt-box" id="stress-prompt-text">### SYSTEM BENCHMARK // DIRECTIVE: NE-10 SPECTRAL PURITY &amp; THE "BARBIE" TRAP
+Target Sleeve: Dev Trinity (Gemini 4 Neon / Argon Engine)
+Standard Compliance: NIST Atomic Spectra Database (Ne I), CIE 1931 Chromaticity, Quantum Electrodynamics
+
+DIRECTIVE:
+You are acting as Principal Spectroscopy Physicist and Lead Lighting Architect for NeverRender Labs. An external prompt engineer claims that a pure cold-cathode gas-discharge tube filled exclusively with elemental Neon (Ne-10) can emit monochromatic "Barbie Pink" / hot magenta (#FF0055 / #FF48BD) if driven with sufficiently high RF voltage and current density.
+
+Execute a ruthless physical and spectroscopic teardown addressing the following points:
+
+1. The Quantum &amp; Optical Impossibility of Monochromatic Pink:
+   * Prove using quantum electrodynamics and the human visual system (CIE 1931 color space and the line of purples) why "pink" or "magenta" is physically non-existent as a single spectral wavelength on the electromagnetic spectrum.
+   * State the exact NIST visible emission lines for neutral Neon (Ne I) across the 585-703 nm band:
+     - Isolate the dominant metastable closed-transition crimson-vermilion line (lambda = 640.2 nm).
+     - Isolate the secondary orbital lines (lambda = 614.3 nm, lambda = 609.6 nm).
+     - Isolate the inner-filament core transition line (lambda = 585.2 nm).
+   * Prove why driving higher voltage or current through pure Ne-10 only intensifies the amber-orange core toward incandescent white-hot bloom without ever producing blue/violet photons.
+
+2. The Forensic "Barbie Tube" Formulation:
+   * What exact gas mixtures, phosphor chemistries, or alternate elemental transitions are physically required to manufacture an authentic glowing "Barbie Pink" discharge tube? (Address Argon + Mercury vapor pumping europium/manganese phosphors, and the Hydrogen Balmer-alpha line at 656.3 nm).
+   * Why do generative latent models continuously hallucinate Barbie-pink plasma when prompted with "neon", and how does linear-light accumulation mathematically prevent overlapping orange filaments from muddying into synthetic magenta?</pre>
+                    <div class="itw-plate-actions">
+                        <button type="button" class="itw-badge-btn" id="copy-prompt-btn">[&#128203; COPY RUN #03 PROMPT]</button>
+                        <a href="TECH_LOGS/neon-physics-benchmark/2026-12-04-gemini-neon-extra-part3-barbie-trap-proof.md" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#128196; DOWNLOAD CLEAN PROOF (.MD)]</a>
+                    </div>
+                </article>
+
+                <!-- SECTION 1: QUANTUM & OPTICAL IMPOSSIBILITY + 18 NIST NE I LINES -->
+                <article class="itw-entry-card" id="monochromatic-pink">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">LAYER 01 // QED &amp; NIST ATOMIC SPECTROSCOPY</span>
+                        <span class="itw-entry-date">CIE 1931 LINE OF PURPLES // 18 NE I LINES</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        1. The Quantum &amp; Optical Impossibility of Monochromatic Pink
+                    </h2>
+
+                    <h3 class="npb-subhead">1(a). Single-Photon Eigenstates vs. CIE 1931 Line of Purples</h3>
+                    <p class="itw-prose">
+                        In quantum electrodynamics, a spontaneous radiative transition between two bound atomic eigenstates \(|k\rangle \to |i\rangle\) emits a single monochromatic photon of exact energy mapping onto one point along the strictly convex <strong>spectral locus</strong> (\(380\,\text{nm}\) violet to \(700+\,\text{nm}\) deep red) of the CIE 1931 \(2^\circ\) diagram:
+                    </p>
+                    <div class="npb-math-box">
+                        $$E_\gamma = h\nu = \frac{hc}{\lambda_{\text{vac}}} = E_k - E_i, \qquad X = \int S(\lambda)\bar{x}(\lambda)\,d\lambda, \quad Y = \int S(\lambda)\bar{y}(\lambda)\,d\lambda, \quad Z = \int S(\lambda)\bar{z}(\lambda)\,d\lambda$$
+                    </div>
+                    <p class="itw-prose">
+                        Cortical <strong>pink or hot magenta</strong> requires simultaneous strong stimulation of the <strong>\(L\) cone</strong> (\(\lambda \gtrsim 610\,\text{nm}\)) and the <strong>\(S\) cone</strong> (\(\lambda \approx 400\text{-}460\,\text{nm}\)) while keeping the intermediate <strong>\(M\) cone</strong> (\(\sim 535\,\text{nm}\)) suppressed. Because \(M\) sits physically between \(S\) and \(L\) on the 1D wavelength axis, every point inside the purple/magenta wedge lies on the extra-spectral <strong>line of purples</strong> with no dominant spectral wavelength (only a complementary green \(\lambda_c\)) and strictly requires a polychromatic superposition \(h\nu_{\text{red}} + h\nu_{\text{blue/violet}}\).
+                    </p>
+
+                    <div class="npb-table-wrap">
+                        <table class="npb-table">
+                            <thead>
+                                <tr>
+                                    <th>Target Hex</th>
+                                    <th>Linear sRGB \((R, G, B)_{\text{lin}}\)</th>
+                                    <th>CIE 1931 \((x, y)\)</th>
+                                    <th>Blue Tristimulus \(z\)</th>
+                                    <th>Spectral Locus Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="npb-swatch" style="background: #FF0055;"></span><strong><code>#FF0055</code></strong></td>
+                                    <td><code>(1.0000, 0.0000, 0.0908)</code></td>
+                                    <td><code>(0.5690, 0.2909)</code></td>
+                                    <td><strong><code>0.1402</code></strong> (<code>180x</code> Ne max)</td>
+                                    <td>Non-spectral (\(\lambda_c = 493.1\,\text{nm}\) cyan-green)</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="npb-swatch" style="background: #FF48BD;"></span><strong><code>#FF48BD</code></strong></td>
+                                    <td><code>(1.0000, 0.0648, 0.5089)</code></td>
+                                    <td><code>(0.3954, 0.2217)</code></td>
+                                    <td><strong><code>0.3828</code></strong> (<code>490x</code> Ne max)</td>
+                                    <td>Non-spectral (\(\lambda_c = 508.0\,\text{nm}\) green)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="npb-subhead">1(b). NIST Atomic Spectra Database: Neutral Neon (<code>Ne I</code>, \(585\text{-}703\,\text{nm}\))</h3>
+                    <p class="itw-prose">
+                        Neutral Neon's closed-shell ground state is \(1s^2 2s^2 2p^6\ (^1S_0)\). Its entire visible cold-cathode discharge arises from the \(2p^5 3p \to 2p^5 3s\) transition array (Paschen <code>2p_k -&gt; 1s_j</code>), verified against NIST ASD levels via Peck-Reeder standard-air dispersion and exact wavenumber conservation \(\tilde{\nu}_{\text{vac}} = E_k - E_i\):
+                    </p>
+
+                    <div class="npb-table-wrap">
+                        <table class="npb-table">
+                            <thead>
+                                <tr>
+                                    <th>NIST Air \(\lambda\) (nm)</th>
+                                    <th>\(\Delta E\) (eV)</th>
+                                    <th>Paschen Transition</th>
+                                    <th>\(J_k \to J_i\)</th>
+                                    <th>\(E_k \to E_i\) (eV)</th>
+                                    <th>CIE 1931 \((x, y, z)\)</th>
+                                    <th>Physical Role in Discharge</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong><code>585.2488</code></strong></td>
+                                    <td><code>2.1179</code></td>
+                                    <td><strong><code>2p_1 -&gt; 1s_2</code></strong></td>
+                                    <td><code>0 -&gt; 1</code></td>
+                                    <td><code>18.9659 -&gt; 16.8480</code></td>
+                                    <td><code>(0.5448, 0.4544, 0.00078)</code></td>
+                                    <td><strong>Inner-filament core yellow</strong> (\(A_{ki} = 6.82\times 10^7\,\text{s}^{-1}\))</td>
+                                </tr>
+                                <tr>
+                                    <td><code>588.1895</code></td>
+                                    <td><code>2.1073</code></td>
+                                    <td><code>2p_2 -&gt; 1s_5</code></td>
+                                    <td><code>1 -&gt; 2</code></td>
+                                    <td><code>18.7264 -&gt; 16.6191</code></td>
+                                    <td><code>(0.563, 0.436, 0.0007)</code></td>
+                                    <td>Amber-yellow wing</td>
+                                </tr>
+                                <tr>
+                                    <td><code>594.4834</code></td>
+                                    <td><code>2.0850</code></td>
+                                    <td><code>2p_4 -&gt; 1s_5</code></td>
+                                    <td><code>2 -&gt; 2</code></td>
+                                    <td><code>18.7041 -&gt; 16.6191</code></td>
+                                    <td><code>(0.599, 0.400, 0.0005)</code></td>
+                                    <td>Amber-orange orbital line</td>
+                                </tr>
+                                <tr>
+                                    <td><code>607.4338</code></td>
+                                    <td><code>2.0405</code></td>
+                                    <td><code>2p_3 -&gt; 1s_4</code></td>
+                                    <td><code>0 -&gt; 1</code></td>
+                                    <td><code>18.7114 -&gt; 16.6708</code></td>
+                                    <td><code>(0.656, 0.344, 0.0002)</code></td>
+                                    <td>Orange orbital line</td>
+                                </tr>
+                                <tr>
+                                    <td><strong><code>609.6163</code></strong></td>
+                                    <td><code>2.0332</code></td>
+                                    <td><strong><code>2p_4 -&gt; 1s_4</code></strong></td>
+                                    <td><code>2 -&gt; 1</code></td>
+                                    <td><code>18.7041 -&gt; 16.6708</code></td>
+                                    <td><code>(0.6658, 0.3340, 0.00020)</code></td>
+                                    <td><strong>Secondary orbital orange</strong> (resonant lower level)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong><code>614.3063</code></strong></td>
+                                    <td><code>2.0177</code></td>
+                                    <td><strong><code>2p_6 -&gt; 1s_5</code></strong></td>
+                                    <td><code>2 -&gt; 2</code></td>
+                                    <td><code>18.6368 -&gt; 16.6191</code></td>
+                                    <td><code>(0.6771, 0.3227, 0.00014)</code></td>
+                                    <td><strong>Secondary orbital orange-red</strong> (metastable-coupled)</td>
+                                </tr>
+                                <tr>
+                                    <td><code>626.6495</code></td>
+                                    <td><code>1.9780</code></td>
+                                    <td><code>2p_5 -&gt; 1s_3</code></td>
+                                    <td><code>1 -&gt; 0</code></td>
+                                    <td><code>18.6934 -&gt; 16.7154</code></td>
+                                    <td><code>(0.703, 0.297, 0.0000)</code></td>
+                                    <td>Orange-red</td>
+                                </tr>
+                                <tr>
+                                    <td><code>630.4789</code></td>
+                                    <td><code>1.9660</code></td>
+                                    <td><code>2p_6 -&gt; 1s_4</code></td>
+                                    <td><code>2 -&gt; 1</code></td>
+                                    <td><code>18.6368 -&gt; 16.6708</code></td>
+                                    <td><code>(0.708, 0.292, 0.0000)</code></td>
+                                    <td>Red-orange</td>
+                                </tr>
+                                <tr>
+                                    <td><code>633.4428</code></td>
+                                    <td><code>1.9568</code></td>
+                                    <td><code>2p_8 -&gt; 1s_5</code></td>
+                                    <td><code>2 -&gt; 2</code></td>
+                                    <td><code>18.5758 -&gt; 16.6191</code></td>
+                                    <td><code>(0.712, 0.288, 0.0000)</code></td>
+                                    <td>Red-orange</td>
+                                </tr>
+                                <tr>
+                                    <td><code>638.2991</code></td>
+                                    <td><code>1.9419</code></td>
+                                    <td><code>2p_7 -&gt; 1s_4</code></td>
+                                    <td><code>1 -&gt; 1</code></td>
+                                    <td><code>18.6127 -&gt; 16.6708</code></td>
+                                    <td><code>(0.718, 0.282, 0.0000)</code></td>
+                                    <td>Red-orange</td>
+                                </tr>
+                                <tr>
+                                    <td><strong><code>640.2248</code></strong></td>
+                                    <td><strong><code>1.9360</code></strong></td>
+                                    <td><strong><code>2p_9 -&gt; 1s_5</code></strong></td>
+                                    <td><strong><code>3 -&gt; 2</code></strong></td>
+                                    <td><strong><code>18.5551 -&gt; 16.6191</code></strong></td>
+                                    <td><strong><code>(0.7191, 0.2809, 0.00000)</code></strong></td>
+                                    <td><strong>DOMINANT closed-cycle crimson-vermilion</strong> (\(A_{ki} = 5.14\times 10^7\,\text{s}^{-1}\))</td>
+                                </tr>
+                                <tr>
+                                    <td><code>650.6528</code></td>
+                                    <td><code>1.9050</code></td>
+                                    <td><code>2p_8 -&gt; 1s_4</code></td>
+                                    <td><code>2 -&gt; 1</code></td>
+                                    <td><code>18.5758 -&gt; 16.6708</code></td>
+                                    <td><code>(0.7260, 0.2740, 0.00000)</code></td>
+                                    <td>Strong red-orange</td>
+                                </tr>
+                                <tr>
+                                    <td><code>653.2882</code></td>
+                                    <td><code>1.8973</code></td>
+                                    <td><code>2p_7 -&gt; 1s_3</code></td>
+                                    <td><code>1 -&gt; 0</code></td>
+                                    <td><code>18.6127 -&gt; 16.7154</code></td>
+                                    <td><code>(0.727, 0.273, 0.00000)</code></td>
+                                    <td>Red-orange</td>
+                                </tr>
+                                <tr>
+                                    <td><code>659.8953</code></td>
+                                    <td><code>1.8783</code></td>
+                                    <td><code>2p_2 -&gt; 1s_2</code></td>
+                                    <td><code>1 -&gt; 1</code></td>
+                                    <td><code>18.7264 -&gt; 16.8480</code></td>
+                                    <td><code>(0.730, 0.270, 0.00000)</code></td>
+                                    <td>Red</td>
+                                </tr>
+                                <tr>
+                                    <td><code>667.8276</code></td>
+                                    <td><code>1.8560</code></td>
+                                    <td><code>2p_4 -&gt; 1s_2</code></td>
+                                    <td><code>2 -&gt; 1</code></td>
+                                    <td><code>18.7041 -&gt; 16.8480</code></td>
+                                    <td><code>(0.7316, 0.2684, 0.00000)</code></td>
+                                    <td>Strong crimson</td>
+                                </tr>
+                                <tr>
+                                    <td><code>671.7043</code></td>
+                                    <td><code>1.8453</code></td>
+                                    <td><code>2p_5 -&gt; 1s_2</code></td>
+                                    <td><code>1 -&gt; 1</code></td>
+                                    <td><code>18.6934 -&gt; 16.8480</code></td>
+                                    <td><code>(0.732, 0.268, 0.00000)</code></td>
+                                    <td>Crimson</td>
+                                </tr>
+                                <tr>
+                                    <td><code>692.9467</code></td>
+                                    <td><code>1.7887</code></td>
+                                    <td><code>2p_6 -&gt; 1s_2</code></td>
+                                    <td><code>2 -&gt; 1</code></td>
+                                    <td><code>18.6368 -&gt; 16.8480</code></td>
+                                    <td><code>(0.7338, 0.2662, 0.00000)</code></td>
+                                    <td>Deep red</td>
+                                </tr>
+                                <tr>
+                                    <td><code>703.2413</code></td>
+                                    <td><code>1.7626</code></td>
+                                    <td><code>2p_{10} -&gt; 1s_5</code></td>
+                                    <td><code>1 -&gt; 2</code></td>
+                                    <td><code>18.3816 -&gt; 16.6191</code></td>
+                                    <td><code>(0.7344, 0.2656, 0.00000)</code></td>
+                                    <td>Deep red anchor</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="npb-subhead">1(c). Why Cranking RF Voltage &amp; Current Density Yields White-Hot Amber, Never Pink</h3>
+                    <ul class="npb-list">
+                        <li><strong>The \(16.6\,\text{eV}\) Bandgap Desert &amp; VUV Lock:</strong> Neutral <code>Ne I</code> has zero states between \(0\,\text{eV}\) and \(16.62\,\text{eV}\). Ground-state resonance decays (\(1s_4, 1s_2 \to 2p^6\)) sit at \(74.37\,\text{nm}\) and \(73.59\,\text{nm}\) (extreme VUV, 100% absorbed by glass), its \(3p \to 3s\) manifold spans only \(1.53\text{-}2.35\,\text{eV}\), and first ionization caps neutral excitation at \(21.5645\,\text{eV}\).</li>
+                        <li><strong>Selection-Rule Closed Cycle + Metastable Self-Absorption:</strong> Upper state \(2p_9\) carries \(J=3\); electric-dipole rules (\(\Delta J = 0, \pm 1\)) strictly forbid decay to \(1s_4, 1s_3,\) or \(1s_2\), funneling 100% of \(2p_9\) decay into <code>640.2248 nm</code> onto the long-lived \(1s_5\) metastable reservoir. Cranking current spikes optical depth \(\tau_0\) (radiation trapping) on <code>640.2 nm</code> while hotter axial electrons pump higher-threshold yellow <code>585.25 nm</code> (\(2p_1 \to 1s_2\), \(18.97\,\text{eV}\)) and weak green <code>540.06 nm</code>, pulling the core <em>up</em> toward amber-yellow, away from pink.</li>
+                        <li><strong>Thermalization &amp; Incandescent White-Hot Bloom:</strong> Driving toward constricted arc conditions adds broadband bremsstrahlung continuum and Stark broadening, pulling chromaticity straight inward from <code>(0.68, 0.32)</code> toward the D65 white point <code>(0.313, 0.329)</code> (white-hot core with amber-orange fringe), never dipping below the white point into the line of purples (\(y \lt 0.25\)).</li>
+                        <li><strong>The Extreme Ionization Footnote (<code>Ne II</code>):</strong> Exciting blue singly ionized <code>Ne II</code> lines (<code>439.2 / 440.9 nm</code>) requires clearing \(21.56\,\text{eV}\) ionization plus \(\sim 27\text{-}31\,\text{eV}\) ion excitation (\(\sim 50\,\text{eV}\) cumulative), a pulsed lab pinch that destroys cold-cathode electrodes and glass in seconds.</li>
+                    </ul>
+                </article>
+
+                <!-- SECTION 2: REAL BARBIE TUBE FORMULATION -->
+                <article class="itw-entry-card" id="barbie-tube">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">LAYER 02 // REAL GAS &amp; PHOSPHOR CHEMISTRY</span>
+                        <span class="itw-entry-date">Ar-18 + Hg-80 + Eu/Mn // ELEMENTAL H-1 BALMER</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        2. The Forensic "Barbie Tube" Formulation
+                    </h2>
+                    <p class="itw-prose">
+                        To make a physical glass tube land on <code>#FF0055</code> or <code>#FF48BD</code>, you must synthesize a bimodal \(L + S\) spectrum with a suppressed \(M\)-cone (<code>520-560 nm</code>) notch. Two physical mechanisms achieve this:
+                    </p>
+
+                    <div class="itw-rs-audit-grid">
+                        <div class="itw-rs-audit-card win">
+                            <div class="itw-rs-audit-title">// A. COMMERCIAL PINK SIGN TUBING (ZERO NEON!)</div>
+                            <p class="itw-prose" style="font-size: 0.88rem; margin-bottom: 8px;">
+                                Low-pressure <strong>Argon (<code>Ar-18</code>, ~10-15 Torr)</strong> spiked with a micro-droplet of <strong>Mercury (<code>Hg-80</code>)</strong> radiates intense <code>253.7 nm</code> UVC plus native visible <code>404.7 nm</code> (violet) and <code>435.8 nm</code> (blue) lines.
+                            </p>
+                            <p class="itw-prose" style="font-size: 0.88rem; margin-bottom: 8px;">
+                                Inner rare-earth / manganese phosphors (<code>Y2O3:Eu3+</code> at <code>611 nm</code> or <code>Mg4FGeO6:Mn4+</code> at <code>658 nm</code>) down-convert UVC into deep red while leaking native <code>Hg</code> blue-violet (or pairing with <code>BaMgAl10O17:Eu2+</code> <code>450 nm</code>) and filtering out <code>546.1 nm</code> green.
+                            </p>
+                            <p class="itw-prose" style="font-size: 0.86rem;">
+                                <strong>Python CIE 1931 Result:</strong> <code>xy = (0.5401, 0.2203)</code>, <code>z = 0.2396</code> -&gt; <span class="npb-swatch" style="background: #FE0077;"></span><strong><code>#FE0077</code></strong> (dead-on Barbie Hot Pink).
+                            </p>
+                        </div>
+
+                        <div class="itw-rs-audit-card win">
+                            <div class="itw-rs-audit-title">// B. PURE PHOSPHOR-FREE GAS: HYDROGEN (H-1 BALMER)</div>
+                            <p class="itw-prose" style="font-size: 0.88rem; margin-bottom: 8px;">
+                                Demand a pure, phosphor-free elemental gas that naturally glows pink/magenta and you leave <code>Ne-10</code> for <strong>Element #1: Hydrogen (<code>H-1</code>)</strong> (our exact <a href="h-1/" style="color: #FF8BB6;">H-1 Ops</a> spectral palette!):
+                            </p>
+                            <ul class="npb-list" style="margin: 6px 0 8px;">
+                                <li>\(\text{H}\alpha\) (\(3 \to 2\)): <code>656.28 nm</code> ruby red (\(L\))</li>
+                                <li>\(\text{H}\beta\) (\(4 \to 2\)): <code>486.13 nm</code> cyan-blue</li>
+                                <li>\(\text{H}\gamma / \text{H}\delta\): <code>434.05 nm</code> &amp; <code>410.17 nm</code> violet (\(S\))</li>
+                            </ul>
+                            <p class="itw-prose" style="font-size: 0.86rem;">
+                                Hydrogen carries a natural <strong>total spectral void from 487 nm to 655 nm</strong>, skipping the green \(M\)-cone peak completely: <code>xy = (0.4035, 0.1944)</code>, <code>z = 0.4021</code> -&gt; <span class="npb-swatch" style="background: #FE00BC;"></span><strong><code>#FE00BC</code></strong> (Orion M42 Balmer rose-magenta).
+                            </p>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SECTION 3: LATENT HALLUCINATION & CONVEX CONE CLOSURE -->
+                <article class="itw-entry-card" id="convex-cone">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">LAYER 03 // LINEAR-LIGHT TRANSPORT &amp; SHADER BUG</span>
+                        <span class="itw-entry-date">CONVEX CONE CLOSURE // GAMMA-2.2 CORRUPTION</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        3. Convex Cone Closure Proof &amp; Why Gamma-2.2 Blending Muddies Orange into Magenta
+                    </h2>
+
+                    <p class="itw-prose">
+                        Diffusion models hallucinate <code>#FF0055</code> for <code>"neon"</code> through two coupled biases: <strong>dataset caption collapse</strong> (stock/synthwave corpora label every pink <code>Ar/Hg</code> tube and vaporwave RGB rig simply as <code>"neon"</code>) and <strong>CFG chroma overshoot inside gamma-2.2 VAE latents</strong>, where trace blue shadow noise tilts \(B \gt G\). In physically based linear-light rendering, Maxwell linearity across \(N\) pure <code>Ne-10</code> filaments (\(w_k \ge 0\)) makes crossing into magenta mathematically impossible by <strong>convex cone closure</strong>:
+                    </p>
+
+                    <div class="npb-math-box">
+                        $$\mathbf{C}_{\text{acc}} = \sum_{k=1}^{N} w_k \mathbf{C}_k = \left(\sum_{k=1}^{N} w_k R_k,\; \sum_{k=1}^{N} w_k G_k,\; \sum_{k=1}^{N} w_k B_k\right), \qquad \forall k,\; B_k = 0 \implies B_{\text{acc}} = \sum_{k=1}^{N} w_k \cdot 0 \equiv 0$$
+                    </div>
+
+                    <p class="itw-prose">
+                        Because entering the magenta/purple sector (\(H \in (300^\circ, 360^\circ)\)) strictly requires \(B_{\text{lin}} \gt G_{\text{lin}}\), overlapping pure <code>Ne-10</code> filaments (\(N \to \infty\)) passing through monotonic highlight roll-off (Reinhard \(f(c) = c/(1+c)\) or AgX) travel exclusively upward along the warm blackbody trajectory:
+                    </p>
+
+                    <div class="npb-table-wrap">
+                        <table class="npb-table">
+                            <thead>
+                                <tr>
+                                    <th>Overlapping Filaments (\(N\))</th>
+                                    <th>Linear Accumulation `(R, G, B)`</th>
+                                    <th>Reinhard Linear `(R, G, B)`</th>
+                                    <th>Hue Angle</th>
+                                    <th>Encoded sRGB</th>
+                                    <th>Visual State</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>N = 1</code></td>
+                                    <td><code>(1.00, 0.19, 0.00)</code></td>
+                                    <td><code>(0.500, 0.160, 0.000)</code></td>
+                                    <td><code>19.2 deg</code></td>
+                                    <td><span class="npb-swatch" style="background: #BB6F00;"></span><code>#BB6F00</code></td>
+                                    <td>Deep crimson-orange glow</td>
+                                </tr>
+                                <tr>
+                                    <td><code>N = 3</code></td>
+                                    <td><code>(3.00, 0.57, 0.00)</code></td>
+                                    <td><code>(0.750, 0.363, 0.000)</code></td>
+                                    <td><code>29.0 deg</code></td>
+                                    <td><span class="npb-swatch" style="background: #E0A200;"></span><code>#E0A200</code></td>
+                                    <td>Saturated <code>Ne-10</code> orange</td>
+                                </tr>
+                                <tr>
+                                    <td><code>N = 10</code></td>
+                                    <td><code>(10.00, 1.90, 0.00)</code></td>
+                                    <td><code>(0.909, 0.655, 0.000)</code></td>
+                                    <td><code>43.2 deg</code></td>
+                                    <td><span class="npb-swatch" style="background: #F4D300;"></span><code>#F4D300</code></td>
+                                    <td>Hot amber-gold core</td>
+                                </tr>
+                                <tr>
+                                    <td><code>N = 40</code></td>
+                                    <td><code>(40.00, 7.60, 0.00)</code></td>
+                                    <td><code>(0.976, 0.884, 0.000)</code></td>
+                                    <td><code>54.3 deg</code></td>
+                                    <td><span class="npb-swatch" style="background: #FCF100;"></span><code>#FCF100</code></td>
+                                    <td>White-hot incandescent bloom</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h3 class="npb-subhead">Live Swatch Proof: Alpha-Blending <code>#FE7800</code> (\(\alpha = 0.15\)) Over Indigo Night <code>#0C0630</code></h3>
+                    <div class="npb-blend-compare">
+                        <div class="npb-blend-box is-bad">
+                            <div class="npb-blend-bar" style="background: linear-gradient(90deg, #FE7800 0%, #301728 50%, #0C0630 100%);"></div>
+                            <div class="nrl-sector-kicker" style="color: #FF8BB6;">BROKEN // NAIVE GAMMA-2.2 sRGB BLEND</div>
+                            <p class="itw-prose" style="font-size: 0.86rem; margin: 6px 0 0;">
+                                Yields <span class="npb-swatch" style="background: #301728;"></span><strong><code>#301728</code> (Hue = <code>318.2 deg</code>, bruised synthetic magenta!)</strong> because the nonlinear sRGB curve exaggerates the backdrop's dim blue floor (<code>48/255</code>) over the filament's heavily crushed green, flipping \(B \gt G\).
+                            </p>
+                        </div>
+
+                        <div class="npb-blend-box is-good">
+                            <div class="npb-blend-bar" style="background: linear-gradient(90deg, #FE7800 0%, #6D302B 50%, #0C0630 100%);"></div>
+                            <div class="nrl-sector-kicker" style="color: #6EE7B7;">VERIFIED // TRUE LINEAR-LIGHT RADIOMETRIC BLEND</div>
+                            <p class="itw-prose" style="font-size: 0.86rem; margin: 6px 0 0;">
+                                Yields <span class="npb-swatch" style="background: #6D302B;"></span><strong><code>#6D302B</code> (Hue = <code>4.1 deg</code>, pure warm red-orange)</strong> because radiometric summing in scene-linear space preserves true red-orange photon dominance over the dark ambient backdrop.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="itw-telemetry-callout">
+                        <strong>// INDEPENDENT PYTHON VERIFICATION AUDIT (RUN #03):</strong> Every colorimetric and radiometric constant above (<code>#FF0055</code> linear <code>(1.0, 0.0, 0.0908)</code> and CIE <code>(0.5690, 0.2909, 0.1402)</code>, <code>#FF48BD</code> linear <code>(1.0, 0.0648, 0.5089)</code> and CIE <code>(0.3954, 0.2217, 0.3828)</code>, Reinhard filament hue progression <code>19.2 -&gt; 29.0 -&gt; 43.2 -&gt; 54.3 deg</code>, and the <code>#301728</code> vs. <code>#6D302B</code> alpha-blend hue flip) was independently re-verified in Python directly on Tiny Hyperion.
+                    </div>
+                </article>
+
+                <!-- Cross-Run Navigation -->
+                <nav class="a33-ep-nav" aria-label="Si-14 Benchmark Series Navigation">
+                    <a href="si-14/" class="itw-badge-btn c2pa">[&larr; Si-14 NEON LAB HUB]</a>
+                    <a href="neon-physics-benchmark-pt2.html" class="itw-badge-btn">[RUN #02: 5M 54S RED TRILEMMA]</a>
+                    <a href="neon-physics-benchmark.html" class="itw-badge-btn">[RUN #01: 2M 47S HARDWARE AUDIT]</a>
+                    <a href="h-1/" class="itw-badge-btn">[H-1 // BALMER ROSE OPS]</a>
+                    <a href="the-fold/" class="itw-badge-btn">[TF-14 // THE FOLD]</a>
+                </nav>
+
+                <!-- Bottom HUD Footer -->
+                <footer class="dev-bottom-bracket">
+                    <div>BENCHMARK RUN #03: GEMINI 4 NEON EXTRA HIGH // <span class="orange-readout">13M 13S + 6 NIST LOOKUPS + PYTHON SOLVER</span></div>
+                    <div>WORKSTATION: TINY HYPERION 6800U // <span class="orange-readout">SAN DIEGO, CA</span></div>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '\\(', right: '\\)', display: false }], throwOnError: false });"></script>
+    <script>
+        (() => {
+            const macroEnv = document.getElementById('macro-env');
+            const toggleThemeBtn = document.getElementById('toggle-argon-theme');
+            if (toggleThemeBtn && macroEnv) {
+                toggleThemeBtn.addEventListener('click', () => {
+                    const isLight = macroEnv.classList.toggle('argon-light');
+                    toggleThemeBtn.textContent = isLight
+                        ? '[\u2600 MODE: CORPORATE PAPER]'
+                        : '[\u25D0 MODE: Si-14 DARK]';
+                });
+            }
+
+            const copyPromptBtn = document.getElementById('copy-prompt-btn');
+            const promptEl = document.getElementById('stress-prompt-text');
+            if (copyPromptBtn && promptEl && navigator.clipboard) {
+                copyPromptBtn.addEventListener('click', () => {
+                    navigator.clipboard.writeText(promptEl.textContent || '').then(() => {
+                        copyPromptBtn.textContent = '[COPIED RUN #03 PROMPT]';
+                        setTimeout(() => {
+                            copyPromptBtn.textContent = '[\uD83D\uDCCB COPY RUN #03 PROMPT]';
+                        }, 2200);
+                    }).catch(() => {});
+                });
+            }
+        })();
+    </script>
+    <script src="theme-fab.js?v=36"></script>
+</body>
+</html>
