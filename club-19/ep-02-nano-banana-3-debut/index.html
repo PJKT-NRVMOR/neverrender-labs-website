@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club 19 // RinderWin #02: Nano Banana 3 Debut (Live Self-Correction &amp; @Style Extraction) - NeverRender Labs</title>
+    <meta name="description" content="Club 19 Keystone Labs RinderWin Entry #02 (Nano Banana 3 Day-One GA Debut): Live capture of Google DeepMind's Nano Banana 3 catching and fixing its own door count mid-render at 00:31 on our 4-door retro-futuristic Cobra stress test, plus one-click @retro_futuristic_dusk Style Library extraction.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css?v=35">
+    <link rel="icon" type="image/svg+xml" href="../../favicon-svg.svg">
+    <style>
+        .nb3-yt-wrap {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%;
+            background: #04090d;
+            overflow: hidden;
+        }
+        .nb3-yt-wrap iframe {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+        .nb3-split {
+            display: grid;
+            grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+            gap: 20px;
+            align-items: start;
+            margin-top: 14px;
+        }
+        .nb3-plate-frame {
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid rgba(185, 124, 255, 0.42);
+            background: #050a10;
+        }
+        .nb3-plate-frame.is-win {
+            border-color: rgba(0, 255, 136, 0.52);
+            box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45), 0 0 24px rgba(0, 255, 136, 0.12);
+        }
+        .nb3-plate-frame img {
+            display: block;
+            width: 100%;
+            height: auto;
+        }
+        .nb3-plate-cap {
+            padding: 9px 12px;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            color: #C7DEE8;
+            background: rgba(6, 14, 22, 0.94);
+            border-top: 1px solid rgba(185, 124, 255, 0.24);
+        }
+        .nb3-trace-list {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+        }
+        .nb3-trace-list li {
+            display: flex;
+            align-items: baseline;
+            gap: 10px;
+            padding: 7px 10px;
+            border-radius: 4px;
+            background: rgba(7, 17, 27, 0.85);
+            border: 1px solid rgba(147, 176, 188, 0.22);
+            color: #CBE0EA;
+        }
+        .nb3-trace-list li.is-catch {
+            border-color: rgba(0, 255, 136, 0.65);
+            background: rgba(0, 255, 136, 0.10);
+            color: #FFFFFF;
+            box-shadow: 0 0 16px rgba(0, 255, 136, 0.14);
+        }
+        .nb3-trace-tc {
+            color: #B97CFF;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .nb3-trace-list li.is-catch .nb3-trace-tc {
+            color: #00FF88;
+        }
+        .nb3-chapter-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 8px;
+            padding: 12px 14px;
+            background: rgba(5, 13, 21, 0.88);
+            border-top: 1px solid rgba(185, 124, 255, 0.25);
+        }
+        .nb3-chap-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 10px;
+            border-radius: 4px;
+            border: 1px solid rgba(185, 124, 255, 0.34);
+            background: rgba(12, 22, 36, 0.85);
+            color: #E2F4FA;
+            font-family: var(--font-mono);
+            font-size: 0.68rem;
+            text-align: left;
+            cursor: pointer;
+            transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+        }
+        .nb3-chap-btn:hover,
+        .nb3-chap-btn.active {
+            border-color: #00FF88;
+            background: rgba(0, 255, 136, 0.15);
+            color: #FFFFFF;
+        }
+        .nb3-chap-tc {
+            color: #D8B4FE;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+        .nb3-chap-btn.active .nb3-chap-tc {
+            color: #00FF88;
+        }
+
+        /* Light mode overrides */
+        .macro-environment.argon-light .nb3-plate-frame {
+            border-color: #CBD5E1;
+            background: #FFFFFF;
+            box-shadow: none;
+        }
+        .macro-environment.argon-light .nb3-plate-cap {
+            background: #F1F5F9;
+            color: #334155;
+            border-top-color: #CBD5E1;
+        }
+        .macro-environment.argon-light .nb3-trace-list li {
+            background: #F8FAFC;
+            border-color: #CBD5E1;
+            color: #1E293B;
+        }
+        .macro-environment.argon-light .nb3-trace-list li.is-catch {
+            background: #ECFDF5;
+            border-color: #059669;
+            color: #064E3B;
+            box-shadow: none;
+        }
+        .macro-environment.argon-light .nb3-trace-tc {
+            color: #6D28D9;
+        }
+        .macro-environment.argon-light .nb3-trace-list li.is-catch .nb3-trace-tc {
+            color: #047857;
+        }
+        .macro-environment.argon-light .nb3-chapter-grid {
+            background: #F8FAFC;
+            border-top-color: #CBD5E1;
+        }
+        .macro-environment.argon-light .nb3-chap-btn {
+            background: #FFFFFF;
+            border-color: #CBD5E1;
+            color: #0F172A;
+        }
+        .macro-environment.argon-light .nb3-chap-btn:hover,
+        .macro-environment.argon-light .nb3-chap-btn.active {
+            background: #0F172A;
+            border-color: #0F172A;
+            color: #FFFFFF;
+        }
+        .macro-environment.argon-light .nb3-chap-tc {
+            color: #6D28D9;
+        }
+        .macro-environment.argon-light .nb3-chap-btn.active .nb3-chap-tc {
+            color: #34D399;
+        }
+        @media (max-width: 820px) {
+            .nb3-split {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="macro-environment theme-k19" id="macro-env">
+        <div class="conduit-grid">
+            <div class="conduit-line horizontal top"></div>
+            <div class="conduit-line vertical left"></div>
+            <div class="conduit-line horizontal bottom"></div>
+            <div class="conduit-line vertical right"></div>
+        </div>
+
+        <div class="viewport-container itw-viewport" id="main-viewport">
+            <div class="glass-panel">
+
+                <!-- 1. Top Masthead -->
+                <header class="dev-top-bracket">
+                    <div class="dev-brand-pill">
+                        <span class="nrl-elem-tile" title="Potassium - Atomic Number 19 - 404.4 nm Lilac-Violet">K<sup>19</sup></span>
+                        <span>CLUB 19 <span class="slash-orange">//</span> RINDERWIN ENTRY #02 (NANO BANANA 3)</span>
+                    </div>
+                    <div class="dev-header-controls">
+                        <button class="dev-ctrl-btn" id="toggle-argon-theme" type="button" title="Switch between K-19 Dark HUD and Corporate Paper Light">[&#9680; MODE: K-19 DARK]</button>
+                        <a href="../rinderwins/" class="dev-ctrl-btn" style="text-decoration: none;">[&larr; RINDERWINS]</a>
+                        <a href="../" class="dev-ctrl-btn" style="text-decoration: none;">[K-19 PARENT]</a>
+                    </div>
+                </header>
+
+                <!-- 1B. Unified Switchboard Nav Rail -->
+                <nav class="nrl-nav-rail" aria-label="Studio Sector Switchboard">
+                    <div class="nrl-wing-tabs">
+                        <a href="../../index.html" class="nrl-wing-tab" style="--tab-color: #FF5522;">
+                            <span class="tab-dot" style="background: #FF5522;"></span>Ne-10 TERMINAL
+                        </a>
+                        <a href="../../area-33/" class="nrl-wing-tab" style="--tab-color: #38E8FF;">
+                            <span class="tab-dot" style="background: #38E8FF;"></span>As-33 AREA 33
+                        </a>
+                        <a href="../" class="nrl-wing-tab active" style="--tab-color: #B97CFF;">
+                            <span class="tab-dot" style="background: #B97CFF;"></span>K-19 KEYSTONE
+                        </a>
+                        <a href="../../si-14/" class="nrl-wing-tab" style="--tab-color: #38BDF8;">
+                            <span class="tab-dot" style="background: #38BDF8;"></span>Si-14 NEON LAB
+                        </a>
+                        <a href="../../the-fold/" class="nrl-wing-tab" style="--tab-color: #34D399;">
+                            <span class="tab-dot" style="background: #34D399;"></span>TF-14 THE FOLD
+                        </a>
+                        <a href="../../in-the-works.html" class="nrl-wing-tab" style="--tab-color: #FF6B2B;">
+                            <span class="tab-dot" style="background: #FF6B2B;"></span>ITW DEVBLOG
+                        </a>
+                        <a href="../../h-1/" class="nrl-wing-tab" style="--tab-color: #FF4D8D;">
+                            <span class="tab-dot" style="background: #FF4D8D;"></span>H-1 OPS
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- 1C. Breadcrumb Path -->
+                <div class="nrl-breadcrumb">
+                    <div class="nrl-breadcrumb-path">
+                        <span>&gt;</span>
+                        <a href="../../index.html">TERMINAL</a>
+                        <span class="bc-sep">/</span>
+                        <a href="../">K-19 KEYSTONE LABS</a>
+                        <span class="bc-sep">/</span>
+                        <a href="../rinderwins/">RINDERWINS</a>
+                        <span class="bc-sep">/</span>
+                        <span class="bc-current">ENTRY #02: NANO BANANA 3 DEBUT</span>
+                    </div>
+                    <span>404.4 NM POTASSIUM VIOLET + EMERALD // 000 SINS</span>
+                </div>
+
+                <!-- 2. Hero Window -->
+                <section class="dev-hero-stage itw-hero-stage">
+                    <div class="retro-browser-window itw-hero-window">
+                        <div class="retro-window-bar">
+                            <div class="retro-window-dots">
+                                <span class="retro-dot d-mint"></span>
+                                <span class="retro-dot d-amber"></span>
+                                <span class="retro-dot d-pink"></span>
+                            </div>
+                            <span class="retro-window-tag">KEYSTONE LABS // FILE 2026-12-08-02 // PUBLIC GA DAY-ONE LOCK</span>
+                        </div>
+                        <div class="retro-window-body">
+                            <div class="dsuite-kicker">CLUB 19: KEYSTONE LABS <span class="slash-accent">//</span> RINDERWINS ENTRY #02 // DEC 08, 2026</div>
+                            <h1 class="retro-window-title">
+                                NANO BANANA 3 DEBUT: LIVE SELF-CORRECTION &amp; @RETRO_FUTURISTIC_DUSK
+                            </h1>
+                            <div class="dsuite-subkicker">MID-RENDER DOOR-COUNT AUDIT AT 00:31 // FIRST-PASS 4-DOOR COBRA LOCK // REUSABLE @STYLE VAULT</div>
+                            <p class="itw-hero-intro">
+                                Two hours after <strong>Google DeepMind</strong> pushed <strong>Nano Banana 3</strong> (<code>gemini-nano-banana-3</code>) to public General Availability on <strong>December 8, 2026</strong>, we threw our notorious <strong>4-door retro-futuristic Cobra</strong> benchmark straight at <code>gemini.google.com/image</code> (<code>Carbon High</code>) while rolling screen capture. Almost every image model on Earth collapses this prompt back into a 2-door roadster. At <strong><code>00:31</code></strong>, Nano Banana 3 stopped mid-diffusion, literally announced <strong><code>Correcting Door Count And Facia</code></strong>, rebuilt the 4-door 2+2 proportions and dual chrome rollover hoops on the fly, nailed a zero-sin <code>1856x2304</code> hero render on pass one, and then compiled the whole aesthetic into a permanent <strong><code>@retro_futuristic_dusk</code></strong> Style Library object.
+                            </p>
+                            <div class="itw-meta-pills">
+                                <span class="itw-meta-pill" style="border-color: rgba(0, 255, 136, 0.6); color: #00FF88;">SINS: 000 // FIRST-PASS RINDERWIN</span>
+                                <span class="itw-meta-pill orange">PUBLIC GA // GEMINI CARBON HIGH</span>
+                                <span class="itw-meta-pill">3M 07S YOUTUBE CAPTURE</span>
+                                <span class="itw-meta-pill">9-STEP LIVE SPATIAL REASONING</span>
+                                <a href="#live-video" class="itw-meta-pill orange" style="text-decoration: none;">&#9654; WATCH LIVE CAPTURE</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Certified Keystone Zero-Sin HUD -->
+                <div class="rs-hud-bar all-redeemed" id="rs-hud-bar">
+                    <div class="rs-counter-readout">
+                        <span class="rs-sin-digits" id="rs-sin-digits">SINS: 000 // KEYSTONE CERTIFIED!</span>
+                        <span class="rs-counter-meta" id="rs-counter-meta">MODEL SELF-AUDITED AT 00:31 // ZERO REROLLS // NATIVE @STYLE LOCKED</span>
+                    </div>
+                    <div class="rs-hud-actions">
+                        <button type="button" class="itw-rs-sync-btn primary" id="c19-ring-chime">[&#127942; RING KEYSTONE CHIME]</button>
+                        <button type="button" class="itw-rs-sync-btn" id="c19-mute-btn">[&#128266; CHIMES: ON]</button>
+                    </div>
+                </div>
+
+                <!-- 4. Jump Nav -->
+                <nav class="itw-jump-nav" aria-label="Nano Banana 3 Debut Sections">
+                    <a href="#live-video" class="itw-jump-link featured-cut">[&#9654; YOUTUBE CAPTURE] 3M 07S DAY-ONE RUN</a>
+                    <a href="#self-correction" class="itw-jump-link featured-cut">[01] 00:31 SELF-CORRECTION RECEIPT</a>
+                    <a href="#hero-render" class="itw-jump-link">[02] 1856X2304 FIRST-TRY HERO PLATE</a>
+                    <a href="#style-extraction" class="itw-jump-link">[03] @RETRO_FUTURISTIC_DUSK + GA SPECS</a>
+                    <a href="../ep-01-jaxs-keystone-win/" class="itw-jump-link">[&lt;- ENTRY #01] 7 SECONDS TO HEAVOM</a>
+                </nav>
+
+                <!-- SECTION 00: LIVE YOUTUBE CAPTURE (ZERO GIT MP4 BLOAT) -->
+                <article class="rs-case-card redeemed" id="live-video">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge">LIVE DAY-ONE CAPTURE // YOUTUBE EMBED (ZERO GIT MP4 BLOAT)</span>
+                        <span class="itw-entry-date">3M 07S // GEMINI.GOOGLE.COM/IMAGE // CARBON HIGH</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Unedited Live Capture: Multi-Step Spatial Reasoning to Reusable @Style Vault
+                    </h2>
+                    <p class="itw-prose">
+                        Hosted directly on YouTube (<code>youtu.be/TOVLkmTfPKo</code>) to keep the studio repo feather-light while preserving every live timestamp. Use the frame-verified chapter deck below to jump straight to the <code>00:31</code> door-count catch, the <code>00:58</code> hero reveal, or the one-click <code>@retro_futuristic_dusk</code> style compilation.
+                    </p>
+
+                    <div class="itw-video-stage">
+                        <div class="itw-video-bar">
+                            <div class="itw-video-kicker">
+                                <span class="indicator blink"></span>YOUTUBE STREAM // NANO BANANA 3 FIRST LOOK (CARBON HIGH // 3M 07S)
+                            </div>
+                            <a href="https://youtu.be/TOVLkmTfPKo" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#8599; WATCH ON YOUTUBE]</a>
+                        </div>
+                        <div class="nb3-yt-wrap">
+                            <iframe
+                                id="nb3-yt-iframe"
+                                src="https://www.youtube.com/embed/TOVLkmTfPKo?enablejsapi=1&amp;rel=0&amp;modestbranding=1"
+                                title="Nano Banana 3 First Look: Live Image Reasoning &amp; Reusable Styles on Gemini Carbon High"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin"
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <div class="nb3-chapter-grid" aria-label="Nano Banana 3 Video Chapter Deck">
+                            <button type="button" class="nb3-chap-btn" data-yt-seek="0"><span class="nb3-chap-tc">0:00</span><span>Gemini Image UI &amp; 4:5 Setup</span></button>
+                            <button type="button" class="nb3-chap-btn" data-yt-seek="13"><span class="nb3-chap-tc">0:13</span><span>Live Reasoning Begins</span></button>
+                            <button type="button" class="nb3-chap-btn" data-yt-seek="31"><span class="nb3-chap-tc">0:31</span><span>Correcting Door Count &amp; Facia</span></button>
+                            <button type="button" class="nb3-chap-btn" data-yt-seek="58"><span class="nb3-chap-tc">0:58</span><span>First-Try 4-Door Reveal</span></button>
+                            <button type="button" class="nb3-chap-btn" data-yt-seek="65"><span class="nb3-chap-tc">1:05</span><span>Create Reusable Style Click</span></button>
+                            <button type="button" class="nb3-chap-btn" data-yt-seek="100"><span class="nb3-chap-tc">1:40</span><span>Rule &amp; Exclusion Synthesis</span></button>
+                            <button type="button" class="nb3-chap-btn" data-yt-seek="164"><span class="nb3-chap-tc">2:44</span><span>@retro_futuristic_dusk Card</span></button>
+                            <button type="button" class="nb3-chap-btn" data-yt-seek="174"><span class="nb3-chap-tc">2:54</span><span>Inside Gemini Style Library</span></button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SECTION 01: THE 00:31 LIVE SELF-CORRECTION RECEIPT -->
+                <article class="rs-case-card redeemed" id="self-correction">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge">RECEIPT 01 // MID-RENDER SPATIAL SELF-CORRECTION (00:18 -> 00:54)</span>
+                        <span class="itw-entry-date">CAUGHT ON CAMERA AT 00:31</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Caught Live on Tape: An Image Model Auditing Its Own Draft Mid-Render
+                    </h2>
+
+                    <div class="a33-quote-callout">
+                        &gt; MATTHEW (LIVE WHILE RECORDING): "Oh my god, and it corrected something on the fly and I'm still recording this. You will not believe this shit."
+                    </div>
+
+                    <div class="nb3-split">
+                        <figure class="nb3-plate-frame">
+                            <img src="media/frame-01-self-correction.jpg" alt="Nano Banana 3 live mid-diffusion status reading Correcting Door Count And Facia on Carbon High" loading="lazy">
+                            <figcaption class="nb3-plate-cap">
+                                // FRAME 00:32: Nano Banana 3 (Carbon High) pausing diffusion to announce "Correcting Door Count And Facia"
+                            </figcaption>
+                        </figure>
+
+                        <div>
+                            <p class="itw-prose" style="margin-top: 0;">
+                                Normally, asking any diffusion model for a <strong>custom 4-door open-top Shelby Cobra roadster</strong> triggers instant training-prior collapse back into a 2-door body (the exact kind of automotive geometry fight that took 7 acts to defeat in <a href="../../area-33/ep-03-russian-blair-detat/" style="color: #7DF2FF;">Area 33 Episode 03: Russian Blair d'Etat</a>). Instead of blindly diffusing pixels, Nano Banana 3 ran a 9-step structural audit mid-flight:
+                            </p>
+                            <ul class="nb3-trace-list">
+                                <li><span class="nb3-trace-tc">00:18</span><span>Fusing Classic Muscle Aesthetics</span></li>
+                                <li><span class="nb3-trace-tc">00:21</span><span>Refining Interior And Exterior Details</span></li>
+                                <li><span class="nb3-trace-tc">00:24</span><span>Integrating Dynamic Shadow Angles</span></li>
+                                <li class="is-catch"><span class="nb3-trace-tc">00:31</span><span><strong>Correcting Door Count And Facia</strong> (caught 2-door draft!)</span></li>
+                                <li class="is-catch"><span class="nb3-trace-tc">00:34</span><span><strong>Anchoring Four Door Proportions And Badging</strong></span></li>
+                                <li class="is-catch"><span class="nb3-trace-tc">00:37</span><span><strong>Integrating Dual Rollover Bars</strong></span></li>
+                                <li><span class="nb3-trace-tc">00:43</span><span>Verifying Final Asset Integrity</span></li>
+                                <li><span class="nb3-trace-tc">00:49</span><span>Refining Anisotropic Curves And Facia</span></li>
+                                <li><span class="nb3-trace-tc">00:54</span><span>Contrasting Front Fascia Solutions</span></li>
+                            </ul>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SECTION 02: FIRST-TRY HERO RENDER & BLUE TEAM QA -->
+                <article class="rs-case-card redeemed" id="hero-render">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge">RECEIPT 02 // FIRST-TRY 4:5 HERO RENDER (1856X2304)</span>
+                        <span class="itw-entry-date">000 SINS // ZERO REROLLS // C2PA + SYNTHID</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Pass-One Payoff: The 4-Door Retro-Futuristic Cobra &amp; Blue Team QA Audit
+                    </h2>
+
+                    <div class="nb3-split">
+                        <figure class="nb3-plate-frame is-win">
+                            <img src="media/hero-4door-cobra-nb3.jpg" alt="Nano Banana 3 first-try 4-door open-top retro-futuristic Cobra roadster with glowing cyan gauges, dual chrome rollover hoops, Super Bee badge, desert canyon, and neon skyline" loading="lazy">
+                            <figcaption class="nb3-plate-cap">
+                                // FIRST-TRY RENDER (1856x2304 SOURCE): 4 open doors, 2+2 cockpit, dual rollover hoops, SUPER BEE medallion, cyan tire rings, canyon sunset &amp; neon horizon
+                            </figcaption>
+                        </figure>
+
+                        <div>
+                            <div class="itw-rs-audit-card win" style="margin-bottom: 14px;">
+                                <div class="itw-rs-audit-title">// BLUE TEAM ZERO-SIN QA SIGN-OFF</div>
+                                <ul class="itw-pick-points">
+                                    <li><strong>True 4-Door Coach Geometry:</strong> Both front and rear driver-side doors swing wide cleanly alongside the open passenger door, framing a genuine 2+2 leather cockpit (two front buckets + full rear bench) without stretching the wheelbase into a clown limo.</li>
+                                    <li><strong>Cockpit &amp; Hardware Integrity:</strong> Three foot pedals, wood-rimmed steering wheel, floor shifter, glowing cyan circular cybernetic dial gauges, dual chrome rollover hoops cleanly bolted behind the rear bench, and perforated chrome side-pipes.</li>
+                                    <li><strong>Micro-Badge &amp; Typography Lock:</strong> Razor-sharp <code>SUPER BEE</code> medallion centered on the rear white racing stripe with the tiny bee icon cleanly legible inside the circle, zero Aurebesh smear.</li>
+                                    <li><strong>Lighting &amp; Multi-Plane Depth:</strong> Low-angle golden-hour rim light raking across cracked desert asphalt, warm sunlit red-rock canyon walls in the midground, glowing cyan tire sidewall rings, and a sharp cyan/magenta neon city skyline on the far horizon.</li>
+                                </ul>
+                            </div>
+
+                            <div class="itw-telemetry-callout">
+                                <strong>// WHY THIS GRADUATED STRAIGHT TO CLUB 19:</strong> Over in <a href="../../area-33/proving-grounds/" style="color: #7DF2FF;">Area 33</a>, we fight mutant exhaust pipes, melted text, and broken geometry across multi-act proving runs. When an image engine catches its own 2-door prior error at <code>00:31</code>, fixes the door count and fascia mid-flight, and lands an <code>1856x2304</code> zero-sin hero plate on pass one, it skips the desert range and walks straight past the Club 19 velvet rope.
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- SECTION 03: REUSABLE @STYLE VAULT & DAY-ONE GA SPECS -->
+                <article class="rs-case-card redeemed" id="style-extraction">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge">RECEIPT 03 // ONE-CLICK @RETRO_FUTURISTIC_DUSK STYLE OBJECT</span>
+                        <span class="itw-entry-date">01:05 -> 03:07 // GEMINI STYLE LIBRARY VAULT</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Bombshell #2: Compiling Live Renders Into Reusable <code>@Style</code> Kits
+                    </h2>
+
+                    <div class="nb3-split">
+                        <figure class="nb3-plate-frame">
+                            <img src="media/frame-02-style-vault.jpg" alt="Gemini Style Library page for @retro_futuristic_dusk showing References, Assets, structured Do/Don't Guidelines, Colors, and Fonts" loading="lazy">
+                            <figcaption class="nb3-plate-cap">
+                                // FRAME 02:58: @retro_futuristic_dusk saved directly in gemini.google.com/library with References, Assets, Guidelines, Colors &amp; Fonts
+                            </figcaption>
+                        </figure>
+
+                        <div>
+                            <p class="itw-prose" style="margin-top: 0;">
+                                Immediately after the 4:5 render landed at <code>00:58</code>, clicking <strong>"Create a reusable style from this image"</strong> extracted the dusk photography lighting, tactile mid-century chrome/metallic materials, and cybernetic cyan/magenta accent rules straight into <strong><code>@retro_futuristic_dusk</code></strong> inside <code>gemini.google.com/library</code>, even auto-writing explicit exclusion guardrails (<em>"without copying the reference vehicle, canyon setting, or emblems"</em>). Bonus studio Easter egg: at <code>02:44</code>, Nano Banana 3 even obeyed our global <code>11:34:00-2026-12-08</code> Rule 0 timestamp header inside its own style card response.
+                            </p>
+
+                            <div class="itw-rs-audit-card win">
+                                <div class="itw-rs-audit-title">// NANO BANANA 3 PUBLIC GA CAPABILITIES (DEC 08, 2026)</div>
+                                <ul class="itw-pick-points">
+                                    <li><strong>Dedicated 6-Lane Studio (<code>gemini.google.com/image</code>):</strong> <code>Featured | Restyle | Design | Visualize | Creators | Animate</code> (launching with artist packs including Don Toliver's <em>Inversion grid</em> and Shawna X's <em>Bloom</em>).</li>
+                                    <li><strong>True Layer Decomposition &amp; Native Alpha:</strong> Splits flat renders into separate background, subject, graphic, and text layers with automatic background inpainting and clean transparent PNG cutouts (zero green-screen spill).</li>
+                                    <li><strong>Layered Live-Text SVGs &amp; Exact <code>#RRGGBB</code> HEX Locks:</strong> Pins exact studio swatches (like Solar Petrol <code>#0B222D</code> and <code>Ne-10</code> <code>#E8451E</code>) and named typography without color drift.</li>
+                                    <li><strong>10-Up Ultra Batching &amp; <code>2K / 4K / 8K</code> Upscale:</strong> Generates up to 10 simultaneous variations on Google AI Ultra with reusable <code>@mention</code> style kits, direct <code>Animate</code> handoff, and native C2PA + SynthID provenance.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Cross-Sector Navigation -->
+                <nav class="a33-ep-nav" aria-label="Club 19 Navigation">
+                    <a href="../rinderwins/" class="itw-badge-btn c2pa">[&larr; CLUB 19 RINDERWINS]</a>
+                    <a href="../ep-01-jaxs-keystone-win/" class="itw-badge-btn">[ENTRY #01: 7 SECONDS TO HEAVOM]</a>
+                    <a href="../../area-33/ep-03-russian-blair-detat/" class="itw-badge-btn">[As-33 EP. 03: RUSSIAN BLAIR D'ETAT]</a>
+                    <a href="../../si-14/" class="itw-badge-btn">[Si-14 // NEON STRESS LAB]</a>
+                    <a href="../../index.html" class="itw-badge-btn">[Ne-10 // TERMINAL]</a>
+                </nav>
+
+                <!-- Bottom HUD Footer -->
+                <footer class="dev-bottom-bracket">
+                    <div>SECTOR: CLUB 19 "RINDERWINS" // <span class="orange-readout">ENTRY #02: NANO BANANA 3 DAY-ONE GA</span></div>
+                    <div>WORKSTATION: TINY HYPERION 6800U // <span class="orange-readout">000 SINS // KEYSTONE CERTIFIED</span></div>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const macroEnv = document.getElementById('macro-env');
+            const toggleThemeBtn = document.getElementById('toggle-argon-theme');
+            if (toggleThemeBtn && macroEnv) {
+                toggleThemeBtn.addEventListener('click', () => {
+                    const isLight = macroEnv.classList.toggle('argon-light');
+                    toggleThemeBtn.textContent = isLight
+                        ? '[\u2600 MODE: CORPORATE PAPER]'
+                        : '[\u25D0 MODE: K-19 DARK]';
+                });
+            }
+
+            /* YouTube Chapter Jump Deck */
+            const ytFrame = document.getElementById('nb3-yt-iframe');
+            const chapBtns = document.querySelectorAll('.nb3-chap-btn[data-yt-seek]');
+            chapBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const sec = Number(btn.getAttribute('data-yt-seek')) || 0;
+                    chapBtns.forEach((b) => b.classList.toggle('active', b === btn));
+                    if (ytFrame && ytFrame.contentWindow) {
+                        ytFrame.contentWindow.postMessage(
+                            JSON.stringify({ event: 'command', func: 'seekTo', args: [sec, true] }),
+                            '*'
+                        );
+                        ytFrame.contentWindow.postMessage(
+                            JSON.stringify({ event: 'command', func: 'playVideo', args: [] }),
+                            '*'
+                        );
+                    }
+                });
+            });
+
+            /* Zero-KB Web Audio Keystone Victory Chime */
+            let audioCtx = null;
+            let muted = false;
+            const ringBtn = document.getElementById('c19-ring-chime');
+            const muteBtn = document.getElementById('c19-mute-btn');
+
+            function playKeystoneChime() {
+                if (muted) return;
+                const Ctx = window.AudioContext || window.webkitAudioContext;
+                if (!Ctx) return;
+                if (!audioCtx) audioCtx = new Ctx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                [523.25, 659.25, 783.99, 1046.5].forEach((freq, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + idx * 0.06);
+                    gain.gain.setValueAtTime(0.0001, now + idx * 0.06);
+                    gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.06 + 0.02);
+                    gain.gain.exponentialRampToValueAtTime(0.0001, now + idx * 0.06 + 0.55);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + idx * 0.06);
+                    osc.stop(now + idx * 0.06 + 0.58);
+                });
+            }
+
+            if (ringBtn) ringBtn.addEventListener('click', playKeystoneChime);
+            if (muteBtn) {
+                muteBtn.addEventListener('click', () => {
+                    muted = !muted;
+                    muteBtn.textContent = muted ? '[\uD83D\uDD07 CHIMES: OFF]' : '[\uD83D\uDD0A CHIMES: ON]';
+                });
+            }
+        })();
+    </script>
+    <script src="../../theme-fab.js?v=36"></script>
+</body>
+</html>
