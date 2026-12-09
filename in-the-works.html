@@ -3,11 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>In the Works // Outpost Cruise Night (NRL 21067 SD) - NeverRender Labs</title>
-    <meta name="description" content="Open-hood studio production blog following Outpost Cruise Night and NRL 21067 SD ('Super Dross'): Entry #07 debut vertical music video premiere ('We Are What You See' streaming zero-KB from YouTube), Entry #06 RenderSin vs. RenderWin audit, 5-plate 4x5 Aurora vault, 6-panel CAD vehicle lock, 23 graded plates, 4 studio masters, and the 1080p24 'Attention Is Servitude' visualizer cut.">
+    <title>In the Works // And From The Cup (Floor 70 // Chapter 2) - NeverRender Labs</title>
+    <meta name="description" content="Active NeverRender Labs production floor for Chapter 2: And From The Cup (Floor 70 to the 640.2 nm Belly). Featuring Jackson Beat v2.0 (Vogue Indigo Edition), the Tartuffe Congregation, 4 git-light cut-down MP3 previews, 2 forensic 5-stem spectrograms, 11 NRL-graded plates, and an Area 33 Quartermaster Bidet sneak peek.">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css?v=35">
     <link rel="icon" type="image/svg+xml" href="favicon-svg.svg">
+    <style>
+        .itw-plate-media.tall {
+            aspect-ratio: 9 / 16;
+        }
+        .itw-plate-media.tall img {
+            object-position: center 20%;
+        }
+        .aftc-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .aftc-cast-wide {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 16px;
+        }
+        .aftc-hero-split {
+            display: grid;
+            grid-template-columns: 0.82fr 1.18fr;
+            gap: 20px;
+            align-items: stretch;
+            background: rgba(8, 25, 34, 0.92);
+            border: 1px solid rgba(44, 229, 246, 0.48);
+            border-radius: 4px;
+            padding: 16px;
+            margin-bottom: 18px;
+        }
+        .macro-environment.argon-light .aftc-hero-split {
+            background: #F8FAFC;
+            border-color: #0E7490;
+        }
+        .aftc-hero-media {
+            position: relative;
+            aspect-ratio: 9 / 16;
+            max-height: 590px;
+            width: 100%;
+            margin: 0 auto;
+            border-radius: 3px;
+            overflow: hidden;
+            border: 1px solid rgba(255, 107, 43, 0.45);
+            background: #05080c;
+            cursor: pointer;
+        }
+        .aftc-hero-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 15%;
+            display: block;
+            transition: transform 0.38s ease;
+        }
+        .aftc-hero-media:hover img {
+            transform: scale(1.025);
+        }
+        .aftc-spec-stack {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 18px;
+            margin: 14px 0 18px;
+        }
+        .aftc-spec-card {
+            background: rgba(6, 14, 20, 0.94);
+            border: 1px solid rgba(44, 229, 246, 0.45);
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .macro-environment.argon-light .aftc-spec-card {
+            background: #F8FAFC;
+            border-color: #0E7490;
+        }
+        .aftc-spec-card:hover {
+            border-color: var(--color-solar-orange);
+            box-shadow: 0 0 22px rgba(255, 107, 43, 0.26);
+        }
+        .aftc-spec-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 10px 14px;
+            border-bottom: 1px solid rgba(44, 229, 246, 0.28);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.7px;
+            color: var(--color-hud-cyan);
+        }
+        .macro-environment.argon-light .aftc-spec-head {
+            color: #0E7490;
+            border-bottom-color: rgba(14, 116, 144, 0.24);
+        }
+        .aftc-spec-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .aftc-spec-foot {
+            padding: 10px 14px;
+            font-size: 0.84rem;
+            line-height: 1.5;
+            color: var(--color-base-light);
+            border-top: 1px solid rgba(44, 229, 246, 0.2);
+        }
+        .macro-environment.argon-light .aftc-spec-foot {
+            color: #334155;
+            border-top-color: rgba(14, 116, 144, 0.18);
+        }
+        .aftc-lyric-callout {
+            background: rgba(255, 107, 43, 0.08);
+            border-left: 3px solid var(--color-solar-orange);
+            padding: 12px 14px;
+            border-radius: 0 4px 4px 0;
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            line-height: 1.65;
+            color: var(--color-base-light);
+        }
+        .macro-environment.argon-light .aftc-lyric-callout {
+            background: rgba(255, 107, 43, 0.08);
+            color: #1E293B;
+        }
+        @media (max-width: 960px) {
+            .aftc-grid-3 {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .aftc-hero-split {
+                grid-template-columns: 1fr;
+            }
+            .aftc-hero-media {
+                max-width: 340px;
+            }
+        }
+        @media (max-width: 640px) {
+            .aftc-grid-3,
+            .aftc-cast-wide {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 </head>
 <body>
     <div class="macro-environment theme-itw" id="macro-env">
@@ -67,7 +210,7 @@
                         <span>&gt;</span>
                         <a href="index.html">TERMINAL</a>
                         <span class="bc-sep">/</span>
-                        <span class="bc-current">ITW // IN THE WORKS (PRODUCTION DEVBLOG)</span>
+                        <span class="bc-current">ITW // IN THE WORKS (AND FROM THE CUP // CHAPTER 2)</span>
                     </div>
                     <span>SOLAR AMBER // ACTIVE PRODUCTION FLOOR</span>
                 </div>
@@ -81,772 +224,372 @@
                                 <span class="retro-dot d-amber"></span>
                                 <span class="retro-dot d-mint"></span>
                             </div>
-                            <span class="retro-window-tag">PRODUCTION LOG // NOV 13 - NOV 23, 2026</span>
+                            <span class="retro-window-tag">PRODUCTION LOG // NOV 26 - DEC 09, 2026 // CHAPTER 2 LIVE</span>
                         </div>
                         <div class="retro-window-body">
-                            <div class="dsuite-kicker">LIVE PRODUCTION DEVBLOG <span class="slash-accent">//</span> FOLLOW ALONG</div>
+                            <div class="dsuite-kicker">LIVE PRODUCTION DEVBLOG <span class="slash-accent">//</span> ON THE SHOP FLOOR NOW</div>
                             <h1 class="retro-window-title">
-                                OUTPOST CRUISE NIGHT
+                                AND FROM THE CUP
                             </h1>
-                            <div class="dsuite-subkicker">NRL 21067 SD ("SUPER DROSS") // ANTHROPOLIS TO THE STAGECOACH</div>
+                            <div class="dsuite-subkicker">FLOOR 70 TO THE BELLY // JACKSON BEAT v2.0 // "ET DE POCULO NON DESIT"</div>
                             <p class="itw-hero-intro">
-                                Most studios only let you see the clean 4K render after the credits roll. This page leaves the hood popped open while we build <strong>Outpost Cruise Night</strong> in real time: from our brand-new debut vertical music video premiere (<em>We Are What You See</em>, streaming live below in 9:16), back through the 6-panel orthographic hero vehicle lock, graded 5:4 and 4:5 story plates, real generative physics audits (<em>RenderSin vs. RenderWin</em>), and four mastered studio tracks.
+                                <strong>Outpost Cruise Night</strong> has officially graduated to <a href="club-19/" style="color: #B97CFF; font-weight: 700;">Club 19</a> and <a href="outpost-cruise-night.html" style="color: var(--color-solar-orange); font-weight: 700;">its archived build log</a>, handing the live production bay straight to <strong>Chapter 2: And From The Cup</strong>. Upstairs on <strong>Floor 70</strong>, seven porcelain-masked <strong>Tartuffe</strong> minions clap blindly at a gilded "Speak No Evil" monkey chalice inside an empty vitrine. Center foreground, <strong>Jackson Beat v2.0 (Vogue Indigo Edition)</strong> turns his back on the entire shrine and drops into the cast-iron <strong>Belly</strong>, right hand gripping the live <code>640.2 nm</code> <code>Ne-10</code> knife-switch breaker.
                             </p>
                             <div class="itw-meta-pills">
-                                <a href="#wawys-music-video" class="itw-meta-pill orange" style="text-decoration: none;">&#9654; NEW: WAWYS 9:16 MUSIC VIDEO LIVE</a>
-                                <span class="itw-meta-pill">HERO RIG: NRL 21067 SD</span>
-                                <span class="itw-meta-pill">23 GRADED PLATES + C2PA MASTERS</span>
-                                <span class="itw-meta-pill">4 STUDIO MASTERS // WAWYS LIVE</span>
-                                <a href="#wawys-rendersin" class="itw-meta-pill" style="text-decoration: none;">&#9889; RENDERSIN VS. RENDERWIN</a>
-                                <a href="#servitude-video" class="itw-meta-pill" style="text-decoration: none;">&#9654; SERVITUDE 1080P24 CUT</a>
+                                <a href="#audio-deck" class="itw-meta-pill orange" style="text-decoration: none;">&#9835; 4 CUT-DOWN PREVIEWS (4.0 MB GIT-LIGHT)</a>
+                                <a href="#forensic-mastering" class="itw-meta-pill" style="text-decoration: none;">&#128202; 5-STEM SPECTROGRAMS</a>
+                                <a href="#floor-70-plates" class="itw-meta-pill" style="text-decoration: none;">&#127916; 6-BEAT FLOOR 70 STORYBOARD</a>
+                                <a href="#character-vault" class="itw-meta-pill" style="text-decoration: none;">&#128100; JACKSON v2.0 &amp; TARTUFFE</a>
+                                <a href="#area33-bidet" class="itw-meta-pill" style="text-decoration: none;">&#128760; AREA 33 TEASER: BIDET</a>
+                                <a href="outpost-cruise-night.html" class="itw-meta-pill" style="text-decoration: none; border-color: rgba(185, 124, 255, 0.55); color: #D8B4FE;">&#128193; ARCHIVE: OUTPOST CRUISE NIGHT &rarr;</a>
                             </div>
                         </div>
                     </div>
                 </section>
 
-                <!-- 3. Interactive 4-Track Studio Master Console -->
-                <section class="itw-audio-deck" id="audio-deck" aria-label="Outpost Cruise Night Studio Master Console">
+                <!-- 3. Interactive 4-Track Cut-Down Studio Preview Console -->
+                <section class="itw-audio-deck" id="audio-deck" aria-label="And From The Cup Cut-Down Preview Console">
                     <div class="itw-deck-top">
                         <div class="itw-deck-label">
-                            &gt; STUDIO AUDIO CONSOLE // <span class="accent-orange">OUTPOST CRUISE NIGHT MASTERS</span> (320 KBPS FROM 48 KHZ WAV)
+                            &gt; STUDIO AUDIO CONSOLE // <span class="accent-orange">AND FROM THE CUP HOOK PREVIEWS</span> (4 TRIMMED 160 KBPS CUTS // 4.03 MB TOTAL)
                         </div>
-                        <div class="itw-stem-tabs" role="tablist" aria-label="Audio Stem Selection">
-                            <button type="button" class="itw-stem-btn active" id="stem-wawys" data-stem="wawys">WE ARE WHAT YOU SEE // NRL MASTER [02:42]</button>
-                            <button type="button" class="itw-stem-btn" id="stem-servitude" data-stem="servitude">ATTENTION IS SERVITUDE // NRL MASTER [03:01]</button>
-                            <button type="button" class="itw-stem-btn" id="stem-take2" data-stem="take2">NEO ARCADE CHASE // TAKE 2 [03:00]</button>
-                            <button type="button" class="itw-stem-btn" id="stem-take1" data-stem="take1">NEO ARCADE CHASE // TAKE 1 [02:57]</button>
+                        <div class="itw-stem-tabs" role="tablist" aria-label="Audio Preview Selection">
+                            <button type="button" class="itw-stem-btn active" id="stem-v3hook" data-stem="v3hook">01: V3 "CHECK THE LINE" HOOK [00:52]</button>
+                            <button type="button" class="itw-stem-btn" id="stem-porcelain" data-stem="porcelain">02: KISS THE PORCELAIN FACE (5-STEM) [00:55]</button>
+                            <button type="button" class="itw-stem-btn" id="stem-sunset" data-stem="sunset">03: SUNSET DIRT V5 // BANJO INTRO [00:52]</button>
+                            <button type="button" class="itw-stem-btn" id="stem-darksynth" data-stem="darksynth">04: DELTA DARKSYNTH // KNIFE-SWITCH [00:52]</button>
                         </div>
                     </div>
 
                     <div class="itw-deck-controls">
-                        <button type="button" class="itw-play-btn" id="audio-play-btn">[&#9654;] PLAY STEM</button>
-                        <button type="button" class="itw-cue-btn" id="sax-cue-btn" title="Cue We Are What You See (NRL Master) to the 01:02 midnight saxophone solo">[&#127927; 01:02 MIDNIGHT SAX SOLO]</button>
-                        <button type="button" class="itw-cue-btn" id="whisper-cue-btn" title="Cue Attention Is Servitude (NRL Master) to the 01:58 sonar whisper bridge">[&#9889; 01:58 SONAR WHISPER BRIDGE]</button>
-                        <button type="button" class="itw-cue-btn" id="phaser-cue-btn" title="Switch to Neo Arcade Chase Take 2 and cue to the 01:17 analog phaser pocket">[&#9889; 01:17 PHASER DROP]</button>
-                        <button type="button" class="itw-cue-btn" id="watch-wawys-cue-btn" title="Jump to and stream the 9:16 We Are What You See official music video">[&#127916; WATCH WAWYS MUSIC VIDEO]</button>
-                        <button type="button" class="itw-cue-btn" id="watch-video-cue-btn" title="Jump down and stream the 1080p24 Attention Is Servitude visualizer cut">[&#127916; WATCH SERVITUDE CUT]</button>
+                        <button type="button" class="itw-play-btn" id="audio-play-btn">[&#9654;] PLAY PREVIEW</button>
+                        <button type="button" class="itw-cue-btn" id="cue-iron-btn" title="Cue Track 01 to the 00:25 Black Iron Hardware scream and wah harmonica solo">[&#9889; 00:25 BLACK IRON + HARP]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-trumpet-btn" title="Switch to Kiss The Porcelain Face and cue straight to the +3.0 dB 3D Wood Room jazz trumpet solo">[&#127930; 00:32 3D TRUMPET SOLO]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-banjo-btn" title="Switch to Sunset Dirt Crystal v5 and cue the Et de poculo swamp banjo intro">[&#127928; 00:00 ET DE POCULO BANJO]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-switch-btn" title="Switch to Delta Darksynth Club Cut and cue the Pull The Switch drop">[&#128268; 00:27 PULL THE SWITCH]</button>
                         <div class="itw-scrubber-wrap">
-                            <input type="range" class="itw-scrubber" id="audio-scrubber" min="0" max="162" step="0.1" value="0" aria-label="Seek audio position">
-                            <span class="itw-timecode" id="audio-timecode">00:00 / 02:42</span>
+                            <input type="range" class="itw-scrubber" id="audio-scrubber" min="0" max="52" step="0.1" value="0" aria-label="Seek preview position">
+                            <span class="itw-timecode" id="audio-timecode">00:00 / 00:52</span>
                         </div>
                         <button type="button" class="itw-mute-btn" id="audio-mute-btn">[&#128266; MUTE]</button>
                     </div>
 
                     <div class="itw-deck-telemetry">
-                        <span id="stem-telemetry-readout">ACTIVE: WE ARE WHAT YOU SEE (NRL MASTER // WAWYS) // -13.2 LUFS // -2.7 DBTP</span>
-                        <span id="stem-cue-readout">CUE MARKERS: 01:02 MIDNIGHT SAX SOLO // 01:36 LOW-PASS TALKBOX BRIDGE</span>
+                        <span id="stem-telemetry-readout">ACTIVE: V3 "CHECK THE LINE" HOOK CUT (DEC 08) // 52S GIT-LIGHT PREVIEW // 160 KBPS 48 KHZ</span>
+                        <span id="stem-cue-readout">CUES: 00:02 COBBLESTONE SLAM // 00:25 BLACK IRON SCREAM // 00:31 WAH HARMONICA SOLO</span>
                     </div>
 
-                    <audio id="devblog-audio" preload="metadata" src="IN_THE_WORKS/audio/we-are-what-you-see-nrl-master.mp3"></audio>
+                    <audio id="devblog-audio" preload="metadata" src="IN_THE_WORKS/aftc/audio/aftc-v3-check-the-line-preview.mp3"></audio>
                 </section>
 
                 <!-- Quick-Jump Anchor Bar -->
-                <nav class="itw-jump-nav" aria-label="Production Entries Navigation">
-                    <a href="#wawys-music-video" class="itw-jump-link featured-cut">[#07 &#9654; OFFICIAL MUSIC VIDEO] WE ARE WHAT YOU SEE (NOV 23)</a>
-                    <a href="#wawys-rendersin" class="itw-jump-link">[#06] WAWYS RENDERSIN VS. RENDERWIN (NOV 19)</a>
-                    <a href="#servitude-video" class="itw-jump-link">[&#9654; 1080P24 CUT] ATTENTION IS SERVITUDE</a>
-                    <a href="#neon-kipple" class="itw-jump-link">[#05] NEON KIPPLE &amp; WAWYS (NOV 16-18)</a>
-                    <a href="#road-spine" class="itw-jump-link">[#04] 6-BEAT ROAD SPINE (NOV 15)</a>
-                    <a href="#outpost-cast" class="itw-jump-link">[#03] BAR PLATES &amp; 3-TURN CAST (NOV 15)</a>
-                    <a href="#super-dross-hcard" class="itw-jump-link">[#02] 6-PANEL CAD &amp; OCCLUSION CLIFF (NOV 14)</a>
-                    <a href="#chassis-pivot" class="itw-jump-link">[#01] "OATEE" &amp; BLUETOOTH EXHAUST PIVOT (NOV 13)</a>
+                <nav class="itw-jump-nav" aria-label="Chapter 2 Production Entries">
+                    <a href="#forensic-mastering" class="itw-jump-link featured-cut">[#04 &#128202; FORENSIC MASTERING] 5-STEM SPECTROGRAMS &amp; 4 CUT-DOWN PREVIEWS (DEC 08)</a>
+                    <a href="#floor-70-plates" class="itw-jump-link">[#03 &#127916; 6-BEAT STORYBOARD] FLOOR 70 SHRINE TO THE 640.2 NM BELLY (DEC 05-06)</a>
+                    <a href="#character-vault" class="itw-jump-link">[#02 &#128100; CHARACTER LOCKS] JACKSON BEAT v2.0 &amp; TARTUFFE (NOV 26 - DEC 06)</a>
+                    <a href="#area33-bidet" class="itw-jump-link">[#01 &#128760; AREA 33 TEASER] "QUARTERMASTER BIDET" OUTTAKE</a>
+                    <a href="outpost-cruise-night.html" class="itw-jump-link">[&#128193; RELEASED ARCHIVE] OUTPOST CRUISE NIGHT</a>
                 </nav>
 
-                <!-- ENTRY #07: DEBUT VERTICAL MUSIC VIDEO PREMIERE -->
-                <article class="itw-entry-card" id="wawys-music-video">
+                <!-- ENTRY #04: FORENSIC 5-STEM MASTERING & SPECTROGRAMS -->
+                <article class="itw-entry-card" id="forensic-mastering">
                     <div class="itw-entry-header">
-                        <span class="itw-entry-badge">ENTRY #07 // OFFICIAL MUSIC VIDEO PREMIERE (9:16 VERTICAL CINEMA)</span>
-                        <span class="itw-entry-date">2026-11-23 // STREAMING LIVE FROM YOUTUBE // 0 KB REPO FOOTPRINT</span>
+                        <span class="itw-entry-badge">ENTRY #04 // FORENSIC 5-STEM CRYSTAL + v.BIOLOGY MASTERING</span>
+                        <span class="itw-entry-date">2026-11-29 -&gt; 2026-12-08 // 4 CUT-DOWN PREVIEWS // 4.03 MB GIT FOOTPRINT</span>
                     </div>
                     <h2 class="itw-entry-title">
-                        "We Are What You See" (Outpost Cruise Night): Debut Full-Length Vertical Music Video Now Live
+                        Four Sonic Worlds, One Forensic Pipeline: Kiss the Porcelain Face (-14.5 LUFS // 8.0 LU) &amp; Trimmed Git-Friendly Hooks
                     </h2>
                     <p class="itw-prose">
-                        Every plate, physics fight, and open-source prompt logged across Entries #01 through #06, Area 33, and Club 19 just rolled off the Premiere Pro timeline as our first full-length music video: <strong>We Are What You See | Retro-Futuristic Muscle Car &amp; Cybernetic Driver</strong>. Built specifically for <code>1080x1920</code> vertical cinema at <code>24fps</code>, the cut threads <strong>Jax (Unit 0)</strong> and <strong>NRL 21067 SD ("Super Dross")</strong> through continuous VR Mobius warp transitions, the 360-degree Midnight Drift, the 180-degree windshield pass-through stunt, the foggy suspension bridge sax solo, and straight under the Theater District marquee.
-                    </p>
-
-                    <!-- Dedicated 9:16 Vertical YouTube Stream Stage -->
-                    <div class="itw-video-stage" id="wawys-video-stage">
-                        <div class="itw-video-bar">
-                            <div class="itw-video-kicker">
-                                <span class="indicator blink"></span>NOW STREAMING // WE ARE WHAT YOU SEE (1080X1920 24FPS // -14.4 LUFS // -2.4 DBFS)
-                            </div>
-                            <a href="https://youtube.com/shorts/MNsWd_qygUo" target="_blank" rel="noopener" class="itw-badge-btn">[&#8599; OPEN ON YOUTUBE]</a>
-                        </div>
-
-                        <div class="itw-vertical-grid">
-                            <!-- Left Column: Native 9:16 YouTube Stream Player -->
-                            <div class="itw-vertical-frame-wrap">
-                                <div class="itw-vertical-frame">
-                                    <iframe id="wawys-yt-iframe" src="https://www.youtube.com/embed/MNsWd_qygUo?enablejsapi=1&amp;rel=0&amp;playsinline=1" title="We Are What You See | Retro-Futuristic Muscle Car &amp; Cybernetic Driver (NeverRender Labs Official Music Video)" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                                </div>
-                            </div>
-
-                            <!-- Right Column: Mastering Telemetry + 7 Interactive Frame-Verified Chapters -->
-                            <div class="itw-vertical-dossier">
-                                <div>
-                                    <div class="itw-vertical-kicker">// PREMIERE MASTER // BLUE TEAM QC VERIFIED</div>
-                                    <h3 class="itw-vertical-title">Outpost Cruise Night // 7-Chapter Jump Deck</h3>
-                                </div>
-
-                                <div class="itw-vertical-specs">
-                                    <div class="itw-spec-cell">
-                                        <span class="itw-spec-label">FORMAT &amp; CADENCE</span>
-                                        <span class="itw-spec-val">1080x1920 // 24 FPS</span>
-                                    </div>
-                                    <div class="itw-spec-cell">
-                                        <span class="itw-spec-label">LOUDNESS MASTER</span>
-                                        <span class="itw-spec-val orange">-14.4 LUFS // 3.3 LU</span>
-                                    </div>
-                                    <div class="itw-spec-cell">
-                                        <span class="itw-spec-label">TRUE PEAK HEADROOM</span>
-                                        <span class="itw-spec-val">-2.4 DBFS (ZERO CLIP)</span>
-                                    </div>
-                                    <div class="itw-spec-cell">
-                                        <span class="itw-spec-label">RUNTIME &amp; DELIVERY</span>
-                                        <span class="itw-spec-val orange">02:42 // YT STREAM</span>
-                                    </div>
-                                </div>
-
-                                <div class="itw-vertical-chapters" aria-label="We Are What You See Chapter Jump Cues">
-                                    <span class="itw-chapter-label">JUMP TO EXACT FRAME-VERIFIED CHAPTER:</span>
-                                    <button type="button" class="itw-vertical-chapter-btn" data-wawys-seek="0"><span class="cue-tc">0:00</span><span>Saturn Rising // Outpost Ignition (Spark Gantry)</span></button>
-                                    <button type="button" class="itw-vertical-chapter-btn" data-wawys-seek="21"><span class="cue-tc">0:21</span><span>Midnight Drift // NRL 21067 SD (Mobius Warp -> 360)</span></button>
-                                    <button type="button" class="itw-vertical-chapter-btn" data-wawys-seek="53"><span class="cue-tc">0:53</span><span>Enter the Driver // Cockpit Warp (Jax Unit 0)</span></button>
-                                    <button type="button" class="itw-vertical-chapter-btn" data-wawys-seek="91"><span class="cue-tc">1:31</span><span>We Are What You See // Billboard Run</span></button>
-                                    <button type="button" class="itw-vertical-chapter-btn" data-wawys-seek="103"><span class="cue-tc">1:43</span><span>Fog Bridge // Sax Solo (180-Deg Hood Pass-Through)</span></button>
-                                    <button type="button" class="itw-vertical-chapter-btn" data-wawys-seek="135"><span class="cue-tc">2:15</span><span>Under the Overpass // Final Chorus</span></button>
-                                    <button type="button" class="itw-vertical-chapter-btn" data-wawys-seek="152"><span class="cue-tc">2:32</span><span>Theater District // Marquee Outro</span></button>
-                                </div>
-
-                                <div class="itw-plate-actions">
-                                    <a href="https://youtube.com/shorts/MNsWd_qygUo" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#8599; WATCH FULLSCREEN ON YOUTUBE]</a>
-                                    <a href="club-19/ep-01-jaxs-keystone-win/" class="itw-badge-btn">[&#127942; CLUB 19: 180-DEG STUNT + PROMPTS]</a>
-                                    <a href="area-33/" class="itw-badge-btn">[&#128760; AREA 33: RINDER-FILES OUTTAKES]</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="itw-telemetry-callout">
-                        <strong>// HOW THE SHOTS CAME TOGETHER:</strong> Every major hero beat inside this cut is documented open-hood right across the site: the <code>0:21</code> 360-degree drift grew out of our <a href="area-33/ep-03-russian-blair-detat/" style="color: var(--color-hud-cyan); font-weight: 700;">Area 33 Episode 03</a> orbit protocol, the <code>1:31</code> causeway billboard pass came straight from the <a href="#wawys-rendersin" style="color: var(--color-solar-orange); font-weight: 700;">Entry #06 RenderWin optical-parallax fix</a>, the <code>1:43</code> bridge sax solo unleashes <a href="club-19/ep-01-jaxs-keystone-win/" style="color: #00FF88; font-weight: 700;">Club 19 Entry #01's 180-degree windshield pass-through</a>, and the <code>2:15</code> overpass run was salvaged from <a href="area-33/ep-04-granny-theft-jax/" style="color: var(--color-hud-cyan); font-weight: 700;">Area 33 Episode 04</a>.
-                    </div>
-                </article>
-
-                <!-- ENTRY #06 -->
-                <article class="itw-entry-card" id="wawys-rendersin">
-                    <div class="itw-entry-header">
-                        <span class="itw-entry-badge">ENTRY #06 // RENDERSIN VS. RENDERWIN &amp; 4X5 AURORA VAULT</span>
-                        <span class="itw-entry-date">2026-11-19 // PROMPT PHYSICS AUDIT &amp; OMNI KEYFRAMING</span>
-                    </div>
-                    <h2 class="itw-entry-title">
-                        RenderSin *ding!*: Why Super Dross Shifted Into Reverse Inside a Smoke Screen (And How Optical Parallax Fixed It)
-                    </h2>
-                    <p class="itw-prose">
-                        With the <code>WAWYS</code> (<em>We Are What You See</em>) stereo master locked at Track 01 on the console, we pivoted straight into building an <strong>Aurora-warp visual kit</strong>: five symmetrical <code>4x5</code> C2PA-signed plates engineered with dead-center framing and 60% obsidian/petrol negative space so Premiere Pro's <code>VR Mobius Zoom</code>, <code>VR Rotate Sphere</code>, and <code>VR Plane to Sphere</code> effects can fold the skyline without turning faces into nightmares.
+                        Full lossless studio WAV masters belong on the edit workstation, not bloating a static Git repository. For <strong>And From The Cup</strong>, we trimmed our four strongest arrangements down to tight <code>52s - 55s</code> hook-and-solo previews at <code>160 kbps / 48 kHz</code> (<code>4.03 MB</code> combined across all four tracks, cutting repository weight by more than 85% compared to full-length masters) so you can audition every shift in the Chapter 2 soundscape straight from the console above.
                     </p>
                     <p class="itw-prose">
-                        On <strong>Clip 001</strong> (Jax's inbound cockpit POV passing the <code>WE ARE WHAT YOU SEE</code> causeway monopole), our very first pass in Google Flow (<code>Omni</code>) handed us an all-time <strong>RenderSin <em>ding!</em></strong>: Super Dross quietly shifted into <strong>Reverse</strong> while someone lobbed three tactical M18 teal smoke canisters straight off the left shoulder. Below is the exact side-by-side before/after using the <strong>identical start plate and identical video model</strong>, solved purely through deterministic optical-parallax prompting.
+                        The two forensic spectrograms below document how the mix evolved from our <strong>Nov 29 Delta Darksynth</strong> blueprint straight through the <strong>Dec 08 Forensic 5-Stem Crystal + <code>v.biology</code> Master</strong> of <em>Kiss the Porcelain Face</em>: restoring <code>+3.7 LU</code> of dynamic range (<code>4.3 LU -&gt; 8.0 LU</code>), dropping true peaks cleanly from <code>+0.2 dBTP</code> down to <code>-1.3 dBTP</code>, locking sub-90 Hz mono phase coherence to <code>+0.9987</code>, carving a <code>+3.0 dB</code> 3D Wood Room pocket for the <code>01:24.5</code> jazz trumpet solo, and landing the <code>02:55.55</code> Black Guillotine Cut right on <em>"Pull the switch!"</em>.
                     </p>
 
-                    <!-- Synced Dual-Deck RenderSin vs. RenderWin Theater -->
-                    <div class="itw-rs-stage">
-                        <div class="itw-rs-controls">
-                            <div class="itw-video-kicker">
-                                <span class="indicator blink"></span>SYNCED DUAL-DECK // SAME PLATE, SAME MODEL, ZERO SEED LUCK
+                    <div class="aftc-spec-stack">
+                        <!-- Spectrogram 1: Dec 08 Kiss The Porcelain Face -->
+                        <div class="aftc-spec-card" data-plate-index="11" role="button" tabindex="0" aria-label="Inspect Kiss the Porcelain Face Forensic 5-Stem Crystal Master Spectrogram">
+                            <div class="aftc-spec-head">
+                                <span>&#128202; SPECTROGRAM 01 // DEC 08 // KISS THE PORCELAIN FACE (5-STEM CRYSTAL + v.BIOLOGY)</span>
+                                <span>-14.5 LUFS // 8.0 LU LRA // -1.3 DBTP // +0.9987 SUB CORR</span>
                             </div>
-                            <div class="itw-rs-btn-group">
-                                <button type="button" class="itw-rs-sync-btn primary" id="rs-play-both">[&#9654; PLAY BOTH SYNCED]</button>
-                                <button type="button" class="itw-rs-sync-btn" id="rs-pause-both">[|| PAUSE BOTH]</button>
-                                <button type="button" class="itw-rs-sync-btn" id="rs-restart-both">[&#8634; 00:00]</button>
-                                <button type="button" class="itw-rs-sync-btn" id="rs-jump-exit">[&#9889; 00:02.5 BILLBOARD EXIT]</button>
-                                <button type="button" class="itw-rs-sync-btn" id="rs-audio-toggle">[&#128266; SYNC AUDIO: RENDERWIN]</button>
+                            <img src="IN_THE_WORKS/aftc/web/aftc-spec-kiss-porcelain-crystal.jpg" alt="Forensic 5-Stem Crystal and v.biology mastering spectrogram for Kiss the Porcelain Face comparing raw input vs crystal master" loading="lazy">
+                            <div class="aftc-spec-foot">
+                                <strong>Audition In Console:</strong> Track 02 captures the exact <code>0:52 -&gt; 1:47</code> window: Chorus brass slam, the <code>01:24.5</code> (<code>+0:32</code>) Trumpet Solo inside its 3D Wood Room, and the drop straight into the <code>01:40.3</code> (<code>+0:48</code>) Rapid 16th Skate. Click spectrogram to zoom full-size.
                             </div>
                         </div>
 
-                        <div class="itw-rs-deck-grid">
-                            <!-- Left Deck: RenderSin -->
-                            <div class="itw-rs-deck sin">
-                                <div class="itw-rs-deck-head">
-                                    <span>&#9888; RENDERSIN *DING!* // PASS 01</span>
-                                    <span>720x1280 // 24FPS // 6.0S</span>
-                                </div>
-                                <video id="rs-video-sin" class="itw-rs-video" controls playsinline preload="metadata" poster="IN_THE_WORKS/video/wawys-clip-001-rendersin-poster.jpg">
-                                    <source src="IN_THE_WORKS/video/wawys-clip-001-rendersin.mp4" type="video/mp4">
-                                </video>
-                                <div class="itw-rs-deck-foot">
-                                    <strong>Failure Mode:</strong> Super Dross reverses backward down the causeway (<code>00:00.5 -> 00:05.5</code>) so the cropped sign can pull <code>SEE</code> and the arrow tip into frame while dense teal smoke boils straight off the left bumper.
-                                </div>
+                        <!-- Spectrogram 2: Nov 29 Delta Darksynth Forensic Repair -->
+                        <div class="aftc-spec-card" data-plate-index="12" role="button" tabindex="0" aria-label="Inspect And From The Cup Delta Darksynth Forensic Repair Blueprint Spectrogram">
+                            <div class="aftc-spec-head">
+                                <span>&#128202; SPECTROGRAM 02 // NOV 29 // DELTA DARKSYNTH COVER (FORENSIC REPAIR BLUEPRINT)</span>
+                                <span>95% SUB-BASS MONO ANCHOR // -2.0 DB DE-MUD // 8-15 MS MICRO-SPREAD</span>
                             </div>
-
-                            <!-- Right Deck: RenderWin -->
-                            <div class="itw-rs-deck win">
-                                <div class="itw-rs-deck-head">
-                                    <span>&#9989; RENDERWIN // 55 MPH PARALLAX FIX</span>
-                                    <span>720x1280 // 24FPS // 6.0S</span>
-                                </div>
-                                <video id="rs-video-win" class="itw-rs-video" controls playsinline preload="metadata" poster="IN_THE_WORKS/video/wawys-clip-001-renderwin-poster.jpg">
-                                    <source src="IN_THE_WORKS/video/wawys-clip-001-renderwin.mp4" type="video/mp4">
-                                </video>
-                                <div class="itw-rs-deck-foot">
-                                    <strong>Deterministic Fix:</strong> Super Dross hits Drive down crisp clear-air pavement, the monopole swells and clears the upper-right roof pillar right at <code>00:03</code>, and its white-cyan hood reflection slides backward off the cowl while Jax and the cabin stay 100% locked.
-                                </div>
+                            <img src="IN_THE_WORKS/aftc/web/aftc-spec-delta-darksynth-forensic.jpg" alt="Forensic repair blueprint spectrogram for And From The Cup Delta Darksynth Cover showing air presence lift and de-mud scoop" loading="lazy">
+                            <div class="aftc-spec-foot">
+                                <strong>Audition In Console:</strong> Track 04 jumps straight into the back half (<code>1:39 -&gt; 2:31</code>): <em>"Black iron hardware running the whole show"</em>, <em>"Lights out downstairs / Pull the switch!"</em>, and the banjo-darksynth climax drop. Click spectrogram to zoom full-size.
                             </div>
                         </div>
                     </div>
 
-                    <!-- Blue Team QA Prompt Teardown -->
-                    <div class="itw-rs-audit-grid">
-                        <div class="itw-rs-audit-card sin">
-                            <div class="itw-rs-audit-title">// BLUE TEAM QA AUDIT: WHY PASS 01 BROKE</div>
-                            <ul class="itw-pick-points">
-                                <li><strong>The Reverse-Gear Trap (<code>00:00.5 -> 00:05.5</code>):</strong> Our 9:16 start plate cropped the right edge of the billboard (<code>WE ARE / WHAT YOU S</code>). Spelling out <code>"WE ARE WHAT YOU SEE"</code> while demanding zero pan and no forward velocity forced the solver to back Super Dross away from the monopole just to satisfy the literal text tokens.</li>
-                                <li><strong>The SEAL Team 6 Smoke Trigger (<code>00:01.0 -> 00:05.5</code>):</strong> With zero forward speed, writing <code>"Dense dark teal causeway fog drifts smoothly past the windshield"</code> turned passive ambient haze into active volumetric smoke canisters boiling straight off the left fender.</li>
-                            </ul>
-                        </div>
-
-                        <div class="itw-rs-audit-card win">
-                            <div class="itw-rs-audit-title">// SURGICAL FIX: OPTICAL PARALLAX STEERING</div>
-                            <ul class="itw-pick-points">
-                                <li><strong>Dropped Literal Text + Explicit 55 MPH Exit:</strong> Stripped the spelled-out sign text and dictated exact camera-relative geometry: elevated concrete walls rushing backward, overhead billboard swelling and sweeping off the upper-right roof pillar by second 3, and the white-cyan fender reflection sliding backward toward the windshield cowl.</li>
-                                <li><strong>Clear Night Air + Rigid Cabin Lock:</strong> Swapped drifting fog for crisp dry night air with static distant horizon haze. Jax's porcelain neck seams, twin copper-brass hands, rearview mirror, overhead T-bar spine, and quad cyan gauges held 100% solid.</li>
-                            </ul>
-                        </div>
-                    </div>
-
-                    <!-- Expandable Exact Prompt Diff -->
-                    <details class="itw-rs-prompt-details">
-                        <summary>[+ INSPECT EXACT BEFORE / AFTER GOOGLE FLOW PROMPTS]</summary>
-                        <div class="itw-rs-prompt-pre"><strong>[PASS 01 - RENDERSIN TRIGGER]:</strong>
-Locked interior cockpit camera perspective at 24fps with subtle highway road micro-vibration across the open-top cabin. Dense dark teal causeway fog drifts smoothly past the windshield and across the rusted monopole billboard in the upper right as the glowing white-cyan neon letters WE ARE WHAT YOU SEE hum with a brief, crisp 60Hz voltage flicker before stabilizing bright. Jax stays steady behind the wheel with his articulated antique copper-brass left hand gripping the wood rim and right brass hand resting on the floor shifter while the circular cyan dashboard needles shimmer faintly. Keep all lettering, porcelain neck seams, brass knuckles, overhead T-bar spine, and hood stripes completely rigid with zero morphing and zero camera pan.
-
-<strong>[PASS 02 - RENDERWIN // FORWARD 55 MPH PARALLAX LOCK]:</strong>
-Rigid chassis-mounted interior cockpit camera moving steadily forward at 55 mph down an elevated concrete highway causeway at 24fps, carrying subtle 2% road-surface micro-vibration across the open split-T-bar cabin with zero camera pan and zero reverse motion. The night air ahead of the windshield is crisp, dry, and completely clear with zero foreground fog, zero billowing smoke, and only static distant slate-teal horizon haze far down the road. As the coupe drives briskly forward, the elevated concrete barriers and dark causeway walls rush steadily backward past both sides of the hood. In the upper right, the glowing white-cyan neon monopole billboard gives one brief crisp 60Hz flicker in the first second as it rapidly grows larger in forward perspective, sweeping cleanly upward and off the upper-right edge of the windshield frame by second 3 as the car drives underneath and past it into the dark open causeway ahead, while the bright white-cyan reflection on the glossy cerulean right fender slides backward down the hood toward the windshield cowl and disappears. Jax sits steady behind the wheel with his articulated antique copper-brass left hand making a tiny 2-degree forward steering micro-correction on the wood-rim wheel and his right brass hand resting firmly on the floor shifter while the circular cyan dashboard gauges glow steady and the molten-orange hood stripes vibrate lightly with steady V8 cruise RPM. Keep Jax's porcelain neck seams, pinstripe vest, rearview mirror reflection, overhead central T-bar spine, and hood geometry completely rigid in a single unbroken continuous shot.</div>
-                    </details>
-
-                    <div class="itw-telemetry-callout">
-                        <strong>// THE 5-PLATE 4X5 AURORA VAULT (NRL GRADED // C2PA VERIFIED):</strong> All five vertical <code>4x5</code> master plates below carry verified <code>Google AI -> Adobe Lightroom 10.0 -> Adobe Content Authenticity</code> C2PA chains, and all <strong>6 matte-black rear window louvers</strong> survived completely intact across Plates B, D, and E. Click any plate to inspect full-size in the plate lightbox, or jump to the full <a href="rendersins.html" style="color: var(--color-solar-orange); font-weight: 700;">RenderSins *ding!* Archive</a> for all 4 studio physics crimes and interactive bell counter.
-                    </div>
-
-                    <!-- 5-Plate 4x5 Graded Aurora Vault Grid -->
-                    <div class="itw-aurora-grid">
-                        <div class="itw-aurora-card" data-plate-index="18" role="button" tabindex="0" aria-label="Inspect WAWYS Plate A Jax Cockpit POV">
-                            <div class="itw-aurora-media">
-                                <span class="itw-plate-tag">PLATE A // 4X5</span>
-                                <img src="IN_THE_WORKS/web/wawys-plate-a-jax-cockpit.jpg" alt="WAWYS Plate A 4x5 NRL graded Jax cockpit POV under the We Are What You See monopole" loading="lazy">
-                            </div>
-                            <div class="itw-aurora-body">
-                                <div class="itw-aurora-title">Jax Cockpit &amp; Causeway Monopole</div>
-                                <div class="itw-aurora-caption">Source keyframe for Clip 001 RenderSin vs. RenderWin. Open T-bar spine, quad cyan dials, brass hands locked.</div>
-                            </div>
-                        </div>
-
-                        <div class="itw-aurora-card" data-plate-index="19" role="button" tabindex="0" aria-label="Inspect WAWYS Plate B Rear Chase Sparking Gantry">
-                            <div class="itw-aurora-media">
-                                <span class="itw-plate-tag hero-orange">PLATE B // 4X5</span>
-                                <img src="IN_THE_WORKS/web/wawys-plate-b-sparking-gantry.jpg" alt="WAWYS Plate B 4x5 rear chase of Super Dross driving under a sparking rusted steel highway gantry" loading="lazy">
-                            </div>
-                            <div class="itw-aurora-body">
-                                <div class="itw-aurora-title">Rear Chase: Sparking Sentinel Gantry</div>
-                                <div class="itw-aurora-caption">Engineered for VR Mobius Zoom on "Let the signboards burn." All 6 rear louvers + SUPER DROSS razor-sharp.</div>
-                            </div>
-                        </div>
-
-                        <div class="itw-aurora-card" data-plate-index="20" role="button" tabindex="0" aria-label="Inspect WAWYS Plate C Front High-Beam Canyon Charge">
-                            <div class="itw-aurora-media">
-                                <span class="itw-plate-tag">PLATE C // 4X5</span>
-                                <img src="IN_THE_WORKS/web/wawys-plate-c-high-beam-canyon.jpg" alt="WAWYS Plate C 4x5 dead-center front shot of Super Dross firing ice-cyan high beams down a rain-slicked canyon" loading="lazy">
-                            </div>
-                            <div class="itw-aurora-body">
-                                <div class="itw-aurora-title">Front High-Beam Canyon Strike</div>
-                                <div class="itw-aurora-caption">Symmetrical head-on punch for "I hit the high beams, cut the frequency." Quad cyan halos + bolted widebody.</div>
-                            </div>
-                        </div>
-
-                        <div class="itw-aurora-card" data-plate-index="21" role="button" tabindex="0" aria-label="Inspect WAWYS Plate D 90-Degree Top-Down Neon Stream">
-                            <div class="itw-aurora-media">
-                                <span class="itw-plate-tag hero-orange">PLATE D // 4X5</span>
-                                <img src="IN_THE_WORKS/web/wawys-plate-d-top-down-neon-stream.jpg" alt="WAWYS Plate D 4x5 90-degree vertical overhead drone shot of Super Dross racing along twin molten-orange lines" loading="lazy">
-                            </div>
-                            <div class="itw-aurora-body">
-                                <div class="itw-aurora-title">90-Deg Top-Down Neon Stream</div>
-                                <div class="itw-aurora-caption">Built for VR Rotate Sphere orbital rolls during the 01:02 midnight sax solo. 6 intact louvers + Shaker scoop.</div>
-                            </div>
-                        </div>
-
-                        <div class="itw-aurora-card" data-plate-index="22" role="button" tabindex="0" aria-label="Inspect WAWYS Plate E Desert Outpost Ringed Planet Idle">
-                            <div class="itw-aurora-media">
-                                <span class="itw-plate-tag">PLATE E // 4X5</span>
-                                <img src="IN_THE_WORKS/web/wawys-plate-e-desert-outpost-idle.jpg" alt="WAWYS Plate E 4x5 wide desert highway shot of Super Dross facing the glowing red outpost beneath a ringed ice-cyan planet" loading="lazy">
-                            </div>
-                            <div class="itw-aurora-body">
-                                <div class="itw-aurora-title">Desert Outpost &amp; Ringed Horizon</div>
-                                <div class="itw-aurora-caption">Outro anchor for VR Plane to Sphere Little-Planet folds on "Pulsing lights fade to black / Drive free."</div>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- ENTRY #05 -->
-                <article class="itw-entry-card" id="neon-kipple">
-                    <div class="itw-entry-header">
-                        <span class="itw-entry-badge">ENTRY #05 // NEON KIPPLE, COURIER LOCK &amp; 1080P24 CUT</span>
-                        <span class="itw-entry-date">2026-11-16 -> 2026-11-18 // BILLBOARD, VISUALIZER &amp; WAWYS SCORE</span>
-                    </div>
-                    <h2 class="itw-entry-title">
-                        Building Neon Kipple: "Attention Is Servitude" &amp; Putting Jax Behind the Wheel
-                    </h2>
-                    <p class="itw-prose">
-                        Worldbuilding dies when the lore stays trapped inside an off-screen outline instead of sitting on the asphalt inside the frame. Rather than cluttering the Obsidian Sands corridor with bright LED screens that blow out our 60% obsidian black crush, we pushed <strong>Anthropolis</strong> compliance law directly onto battered mid-century single-pedestal highway billboards: rusted monopole column, vertical climb ladder, cantilevered maintenance catwalk grate, five dead gooseneck floodlights, and a vintage die-cut top-right arrow.
-                    </p>
-                    <p class="itw-prose">
-                        First test pulls came back far too showroom-clean like shiny vaporwave rectangles, and wordy municipal paragraphs caused double-letter artifacts while sneaking a seventh rear louver back onto the coupe. Two hard design locks fixed both problems at once. Visually, we dropped the outer glass silhouette contour down to low-voltage <strong>#0B222D</strong> dark petrol-slate piping so fiery <strong>#FF6B2B</strong> recessed glass tubes burn straight out of dead blistered matte-black sheetmetal, right down to the darkened burnt-out <code>DE</code> electrodes at the end of <code>SERVITU[DE]</code>. Linguistically, we took a cue from <strong>Benjamin Burnley</strong> (<em>Breaking Benjamin</em>): compressing verbose ordinances into stark three-to-five-word Rorschach fragments that spell cleanly in bent glass on the first pull.
-                    </p>
-
-                    <!-- Streaming 1080p24 YouTube Visualizer Stage -->
-                    <div class="itw-video-stage" id="servitude-video">
-                        <div class="itw-video-bar">
-                            <div class="itw-video-kicker">
-                                <span class="indicator blink"></span>NOW STREAMING // ATTENTION IS SERVITUDE (1080P24 // -12.5 LUFS // -1.5 DBTP)
-                            </div>
-                            <a href="https://youtu.be/WK-aAoh7Vpg" target="_blank" rel="noopener" class="itw-badge-btn">[&#8599; OPEN ON YOUTUBE]</a>
-                        </div>
-                        <div class="itw-video-frame">
-                            <iframe id="servitude-yt-iframe" src="https://www.youtube.com/embed/WK-aAoh7Vpg?enablejsapi=1&amp;rel=0&amp;playsinline=1" title="To Jax, With Servitude. From, NeverRender (Attention Is Servitude // Official Visualizer)" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-                        </div>
-                        <div class="itw-chapter-strip" aria-label="Attention Is Servitude Video Chapter Cues">
-                            <span class="itw-chapter-label">JUMP CUES:</span>
-                            <button type="button" class="itw-chapter-btn" data-yt-seek="0">[0:00 V8 COLD OPEN]</button>
-                            <button type="button" class="itw-chapter-btn" data-yt-seek="20">[0:20 VERSE 1 + ORBS]</button>
-                            <button type="button" class="itw-chapter-btn" data-yt-seek="69">[1:09 KYRIE CHORUS]</button>
-                            <button type="button" class="itw-chapter-btn" data-yt-seek="104">[1:44 FUZZ SOLO]</button>
-                            <button type="button" class="itw-chapter-btn" data-yt-seek="118">[1:58 SONAR WHISPER]</button>
-                            <button type="button" class="itw-chapter-btn" data-yt-seek="142">[2:22 CYAN TUNNEL WARP]</button>
-                            <button type="button" class="itw-chapter-btn" data-yt-seek="182">[3:02 V8 DARK TAIL]</button>
-                        </div>
-                    </div>
-
-                    <!-- Full-Width Hero Plate Showcase -->
-                    <div class="itw-hero-plate-frame" data-plate-index="16" role="button" tabindex="0" aria-label="Inspect full-resolution Attention Is Servitude hero billboard plate">
-                        <span class="itw-plate-tag hero-orange">HERO PLATE // ATTENTION IS SERVITUDE</span>
-                        <img src="IN_THE_WORKS/web/kipple-01-attention-is-servitude.jpg" alt="Hero 5:4 night highway plate showing NRL 21067 SD passing the weathered Attention Is Servitude neon glass billboard">
-                    </div>
-
-                    <div class="itw-plate-actions">
-                        <button type="button" class="itw-badge-btn" onclick="openLightboxByIndex(16)">[&#128269; ZOOM HERO PLATE]</button>
-                        <button type="button" class="itw-badge-btn" onclick="window.playServitudeMaster()">[&#9654; STREAM NRL MASTER (03:01)]</button>
-                        <a href="https://youtu.be/WK-aAoh7Vpg" target="_blank" rel="noopener" class="itw-badge-btn">[&#9654; YOUTUBE 1080P24]</a>
-                        <a href="IN_THE_WORKS/c2pa/kipple-01-attention-is-servitude-cr.jpg" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#128737; OPEN C2PA MASTER (3.8 MB)]</a>
-                    </div>
-
-                    <div class="itw-telemetry-callout">
-                        <strong>// STUDIO SCORE &amp; 1080P24 VISUALIZER CUT: "ATTENTION IS SERVITUDE" (GREGORIAN SWAMP STEP // NRL CLEAN TAPE MASTER):</strong> That burnt-out billboard slogan now carries both a finished <code>03:09</code> <code>1080p24</code> visualizer streaming live above and its <code>03:01</code> vocal master loaded as Track 01 on the console. Built from dual spatial V8 highway bookends, dying <code>SERVITU[DE]</code> electric arc sparks, floating liquid-mercury glass-orb refractions, a Dutch-angle highway dive, and radial cyan planet tunnel warps locked to <code>"Attentio servitus est!"</code>, the <code>01:44</code> fuzz-slide solo, and the <code>01:58</code> sonar-ping whisper bridge (<em>"Cold porcelain... baptized in the mire"</em>). The stereo stem prints at <strong>-12.3 LUFS</strong> Integrated (`7.6 LU` range, `-1.5 dBFS` True Peak, `0.000000` flat factor), and the finished video encode delivers <strong>-12.5 LUFS</strong> Integrated, <strong>8.8 LU</strong> loudness range, and <strong>-1.5 dBFS</strong> True Peak headroom.
-                    </div>
-
-                    <!-- Co-Architect Pick Split Card -->
-                    <div class="itw-pick-split">
-                        <div class="itw-pick-media" data-plate-index="17" role="button" tabindex="0" aria-label="Inspect full-resolution We Are What You See Jax cockpit POV plate">
-                            <span class="itw-plate-tag">STUDIO PICK // JAX COCKPIT POV</span>
-                            <img src="IN_THE_WORKS/web/kipple-02-we-are-what-you-see-jax-pov.jpg" alt="Interior 28mm OTS cockpit POV showing Jax Unit 0 driving NRL 21067 SD past the We Are What You See causeway billboard">
-                        </div>
-                        <div class="itw-pick-body">
-                            <div>
-                                <div class="itw-pick-kicker">CO-ARCHITECT PICK // SHOT-REVERSE-SHOT COURIER REVEAL</div>
-                                <h3 class="itw-pick-title">"We Are What You See" (Jax // Unit 0 Inbound Causeway POV)</h3>
-                            </div>
-                            <ul class="itw-pick-points">
-                                <li><strong>Reverse-Angle Grammar:</strong> Cuts from the wide desert exterior Hero plate straight into an intimate 28mm over-the-shoulder cockpit shot climbing the foggy concrete causeway.</li>
-                                <li><strong>Courier Premise On Camera:</strong> First plate putting <strong>Jax (Unit 0)</strong> behind the wheel in his cracked matte porcelain seams, pinstripe vest, and black tie centered in the rearview mirror. Antique copper-brass left hand grips the scrubbed wood-rim steering wheel while his right hand works the floor shifter, showing why an android runs inbound so Stagecoach regulars stay clear of city towers.</li>
-                                <li><strong>Zero Geometry Drift:</strong> Welded center T-bar roof spine, quad #2CE5F6 cyan dash dials, twin #FF6B2B hood stripes, and cold-white overhead glass piping stay locked without blurred rocker stencils or stray louvers.</li>
-                                <li><strong>NRL Master Score (<code>WAWYS</code> // 02:42):</strong> Paired with its own French-touch x outlaw-blues road anthem (<em>"Driving through the high-rise glow / Tuning out the commercial soul / No price tag on my memory"</em>): smoky midnight saxophone hooks, rubbery slap bass, talkbox vocoder call-and-response, and a <code>01:36</code> low-pass filter-sweep bridge mastered in Audition at <strong>-13.2 LUFS</strong> Integrated, <strong>4.5 LU</strong> range, <strong>-2.7 dBFS</strong> True Peak, and <strong>0.000000</strong> flat factor.</li>
-                            </ul>
-                            <div class="itw-plate-actions">
-                                <button type="button" class="itw-badge-btn" onclick="openLightboxByIndex(17)">[&#128269; INSPECT COCKPIT PLATE]</button>
-                                <button type="button" class="itw-badge-btn" onclick="window.playWawysMaster()">[&#9654; STREAM WAWYS MASTER (02:42)]</button>
-                                <a href="IN_THE_WORKS/c2pa/kipple-02-we-are-what-you-see-jax-pov-cr.jpg" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#128737; OPEN C2PA MASTER (3.0 MB)]</a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- ENTRY #04 -->
-                <article class="itw-entry-card" id="road-spine">
-                    <div class="itw-entry-header">
-                        <span class="itw-entry-badge">ENTRY #04 // STORYBOARD &amp; WORLD POLARITY</span>
-                        <span class="itw-entry-date">2026-11-15 // 6-BEAT ROAD MOVIE SPINE</span>
-                    </div>
-                    <h2 class="itw-entry-title">
-                        The 6-Beat Road Movie Spine: Foundation Thermodynamics &amp; The Puddle Match-Cut
-                    </h2>
-                    <p class="itw-prose">
-                        Stylistically, <strong>Outpost Cruise Night</strong> splits its map along Isaac Asimov's <em>Foundation</em> thermodynamics rather than flashy space opera. Inner-city <strong>Anthropolis</strong> (our gilded <em>Empire / Trantor</em>) runs hot with tall wet masonry, emerald alley vapor, and the amber marquee outside <strong>Casino Jesolo</strong>, while <strong>Poe</strong> (my own director cameo from <em>A Clockwork Mink</em>) keeps house watch upstairs on Floor 70. Out across the obsidian dunes sits <strong>The Stagecoach</strong> (our working-class <em>Foundation / Terminus</em>), running on analog knobs, desert electricity, and honest patina.
-                    </p>
-                    <p class="itw-prose">
-                        Two structural glue joints hold the sequence together across those worlds. Visually, Beat 01 mirrors the <strong>NRL 21067 SD</strong> coupe in a wet cobblestone puddle under Casino Jesolo's marquee, then cuts across the highway right into a matching lower-third neon rain puddle outside The Stagecoach in Beat 06. Harmonically, we dug an archived lossless <strong>118 BPM D Minor</strong> stem out of the audio drawer (<strong>Neo Arcade Chase, Take 2</strong>, carrying a wicked <code>01:17 - 01:32</code> analog phaser pocket) to drive the escape out of Anthropolis before downshifting to <strong>104 BPM D Minor</strong> (<em>Outpost Perimeter</em>) when the tires hit the Stagecoach curb.
-                    </p>
-
-                    <div class="itw-telemetry-callout">
-                        <strong>// SURGICAL FIX ON BEAT 03 (COCKPIT POV):</strong> Even good world-model generation tries to hallucinate missing trim when framing out the windshield. Before locking Beat 03 below, we welded the missing split-top center T-bar spine straight up the overhead frame and scrubbed a rogue factory Mustang pony emblem off the steering wheel horn button. What you see is the clean post-surgery master plate.
-                    </div>
-
-                    <div class="itw-beat-grid">
-                        <!-- Beat 01 -->
-                        <div class="itw-plate-card" data-plate-index="0">
-                            <div class="itw-plate-media">
-                                <span class="itw-plate-tag">BEAT 01 // ANTHROPOLIS</span>
-                                <img src="IN_THE_WORKS/web/beat-01-casino-jesolo-super-dross.jpg" alt="NRL 21067 SD coupe emerging from emerald alley fog outside Casino Jesolo" loading="lazy">
-                            </div>
-                            <div class="itw-plate-body">
-                                <div class="itw-plate-title">Casino Jesolo Marquee Departure</div>
-                                <p class="itw-plate-caption">
-                                    Emerging through emerald alley vapor onto wet European cobblestones under the double-row amber Casino Jesolo marquee, quad cyan halos mirrored in the rain puddle.
-                                </p>
-                                <div class="itw-plate-actions">
-                                    <button type="button" class="itw-badge-btn">[&#128269; INSPECT PLATE]</button>
-                                    <a href="IN_THE_WORKS/c2pa/beat-01-casino-jesolo-super-dross-cr.jpg" target="_blank" rel="noopener" class="itw-badge-btn c2pa" onclick="event.stopPropagation()">[&#128737; C2PA MASTER]</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Beat 02 -->
-                        <div class="itw-plate-card" data-plate-index="1">
-                            <div class="itw-plate-media">
-                                <span class="itw-plate-tag">BEAT 02 // CAUSEWAY EXIT</span>
-                                <img src="IN_THE_WORKS/web/beat-02-elevated-highway-anthropolis.jpg" alt="Super Dross leaving the glowing Anthropolis skyline along an elevated mist-shrouded highway" loading="lazy">
-                            </div>
-                            <div class="itw-plate-body">
-                                <div class="itw-plate-title">Elevated Highway Out of Anthropolis</div>
-                                <p class="itw-plate-caption">
-                                    Leaving the warm skyline glow behind on cracked damp asphalt past high-voltage lattice towers and teal coastal fog as the 118 BPM bassline locks in.
-                                </p>
-                                <div class="itw-plate-actions">
-                                    <button type="button" class="itw-badge-btn">[&#128269; INSPECT PLATE]</button>
-                                    <a href="IN_THE_WORKS/c2pa/beat-02-elevated-highway-anthropolis-cr.jpg" target="_blank" rel="noopener" class="itw-badge-btn c2pa" onclick="event.stopPropagation()">[&#128737; C2PA MASTER]</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Beat 03 -->
-                        <div class="itw-plate-card" data-plate-index="2">
-                            <div class="itw-plate-media">
-                                <span class="itw-plate-tag">BEAT 03 // COCKPIT POV</span>
-                                <img src="IN_THE_WORKS/web/beat-03-ots-cockpit-highway-saturn.jpg" alt="Over the shoulder night driving POV from inside the Super Dross coupe facing the ringed gas giant" loading="lazy">
-                            </div>
-                            <div class="itw-plate-body">
-                                <div class="itw-plate-title">Welded T-Bar &amp; Cyan Gauge Run</div>
-                                <p class="itw-plate-caption">
-                                    Interior over-the-shoulder POV: overhead center T-bar spine welded back in, horn button scrubbed clean, wood wheel and quad #2CE5F6 cyan dials aimed straight at the rings.
-                                </p>
-                                <div class="itw-plate-actions">
-                                    <button type="button" class="itw-badge-btn">[&#128269; INSPECT PLATE]</button>
-                                    <a href="IN_THE_WORKS/c2pa/beat-03-ots-cockpit-highway-saturn-cr.jpg" target="_blank" rel="noopener" class="itw-badge-btn c2pa" onclick="event.stopPropagation()">[&#128737; C2PA MASTER]</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Beat 04 -->
-                        <div class="itw-plate-card" data-plate-index="3">
-                            <div class="itw-plate-media">
-                                <span class="itw-plate-tag">BEAT 04 // REAR 3/4 CHASE</span>
-                                <img src="IN_THE_WORKS/web/beat-04-elevated-highway-saturn.jpg" alt="Rear left 3/4 crane chase shot of Super Dross driving down the obsidian desert straightaway toward The Stagecoach" loading="lazy">
-                            </div>
-                            <div class="itw-plate-body">
-                                <div class="itw-plate-title">Obsidian Straightaway Approach</div>
-                                <p class="itw-plate-caption">
-                                    Rear-left 3/4 chase angle over the double yellow divide showing all 6 matte-black rear louver slats and bold SUPER DROSS tail panel aimed at the distant diner spearhead.
-                                </p>
-                                <div class="itw-plate-actions">
-                                    <button type="button" class="itw-badge-btn">[&#128269; INSPECT PLATE]</button>
-                                    <a href="IN_THE_WORKS/c2pa/beat-04-elevated-highway-saturn-cr.jpg" target="_blank" rel="noopener" class="itw-badge-btn c2pa" onclick="event.stopPropagation()">[&#128737; C2PA MASTER]</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Beat 05 -->
-                        <div class="itw-plate-card" data-plate-index="4">
-                            <div class="itw-plate-media">
-                                <span class="itw-plate-tag">BEAT 05 // OBSIDIAN SANDS</span>
-                                <img src="IN_THE_WORKS/web/beat-05-the-outpost-sands.jpg" alt="Wide establishing plate of Obsidian Sands dunes under ringed gas giant with distant neon diner" loading="lazy">
-                            </div>
-                            <div class="itw-plate-body">
-                                <div class="itw-plate-title">The Outpost Sands Establishing Plate</div>
-                                <p class="itw-plate-caption">
-                                    Ink-dark cyan-rimmed desert dunes beneath a cratered ice-cyan ringed giant and violet nebula lightning, anchoring the concrete diner outpost on the horizon.
-                                </p>
-                                <div class="itw-plate-actions">
-                                    <button type="button" class="itw-badge-btn">[&#128269; INSPECT PLATE]</button>
-                                    <a href="IN_THE_WORKS/c2pa/beat-05-the-outpost-sands-cr.jpg" target="_blank" rel="noopener" class="itw-badge-btn c2pa" onclick="event.stopPropagation()">[&#128737; C2PA MASTER]</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Beat 06 -->
-                        <div class="itw-plate-card" data-plate-index="5">
-                            <div class="itw-plate-media">
-                                <span class="itw-plate-tag">BEAT 06 // THE STAGECOACH</span>
-                                <img src="IN_THE_WORKS/web/beat-06-the-stagecoach-super-dross.jpg" alt="Super Dross parked at the neon curb of The Stagecoach Brutalist diner reflected in a lower-third rain puddle" loading="lazy">
-                            </div>
-                            <div class="itw-plate-body">
-                                <div class="itw-plate-title">Singles Night Curb Arrival</div>
-                                <p class="itw-plate-caption">
-                                    Brutalist concrete monolith rising above THE STAGECOACH neon strip with two stray dogs watching the curb and an upside-down marquee reflection closing the puddle match-cut.
-                                </p>
-                                <div class="itw-plate-actions">
-                                    <button type="button" class="itw-badge-btn">[&#128269; INSPECT PLATE]</button>
-                                    <a href="IN_THE_WORKS/c2pa/beat-06-the-stagecoach-super-dross-cr.jpg" target="_blank" rel="noopener" class="itw-badge-btn c2pa" onclick="event.stopPropagation()">[&#128737; C2PA MASTER]</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- ENTRY #03 -->
-                <article class="itw-entry-card" id="outpost-cast">
-                    <div class="itw-entry-header">
-                        <span class="itw-entry-badge">ENTRY #03 // CAST &amp; CHROMA INGREDIENTS</span>
-                        <span class="itw-entry-date">2026-11-15 // SINGLES NIGHT LINEUP</span>
-                    </div>
-                    <h2 class="itw-entry-title">
-                        Inside Singles Night: Live Bar Plates, Registered 3-Turn Cast &amp; Chroma Ingredients
-                    </h2>
-                    <p class="itw-prose">
-                        Before dropping anybody onto the diner asphalt outside <strong>The Stagecoach</strong>, the characters go through the same deterministic lock as the car: full-body front/side/3-quarter turnaround sheets so silhouettes stay anchored through camera pans, paired with vertical graded bar plates to calibrate practical tungsten and emerald neon bounce on synthetic porcelain and weathered leather.
-                    </p>
-                    <p class="itw-prose">
-                        Fresh off this morning's pass (04:05 AM PST): <strong>DJ Churn ("The Static Stray")</strong> now has a dedicated 3-pose `#00FF00` chroma-green compositing ingredient sheet (`front watch`, `profile`, `barking mid-leap`) ready to key directly onto the sidewalk beside the white stray dog and Booth 4 regulars.
-                    </p>
-
-                    <div class="itw-beat-grid">
-                        <!-- Clip 017 -->
-                        <div class="itw-plate-card" data-plate-index="6">
-                            <div class="itw-plate-media portrait">
-                                <span class="itw-plate-tag">CLIP-017 // BAR PLATE</span>
-                                <img src="IN_THE_WORKS/web/scene-plate-017-jax-unit-0-barkeep.jpg" alt="Jax Unit 0 behind the neon bar holding a crystal whiskey glass in his copper-brass mechanical hand" loading="lazy">
-                            </div>
-                            <div class="itw-plate-body">
-                                <div class="itw-plate-title">Jax (Unit 0 - The Weary Barkeep)</div>
-                                <p class="itw-plate-caption">
-                                    Cracked matte porcelain faceplate, red optical sensors, pinstripe waistcoat, and copper-brass articulated hand holding amber rocks in front of emerald bar neon.
-                                </p>
-                                <div class="itw-plate-actions">
-                                    <button type="button" class="itw-badge-btn">[&#128269; INSPECT PLATE]</button>
-                                    <a href="IN_THE_WORKS/c2pa/scene-plate-017-jax-unit-0-barkeep-master.jpg" target="_blank" rel="noopener" class="itw-badge-btn" onclick="event.stopPropagation()">[&#128190; FULL-RES MASTER]</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Clip 018 -->
-                        <div class="itw-plate-card" data-plate-index="7">
-                            <div class="itw-plate-media portrait">
-                                <span class="itw-plate-tag">CLIP-018 // BAR PLATE</span>
-                                <img src="IN_THE_WORKS/web/scene-plate-018-silas-cold-iron-vance.jpg" alt="Silas Cold Iron Vance holding a blue flaming drink glass in his exposed steel cybernetic right hand" loading="lazy">
-                            </div>
-                            <div class="itw-plate-body">
-                                <div class="itw-plate-title">Silas "Cold Iron" Vance</div>
-                                <p class="itw-plate-caption">
-                                    Scarred courier in weathered duster trench coat and dark ribbed torso plate, cobalt alcohol flame lighting his face above an orange-hydraulic steel right forearm.
-                                </p>
-                                <div class="itw-plate-actions">
-                                    <button type="button" class="itw-badge-btn">[&#128269; INSPECT PLATE]</button>
-                                    <a href="IN_THE_WORKS/c2pa/scene-plate-018-silas-cold-iron-vance-master.jpg" target="_blank" rel="noopener" class="itw-badge-btn" onclick="event.stopPropagation()">[&#128190; FULL-RES MASTER]</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="itw-cast-grid">
-                        <!-- DJ Churn Green -->
-                        <div class="itw-plate-card" data-plate-index="8">
-                            <div class="itw-plate-media">
-                                <span class="itw-plate-tag">CHROMA #00FF00 // NOV 15</span>
-                                <img src="IN_THE_WORKS/web/cast-dj-churn-chroma-green-3-pose.jpg" alt="DJ Churn 3-pose chroma green compositing sheet" loading="lazy">
-                            </div>
-                            <div class="itw-plate-body">
-                                <div class="itw-plate-title">DJ Churn // Chroma Key Sheet</div>
-                                <p class="itw-plate-caption">
-                                    Three-pose compositing asset (watch, profile, mid-leap bark) with white over-ear cans keyed for diner sidewalk placement.
-                                </p>
-                                <div class="itw-plate-actions">
-                                    <button type="button" class="itw-badge-btn">[&#128269; INSPECT]</button>
-                                    <a href="IN_THE_WORKS/c2pa/cast-dj-churn-chroma-green-3-pose-cr.png" target="_blank" rel="noopener" class="itw-badge-btn c2pa" onclick="event.stopPropagation()">[&#128737; C2PA PNG]</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- DJ Churn 3-Turn -->
-                        <div class="itw-plate-card" data-plate-index="9">
-                            <div class="itw-plate-media">
-                                <span class="itw-plate-tag">3-TURN // DJ CHURN</span>
-                                <img src="IN_THE_WORKS/web/cast-dj-churn-3-turn.jpg" alt="DJ Churn The Static Stray 3-turn reference sheet" loading="lazy">
-                            </div>
-                            <div class="itw-plate-body">
-                                <div class="itw-plate-title">DJ Churn // Tri-Panel Turn</div>
-                                <p class="itw-plate-caption">
-                                    Neon-bordered turnaround locking ear geometry, speckled black-and-white coat pattern, and headphone collar fit.
-                                </p>
-                                <div class="itw-plate-actions">
-                                    <button type="button" class="itw-badge-btn">[&#128269; INSPECT]</button>
-                                    <a href="IN_THE_WORKS/c2pa/cast-dj-churn-3-turn-cr.jpg" target="_blank" rel="noopener" class="itw-badge-btn c2pa" onclick="event.stopPropagation()">[&#128737; C2PA]</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- DJ Churn Portrait -->
-                        <div class="itw-plate-card" data-plate-index="10">
-                            <div class="itw-plate-media square">
-                                <span class="itw-plate-tag">KEYFRAME // CASSETTE</span>
-                                <img src="IN_THE_WORKS/web/cast-dj-churn-portrait.jpg" alt="DJ Churn barking toward floating analog cassettes and chartreuse lightning bolts" loading="lazy">
-                            </div>
-                            <div class="itw-plate-body">
-                                <div class="itw-plate-title">DJ Churn // "The Static Stray"</div>
-                                <p class="itw-plate-caption">
-                                    Hero bark keyframe with analog cassette tapes and chartreuse static arcs.
-                                </p>
-                                <div class="itw-plate-actions">
-                                    <button type="button" class="itw-badge-btn">[&#128269; INSPECT]</button>
-                                    <a href="IN_THE_WORKS/c2pa/cast-dj-churn-portrait-cr.jpg" target="_blank" rel="noopener" class="itw-badge-btn c2pa" onclick="event.stopPropagation()">[&#128737; C2PA]</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Vesper 3-Turn -->
-                        <div class="itw-plate-card" data-plate-index="11">
-                            <div class="itw-plate-media portrait">
-                                <span class="itw-plate-tag">3-TURN // BOOTH 4</span>
-                                <img src="IN_THE_WORKS/web/cast-vesper-static-thorne-3-turn.jpg" alt="Vesper Static Thorne 3-turn reference in translucent charcoal coat and violet satin shirt" loading="lazy">
-                            </div>
-                            <div class="itw-plate-body">
-                                <div class="itw-plate-title">Vesper "Static" Thorne</div>
-                                <p class="itw-plate-caption">
-                                    Smoked translucent PVC trench coat over metallic violet button-down shirt, studded collar, and cyan tumbler grip.
-                                </p>
-                                <div class="itw-plate-actions">
-                                    <button type="button" class="itw-badge-btn">[&#128269; INSPECT]</button>
-                                    <a href="IN_THE_WORKS/c2pa/cast-vesper-static-thorne-3-turn-cr.jpg" target="_blank" rel="noopener" class="itw-badge-btn c2pa" onclick="event.stopPropagation()">[&#128737; C2PA]</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Vesper Portrait -->
-                        <div class="itw-plate-card" data-plate-index="12">
-                            <div class="itw-plate-media portrait">
-                                <span class="itw-plate-tag">BOOTH 4 // PORTRAIT</span>
-                                <img src="IN_THE_WORKS/web/cast-vesper-static-thorne-portrait.jpg" alt="Vesper Static Thorne sitting in a red vinyl diner booth beside Venetian blinds holding a dark stylus" loading="lazy">
-                            </div>
-                            <div class="itw-plate-body">
-                                <div class="itw-plate-title">Booth Four Drifter Plate</div>
-                                <p class="itw-plate-caption">
-                                    Tufted oxblood vinyl booth beside amber Venetian blinds and a desert horizon silhouette, votive light at her elbow.
-                                </p>
-                                <div class="itw-plate-actions">
-                                    <button type="button" class="itw-badge-btn">[&#128269; INSPECT]</button>
-                                    <a href="IN_THE_WORKS/c2pa/cast-vesper-static-thorne-portrait-cr.jpg" target="_blank" rel="noopener" class="itw-badge-btn c2pa" onclick="event.stopPropagation()">[&#128737; C2PA]</a>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Jax 3-Turn -->
-                        <div class="itw-plate-card" data-plate-index="13">
-                            <div class="itw-plate-media portrait">
-                                <span class="itw-plate-tag">3-TURN // UNIT 0</span>
-                                <img src="IN_THE_WORKS/web/cast-jax-unit-0-3-turn.jpg" alt="Archetype 3 Jax Unit 0 3-turn reference showing symmetrical copper-brass mechanical forearms" loading="lazy">
-                            </div>
-                            <div class="itw-plate-body">
-                                <div class="itw-plate-title">Jax (Unit 0) // Tri-Panel Turn</div>
-                                <p class="itw-plate-caption">
-                                    Full-height orthodoxy lock across front, profile, and glass-hold angles with twin brass-copper mechanical forearms.
-                                </p>
-                                <div class="itw-plate-actions">
-                                    <button type="button" class="itw-badge-btn">[&#128269; INSPECT]</button>
-                                    <a href="IN_THE_WORKS/c2pa/cast-jax-unit-0-3-turn-cr.jpg" target="_blank" rel="noopener" class="itw-badge-btn c2pa" onclick="event.stopPropagation()">[&#128737; C2PA]</a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Silas 3-Turn wide anchor row -->
-                    <div class="itw-plate-card" data-plate-index="14" style="max-width: 520px;">
-                        <div class="itw-plate-media">
-                            <span class="itw-plate-tag">3-TURN // DESERTER COURIER</span>
-                            <img src="IN_THE_WORKS/web/cast-silas-cold-iron-vance-3-turn.jpg" alt="Silas Cold Iron Vance 3-turn reference wearing armored chest vest, trench coat, and hydraulic right arm" loading="lazy">
-                        </div>
-                        <div class="itw-plate-body">
-                            <div class="itw-plate-title">Silas "Cold Iron" Vance // Full-Body Turnaround</div>
-                            <p class="itw-plate-caption">
-                                Segmented carbon torso armor, buckled utility belt, combat boots, and hydraulic conduit gauntlet held steady across all three rotations.
-                            </p>
-                            <div class="itw-plate-actions">
-                                <button type="button" class="itw-badge-btn">[&#128269; INSPECT PLATE]</button>
-                                <a href="IN_THE_WORKS/c2pa/cast-silas-cold-iron-vance-3-turn-cr.jpg" target="_blank" rel="noopener" class="itw-badge-btn c2pa" onclick="event.stopPropagation()">[&#128737; C2PA MASTER]</a>
-                            </div>
-                        </div>
-                    </div>
-                </article>
-
-                <!-- ENTRY #02 -->
-                <article class="itw-entry-card" id="super-dross-hcard">
-                    <div class="itw-entry-header">
-                        <span class="itw-entry-badge">ENTRY #02 // VEHICLE LOCK &amp; ANTI-DRIFT ARCHITECTURE</span>
-                        <span class="itw-entry-date">2026-11-14 // 6-PANEL CAD HERO CARD</span>
-                    </div>
-                    <h2 class="itw-entry-title">
-                        Locking NRL 21067 SD ("Super Dross") &amp; Beating the 6-Second Occlusion Cliff
-                    </h2>
-                    <p class="itw-prose">
-                        Anyone who watched our early animation tests remembers the PTSD from trying to keep <strong>Beau // Unit 01</strong>'s brutalist concrete cube head from melting after six seconds (~144 frames) of camera motion. Modern video models hit a wall once a vehicle orbits past roughly 90 degrees: the moment a panel goes out of frame, the network starts guessing unseen trim, stripes, or extra doors from training averages.
-                    </p>
-                    <p class="itw-prose">
-                        To kill occlusion drift before rolling a single frame of <strong>Outpost Cruise Night</strong>, we built the single locked <strong>6-panel orthographic and cockpit H-Card</strong> below (`07:05 PST`, Nov 14). Every panel enforces identical geometry on a custom <strong>1969 wide-body fastback pony coupe</strong> sprayed in `#123544` Deep Cerulean-Petrol Blue with `#FF6B2B` Molten Solar Orange twin stripes, chopped open into a split-top roof with a structural center T-bar spine. And yes, before anyone asks about New Zealand slang: calling it <strong>SUPER DROSS</strong> is a <strong>Philip K. Dick</strong> reference (kipple, dross, and signal-vs-noise entropy from <em>Do Androids Dream of Electric Sheep?</em> and the <em>Exegesis</em>, sharing universe DNA with Anthropolis's own <em>Velvet "Pris" Prism</em>).
-                    </p>
-
-                    <div class="itw-hcard-showcase" data-plate-index="15" role="button" tabindex="0" aria-label="Inspect full-resolution 6-panel NRL 21067 SD CAD spec sheet">
-                        <img src="IN_THE_WORKS/web/nrl-21067-sd-6-panel-card.jpg" alt="6-panel v4.1 D-Suite CAD specification sheet for NRL 21067 SD Super Dross coupe" loading="lazy">
-                    </div>
-
-                    <div class="itw-plate-actions">
-                        <button type="button" class="itw-badge-btn" onclick="openLightboxByIndex(15)">[&#128269; ZOOM FULL 6-PANEL SPEC SHEET]</button>
-                        <a href="IN_THE_WORKS/c2pa/nrl-21067-sd-6-panel-card-cr.png" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#128737; OPEN UNTOUCHED C2PA PNG MASTER (5.6 MB)]</a>
+                    <div class="itw-plate-actions" style="margin-bottom: 14px;">
+                        <button type="button" class="itw-badge-btn c2pa" onclick="playAftcStem('v3hook', 0)">[&#9654; PLAY 01: V3 CHECK THE LINE]</button>
+                        <button type="button" class="itw-badge-btn" onclick="playAftcStem('porcelain', 32)">[&#127930; PLAY 02: TRUMPET SOLO]</button>
+                        <button type="button" class="itw-badge-btn" onclick="playAftcStem('sunset', 0)">[&#127928; PLAY 03: BANJO INTRO]</button>
+                        <button type="button" class="itw-badge-btn" onclick="playAftcStem('darksynth', 27)">[&#128268; PLAY 04: KNIFE-SWITCH DROP]</button>
                     </div>
 
                     <div class="itw-spec-grid">
                         <div class="itw-spec-item">
-                            <div class="itw-spec-kicker">ORTHO PROFILES &amp; STENCIL</div>
-                            <div class="itw-spec-val">Port and starboard elevations lock the bolted wide flares, 5-spoke dark bronze wheels, and lowercase orange <code>NRL 21067 SD</code> door rocker stencil.</div>
+                            <div class="itw-spec-kicker">DYNAMIC RECOVERY</div>
+                            <div class="itw-spec-val"><code>Kiss the Porcelain Face</code> expanded from brickwalled <code>4.3 LU</code> to breathing <code>8.0 LU</code> (<code>+3.7 LU</code>) while tightening loudness to <code>-14.5 LUFS</code>.</div>
                         </div>
                         <div class="itw-spec-item">
-                            <div class="itw-spec-kicker">SURGICAL 7 -> 6 LOUVER FIX</div>
-                            <div class="itw-spec-val">Caught a 7-vs-6 rear louver mismatch during turn review and ran surgical inpainting to lock exactly <strong>6 matte-black slats</strong> across every elevation.</div>
+                            <div class="itw-spec-kicker">TRUE-PEAK &amp; MONO LOCK</div>
+                            <div class="itw-spec-val">Eliminated inter-sample clipping (<code>+0.2 -&gt; -1.3 dBTP</code>) and locked sub-90 Hz bass correlation to <code>+0.9987</code> for clean club and mobile translation.</div>
                         </div>
                         <div class="itw-spec-item">
-                            <div class="itw-spec-kicker">NO HAUNTED SEATBACK EYES</div>
-                            <div class="itw-spec-val">Earlier cockpit passes tried spawning tiny glowing cyan Wall-E odometer eyes on the high-back leather bolsters. Exorcised cleanly before locking the bottom-right cutaway.</div>
+                            <div class="itw-spec-kicker">ZERO-BLOAT REPO POLICY</div>
+                            <div class="itw-spec-val">All 4 audio previews stay under <code>1.08 MB</code> each (<code>4.03 MB</code> combined), while raw <code>20-37 MB</code> motion passes remain off-repo until YouTube release.</div>
                         </div>
                     </div>
                 </article>
 
-                <!-- ENTRY #01 -->
-                <article class="itw-entry-card" id="chassis-pivot">
+                <!-- ENTRY #03: 6-BEAT FLOOR 70 STORYBOARD & MOTION PIPELINE -->
+                <article class="itw-entry-card" id="floor-70-plates">
                     <div class="itw-entry-header">
-                        <span class="itw-entry-badge">ENTRY #01 // ORIGIN PIVOT LOG</span>
-                        <span class="itw-entry-date">2026-11-13 // WHY WE SCRAPPED MK I</span>
+                        <span class="itw-entry-badge">ENTRY #03 // 6-BEAT STORYBOARD &amp; 10-CLIP MOTION PIPELINE</span>
+                        <span class="itw-entry-date">2026-12-05 -&gt; 2026-12-06 // 9:16 VERTICAL CINEMA // NRL GRADED</span>
                     </div>
                     <h2 class="itw-entry-title">
-                        Anatomy of a Studio Pivot: "Oatee", Bluetooth Dual Exhaust &amp; The Morning Coffee Test
+                        Floor 70 to the Belly: Turning Away From the Porcelain Shrine to Pull the 640.2 nm Switch
                     </h2>
                     <p class="itw-prose">
-                        This coupe did not start life as a '69 fastback. On November 13 the original concept ("The Holy Sheet") was a surreal four-door 1972 Roadrunner and Shelby Cobra mashup. Within twenty-four hours, live inspection broke three hilarious failure modes that would have poisoned an entire multi-clip shoot: an AI-hallucinated fender script that literally spelled <strong>"Oatee"</strong>, a stray door handle spawned onto a smooth front quarter panel that slipped past initial QA, and an afternoon run that accidentally spat out a three-door <em>"Hyundai Cobra"</em>.
+                        Chapter 2 connects straight into the Anthropolis timeline after <em>LIGNITE</em> and <em>We Are What You See</em>. The title and whispered Latin refrain, <strong><em>"Et de poculo non desit"</em></strong> (<em>"And from the cup..."</em>), pair the empty gilded chalice upstairs with the real cast-iron hardware running the building underneath the floor grate. All ten vertical motion clips (<code>clip-001</code> through <code>clip-010</code>) are already rendered and sitting on the edit bay; below are the six NRL-graded anchor plates driving the cut.
                     </p>
+
+                    <!-- Featured Hero Key Art Split: TRES LECHES -->
+                    <div class="aftc-hero-split">
+                        <div class="aftc-hero-media" data-plate-index="0" role="button" tabindex="0" aria-label="Inspect Hero Key Art Tres Leches">
+                            <span class="itw-plate-tag hero-orange">HERO KEY ART // TRES LECHES</span>
+                            <img src="IN_THE_WORKS/aftc/web/aftc-hero-tres-leches.jpg" alt="And From The Cup hero key art Tres Leches showing Jackson Beat in a chalk-ivory wool tuxedo with glowing indigo lapels turning his back on the porcelain monkey vitrine and clapping Tartuffe minions" loading="lazy">
+                        </div>
+                        <div class="itw-pick-body">
+                            <div>
+                                <div class="itw-pick-kicker">// CHAPTER 2 THESIS FRAME // NRL GRADED C2PA MASTER</div>
+                                <h3 class="itw-pick-title">Beat 04 ("Tres Leches"): Jackson Turns His Back on Floor 70</h3>
+                                <p class="itw-prose" style="margin-top: 10px;">
+                                    Every element of the Chapter 2 visual grammar hits inside one vertical frame: <strong>60%</strong> obsidian architectural void, <strong>30%</strong> antique gilded bronze and crackled porcelain behind velvet ropes, and <strong>10%</strong> kinetic signal split between Jackson's electric-indigo silk peak lapels and the glowing mint-emerald slab in his hand.
+                                </p>
+                                <div class="aftc-lyric-callout">
+                                    "Seven coats of charcoal staring at the ceiling beam,<br>
+                                    Clapping in a wedge for an empty vitrine...<br>
+                                    Up on Floor 70 they pray to the dust,<br>
+                                    Down in the Belly it is copper and rust."
+                                </div>
+                            </div>
+                            <ul class="itw-pick-points">
+                                <li><strong>Upstairs (Floor 70):</strong> Eight Tartuffe minions applauding a porcelain "Speak No Evil" monkey perched on an empty chalice inside a crystal display box.</li>
+                                <li><strong>Downstairs (The Belly):</strong> Cast-iron engine vault beneath the illuminated floor filigree grate where twin copper busbars feed the live <code>640.2 nm</code> burnt-orange knife-switch.</li>
+                                <li><strong>Edit Bay Status:</strong> <code>10</code> vertical motion passes (<code>clip-001..010</code>) + <code>29s</code> prismatic teaser locked locally on Tiny Hyperion; full Premiere cut streams straight from YouTube on release day.</li>
+                            </ul>
+                            <div class="itw-plate-actions">
+                                <button type="button" class="itw-badge-btn c2pa" onclick="openLightboxByIndex(0)">[&#128269; ZOOM HERO KEY ART]</button>
+                                <button type="button" class="itw-badge-btn" onclick="openLightboxByIndex(5)">[&#9889; JUMP TO BEAT 06 CLIMAX]</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6-Beat Vertical Storyboard Grid -->
+                    <div class="aftc-grid-3">
+                        <!-- Beat 01: OCISLY -->
+                        <div class="itw-plate-card" data-plate-index="1" role="button" tabindex="0" aria-label="Inspect Beat 01 OCISLY Porcelain Shrine">
+                            <div class="itw-plate-media tall">
+                                <span class="itw-plate-tag">BEAT 01 // OCISLY</span>
+                                <img src="IN_THE_WORKS/aftc/web/aftc-beat01-ocisly.jpg" alt="Crackle-glazed porcelain Speak No Evil monkey perched atop a gilded bronze chalice inside a velvet-roped crystal vitrine" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">The Porcelain Shrine ("OCISLY")</div>
+                                <div class="itw-plate-caption">Floor 70 centerpiece: crackle-glazed "Speak No Evil" monkey perched on a gilded chalice behind velvet stanchions.</div>
+                            </div>
+                        </div>
+
+                        <!-- Beat 02: DE LECHE -->
+                        <div class="itw-plate-card" data-plate-index="2" role="button" tabindex="0" aria-label="Inspect Beat 02 De Leche Macro Through Vitrine">
+                            <div class="itw-plate-media tall">
+                                <span class="itw-plate-tag">BEAT 02 // DE LECHE</span>
+                                <img src="IN_THE_WORKS/aftc/web/aftc-beat02-de-leche.jpg" alt="Close-up through dust-flecked vitrine glass onto the porcelain monkey and chalice with seven clapping Tartuffe minions behind the glass" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">Macro Through Glass ("De Leche")</div>
+                                <div class="itw-plate-caption">Dust-flecked vitrine macro revealing seven porcelain-masked Tartuffe minions applauding blindly through the glass.</div>
+                            </div>
+                        </div>
+
+                        <!-- Beat 03: DULCE -->
+                        <div class="itw-plate-card" data-plate-index="3" role="button" tabindex="0" aria-label="Inspect Beat 03 Dulce High-Angle Congregation">
+                            <div class="itw-plate-media tall">
+                                <span class="itw-plate-tag">BEAT 03 // DULCE</span>
+                                <img src="IN_THE_WORKS/aftc/web/aftc-beat03-dulce.jpg" alt="High-angle symmetrical wide shot of eight charcoal-coated Tartuffe minions surrounding the glowing crystal vitrine" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">The Congregation ("Dulce")</div>
+                                <div class="itw-plate-caption">High-angle symmetrical gallery wide shot locking eight charcoal-coated clockwork citizens around the shrine.</div>
+                            </div>
+                        </div>
+
+                        <!-- Beat 04: TRES LECHES -->
+                        <div class="itw-plate-card" data-plate-index="0" role="button" tabindex="0" aria-label="Inspect Beat 04 Tres Leches Hero Back-Turn">
+                            <div class="itw-plate-media tall">
+                                <span class="itw-plate-tag hero-orange">BEAT 04 // TRES LECHES</span>
+                                <img src="IN_THE_WORKS/aftc/web/aftc-hero-tres-leches.jpg" alt="Jackson Beat v2.0 standing center foreground with his back turned squarely to the vitrine and Tartuffe congregation" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">The Back-Turn ("Tres Leches")</div>
+                                <div class="itw-plate-caption">Jackson breaks rank in chalk-ivory wool and electric-indigo lapels, holding the glowing emerald slab away from the glass box.</div>
+                            </div>
+                        </div>
+
+                        <!-- Beat 05: LIBATIONS -->
+                        <div class="itw-plate-card" data-plate-index="4" role="button" tabindex="0" aria-label="Inspect Beat 05 Libations Cast-Iron Belly Vault">
+                            <div class="itw-plate-media tall">
+                                <span class="itw-plate-tag">BEAT 05 // LIBATIONS</span>
+                                <img src="IN_THE_WORKS/aftc/web/aftc-beat05-libations.jpg" alt="Cast-iron engine vault in the Belly of Floor 70 with copper busbar conduits and a 640.2 nm neon-rimmed iron knife-switch" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">The Belly Vault ("Libations")</div>
+                                <div class="itw-plate-caption">Drop through the floor grate into damp cast-iron steel, copper busbar conduits, and the scorching 640.2 nm Ne-10 knife-switch.</div>
+                            </div>
+                        </div>
+
+                        <!-- Beat 06: CAZADORES -->
+                        <div class="itw-plate-card" data-plate-index="5" role="button" tabindex="0" aria-label="Inspect Beat 06 Cazadores Climax Knife-Switch">
+                            <div class="itw-plate-media tall">
+                                <span class="itw-plate-tag hero-orange">BEAT 06 // CAZADORES</span>
+                                <img src="IN_THE_WORKS/aftc/web/aftc-climax-cazadores.jpg" alt="Climax frame Cazadores showing Jackson Beat in the Belly beneath the glowing golden ceiling grate with his brass-ringed right hand gripping the live neon knife-switch" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">Pull the Switch ("Cazadores")</div>
+                                <div class="itw-plate-caption">Climax anchor beneath the golden filigree grate above: emerald slab in left hand, brass signet right hand on the live breaker.</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ENTRY #02: ORTHOGRAPHIC CHARACTER LOCK VAULT -->
+                <article class="itw-entry-card" id="character-vault">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">ENTRY #02 // ORTHOGRAPHIC CHARACTER LOCKS &amp; CONTINUITY</span>
+                        <span class="itw-entry-date">2026-11-26 -&gt; 2026-12-06 // JACKSON BEAT v2.0 &amp; TARTUFFE</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Character Vault: Jackson Beat v2.0 (Vogue Indigo Edition) &amp; The Tartuffe Congregation
+                    </h2>
                     <p class="itw-prose">
-                        Then came the real kicker over morning coffee at the kitchen table. Showing two near-identical turnaround cuts for a casual human Spot-The-Difference check, hunting for a missing chrome rocker stripe revealed something worse sitting right in plain sight: <strong>Schrodinger's Bluetooth Dual Exhaust</strong>. Giant Shelby side pipes ran under the doors while full-size dual tailpipes simultaneously poked out beneath the rear valance, connected to nothing. We scrapped the bloated 4-door chassis on the spot, rebuilt onto a disciplined '69 fastback pony platform, and kept the one happy accident worth saving from that rogue Hyundai Cobra: its worn dark navy leather and crisp `#2CE5F6` cyan analog gauge pods.
+                        Before rolling a single video pass on Chapter 2, we locked both lead silhouettes with matched portraits, full-body orthographic chroma turnarounds, and a four-angle mask detail sheet so hairline porcelain cracks, lapel glow, and tailoring stay solid across camera movement. Named directly after Moliere's archetypal pious hypocrite, the <strong>Tartuffe</strong> minions started on <code>Nov 26</code> as a stark Caravaggio chiaroscuro V-wedge before graduating into full multi-elevation sheets.
                     </p>
-                    <div class="itw-telemetry-callout">
-                        <strong>// C2PA CONTENT CREDENTIALS POLICY:</strong> Every <code>- Cr</code> plate linked on this devblog is a byte-for-byte copy of the signed Adobe Content Authenticity master. No pixels stripped, no EXIF/JUMBF manifests scrubbed before upload. If a plate was fixed with inpainting (7-to-6 louvers, cabin T-bar weld, or horn badge scrub), it gets documented right here in the build log.
+
+                    <!-- Row 1: 3 Vertical Character Plates (9:16) -->
+                    <div class="aftc-grid-3">
+                        <div class="itw-plate-card" data-plate-index="6" role="button" tabindex="0" aria-label="Inspect Jackson Beat v2.0 Hellation Portrait">
+                            <div class="itw-plate-media tall">
+                                <span class="itw-plate-tag hero-orange">JACKSON BEAT v2.0 // PORTRAIT</span>
+                                <img src="IN_THE_WORKS/aftc/web/aftc-cast-jackson-hellation.jpg" alt="Jackson Beat v2.0 Vogue Indigo Edition portrait in chalk-ivory wool tuxedo with glowing electric-indigo peak lapels and mint-emerald glass slab" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">Jackson Beat v2.0 ("Hellation")</div>
+                                <div class="itw-plate-caption">Raw woven chalk-ivory wool tuxedo, glowing electric-indigo silk peak lapels, antique brass signet ring, and emerald slab.</div>
+                            </div>
+                        </div>
+
+                        <div class="itw-plate-card" data-plate-index="8" role="button" tabindex="0" aria-label="Inspect Tartuffe Caravaggio V-Wedge Origin Plate">
+                            <div class="itw-plate-media tall">
+                                <span class="itw-plate-tag">NOV 26 ORIGIN // V-WEDGE</span>
+                                <img src="IN_THE_WORKS/aftc/web/aftc-cast-tartuffe-wedge.jpg" alt="Nov 26 origin plate showing seven charcoal-coated porcelain-masked Tartuffe minions staring skyward into an amber ceiling light cone" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">Tartuffe: Caravaggio V-Wedge</div>
+                                <div class="itw-plate-caption">Nov 26 concept anchor: seven charcoal-coated porcelain-masked minions staring skyward into a molten-amber ceiling cone.</div>
+                            </div>
+                        </div>
+
+                        <div class="itw-plate-card" data-plate-index="9" role="button" tabindex="0" aria-label="Inspect Tartuffe Full-Body Chroma Turnaround">
+                            <div class="itw-plate-media tall">
+                                <span class="itw-plate-tag">TARTUFFE // 3-TURN LOCK</span>
+                                <img src="IN_THE_WORKS/aftc/web/aftc-cast-tartuffe-turn.jpg" alt="Full-body orthographic turnaround sheet for a Tartuffe minion in tailored charcoal overcoat, black leather gloves, and elastic porcelain mask strap" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">Tartuffe Full-Body Turnaround</div>
+                                <div class="itw-plate-caption">Front, profile, and rear lock pinning charcoal overcoat lapels, black leather clapping gloves, and elastic head strap.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Row 2: 2 Square 1:1 Orthographic Detail Sheets -->
+                    <div class="aftc-cast-wide">
+                        <div class="itw-plate-card" data-plate-index="7" role="button" tabindex="0" aria-label="Inspect Jackson Beat v2.0 3-Panel Diffused Chroma Turnaround">
+                            <div class="itw-plate-media square">
+                                <span class="itw-plate-tag hero-orange">JACKSON v2.0 // 1:1 CHROMA TURN</span>
+                                <img src="IN_THE_WORKS/aftc/web/aftc-cast-jackson-turn.jpg" alt="Three-panel diffused orthographic turnaround of Jackson Beat v2.0 showing front, 90-degree profile, and back with jet-black satin-stripe trousers" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">Jackson Beat v2.0: 3-Panel Chroma Sheet</div>
+                                <div class="itw-plate-caption">Front, 90-degree profile, and back elevations locking jacket vent tailoring, jet-black satin-stripe trousers, and indigo lapel geometry.</div>
+                            </div>
+                        </div>
+
+                        <div class="itw-plate-card" data-plate-index="10" role="button" tabindex="0" aria-label="Inspect Tartuffe Crackle-Glazed Porcelain Mask Macro Sheet">
+                            <div class="itw-plate-media square">
+                                <span class="itw-plate-tag">TARTUFFE // 1:1 MASK MACRO</span>
+                                <img src="IN_THE_WORKS/aftc/web/aftc-cast-tartuffe-mask.jpg" alt="Four-view macro sheet of the Tartuffe crackle-glazed white porcelain mask with antique brass scrollwork cheeks" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">Tartuffe Porcelain &amp; Brass Mask Lock</div>
+                                <div class="itw-plate-caption">Four-angle detail lock capturing crackle-glazed bone porcelain, sunken eye cavities, and antique brass scrollwork along the jaw.</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ENTRY #01: AREA 33 SNEAK PEEK ("QUARTERMASTER BIDET") -->
+                <article class="itw-entry-card" id="area33-bidet">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">ENTRY #01 // AREA 33 SNEAK PEEK // RINDERSIN TEASER</span>
+                        <span class="itw-entry-date">PENDING DECLASSIFICATION IN As-33 // T = 00:02.60 FRAME</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Next Up For Area 33: "The Quartermaster Bidet" (When a Sacred Chalice Becomes a Luxury Spa)
+                    </h2>
+
+                    <div class="aftc-hero-split" style="margin-bottom: 0;">
+                        <div class="aftc-hero-media" data-plate-index="13" role="button" tabindex="0" aria-label="Inspect Area 33 Quartermaster Bidet Outtake Frame">
+                            <span class="itw-plate-tag hero-orange">AREA 33 // T = 00:02.60</span>
+                            <img src="IN_THE_WORKS/aftc/web/aftc-area33-bidet-outtake.jpg" alt="Area 33 outtake still where the porcelain chalice beneath the Speak No Evil monkey morphs into a steaming rippling water bidet while seven Tartuffe minions stare reverently upward" loading="lazy">
+                        </div>
+                        <div class="itw-pick-body">
+                            <div>
+                                <div class="itw-pick-kicker">// COMING SOON TO As-33 AREA 33 // ZERO-BLOAT SINGLE STILL</div>
+                                <h3 class="itw-pick-title">Ask For Subtle Vitrine Dust, Receive a Steaming Porcelain Bidet</h3>
+                                <p class="itw-prose" style="margin-top: 10px;">
+                                    Every Chapter 2 shoot has at least one generative anomaly destined straight for <strong>Rindersin, Nevada</strong>. All we asked for on this Floor 70 macro pass was slow atmospheric dust drifting across the glass vitrine around our solemn porcelain "Speak No Evil" monkey.
+                                </p>
+                                <p class="itw-prose">
+                                    At exactly <code>00:02.60</code>, the video model decided the gilded bronze chalice underneath the monkey needed a full plumbing upgrade, morphing the antique cup into a steaming, concentric-rippling porcelain bidet while seven Tartuffe minions behind the glass kept clapping reverently at the ceiling without missing a beat. Once the main Chapter 2 cut wraps, the full video clip gets its proper forensic autopsy inside Area 33.
+                                </p>
+                            </div>
+                            <div class="itw-plate-actions">
+                                <button type="button" class="itw-badge-btn c2pa" onclick="openLightboxByIndex(13)">[&#128269; INSPECT BIDET EVIDENCE STILL]</button>
+                                <a href="area-33/" class="itw-badge-btn">[&#128760; VISIT As-33 AREA 33]</a>
+                                <a href="outpost-cruise-night.html" class="itw-badge-btn">[&#128193; ARCHIVED OUTPOST DEVBLOG]</a>
+                            </div>
+                        </div>
                     </div>
                 </article>
 
                 <!-- 6. Bottom HUD Footer -->
                 <footer class="dev-bottom-bracket">
-                    <div>PROJECT: OUTPOST CRUISE NIGHT // <span class="orange-readout">NRL 21067 SD ("SUPER DROSS")</span></div>
+                    <div>ACTIVE FLOOR: AND FROM THE CUP // <span class="orange-readout">FLOOR 70 -&gt; THE BELLY (CH. 2)</span></div>
                     <div>WORKSTATION: TINY HYPERION 6800U // <span class="orange-readout">SAN DIEGO, CA</span></div>
                 </footer>
 
@@ -859,7 +602,7 @@ Rigid chassis-mounted interior cockpit camera moving steadily forward at 55 mph 
         <div class="modal-backdrop" id="lightbox-backdrop"></div>
         <div class="itw-lightbox-panel">
             <header class="sys-header">
-                <div class="sys-id" id="lightbox-kicker">// PLATE INSPECTOR // NRL 21067 SD</div>
+                <div class="sys-id" id="lightbox-kicker">// PLATE INSPECTOR // AND FROM THE CUP</div>
                 <button type="button" class="close-btn" id="lightbox-close">[X] CLOSE</button>
             </header>
             <div class="itw-lightbox-stage">
@@ -873,7 +616,7 @@ Rigid chassis-mounted interior cockpit camera moving steadily forward at 55 mph 
                 <div class="itw-lightbox-controls">
                     <button type="button" class="dev-ctrl-btn" id="lightbox-prev">[&larr; PREV]</button>
                     <button type="button" class="dev-ctrl-btn" id="lightbox-next">[NEXT &rarr;]</button>
-                    <a id="lightbox-master-link" href="#" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#128737; OPEN C2PA / FULL-RES MASTER]</a>
+                    <a id="lightbox-master-link" href="#" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#128269; OPEN FULL WEB PLATE]</a>
                 </div>
             </div>
         </div>
@@ -888,53 +631,57 @@ Rigid chassis-mounted interior cockpit camera moving steadily forward at 55 mph 
                     const isLight = macroEnv.classList.toggle('argon-light');
                     toggleThemeBtn.textContent = isLight
                         ? '[\u2600 MODE: CORPORATE PAPER]'
-                        : '[\u25D0 MODE: D-SUITE TEAL]';
+                        : '[\u25D0 MODE: ITW DARK]';
                 });
             }
 
-            // 4-Track Studio Master Audio Console
+            // 4-Track Cut-Down Preview Audio Console (4.03 MB Total)
             const audioEl = document.getElementById('devblog-audio');
             const playBtn = document.getElementById('audio-play-btn');
-            const saxBtn = document.getElementById('sax-cue-btn');
-            const whisperBtn = document.getElementById('whisper-cue-btn');
-            const phaserBtn = document.getElementById('phaser-cue-btn');
+            const cueIronBtn = document.getElementById('cue-iron-btn');
+            const cueTrumpetBtn = document.getElementById('cue-trumpet-btn');
+            const cueBanjoBtn = document.getElementById('cue-banjo-btn');
+            const cueSwitchBtn = document.getElementById('cue-switch-btn');
             const muteBtn = document.getElementById('audio-mute-btn');
             const scrubber = document.getElementById('audio-scrubber');
             const timecodeEl = document.getElementById('audio-timecode');
             const telemetryEl = document.getElementById('stem-telemetry-readout');
             const cueReadoutEl = document.getElementById('stem-cue-readout');
-            const stemWawysBtn = document.getElementById('stem-wawys');
-            const stemServitudeBtn = document.getElementById('stem-servitude');
-            const stemTake2Btn = document.getElementById('stem-take2');
-            const stemTake1Btn = document.getElementById('stem-take1');
+
+            const stemButtons = {
+                v3hook: document.getElementById('stem-v3hook'),
+                porcelain: document.getElementById('stem-porcelain'),
+                sunset: document.getElementById('stem-sunset'),
+                darksynth: document.getElementById('stem-darksynth')
+            };
 
             const stems = {
-                wawys: {
-                    src: 'IN_THE_WORKS/audio/we-are-what-you-see-nrl-master.mp3',
-                    telemetry: 'ACTIVE: WE ARE WHAT YOU SEE (NRL MASTER // WAWYS) // -13.2 LUFS // -2.7 DBTP',
-                    cue: 'CUE MARKERS: 01:02 MIDNIGHT SAX SOLO // 01:36 LOW-PASS TALKBOX BRIDGE',
-                    fallbackDuration: 162
+                v3hook: {
+                    src: 'IN_THE_WORKS/aftc/audio/aftc-v3-check-the-line-preview.mp3',
+                    telemetry: 'ACTIVE: V3 "CHECK THE LINE" HOOK CUT (DEC 08) // 52S GIT-LIGHT PREVIEW // 160 KBPS 48 KHZ',
+                    cue: 'CUES: 00:02 COBBLESTONE SLAM // 00:25 BLACK IRON SCREAM // 00:31 WAH HARMONICA SOLO',
+                    fallbackDuration: 52
                 },
-                servitude: {
-                    src: 'IN_THE_WORKS/audio/attention-is-servitude-nrl-master.mp3',
-                    telemetry: 'ACTIVE: ATTENTION IS SERVITUDE (CLEAN TAPE MASTER) // 118 BPM // -12.3 LUFS // -1.5 DBTP',
-                    cue: 'CUE MARKERS: 01:44 FUZZ SLIDE SOLO // 01:58 SONAR WHISPER POCKET',
-                    fallbackDuration: 181
+                porcelain: {
+                    src: 'IN_THE_WORKS/aftc/audio/kiss-the-porcelain-face-crystal-preview.mp3',
+                    telemetry: 'ACTIVE: KISS THE PORCELAIN FACE (5-STEM CRYSTAL + v.BIOLOGY) // -14.5 LUFS // 8.0 LU // -1.3 DBTP',
+                    cue: 'CUES: 00:00 CHORUS BRASS SLAM // 00:32 3D WOOD ROOM TRUMPET SOLO // 00:48 RAPID 16TH SKATE',
+                    fallbackDuration: 55
                 },
-                take2: {
-                    src: 'IN_THE_WORKS/audio/neo-arcade-chase-take-2-overdrive-master.mp3',
-                    telemetry: 'ACTIVE: TAKE 2 OVERDRIVE MASTER // 118 BPM // D MINOR // -15.28 LUFS',
-                    cue: 'CUE MARKER: 01:17 - 01:32 ANALOG PHASER POCKET',
-                    fallbackDuration: 180
+                sunset: {
+                    src: 'IN_THE_WORKS/aftc/audio/aftc-sunset-dirt-banjo-preview.mp3',
+                    telemetry: 'ACTIVE: SUNSET DIRT OPEN-PRESENCE CRYSTAL V5 (DEC 05) // 52S STORY INTRO PREVIEW',
+                    cue: 'CUES: 00:00 ET DE POCULO BANJO // 00:11 SEVEN COATS OF CHARCOAL // 00:43 CLAY JAWBONE',
+                    fallbackDuration: 52
                 },
-                take1: {
-                    src: 'IN_THE_WORKS/audio/neo-arcade-chase-take-1-night-patrol.mp3',
-                    telemetry: 'ACTIVE: TAKE 1 NIGHT PATROL CUT // 118 BPM // D MINOR // -14.70 LUFS',
-                    cue: 'CUE MARKER: FULL NIGHT PATROL INSTRUMENTAL RUN',
-                    fallbackDuration: 177
+                darksynth: {
+                    src: 'IN_THE_WORKS/aftc/audio/aftc-delta-darksynth-club-preview.mp3',
+                    telemetry: 'ACTIVE: DELTA DARKSYNTH CLUB CUT (NOV 29 FORENSIC REPAIR) // 52S CLIMAX PREVIEW',
+                    cue: 'CUES: 00:00 BLACK IRON VERSE // 00:27 LIGHTS OUT + PULL THE SWITCH // 00:36 BANJO-SYNTH DROP',
+                    fallbackDuration: 52
                 }
             };
-            let currentStemKey = 'wawys';
+            let currentStemKey = 'v3hook';
 
             function formatTime(sec) {
                 if (!Number.isFinite(sec) || sec < 0) sec = 0;
@@ -945,7 +692,7 @@ Rigid chassis-mounted interior cockpit camera moving steadily forward at 55 mph 
 
             function refreshPlayButton() {
                 if (!playBtn || !audioEl) return;
-                playBtn.textContent = audioEl.paused ? '[\u25B6] PLAY STEM' : '[||] PAUSE STEM';
+                playBtn.textContent = audioEl.paused ? '[\u25B6] PLAY PREVIEW' : '[||] PAUSE PREVIEW';
             }
 
             function updateTimeReadout() {
@@ -963,10 +710,9 @@ Rigid chassis-mounted interior cockpit camera moving steadily forward at 55 mph 
                 if (!stem || !audioEl) return;
                 const changed = currentStemKey !== key;
                 currentStemKey = key;
-                if (stemWawysBtn) stemWawysBtn.classList.toggle('active', key === 'wawys');
-                if (stemServitudeBtn) stemServitudeBtn.classList.toggle('active', key === 'servitude');
-                if (stemTake2Btn) stemTake2Btn.classList.toggle('active', key === 'take2');
-                if (stemTake1Btn) stemTake1Btn.classList.toggle('active', key === 'take1');
+                Object.keys(stemButtons).forEach((k) => {
+                    if (stemButtons[k]) stemButtons[k].classList.toggle('active', k === key);
+                });
                 if (telemetryEl) telemetryEl.textContent = stem.telemetry;
                 if (cueReadoutEl) cueReadoutEl.textContent = stem.cue;
 
@@ -994,18 +740,17 @@ Rigid chassis-mounted interior cockpit camera moving steadily forward at 55 mph 
                 }
             }
 
-            window.playWawysMaster = () => {
-                selectStem('wawys', true, 0);
+            window.playAftcStem = (key, sec) => {
+                selectStem(key, true, typeof sec === 'number' ? sec : 0);
+                const deck = document.getElementById('audio-deck');
+                if (deck) deck.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             };
 
-            window.playServitudeMaster = () => {
-                selectStem('servitude', true, 0);
-            };
-
-            if (stemWawysBtn) stemWawysBtn.addEventListener('click', () => selectStem('wawys', !audioEl.paused));
-            if (stemServitudeBtn) stemServitudeBtn.addEventListener('click', () => selectStem('servitude', !audioEl.paused));
-            if (stemTake2Btn) stemTake2Btn.addEventListener('click', () => selectStem('take2', !audioEl.paused));
-            if (stemTake1Btn) stemTake1Btn.addEventListener('click', () => selectStem('take1', !audioEl.paused));
+            Object.keys(stemButtons).forEach((k) => {
+                if (stemButtons[k]) {
+                    stemButtons[k].addEventListener('click', () => selectStem(k, !audioEl.paused));
+                }
+            });
 
             if (playBtn && audioEl) {
                 playBtn.addEventListener('click', () => {
@@ -1017,23 +762,10 @@ Rigid chassis-mounted interior cockpit camera moving steadily forward at 55 mph 
                 });
             }
 
-            if (saxBtn && audioEl) {
-                saxBtn.addEventListener('click', () => {
-                    selectStem('wawys', true, 62);
-                });
-            }
-
-            if (whisperBtn && audioEl) {
-                whisperBtn.addEventListener('click', () => {
-                    selectStem('servitude', true, 118);
-                });
-            }
-
-            if (phaserBtn && audioEl) {
-                phaserBtn.addEventListener('click', () => {
-                    selectStem('take2', true, 77);
-                });
-            }
+            if (cueIronBtn) cueIronBtn.addEventListener('click', () => selectStem('v3hook', true, 25));
+            if (cueTrumpetBtn) cueTrumpetBtn.addEventListener('click', () => selectStem('porcelain', true, 32));
+            if (cueBanjoBtn) cueBanjoBtn.addEventListener('click', () => selectStem('sunset', true, 0));
+            if (cueSwitchBtn) cueSwitchBtn.addEventListener('click', () => selectStem('darksynth', true, 27));
 
             if (muteBtn && audioEl) {
                 muteBtn.addEventListener('click', () => {
@@ -1057,369 +789,105 @@ Rigid chassis-mounted interior cockpit camera moving steadily forward at 55 mph 
                 audioEl.addEventListener('ended', refreshPlayButton);
             }
 
-            // Mutual Audio Console <-> Dual YouTube Stage Coordination & Chapter Seek
-            const wawysYtIframe = document.getElementById('wawys-yt-iframe');
-            const watchWawysCueBtn = document.getElementById('watch-wawys-cue-btn');
-            const wawysStageEl = document.getElementById('wawys-video-stage');
-            const wawysChapterBtns = document.querySelectorAll('.itw-vertical-chapter-btn[data-wawys-seek]');
-            const baseWawysEmbed = 'https://www.youtube.com/embed/MNsWd_qygUo?enablejsapi=1&rel=0&playsinline=1';
-            let wawysPlayerBooted = false;
-
-            const servitudeYtIframe = document.getElementById('servitude-yt-iframe');
-            const watchVideoCueBtn = document.getElementById('watch-video-cue-btn');
-            const videoStageEl = document.getElementById('servitude-video');
-            const chapterBtns = document.querySelectorAll('.itw-chapter-btn[data-yt-seek]');
-            const baseYtEmbed = 'https://www.youtube.com/embed/WK-aAoh7Vpg?enablejsapi=1&rel=0&playsinline=1';
-            let ytPlayerBooted = false;
-
-            function postIframeYtCommand(iframeEl, func, args) {
-                if (!iframeEl || !iframeEl.contentWindow) return;
-                iframeEl.contentWindow.postMessage(
-                    JSON.stringify({ event: 'command', func: func, args: args || [] }),
-                    '*'
-                );
-            }
-
-            function postYtCommand(func, args) {
-                postIframeYtCommand(servitudeYtIframe, func, args);
-            }
-
-            function postWawysYtCommand(func, args) {
-                postIframeYtCommand(wawysYtIframe, func, args);
-            }
-
-            function pauseAllYouTubeStages() {
-                postWawysYtCommand('pauseVideo', []);
-                postYtCommand('pauseVideo', []);
-            }
-
-            // Entry #06: Synced RenderSin vs. RenderWin Dual-Deck + 4-Way Audio Coordination
-            const rsVideoSin = document.getElementById('rs-video-sin');
-            const rsVideoWin = document.getElementById('rs-video-win');
-            const rsPlayBothBtn = document.getElementById('rs-play-both');
-            const rsPauseBothBtn = document.getElementById('rs-pause-both');
-            const rsRestartBothBtn = document.getElementById('rs-restart-both');
-            const rsJumpExitBtn = document.getElementById('rs-jump-exit');
-            const rsAudioToggleBtn = document.getElementById('rs-audio-toggle');
-            let rsSyncAudioOwner = 'win';
-
-            function pauseRenderSinDecks() {
-                if (rsVideoSin && !rsVideoSin.paused) rsVideoSin.pause();
-                if (rsVideoWin && !rsVideoWin.paused) rsVideoWin.pause();
-            }
-
-            function applySyncAudioOwner() {
-                if (!rsVideoSin || !rsVideoWin) return;
-                rsVideoSin.muted = rsSyncAudioOwner !== 'sin';
-                rsVideoWin.muted = rsSyncAudioOwner !== 'win';
-                if (rsAudioToggleBtn) {
-                    rsAudioToggleBtn.textContent = rsSyncAudioOwner === 'win'
-                        ? '[\uD83D\uDD0A SYNC AUDIO: RENDERWIN]'
-                        : '[\uD83D\uDD0A SYNC AUDIO: RENDERSIN]';
-                }
-            }
-
-            function playBothRenderDecks(startAt) {
-                if (!rsVideoSin || !rsVideoWin) return;
-                if (audioEl && !audioEl.paused) audioEl.pause();
-                pauseAllYouTubeStages();
-                applySyncAudioOwner();
-                if (typeof startAt === 'number') {
-                    rsVideoSin.currentTime = startAt;
-                    rsVideoWin.currentTime = startAt;
-                } else if (rsVideoSin.ended || rsVideoWin.ended) {
-                    rsVideoSin.currentTime = 0;
-                    rsVideoWin.currentTime = 0;
-                }
-                rsVideoSin.play().catch(() => {});
-                rsVideoWin.play().catch(() => {});
-            }
-
-            if (rsPlayBothBtn) rsPlayBothBtn.addEventListener('click', () => playBothRenderDecks());
-            if (rsPauseBothBtn) rsPauseBothBtn.addEventListener('click', pauseRenderSinDecks);
-            if (rsRestartBothBtn) rsRestartBothBtn.addEventListener('click', () => playBothRenderDecks(0));
-            if (rsJumpExitBtn) rsJumpExitBtn.addEventListener('click', () => playBothRenderDecks(2.5));
-            if (rsAudioToggleBtn) {
-                rsAudioToggleBtn.addEventListener('click', () => {
-                    rsSyncAudioOwner = rsSyncAudioOwner === 'win' ? 'sin' : 'win';
-                    applySyncAudioOwner();
-                });
-            }
-
-            [rsVideoSin, rsVideoWin].forEach((vid) => {
-                if (!vid) return;
-                vid.addEventListener('play', () => {
-                    if (audioEl && !audioEl.paused) audioEl.pause();
-                    pauseAllYouTubeStages();
-                });
-            });
-
-            if (audioEl) {
-                audioEl.addEventListener('play', () => {
-                    pauseAllYouTubeStages();
-                    pauseRenderSinDecks();
-                });
-            }
-
-            function triggerWawysCue(sec, scrollToStage) {
-                if (!wawysYtIframe) return;
-                if (audioEl && !audioEl.paused) {
-                    audioEl.pause();
-                }
-                postYtCommand('pauseVideo', []);
-                pauseRenderSinDecks();
-                wawysChapterBtns.forEach((btn) => {
-                    btn.classList.toggle('active', Number(btn.getAttribute('data-wawys-seek')) === sec);
-                });
-                if (scrollToStage && wawysStageEl) {
-                    wawysStageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-                if (wawysPlayerBooted && wawysYtIframe.contentWindow) {
-                    postWawysYtCommand('seekTo', [sec, true]);
-                    postWawysYtCommand('playVideo', []);
-                } else {
-                    wawysYtIframe.addEventListener('load', () => {
-                        wawysPlayerBooted = true;
-                    }, { once: true });
-                    wawysYtIframe.src = baseWawysEmbed + '&autoplay=1&start=' + sec;
-                }
-            }
-
-            wawysChapterBtns.forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const sec = Number(btn.getAttribute('data-wawys-seek')) || 0;
-                    triggerWawysCue(sec, false);
-                });
-            });
-
-            if (watchWawysCueBtn) {
-                watchWawysCueBtn.addEventListener('click', () => {
-                    triggerWawysCue(0, true);
-                });
-            }
-
-            function triggerVideoCue(sec, scrollToStage) {
-                if (!servitudeYtIframe) return;
-                if (audioEl && !audioEl.paused) {
-                    audioEl.pause();
-                }
-                postWawysYtCommand('pauseVideo', []);
-                pauseRenderSinDecks();
-                chapterBtns.forEach((btn) => {
-                    btn.classList.toggle('active', Number(btn.getAttribute('data-yt-seek')) === sec);
-                });
-                if (scrollToStage && videoStageEl) {
-                    videoStageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                }
-                if (ytPlayerBooted && servitudeYtIframe.contentWindow) {
-                    postYtCommand('seekTo', [sec, true]);
-                    postYtCommand('playVideo', []);
-                } else {
-                    servitudeYtIframe.addEventListener('load', () => {
-                        ytPlayerBooted = true;
-                    }, { once: true });
-                    servitudeYtIframe.src = baseYtEmbed + '&autoplay=1&start=' + sec;
-                }
-            }
-
-            chapterBtns.forEach((btn) => {
-                btn.addEventListener('click', () => {
-                    const sec = Number(btn.getAttribute('data-yt-seek')) || 0;
-                    triggerVideoCue(sec, false);
-                });
-            });
-
-            if (watchVideoCueBtn) {
-                watchVideoCueBtn.addEventListener('click', () => {
-                    triggerVideoCue(0, true);
-                });
-            }
-
-            // Lightbox Gallery Inspector
+            // Lightbox Gallery Inspector (14 Plates)
             const plates = [
                 {
-                    kicker: 'BEAT 01 // ANTHROPOLIS // C2PA SIGNED',
-                    title: 'Casino Jesolo Marquee Departure (5:4 NRL Graded)',
-                    desc: 'NRL 21067 SD rolling onto wet cobblestones under the amber Casino Jesolo marquee with emerald alley mist and quad cyan halo puddle reflection.',
-                    web: 'IN_THE_WORKS/web/beat-01-casino-jesolo-super-dross.jpg',
-                    master: 'IN_THE_WORKS/c2pa/beat-01-casino-jesolo-super-dross-cr.jpg',
-                    masterLabel: 'OPEN C2PA MASTER'
+                    kicker: 'HERO KEY ART // BEAT 04 // TRES LECHES // NRL GRADED',
+                    title: 'Tres Leches: Jackson Beat Turns His Back on Floor 70',
+                    desc: 'Jackson Beat v2.0 in chalk-ivory wool tuxedo and electric-indigo silk lapels holding the glowing emerald card with his back turned squarely to the porcelain monkey shrine and clapping Tartuffe congregation.',
+                    web: 'IN_THE_WORKS/aftc/web/aftc-hero-tres-leches.jpg',
+                    masterLabel: 'OPEN GRADED PLATE'
                 },
                 {
-                    kicker: 'BEAT 02 // CAUSEWAY EXIT // C2PA SIGNED',
-                    title: 'Elevated Highway Leaving Anthropolis (5:4 NRL Graded)',
-                    desc: 'Damp cracked highway shoulder pulling away from the glowing city skyline past high-voltage lattice towers and low teal vapor.',
-                    web: 'IN_THE_WORKS/web/beat-02-elevated-highway-anthropolis.jpg',
-                    master: 'IN_THE_WORKS/c2pa/beat-02-elevated-highway-anthropolis-cr.jpg',
-                    masterLabel: 'OPEN C2PA MASTER'
+                    kicker: 'BEAT 01 // OCISLY // FLOOR 70 SHRINE // NRL GRADED',
+                    title: 'OCISLY: The Porcelain Monkey & Gilded Chalice Vitrine',
+                    desc: 'Crackle-glazed porcelain Speak No Evil monkey perched atop a gilded-bronze chalice inside a velvet-roped crystal vitrine on Floor 70.',
+                    web: 'IN_THE_WORKS/aftc/web/aftc-beat01-ocisly.jpg',
+                    masterLabel: 'OPEN GRADED PLATE'
                 },
                 {
-                    kicker: 'BEAT 03 // COCKPIT POV // C2PA SIGNED',
-                    title: 'Interior OTS Night Drive toward Ringed Planet (5:4 NRL Graded)',
-                    desc: 'Over-the-shoulder Deluxe cockpit view featuring the welded overhead split-T-bar spine, scrubbed wood-rimmed wheel, quad cyan gauge pods, and ringed horizon.',
-                    web: 'IN_THE_WORKS/web/beat-03-ots-cockpit-highway-saturn.jpg',
-                    master: 'IN_THE_WORKS/c2pa/beat-03-ots-cockpit-highway-saturn-cr.jpg',
-                    masterLabel: 'OPEN C2PA MASTER'
+                    kicker: 'BEAT 02 // DE LECHE // VITRINE MACRO // NRL GRADED',
+                    title: 'De Leche: Clapping Blindly Behind Dust-Flecked Glass',
+                    desc: 'Macro view through the crystal vitrine glass capturing the porcelain shrine while seven brass-geared Tartuffe minions applaud skyward behind the glass.',
+                    web: 'IN_THE_WORKS/aftc/web/aftc-beat02-de-leche.jpg',
+                    masterLabel: 'OPEN GRADED PLATE'
                 },
                 {
-                    kicker: 'BEAT 04 // REAR 3/4 CHASE // C2PA SIGNED',
-                    title: 'Obsidian Sands Straightaway Chase (5:4 NRL Graded)',
-                    desc: 'Rear-left crane perspective showing all 6 matte-black rear louver slats and crisp SUPER DROSS tail panel aimed straight toward The Stagecoach.',
-                    web: 'IN_THE_WORKS/web/beat-04-elevated-highway-saturn.jpg',
-                    master: 'IN_THE_WORKS/c2pa/beat-04-elevated-highway-saturn-cr.jpg',
-                    masterLabel: 'OPEN C2PA MASTER'
+                    kicker: 'BEAT 03 // DULCE // GALLERY WIDE // NRL GRADED',
+                    title: 'Dulce: Eight Clockwork Citizens Around the Shrine',
+                    desc: 'High-angle symmetrical wide shot framing eight charcoal-coated Tartuffe minions surrounding the glowing crystal vitrine on Floor 70.',
+                    web: 'IN_THE_WORKS/aftc/web/aftc-beat03-dulce.jpg',
+                    masterLabel: 'OPEN GRADED PLATE'
                 },
                 {
-                    kicker: 'BEAT 05 // OBSIDIAN SANDS // C2PA SIGNED',
-                    title: 'The Outpost Sands Establishing Plate (5:4 NRL Graded)',
-                    desc: 'Wide establishing vista across ice-cyan-rimmed dark dunes with violet nebula storm lighting behind the distant Brutalist Stagecoach monolith.',
-                    web: 'IN_THE_WORKS/web/beat-05-the-outpost-sands.jpg',
-                    master: 'IN_THE_WORKS/c2pa/beat-05-the-outpost-sands-cr.jpg',
-                    masterLabel: 'OPEN C2PA MASTER'
+                    kicker: 'BEAT 05 // LIBATIONS // THE BELLY // NRL GRADED',
+                    title: 'Libations: Cast-Iron Engine Vault & 640.2 nm Knife-Switch',
+                    desc: 'Beneath the gilded floor grate: damp cast-iron steel, copper busbar conduits, and the scorching 640.2 nm Ne-10 neon-rimmed iron knife-switch over wet obsidian concrete.',
+                    web: 'IN_THE_WORKS/aftc/web/aftc-beat05-libations.jpg',
+                    masterLabel: 'OPEN GRADED PLATE'
                 },
                 {
-                    kicker: 'BEAT 06 // THE STAGECOACH // C2PA SIGNED',
-                    title: 'The Stagecoach Singles Night Arrival (5:4 NRL Graded)',
-                    desc: 'Parked at the neon diner curb with two stray dogs on the sidewalk and a full lower-third neon rain puddle matching Beat 01.',
-                    web: 'IN_THE_WORKS/web/beat-06-the-stagecoach-super-dross.jpg',
-                    master: 'IN_THE_WORKS/c2pa/beat-06-the-stagecoach-super-dross-cr.jpg',
-                    masterLabel: 'OPEN C2PA MASTER'
+                    kicker: 'BEAT 06 // CAZADORES // CLIMAX PLATE // NRL GRADED',
+                    title: 'Cazadores: Right Hand on the Live Ne-10 Breaker',
+                    desc: 'Climax plate inside the Belly beneath the glowing golden ceiling filigree grate: emerald slab in Jackson left hand, antique brass signet right hand gripping the live iron knife-switch.',
+                    web: 'IN_THE_WORKS/aftc/web/aftc-climax-cazadores.jpg',
+                    masterLabel: 'OPEN GRADED PLATE'
                 },
                 {
-                    kicker: 'CLIP-017 // BAR SCENE PLATE',
-                    title: 'Jax (Unit 0 - The Weary Barkeep) at The Stagecoach Bar',
-                    desc: 'Synthetic porcelain Barkeep with glowing red optics, pinstripe waistcoat, and copper-brass mechanical hand pouring amber whiskey in front of emerald bar neon.',
-                    web: 'IN_THE_WORKS/web/scene-plate-017-jax-unit-0-barkeep.jpg',
-                    master: 'IN_THE_WORKS/c2pa/scene-plate-017-jax-unit-0-barkeep-master.jpg',
-                    masterLabel: 'OPEN FULL-RES MASTER'
+                    kicker: 'CHARACTER LOCK // JACKSON BEAT v2.0 // VOGUE INDIGO EDITION',
+                    title: 'Jackson Beat v2.0 ("Hellation" Hero Portrait)',
+                    desc: 'Raw woven chalk-ivory wool tuxedo, glowing electric-indigo silk peak lapels, antique brass signet ring, and glowing mint-emerald glass slab.',
+                    web: 'IN_THE_WORKS/aftc/web/aftc-cast-jackson-hellation.jpg',
+                    masterLabel: 'OPEN GRADED PLATE'
                 },
                 {
-                    kicker: 'CLIP-018 // BAR SCENE PLATE',
-                    title: 'Silas "Cold Iron" Vance with Cobalt Alcohol Flame',
-                    desc: 'Deserter courier staring through a tall blue glass flame illuminated against his scarred features and hydraulic steel right forearm.',
-                    web: 'IN_THE_WORKS/web/scene-plate-018-silas-cold-iron-vance.jpg',
-                    master: 'IN_THE_WORKS/c2pa/scene-plate-018-silas-cold-iron-vance-master.jpg',
-                    masterLabel: 'OPEN FULL-RES MASTER'
+                    kicker: 'CHARACTER LOCK // JACKSON BEAT v2.0 // 3-PANEL CHROMA',
+                    title: 'Jackson Beat v2.0: 3-Panel Diffused Turnaround Sheet',
+                    desc: 'Front, 90-degree profile, and back elevations locking chalk-ivory jacket tailoring, jet-black satin-stripe tuxedo trousers, and indigo lapel silhouette.',
+                    web: 'IN_THE_WORKS/aftc/web/aftc-cast-jackson-turn.jpg',
+                    masterLabel: 'OPEN TURNAROUND'
                 },
                 {
-                    kicker: 'CHROMA #00FF00 // NOV 15 // C2PA SIGNED',
-                    title: 'DJ Churn 3-Pose Chroma Green Ingredient Sheet',
-                    desc: 'Freshly keyed 3-pose compositing plate (front alert, profile, barking mid-leap) ready for Stagecoach sidewalk placement.',
-                    web: 'IN_THE_WORKS/web/cast-dj-churn-chroma-green-3-pose.jpg',
-                    master: 'IN_THE_WORKS/c2pa/cast-dj-churn-chroma-green-3-pose-cr.png',
-                    masterLabel: 'OPEN C2PA PNG MASTER'
+                    kicker: 'NOV 26 ORIGIN PLATE // TARTUFFE CONGREGATION',
+                    title: 'Tartuffe: Seven-Minion Caravaggio Chiaroscuro V-Wedge',
+                    desc: 'The Nov 26 origin frame establishing seven charcoal-coated porcelain-masked minions staring up into a molten-amber ceiling light cone.',
+                    web: 'IN_THE_WORKS/aftc/web/aftc-cast-tartuffe-wedge.jpg',
+                    masterLabel: 'OPEN ORIGIN PLATE'
                 },
                 {
-                    kicker: 'CHARACTER 3-TURN // C2PA SIGNED',
-                    title: 'DJ Churn ("The Static Stray") Tri-Panel Turnaround',
-                    desc: 'Studio orthographic 3-turn sheet locking satellite ears, speckled coat markings, and white DJ headphones.',
-                    web: 'IN_THE_WORKS/web/cast-dj-churn-3-turn.jpg',
-                    master: 'IN_THE_WORKS/c2pa/cast-dj-churn-3-turn-cr.jpg',
-                    masterLabel: 'OPEN C2PA MASTER'
+                    kicker: 'CHARACTER LOCK // TARTUFFE // FULL-BODY 3-TURN',
+                    title: 'Tartuffe Congregation: Full-Body Orthographic Turnaround',
+                    desc: 'Front, profile, and rear elevations locking the charcoal overcoat, black leather gloves, and elastic head strap behind the porcelain mask.',
+                    web: 'IN_THE_WORKS/aftc/web/aftc-cast-tartuffe-turn.jpg',
+                    masterLabel: 'OPEN TURNAROUND'
                 },
                 {
-                    kicker: 'CHARACTER PORTRAIT // C2PA SIGNED',
-                    title: 'DJ Churn Action Keyframe with Floating Cassettes',
-                    desc: 'High-contrast bark pose with analog cassettes and neon chartreuse lightning accents.',
-                    web: 'IN_THE_WORKS/web/cast-dj-churn-portrait.jpg',
-                    master: 'IN_THE_WORKS/c2pa/cast-dj-churn-portrait-cr.jpg',
-                    masterLabel: 'OPEN C2PA MASTER'
+                    kicker: 'CHARACTER LOCK // TARTUFFE // 4-VIEW MASK MACRO',
+                    title: 'Tartuffe Mask: Crackle-Glazed Porcelain & Brass Scrollwork',
+                    desc: 'Four-angle macro reference locking crackle-glazed white porcelain fractures, sunken hollow eye sockets, and antique brass scrollwork along the cheeks.',
+                    web: 'IN_THE_WORKS/aftc/web/aftc-cast-tartuffe-mask.jpg',
+                    masterLabel: 'OPEN MASK SHEET'
                 },
                 {
-                    kicker: 'CHARACTER 3-TURN // C2PA SIGNED',
-                    title: 'Vesper "Static" Thorne ("The Booth Four Drifter") 3-Turn',
-                    desc: 'Full-length turnaround in translucent charcoal PVC trench coat, violet satin button-down, studded choker, and cyan cocktail glass.',
-                    web: 'IN_THE_WORKS/web/cast-vesper-static-thorne-3-turn.jpg',
-                    master: 'IN_THE_WORKS/c2pa/cast-vesper-static-thorne-3-turn-cr.jpg',
-                    masterLabel: 'OPEN C2PA MASTER'
+                    kicker: 'FORENSIC AUDIO // DEC 08 // 5-STEM CRYSTAL + v.BIOLOGY',
+                    title: 'Kiss the Porcelain Face: Forensic 5-Stem Crystal Master Spectrogram',
+                    desc: 'Full EBU R128 + spectral audit proving -14.9 to -14.5 LUFS, LRA 4.3 to 8.0 LU (+3.7 LU), True Peak +0.2 to -1.3 dBTP, Sub <90 Hz Corr +0.9987, 01:24.5 3D Wood Room Trumpet Solo, and 02:55.55 Black Guillotine Cut.',
+                    web: 'IN_THE_WORKS/aftc/web/aftc-spec-kiss-porcelain-crystal.jpg',
+                    masterLabel: 'OPEN SPECTROGRAM'
                 },
                 {
-                    kicker: 'CHARACTER PORTRAIT // C2PA SIGNED',
-                    title: 'Vesper "Static" Thorne inside Diner Booth Four',
-                    desc: 'Seated in red tufted vinyl Booth Four beside slatted blinds, stylus in hand and desert sunset silhouetting the horizon.',
-                    web: 'IN_THE_WORKS/web/cast-vesper-static-thorne-portrait.jpg',
-                    master: 'IN_THE_WORKS/c2pa/cast-vesper-static-thorne-portrait-cr.jpg',
-                    masterLabel: 'OPEN C2PA MASTER'
+                    kicker: 'FORENSIC AUDIO // NOV 29 // DELTA DARKSYNTH BLUEPRINT',
+                    title: 'And From The Cup (Delta Darksynth): Forensic Repair Blueprint',
+                    desc: 'Nov 29 spectral blueprint detailing 95% sub-bass mono anchoring, surgical 2.5-6 kHz and 8-16 kHz presence/air EQ, -2.0 dB de-mud scoop, and 8-15 ms stereo micro-spread.',
+                    web: 'IN_THE_WORKS/aftc/web/aftc-spec-delta-darksynth-forensic.jpg',
+                    masterLabel: 'OPEN SPECTROGRAM'
                 },
                 {
-                    kicker: 'CHARACTER 3-TURN // C2PA SIGNED',
-                    title: 'Archetype 3: Jax (Unit 0) Full-Body Turnaround',
-                    desc: 'Front, side, and 3/4 glass-hold turnarounds locking cracked porcelain faceplate, waistcoat tailoring, and twin copper-brass forearms.',
-                    web: 'IN_THE_WORKS/web/cast-jax-unit-0-3-turn.jpg',
-                    master: 'IN_THE_WORKS/c2pa/cast-jax-unit-0-3-turn-cr.jpg',
-                    masterLabel: 'OPEN C2PA MASTER'
-                },
-                {
-                    kicker: 'CHARACTER 3-TURN // C2PA SIGNED',
-                    title: 'Silas "Cold Iron" Vance Full-Body Turnaround',
-                    desc: 'Three-angle continuity sheet locking trench coat silhouette, ribbed chest armor, combat boots, and orange-hydraulic steel right gauntlet.',
-                    web: 'IN_THE_WORKS/web/cast-silas-cold-iron-vance-3-turn.jpg',
-                    master: 'IN_THE_WORKS/c2pa/cast-silas-cold-iron-vance-3-turn-cr.jpg',
-                    masterLabel: 'OPEN C2PA MASTER'
-                },
-                {
-                    kicker: 'VEHICLE LOCK H-CARD // NOV 14 // C2PA SIGNED',
-                    title: 'NRL 21067 SD ("Super Dross") 6-Panel CAD Spec Sheet',
-                    desc: 'Master anti-drift vehicle blueprint: port/starboard profiles, front/rear elevations (6-slat louvers + SUPER DROSS badge), 3/4 Hero, top-down T-bar plan, and cyan analog cockpit cutaway.',
-                    web: 'IN_THE_WORKS/web/nrl-21067-sd-6-panel-card.jpg',
-                    master: 'IN_THE_WORKS/c2pa/nrl-21067-sd-6-panel-card-cr.png',
-                    masterLabel: 'OPEN C2PA PNG MASTER'
-                },
-                {
-                    kicker: 'HERO PLATE // ENTRY #05 // NOV 16 // C2PA SIGNED',
-                    title: 'Attention Is Servitude (5:4 Neon Kipple Hero)',
-                    desc: 'Weathered single-pole billboard with dim #0B222D petrol-slate outer piping, dead gooseneck floodlights, and fiery #FF6B2B recessed glass letters burning out at SERVITU[DE] above NRL 21067 SD.',
-                    web: 'IN_THE_WORKS/web/kipple-01-attention-is-servitude.jpg',
-                    master: 'IN_THE_WORKS/c2pa/kipple-01-attention-is-servitude-cr.jpg',
-                    masterLabel: 'OPEN C2PA MASTER'
-                },
-                {
-                    kicker: 'CO-ARCHITECT PICK // ENTRY #05 // NOV 16 // C2PA SIGNED',
-                    title: 'We Are What You See (Jax // Unit 0 Inbound Cockpit POV)',
-                    desc: 'Shot-reverse-shot interior 28mm POV placing Jax (cracked porcelain, pinstripe vest, twin copper-brass hands) behind the wheel climbing the concrete causeway past the We Are What You See glass-piped billboard.',
-                    web: 'IN_THE_WORKS/web/kipple-02-we-are-what-you-see-jax-pov.jpg',
-                    master: 'IN_THE_WORKS/c2pa/kipple-02-we-are-what-you-see-jax-pov-cr.jpg',
-                    masterLabel: 'OPEN C2PA MASTER'
-                },
-                {
-                    kicker: 'ENTRY #06 // WAWYS AURORA VAULT // PLATE A // 4X5 C2PA VERIFIED',
-                    title: 'WAWYS Plate A: Jax Cockpit & Causeway Monopole (4:5 NRL Graded)',
-                    desc: 'Start keyframe for Clip 001 RenderSin vs. RenderWin. Jax behind the scrubbed wood-rim wheel under the welded split-T-bar spine approaching the glowing WE ARE WHAT YOU SEE monopole.',
-                    web: 'IN_THE_WORKS/web/wawys-plate-a-jax-cockpit.jpg',
-                    master: 'IN_THE_WORKS/web/wawys-plate-a-jax-cockpit.jpg',
-                    masterLabel: 'OPEN 4X5 GRADED PLATE'
-                },
-                {
-                    kicker: 'ENTRY #06 // WAWYS AURORA VAULT // PLATE B // 4X5 C2PA VERIFIED',
-                    title: 'WAWYS Plate B: Rear Chase Under Sparking Sentinel Gantry (4:5 NRL Graded)',
-                    desc: 'Symmetrical rear-center tracking plate built for VR Mobius Zoom on "Let the signboards burn." All 6 matte-black rear window louvers, triple crimson tail lamps, and SUPER DROSS rear lettering locked sharp.',
-                    web: 'IN_THE_WORKS/web/wawys-plate-b-sparking-gantry.jpg',
-                    master: 'IN_THE_WORKS/web/wawys-plate-b-sparking-gantry.jpg',
-                    masterLabel: 'OPEN 4X5 GRADED PLATE'
-                },
-                {
-                    kicker: 'ENTRY #06 // WAWYS AURORA VAULT // PLATE C // 4X5 C2PA VERIFIED',
-                    title: 'WAWYS Plate C: Dead-Center Front High-Beam Canyon Strike (4:5 NRL Graded)',
-                    desc: 'Low-angle head-on boulevard charge engineered for "I hit the high beams, cut the frequency." Quad ice-cyan halo headlamps, matte-black Shaker scoop, bolted widebody flares, and clean rain-slicked reflections.',
-                    web: 'IN_THE_WORKS/web/wawys-plate-c-high-beam-canyon.jpg',
-                    master: 'IN_THE_WORKS/web/wawys-plate-c-high-beam-canyon.jpg',
-                    masterLabel: 'OPEN 4X5 GRADED PLATE'
-                },
-                {
-                    kicker: 'ENTRY #06 // WAWYS AURORA VAULT // PLATE D // 4X5 C2PA VERIFIED',
-                    title: 'WAWYS Plate D: 90-Degree Top-Down Neon Stream (4:5 NRL Graded)',
-                    desc: 'Strict vertical overhead drone perspective designed for slow VR Rotate Sphere orbital rolls during the 01:02 midnight saxophone solo. All 6 matte-black louvers, nose-to-tail orange stripes, and cyan dash dials locked.',
-                    web: 'IN_THE_WORKS/web/wawys-plate-d-top-down-neon-stream.jpg',
-                    master: 'IN_THE_WORKS/web/wawys-plate-d-top-down-neon-stream.jpg',
-                    masterLabel: 'OPEN 4X5 GRADED PLATE'
-                },
-                {
-                    kicker: 'ENTRY #06 // WAWYS AURORA VAULT // PLATE E // 4X5 C2PA VERIFIED',
-                    title: 'WAWYS Plate E: Desert Outpost & Ringed Horizon Idle (4:5 NRL Graded)',
-                    desc: 'Wide obsidian highway outro plate built for VR Plane to Sphere Little-Planet folds on "Pulsing lights fade to black / Drive free." All 6 louvers, SUPER DROSS tail panel, and distant red outpost crisp beneath the ringed planet.',
-                    web: 'IN_THE_WORKS/web/wawys-plate-e-desert-outpost-idle.jpg',
-                    master: 'IN_THE_WORKS/web/wawys-plate-e-desert-outpost-idle.jpg',
-                    masterLabel: 'OPEN 4X5 GRADED PLATE'
+                    kicker: 'AREA 33 SNEAK PEEK // T = 00:02.60 // RINDERSIN OUTTAKE',
+                    title: 'The Quartermaster Bidet: Chalice-to-Spa Anomaly',
+                    desc: 'Caught at t=2.60s during an ambient vitrine dust pass: the gilded chalice beneath the Speak No Evil monkey morphs into a steaming, rippling porcelain bidet while seven Tartuffe minions keep clapping at the ceiling.',
+                    web: 'IN_THE_WORKS/aftc/web/aftc-area33-bidet-outtake.jpg',
+                    masterLabel: 'OPEN EVIDENCE STILL'
                 }
             ];
 
@@ -1444,8 +912,8 @@ Rigid chassis-mounted interior cockpit camera moving steadily forward at 55 mph 
                 lightboxImg.alt = item.title;
                 lightboxTitle.textContent = item.title;
                 lightboxDesc.textContent = item.desc;
-                lightboxMasterLink.href = item.master;
-                lightboxMasterLink.textContent = '[\uD83D\uDEE1 ' + item.masterLabel + ']';
+                lightboxMasterLink.href = item.web;
+                lightboxMasterLink.textContent = '[\uD83D\uDD0D ' + item.masterLabel + ']';
             }
 
             window.openLightboxByIndex = (idx) => {
