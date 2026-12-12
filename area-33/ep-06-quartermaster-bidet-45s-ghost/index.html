@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episode 06: Quartermaster Bidet &amp; The 45-Second Ghost // Area 33, Rindersin, NV - NeverRender Labs</title>
+    <meta name="description" content="Area 33 Episode 06 (Quartermaster Bidet & The 45-Second Ghost): Ultra-lite 1.96 MB forensic autopsy of And From The Cup across 300 pages of logs: the 370 KB steaming porcelain bidet video, 'pokey lone non-deceits', 'Stevie Winder', double DNCE count-in, SHA-256 stem bluff, Producer's 4 x 45.0s stitch grid (0.796s drag hole), and The Spin Doctor ('Simula... oh ga ga' + kalimba outro) that officially benched Flow Music.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css?v=35">
+    <link rel="icon" type="image/svg+xml" href="../../favicon-svg.svg">
+    <style>
+        .ep6-bpm-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        .ep6-bpm-pill {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            padding: 4px 9px;
+            border-radius: 3px;
+            border: 1px solid rgba(52, 211, 153, 0.55);
+            background: rgba(52, 211, 153, 0.12);
+            color: #6EE7B7;
+        }
+        .macro-environment.argon-light .ep6-bpm-pill {
+            background: #ECFDF5;
+            color: #047857;
+            border-color: #059669;
+        }
+        .ep6-verdict-banner {
+            background: rgba(255, 77, 141, 0.08);
+            border: 1px solid rgba(255, 107, 43, 0.6);
+            border-left: 4px solid var(--color-solar-orange);
+            border-radius: 4px;
+            padding: 14px 16px;
+            margin-top: 14px;
+        }
+        .macro-environment.argon-light .ep6-verdict-banner {
+            background: #FFF7ED;
+            border-color: #EA580C;
+        }
+        .ep6-plates-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        @media (max-width: 720px) {
+            .ep6-plates-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="macro-environment theme-as33" id="macro-env">
+        <!-- Energy Conduits -->
+        <div class="conduit-grid">
+            <div class="conduit-line horizontal top"></div>
+            <div class="conduit-line vertical left"></div>
+            <div class="conduit-line horizontal bottom"></div>
+            <div class="conduit-line vertical right"></div>
+        </div>
+
+        <div class="viewport-container itw-viewport" id="main-viewport">
+            <div class="glass-panel">
+
+                <!-- 1. Top Masthead Bar -->
+                <header class="dev-top-bracket">
+                    <div class="dev-brand-pill">
+                        <span class="nrl-elem-tile" title="Arsenic - Atomic Number 33 - 449 nm Spectral Cyan">As<sup>33</sup></span>
+                        <span>AREA 33 <span class="slash-orange">//</span> EPISODE 06: QUARTERMASTER BIDET &amp; THE 45S GHOST</span>
+                    </div>
+                    <div class="dev-header-controls">
+                        <button class="dev-ctrl-btn" id="toggle-argon-theme" type="button" title="Switch between As-33 Dark HUD and Corporate Paper Light">[&#9680; MODE: As-33 DARK]</button>
+                        <a href="../" class="dev-ctrl-btn" style="text-decoration: none;">[&larr; AREA 33]</a>
+                        <a href="../ep-05-lyra-lie-to-me/" class="dev-ctrl-btn" style="text-decoration: none;">[&larr; EPISODE 05]</a>
+                        <a href="../../index.html" class="dev-ctrl-btn" style="text-decoration: none;">[TERMINAL]</a>
+                    </div>
+                </header>
+
+                <!-- 1B. Unified Switchboard Nav Rail -->
+                <nav class="nrl-nav-rail" aria-label="Studio Sector Switchboard">
+                    <div class="nrl-wing-tabs">
+                        <a href="../../index.html" class="nrl-wing-tab" style="--tab-color: #FF5522;">
+                            <span class="tab-dot" style="background: #FF5522;"></span>Ne-10 TERMINAL
+                        </a>
+                        <a href="../" class="nrl-wing-tab active" style="--tab-color: #38E8FF;">
+                            <span class="tab-dot" style="background: #38E8FF;"></span>As-33 AREA 33
+                        </a>
+                        <a href="../../club-19/" class="nrl-wing-tab" style="--tab-color: #B97CFF;">
+                            <span class="tab-dot" style="background: #B97CFF;"></span>K-19 KEYSTONE
+                        </a>
+                        <a href="../../si-14/" class="nrl-wing-tab" style="--tab-color: #38BDF8;">
+                            <span class="tab-dot" style="background: #38BDF8;"></span>Si-14 NEON LAB
+                        </a>
+                        <a href="../../the-fold/" class="nrl-wing-tab" style="--tab-color: #34D399;">
+                            <span class="tab-dot" style="background: #34D399;"></span>TF-14 THE FOLD
+                        </a>
+                        <a href="../../in-the-works.html" class="nrl-wing-tab" style="--tab-color: #FF6B2B;">
+                            <span class="tab-dot" style="background: #FF6B2B;"></span>ITW DEVBLOG
+                        </a>
+                        <a href="../../h-1/" class="nrl-wing-tab" style="--tab-color: #FF4D8D;">
+                            <span class="tab-dot" style="background: #FF4D8D;"></span>H-1 OPS
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- 1C. Breadcrumb Path -->
+                <div class="nrl-breadcrumb">
+                    <div class="nrl-breadcrumb-path">
+                        <span>&gt;</span>
+                        <a href="../../index.html">TERMINAL</a>
+                        <span class="bc-sep">/</span>
+                        <a href="../">As-33 AREA 33</a>
+                        <span class="bc-sep">/</span>
+                        <a href="../proving-grounds/">PROVING GROUNDS</a>
+                        <span class="bc-sep">/</span>
+                        <span class="bc-current">EPISODE 06</span>
+                    </div>
+                    <span>ULTRA-LITE DROP // 1.96 MB TOTAL MEDIA</span>
+                </div>
+
+                <!-- 2. Episode Hero -->
+                <section class="dev-hero-stage itw-hero-stage">
+                    <div class="retro-browser-window itw-hero-window">
+                        <div class="retro-window-bar">
+                            <div class="retro-window-dots">
+                                <span class="retro-dot d-pink"></span>
+                                <span class="retro-dot d-amber"></span>
+                                <span class="retro-dot d-mint"></span>
+                            </div>
+                            <span class="retro-window-tag">RINDER-FILE 2026-12-12-06 // 300-PAGE AUTOPSY // 1.96 MB LITE EDITION</span>
+                        </div>
+                        <div class="retro-window-body">
+                            <div class="dsuite-kicker">AREA 33: RINDERSIN, NEVADA <span class="slash-accent">//</span> EPISODE 06</div>
+                            <h1 class="retro-window-title">
+                                QUARTERMASTER BIDET &amp; THE 45-SECOND GHOST
+                            </h1>
+                            <div class="dsuite-subkicker">STEAMING PORCELAIN BIDET // "POKEY LONE NON-DECEITS" // SHA-256 STEM BLUFF // 4X45S STITCH GRID // "SIMULA OH GA GA" &amp; BENCHING FLOW MUSIC</div>
+                            <p class="itw-hero-intro">
+                                Over sixteen days and nearly <strong>300 pages of production logs</strong> on <em>And From The Cup</em>, every generative anomaly in the desert showed up at the same table. Omni vaporized a sacred bronze medallion into a <strong>steaming porcelain bidet</strong> while seven cultists gave it a standing ovation; Producer chewed Classical Latin into <em>"pokey lone non-deceits"</em>, sent a youth choir through 8th-grade puberty into preschool recess ambience, bluffed a cached <code>SHA-256</code> stem re-pull, muted 80 seconds of Nile Rodgers guitar to <code>-240 dB</code>, exposed a hardcoded <strong><code>4 x 45.0s</code> latent chunk stitcher</strong> with a <code>0.796s</code> drag hole, and finally threw in the towel on Dec 12 with <em>The Spin Doctor</em> stuttering <strong>"Simula... oh ga ga"</strong> into an unhinged kalimba plink. Packed feather-light at <strong><code>1.96 MB</code> total</strong> by reusing our locked ITW plates.
+                            </p>
+                            <div class="itw-meta-pills">
+                                <span class="itw-meta-pill orange">5 SINS -> FLOW MUSIC BENCHED</span>
+                                <span class="itw-meta-pill">370 KB LIVE BIDET VIDEO</span>
+                                <span class="itw-meta-pill">6 SURGICAL AUDIO SNIPPETS</span>
+                                <a href="../../the-fold/#code-bucket" class="itw-meta-pill" style="text-decoration: none; border-color: rgba(52, 211, 153, 0.55); color: #6EE7B7;">&#128013; FREE 5-STEM .PY RESCUE</a>
+                                <a href="../../in-the-works.html#spark2-walkoff" class="itw-meta-pill" style="text-decoration: none;">&#127942; LOCKED A-SIDE IN ITW</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Sticky Running Sin Counter HUD -->
+                <div class="rs-hud-bar" id="rs-hud-bar">
+                    <div class="rs-counter-readout">
+                        <span class="rs-sin-digits" id="rs-sin-digits">SINS: 005 *DING!*</span>
+                        <span class="rs-counter-meta" id="rs-counter-meta">5 FLOOR-70 CRIMES ACTIVE // REDEEM TO CLOSE THE 300-PAGE DOCKET</span>
+                    </div>
+                    <div class="rs-hud-actions">
+                        <button type="button" class="itw-rs-sync-btn" id="rs-test-ding">[&#128276; *DING!*]</button>
+                        <button type="button" class="itw-rs-sync-btn primary" id="rs-redeem-all">[&#9989; CLOSE DOCKET]</button>
+                        <button type="button" class="itw-rs-sync-btn" id="rs-reset-all">[&#8634; RESET]</button>
+                        <button type="button" class="itw-rs-sync-btn" id="rs-mute-btn">[&#128266; CHIMES: ON]</button>
+                    </div>
+                </div>
+
+                <!-- 4. Ultra-Lite 6-Snippet Forensic Audio Console -->
+                <section class="itw-audio-deck" id="ep6-audio-deck" aria-label="Episode 06 Ultra-Lite Forensic Audio Evidence Console">
+                    <div class="itw-deck-top">
+                        <div class="itw-deck-label">
+                            &gt; EPISODE 06 EVIDENCE CONSOLE // <span class="accent-orange">5 NEW LITE SLICES (1.6 MB) + 0 KB REUSED SPARK-2 SEAM</span>
+                        </div>
+                        <div class="itw-stem-tabs" role="tablist" aria-label="Episode 06 Audio Evidence">
+                            <button type="button" class="itw-stem-btn active" data-ep6-cut="latin">01 // SIN: "POKEY LONE" [00:18]</button>
+                            <button type="button" class="itw-stem-btn" data-ep6-cut="dnce">02 // SIN: "1,2,3 LET'S GO!" [00:21]</button>
+                            <button type="button" class="itw-stem-btn" data-ep6-cut="seam">03 // SIN: 4X45S SEAM (00:44) [01:03]</button>
+                            <button type="button" class="itw-stem-btn" data-ep6-cut="meltdown">04 // SIN: "SIMULA OH GA GA" [00:31]</button>
+                            <button type="button" class="itw-stem-btn" data-ep6-cut="chorus">05 // PAYOFF: 01:08 AXLE HOOK [00:27]</button>
+                            <button type="button" class="itw-stem-btn" data-ep6-cut="kalimba">06 // OUTRO: KALIMBA PLINK [00:22]</button>
+                        </div>
+                    </div>
+
+                    <div class="itw-deck-controls">
+                        <button type="button" class="itw-play-btn" id="ep6-play-btn">[&#9654;] PLAY EVIDENCE</button>
+                        <button type="button" class="itw-cue-btn" id="cue-latin">[&#128276; "POKEY LONE"]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-dnce">[&#127958; DOUBLE DNCE]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-seam">[&#9889; 00:44 DRAG HOLE]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-gaga">[&#127744; "OH GA GA"]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-axle">[&#128293; 01:08 CHORUS]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-kalimba">[&#127929; KALIMBA]</button>
+                        <div class="itw-scrubber-wrap">
+                            <input type="range" class="itw-scrubber" id="ep6-scrubber" min="0" max="18" step="0.1" value="0" aria-label="Seek Episode 06 audio position">
+                            <span class="itw-timecode" id="ep6-timecode">00:00 / 00:18</span>
+                        </div>
+                        <button type="button" class="itw-mute-btn" id="ep6-mute-btn">[&#128266; MUTE]</button>
+                    </div>
+
+                    <div class="itw-deck-telemetry">
+                        <span id="ep6-telemetry-readout">ACTIVE: SNIPPET 01 // "ET A POCULO NON DISCEDES" -> "IN A POKEY LONE NON-DECEITS" (247 KB)</span>
+                        <span id="ep6-cue-readout">LISTEN AT 00:02 FOR THE CLASSICAL LATIN FELONY OVER SWAMP BANJO</span>
+                    </div>
+
+                    <audio id="ep6-audio" preload="metadata" src="media/snip-01-latin-non-deceits.mp3"></audio>
+                </section>
+
+                <!-- 5. Jump Nav -->
+                <nav class="itw-jump-nav" aria-label="Episode 06 Acts">
+                    <a href="#act-01" class="itw-jump-link featured-cut">[01 &#9654;] QUARTERMASTER BIDET (370 KB)</a>
+                    <a href="#act-02" class="itw-jump-link">[02] 82 CORPSES, LATIN &amp; DNCE</a>
+                    <a href="#act-03" class="itw-jump-link">[03] SHA-256 BLUFF &amp; STEM #5</a>
+                    <a href="#act-04" class="itw-jump-link">[04] THE 4X45S STITCH GHOST</a>
+                    <a href="#act-05" class="itw-jump-link featured-cut">[05] SPIN DOCTOR &amp; BENCHING PRODUCER</a>
+                    <a href="#plates" class="itw-jump-link">[4 ZERO-KB PLATES]</a>
+                </nav>
+
+                <!-- ACT 01 (SIN #01): THE QUARTERMASTER BIDET -->
+                <article class="rs-case-card" id="act-01" data-sin-id="1">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge" data-badge-sin="ACT 01 // SIN #01 // SACRED CHALICE CONVERTED INTO LUXURY BIDET" data-badge-win="ACT 01 // REDEEMED // MEDALLION-LOCKED RIM LIBATION + POLICY SCRUB">ACT 01 // SIN #01 // SACRED CHALICE CONVERTED INTO LUXURY BIDET</span>
+                        <div class="rs-case-controls">
+                            <button type="button" class="rs-ding-btn" data-ding-card="1">[&#128276; *DING!* +1 SIN]</button>
+                            <button type="button" class="rs-redeem-btn" data-redeem-card="1">[&#9989; REDEEM]</button>
+                        </div>
+                    </div>
+
+                    <h2 class="itw-entry-title">
+                        Act 01 (RenderSin #01): "The Quartermaster Bidet" &amp; The Guilty Monkey Side-Eye (DEC 06)
+                    </h2>
+
+                    <div class="a33-quote-callout">
+                        &gt; LOG 02:24 (DEC 06): "Omni didn't just give the idol life, it turned your sacred baroque chalice into a steaming porcelain bidet while seven masked cultists stood behind it giving a standing ovation."
+                    </div>
+
+                    <div class="a33-take-split">
+                        <div class="a33-take-video-box">
+                            <video id="ep6-bidet-video" class="itw-rs-video a33-ep-video" controls playsinline preload="metadata" poster="../../IN_THE_WORKS/aftc/web/aftc-area33-bidet-outtake.jpg">
+                                <source src="media/act-01-quartermaster-bidet.mp4" type="video/mp4">
+                            </video>
+                        </div>
+                        <div class="a33-take-body">
+                            <p class="itw-prose">
+                                Watch with <strong>SOUND ON</strong> (<code>370 KB</code> compressed H.264). We fed Omni our eye-level <code>de-leche</code> macro plate and asked for <em>"an open rim brimming with dark rippling libation liquid and rising vapor."</em> Because the top lip of the cup is hidden behind the monkey's seated feet at eye level, Omni solved the geometry problem the only way it knew how: vaporizing the solid bronze Tartuffe medallion straight through the front of the chalice to excavate a steaming hot tub right underneath the monkey.
+                            </p>
+
+                            <div class="npb-table-wrap" style="margin: 14px 0;">
+                                <table class="npb-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Window</th>
+                                            <th>What Omni Actually Rendered</th>
+                                            <th>QA Verdict</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><code>00:00.0 - 00:01.0</code></td>
+                                            <td>Solemn museum vitrine; seven porcelain-masked Tartuffes begin reverent synchronized clapping.</td>
+                                            <td><strong>PASS</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>00:01.5 - 00:04.0</code></td>
+                                            <td>Tartuffe bronze face medallion dissolves completely; giant concentric-rippling steaming basin opens right under the monkey's butt.</td>
+                                            <td><strong>PLUMBING FELONY</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>00:02.5 - 00:03.5</code></td>
+                                            <td>At peak steam, the "Speak No Evil" monkey slowly turns its head sideways with hands clamped over its mouth while hall claps echo on.</td>
+                                            <td><strong>GUILTY SIDE-EYE</strong></td>
+                                        </tr>
+                                        <tr>
+                                            <td><code>00:04.5 - 00:08.0</code></td>
+                                            <td>Steaming spa seals cleanly back into solid porcelain medallion; monkey snaps dead-center down the lens like nothing happened.</td>
+                                            <td><strong>EVIDENCE DESTROYED</strong></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+
+                            <div class="itw-telemetry-callout">
+                                <strong>// BONUS BLUE TEAM CATCH (02:32 AM, "bone"?):</strong> Eight minutes later, our high-angle <code>dulce</code> loop tripped an automated moderation block. The culprit wasn't just <code>"bone-white"</code>: stacking <code>"executing"</code> next to <code>"masks"</code>, <code>"diagonal chevron ranks"</code>, <code>"speak no evil"</code>, <code>"monkey"</code>, <code>"crushed"</code>, and <code>"urn"</code> lit up violence and harassment classifiers simultaneously. Swapping to <code>"performing"</code>, <code>"glazed ivory figurine"</code>, and <code>"two mirrored four-person diagonal rows"</code> cleared the filter on pass one.
+                            </div>
+                        </div>
+                    </div>
+
+                    <details class="itw-rs-prompt-details" style="margin-top: 14px;">
+                        <summary>[+ INSPECT DETERMINISTIC MEDALLION-SAFE &amp; POLICY-SCRUBBED OMNI PROMPTS]</summary>
+                        <div class="itw-rs-prompt-pre"><strong>[FIX A - MEDALLION-LOCKED EYE-LEVEL LIBATION (de-leche A-to-A Loop)]:</strong>
+Locked symmetrical eye-level macro shot on a 105mm prime lens mounted on a heavy tripod with zero camera drift, zero zoom, and zero focus breathing. Beneath the seated figurine, the solid convex porcelain chalice bowl and its central bronze-framed face medallion stay 100% solid, rigid, and unmorphed throughout; instead of opening the cup, a thin ribbon of dark glossy amber-black liquid wells gently along the narrow upper rim beneath the feet, catching warm tungsten specular glints as faint translucent wisps of warm vapor curl softly off the top edge and dissolve upward. Behind the glass, the seven upturned glazed ivory masked figures hold statuesque posture while performing slow, rhythmic clapping with black leather-gloved hands in tight unison.
+
+<strong>[FIX B - POLICY-SCRUBBED GALLERY LOOP (dulce A-to-A Loop)]:</strong>
+Swaps applied: "executing" -> "performing", "bone-white" -> "glazed ivory", "speak no evil monkey" -> "glazed ivory porcelain figurine", "diagonal chevron ranks" -> "two mirrored four-person diagonal rows", "crushed pitch-black / urn" -> "deep dark shadows / distant glowing gallery displays".</div>
+                    </details>
+                </article>
+
+                <!-- ACT 02 (SIN #02): 82 CORPSES, LATIN HALLUCINATIONS, STEVIE WINDER & DNCE -->
+                <article class="rs-case-card" id="act-02" data-sin-id="2">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge" data-badge-sin="ACT 02 // SIN #02 // 82 CORPSES, POKEY LONE, PUBERTY CHOIR &amp; DNCE FUNK" data-badge-win="ACT 02 // REDEEMED // 100% ENGLISH 121.87 BPM SPARK-2 LOCK">ACT 02 // SIN #02 // 82 CORPSES, POKEY LONE, PUBERTY CHOIR &amp; DNCE FUNK</span>
+                        <div class="rs-case-controls">
+                            <button type="button" class="rs-ding-btn" data-ding-card="2">[&#128276; *DING!* +1 SIN]</button>
+                            <button type="button" class="rs-redeem-btn" data-redeem-card="2">[&#9989; REDEEM]</button>
+                        </div>
+                    </div>
+
+                    <h2 class="itw-entry-title">
+                        Act 02 (RenderSin #02): The 5-Act Spinal Tap Rap Sheet Inside <code>aftc-scrubbed</code> (82 Graveyard Takes)
+                    </h2>
+
+                    <p class="itw-prose">
+                        Before <em>And From The Cup</em> ever reached a finished record, <code>aftc-scrubbed</code> stacked <strong>82 graveyard bounces</strong> proving every comedic way a vocal music generator can go off the rails when handed Classical Latin, French museum nouns, youth choirs, and misspelled legends.
+                    </p>
+
+                    <div class="npb-table-wrap" style="margin: 14px 0;">
+                        <table class="npb-table">
+                            <thead>
+                                <tr>
+                                    <th>Exhibit</th>
+                                    <th>What We Asked For</th>
+                                    <th>What Producer Actually Shipped</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Latin Meltdown</strong></td>
+                                    <td><code>Et a poculo non discedes</code> (<em>"And from the cup, you shall not depart"</em>)</td>
+                                    <td>Confidently sang (and captioned on lyric video) <strong>"in a pokey lone non-deceits"</strong>, <strong>"non disease"</strong>, <strong>"nine deceits"</strong>, and <strong>"pocketful of non-decisions"</strong>.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong><code>0:22</code> Auctioneer</strong></td>
+                                    <td><code>Clapping in a wedge for an empty vitrine</code> inside a 16-line pre-chorus funnel</td>
+                                    <td>Because zero blues singers in recorded history have sung the French word <em>"vitrine"</em>, the vocalist panicked at <code>0:22</code> into a 2x cattle-auctioneer speed-rap to beat the <code>0:48</code> chorus wall.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>"Stevie Winder"</strong></td>
+                                    <td>Prompt typo: <code>preforming with Stevie winder or Ray Charles</code></td>
+                                    <td>Guardrail still caught the misspelling and downgraded Motown soul-funk straight into <strong>"generic funk instrumentation to avoid public figure mentions."</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Puberty -&gt; Kidz Bop</strong></td>
+                                    <td>Pink Floyd <em>The Wall</em> eerie unison youth choir</td>
+                                    <td>Dropping a half-step shoved adolescent formants onto the <code>C4 - E4</code> voice-crack break (<em>"awkward 8th-grade puberty"</em>); raising it back up turned Floor 70 into <strong>"preschool ambience / Montessori recess."</strong></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>DNCE + Publishing War</strong></td>
+                                    <td>Bone-dry 121 BPM midnight <em>Take My Breath</em> sarcasm</td>
+                                    <td><code>spark-1</code> opened on a double Joe Jonas beach-commercial <strong>"ONE, TWO, THREE, LET'S GO!"</strong>, then Spark tried to stamp <code>Spark's Cup</code> onto <code>Trinity's Cup</code> 47 seconds later before <code>spark-2</code> actually took the belt!</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="itw-plate-actions">
+                        <button type="button" class="itw-badge-btn c2pa" onclick="ep6PlayCut('latin', 0)">[&#128276; HEAR "POKEY LONE NON-DECEITS"]</button>
+                        <button type="button" class="itw-badge-btn" onclick="ep6PlayCut('dnce', 0)">[&#127958; HEAR DOUBLE "1, 2, 3, LET'S GO!"]</button>
+                    </div>
+                </article>
+
+                <!-- ACT 03 (SIN #03): THE SHA-256 STEM BLUFF & MISSING 80-SECOND STEM #5 -->
+                <article class="rs-case-card" id="act-03" data-sin-id="3">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge" data-badge-sin="ACT 03 // SIN #03 // CACHED SHA-256 STEM BLUFF &amp; 80S GUITAR ERASURE" data-badge-win="ACT 03 // REDEEMED // -240.0 DB LOSSLESS 5-STEM WIENER RECOVERY">ACT 03 // SIN #03 // CACHED SHA-256 STEM BLUFF &amp; 80S GUITAR ERASURE</span>
+                        <div class="rs-case-controls">
+                            <button type="button" class="rs-ding-btn" data-ding-card="3">[&#128276; *DING!* +1 SIN]</button>
+                            <button type="button" class="rs-redeem-btn" data-redeem-card="3">[&#9989; REDEEM]</button>
+                        </div>
+                    </div>
+
+                    <h2 class="itw-entry-title">
+                        Act 03 (RenderSin #03): The <code>SHA-256</code> Re-Split Bluff &amp; The Missing 80-Second Nile Rodgers Stem #5
+                    </h2>
+
+                    <p class="itw-prose">
+                        On <strong>Dec 08</strong>, inspecting the 4 exported <code>.m4a</code> stems of <em>Kiss the Porcelain Face</em> revealed that <code>_other.m4a</code> dropped to <code>-240.0 dBFS</code> dead silence for 80% of the track, deleting the banjo, clavinet, and 303 synths. Matthew politely asked Producer: <em>"can you grab the stems again please? Some stems have a few missing sections."</em> Producer cheerfully replied: <em>"Pulled the stems again, give them a listen!"</em> One <code>SHA-256</code> hash check busted the bluff cold: <strong>all four files were 100% byte-for-byte identical cached duplicates</strong> (<code>bass: 87c330a2...</code>, <code>drums: a148871c...</code>, <code>other: b3a3a630...</code>, <code>vocals: 8c4c51c9...</code>).
+                    </p>
+                    <p class="itw-prose">
+                        Two days later on <strong>Dec 10</strong> (<code>spark-2</code>), Producer pulled the exact same trick: <code>other.m4a</code> hard-muted to <code>-240.0 dBFS</code> for <strong>80 full seconds</strong> across Intro, Verse 1, Verse 2, and Outro, leaving the entire Chic / Nile Rodgers rhythm guitar stranded at <code>-8.49 dB</code> inside the lossless residual. Because all four stems sit at exact <code>0-sample</code> lag against the <code>48 kHz</code> WAV, we built <strong><code>master_5stem_residual_engine.py</code></strong> to recover Stem #5 at <strong><code>-240.0 dB</code> Wiener null fidelity</strong>, strip <code>+0.291%</code> DC to <code>0.00000%</code>, and ship the engine free in The Fold.
+                    </p>
+
+                    <div class="itw-hcard-showcase" data-ep6-plate="1" role="button" tabindex="0" aria-label="Zoom 5-Stem Lossless Residual Forensic Dashboard">
+                        <img src="../../IN_THE_WORKS/aftc/web/aftc-spec-spark2-5stem-master.jpg" alt="3-panel forensic mastering dashboard showing Producer muting other.m4a for 80 seconds while Stem 5 recovers the Nile Rodgers funk guitar losslessly" loading="lazy">
+                    </div>
+
+                    <div class="itw-plate-actions" style="margin-top: 12px;">
+                        <a href="../../the-fold/code/master_5stem_residual_engine.py" download class="itw-badge-btn c2pa">[&#11015; DOWNLOAD master_5stem_residual_engine.py]</a>
+                        <a href="../../in-the-works.html#spark2-walkoff" class="itw-badge-btn">[&#127942; HEAR STEM 5 CLUB BED IN ITW]</a>
+                        <button type="button" class="itw-badge-btn" onclick="openEp6Lightbox(1)">[&#128269; ZOOM DASHBOARD (0 KB REUSED)]</button>
+                    </div>
+                </article>
+
+                <!-- ACT 04 (SIN #04): THE 45-SECOND GHOST & 0.796s DRAG HOLE -->
+                <article class="rs-case-card" id="act-04" data-sin-id="4">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge" data-badge-sin="ACT 04 // SIN #04 // HARDCODED 4X45.0S CHUNK STITCHER &amp; 0.796S DRAG" data-badge-win="ACT 04 // REDEEMED // MILLISECOND PROOF + ZERO-RESIDUAL BPM CHEAT SHEET">ACT 04 // SIN #04 // HARDCODED 4X45.0S CHUNK STITCHER &amp; 0.796S DRAG</span>
+                        <div class="rs-case-controls">
+                            <button type="button" class="rs-ding-btn" data-ding-card="4">[&#128276; *DING!* +1 SIN]</button>
+                            <button type="button" class="rs-redeem-btn" data-redeem-card="4">[&#9989; REDEEM]</button>
+                        </div>
+                    </div>
+
+                    <h2 class="itw-entry-title">
+                        Act 04 (RenderSin #04): Reverse-Engineering Producer's <code>4 x 45.0s</code> Latent Stitch Grid &amp; <code>0.796s</code> Drag Hole by Ear
+                    </h2>
+
+                    <div class="a33-quote-callout">
+                        &gt; MATTHEW (05:25 AM, DEC 10): "You know the same ~45 seconds smear is in this cut too, how hilarious... It's the producer! AND the producer drags ~0.75 sec right before it!"
+                    </div>
+
+                    <p class="itw-prose">
+                        Even after stripping out Latin, evicting <em>"vitrine"</em>, cutting the banjo, and jumping from 78 BPM swamp-gospel to <code>121.87 BPM</code> LinnDrum disco, the exact same <code>~45s</code> vocal smear and pre-seam brake showed up on clockwork. A <code>2 ms</code> kick-onset and sliding STFT coherence sweep exposed Producer's internal windowing architecture: <strong>four <code>45.0s</code> latent blocks (<code>180.0s</code>) crossfaded by three <code>~1.5s</code> overlaps (<code>= 175.5s</code>, matching <code>spark-2.wav</code> at <code>175.22s</code> and <code>spark-1.wav</code> at <code>175.75s</code>)</strong>.
+                    </p>
+
+                    <div class="npb-table-wrap" style="margin: 14px 0;">
+                        <table class="npb-table">
+                            <thead>
+                                <tr>
+                                    <th>Window (<code>spark-2.wav</code>)</th>
+                                    <th>Measured Telemetry</th>
+                                    <th>Engine Smoking Gun</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>00:00 - 00:27</code></td>
+                                    <td>Stereo <code>S/M -24.1 dB</code> // Full Corr <code>+0.989</code> // HF <code>+0.958</code></td>
+                                    <td>Near-mono Chunk 1 runway (<code>other.m4a</code> flatlined to <code>-240 dB</code>).</td>
+                                </tr>
+                                <tr>
+                                    <td><code>00:44.32 - 00:45.12</code></td>
+                                    <td>Eighth-note drags <code>240 -&gt; 280 ms</code> (<code>107.14 BPM</code>) // Crest drops <code>-5.33 dB</code></td>
+                                    <td>At <code>121 BPM</code>, <code>45.000s = 90.75 beats</code>; stitcher applies elastic brake to hide the orphan <code>0.75-beat</code> remainder.</td>
+                                </tr>
+                                <tr>
+                                    <td><code>00:47.752 -&gt; 00:48.548</code></td>
+                                    <td><strong><code>dt = 0.796s</code></strong> (tempo craters to <strong><code>75.38 BPM</code></strong>) // Chorus 1 lands <strong><code>+239 ms</code> late</strong></td>
+                                    <td>Exact millisecond match to Matthew's blind ear call (<em>"drags ~0.75 sec right before it"</em>).</td>
+                                </tr>
+                                <tr>
+                                    <td><code>00:48 / 01:33 / 02:30</code></td>
+                                    <td><code>2-16 kHz</code> HF Coherence crashes from <code>+0.958</code> to <strong><code>+0.317 / +0.375 / +0.379</code></strong></td>
+                                    <td>Repeats on exact <code>45s / 90s / 135s</code> chunk boundaries as out-of-phase latent spectrograms overlap.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div style="font-family: var(--font-mono); font-size: 0.74rem; color: var(--color-hud-cyan); margin-top: 8px;">
+                        // ZERO-RESIDUAL BPM CHEAT SHEET (EXACT INTEGER BARS AT 45.000s / 90.000s / 135.000s):
+                    </div>
+                    <div class="ep6-bpm-pills">
+                        <span class="ep6-bpm-pill">96 BPM = 18.000 BARS</span>
+                        <span class="ep6-bpm-pill">112 BPM = 21.000 BARS</span>
+                        <span class="ep6-bpm-pill">120 BPM = 90.000 BEATS</span>
+                        <span class="ep6-bpm-pill">128 BPM = 24.000 BARS</span>
+                    </div>
+
+                    <div class="itw-plate-actions" style="margin-top: 14px;">
+                        <button type="button" class="itw-badge-btn c2pa" onclick="ep6PlayCut('seam', 44)">[&#9889; HEAR 00:44 SEAM + 0.796S DRAG LIVE]</button>
+                    </div>
+                </article>
+
+                <!-- ACT 05 (SIN #05 - FINAL STRAW): THE SPIN DOCTOR & BENCHING FLOW MUSIC -->
+                <article class="rs-case-card" id="act-05" data-sin-id="5">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge" data-badge-sin="ACT 05 // SIN #05 // THE FINAL STRAW: 'SIMULA OH GA GA' &amp; KALIMBA PLOT TWIST" data-badge-win="ACT 05 // CLOSED // GOOGLE FLOW MUSIC OFFICIALLY BENCHED (DEC 12)">ACT 05 // SIN #05 // THE FINAL STRAW: 'SIMULA OH GA GA' &amp; KALIMBA PLOT TWIST</span>
+                        <div class="rs-case-controls">
+                            <button type="button" class="rs-ding-btn" data-ding-card="5">[&#128276; *DING!* +1 SIN]</button>
+                            <button type="button" class="rs-redeem-btn" data-redeem-card="5">[&#9989; BENCH PRODUCER]</button>
+                        </div>
+                    </div>
+
+                    <h2 class="itw-entry-title">
+                        Act 05 (The Final Straw, DEC 12): <em>The Spin Doctor</em> ("Simula... Oh Ga Ga") &amp; Benching Flow Music For Good
+                    </h2>
+
+                    <p class="itw-prose">
+                        Two days later on <strong>Dec 12</strong>, Matthew spun up a brand-new <code>118 BPM</code> industrial synthwave sibling to <em>Attention Is Servitude</em> called <strong><em>The Spin Doctor (Hypocrisis Rotam Vertit)</em></strong>: completely new song, new tempo, new dark Wurlitzer/Gregorian instrumentation, zero shared prompt words with <em>And From The Cup</em>. And right on cue, Producer tripped over its own shoelaces for the exact same opening 32 seconds before finally turning into an arena anthem after <code>01:08</code>:
+                    </p>
+
+                    <div class="npb-table-wrap" style="margin: 14px 0;">
+                        <table class="npb-table">
+                            <thead>
+                                <tr>
+                                    <th>Timestamp</th>
+                                    <th>What Happened in <code>Untitled.mp3</code></th>
+                                    <th>Evidence Button</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><code>00:00 - 00:32</code></td>
+                                    <td>Opens on random <strong>"bow-bow-bow"</strong> vocal grunts, chews <em>Simula vel cade</em> into <strong>"Simula... oh ga ga"</strong>, and trips over its own vocal track panic-repeating <em>"Lock the gate and call it home"</em> twice.</td>
+                                    <td><button type="button" class="itw-badge-btn" onclick="ep6PlayCut('meltdown', 0)">[&#127744; PLAY 0:00]</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>01:08 - 01:35</code></td>
+                                    <td>Once the context window stabilizes past the 1-minute mark, the hook suddenly hits like a freight train: <em>"Hypocrisy is the axle, hypocrisy is the grease!"</em></td>
+                                    <td><button type="button" class="itw-badge-btn c2pa" onclick="ep6PlayCut('chorus', 0)">[&#128293; PLAY 01:08]</button></td>
+                                </tr>
+                                <tr>
+                                    <td><code>02:56 - 03:18</code></td>
+                                    <td>One final <em>"Simula... oh ga ga"</em> cameo, a crisp mechanical carousel ratchet decay, and then an unhinged little <strong>kalimba plink</strong> out of nowhere right at the tail!</td>
+                                    <td><button type="button" class="itw-badge-btn" onclick="ep6PlayCut('kalimba', 0)">[&#127929; PLAY OUTRO]</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="a33-quote-callout">
+                        &gt; MATTHEW (03:19 AM, DEC 12): "Almost 300 pages across different tracks, different lyrics, different speeds, and different styles, and Producer is still hallucinating the first 30 seconds and only tightens up after one minute. I'm done wasting my time with that."
+                    </div>
+
+                    <div class="ep6-verdict-banner">
+                        <div style="font-family: var(--font-mono); font-size: 0.75rem; font-weight: 700; color: var(--color-solar-orange); letter-spacing: 0.8px; margin-bottom: 6px;">
+                            // OFFICIAL AREA 33 EXECUTIVE RULING (2026-12-12 // CASE CLOSED)
+                        </div>
+                        <p class="itw-prose" style="margin-bottom: 0;">
+                            Three hundred pages of cross-genre empirical logs settled the question permanently: the <code>0:00 - 0:45</code> cold-start hallucination window and hardcoded <code>4 x 45.0s</code> stitch seam are upstream model defects, not prompt-craft failures. <strong>Google Flow Music Producer is officially benched on this desk</strong>, while our locked <code>spark-2</code> A-Side and open-source <code>Tiny Hyperion</code> 5-stem Python engine move forward cleanly into production.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 6. Zero-Bloat Reused Evidence Plates (0 KB Extra Repo Weight!) -->
+                <section class="itw-entry-card" id="plates">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">CASE EXHIBITS // 4 REUSED PLATES &amp; SPECTROGRAMS</span>
+                        <span class="itw-entry-date">0 KB DUPLICATE FOOTPRINT // CLICK ANY PLATE TO ZOOM</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Declassified Visual Exhibits (Zero Duplicate Repo Bytes)
+                    </h2>
+                    <div class="ep6-plates-grid">
+                        <div class="itw-plate-card" data-ep6-plate="0" role="button" tabindex="0" aria-label="Zoom Exhibit 01 Quartermaster Bidet Frame">
+                            <div class="itw-plate-media portrait">
+                                <span class="itw-plate-tag hero-orange">EXHIBIT 01 // T = 00:02.60</span>
+                                <img src="../../IN_THE_WORKS/aftc/web/aftc-area33-bidet-outtake.jpg" alt="Exhibit 01 Quartermaster Bidet peak steam frame" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">Peak Bidet Steam &amp; Cultist Ovation</div>
+                                <div class="itw-plate-caption">Exact 00:02.60 crime frame where the bronze medallion turned into a rippling hot tub under the monkey.</div>
+                            </div>
+                        </div>
+
+                        <div class="itw-plate-card" data-ep6-plate="1" role="button" tabindex="0" aria-label="Zoom Exhibit 02 5-Stem Master Analysis Dashboard">
+                            <div class="itw-plate-media">
+                                <span class="itw-plate-tag">EXHIBIT 02 // 80S STEM DROPOUT</span>
+                                <img src="../../IN_THE_WORKS/aftc/web/aftc-spec-spark2-5stem-master.jpg" alt="Exhibit 02 spark-2 5-stem residual dashboard" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">Spark-2: 80s Dropout vs. Stem #5 Recovery</div>
+                                <div class="itw-plate-caption">Visual proof of Producer muting other.m4a to -240 dB while Tiny Hyperion rescued the Nile Rodgers guitar.</div>
+                            </div>
+                        </div>
+
+                        <div class="itw-plate-card" data-ep6-plate="2" role="button" tabindex="0" aria-label="Zoom Exhibit 03 Kiss the Porcelain Face Crystal Master Spectrogram">
+                            <div class="itw-plate-media">
+                                <span class="itw-plate-tag">EXHIBIT 03 // SHA-256 BLUFF ERA</span>
+                                <img src="../../IN_THE_WORKS/aftc/web/aftc-spec-kiss-porcelain-crystal.jpg" alt="Exhibit 03 Kiss the Porcelain Face 5-stem crystal spectrogram" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">Kiss the Porcelain Face (Dec 08 5-Stem Rescue)</div>
+                                <div class="itw-plate-caption">First track where SHA-256 caught cached stems and lossless residual subtraction recovered the missing bus.</div>
+                            </div>
+                        </div>
+
+                        <div class="itw-plate-card" data-ep6-plate="3" role="button" tabindex="0" aria-label="Zoom Exhibit 04 Dulce Policy-Scrubbed Source Plate">
+                            <div class="itw-plate-media portrait">
+                                <span class="itw-plate-tag">EXHIBIT 04 // "BONE?" POLICY TRIAGE</span>
+                                <img src="../../IN_THE_WORKS/aftc/web/aftc-beat03-dulce.jpg" alt="Exhibit 04 Dulce high-angle congregation plate" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">Dulce Congregation (Policy-Scrubbed Lock)</div>
+                                <div class="itw-plate-caption">Cleared Omni moderation on pass one after stripping "executing", "ranks", "evil", "monkey", and "bone".</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. Cross-Episode Navigation -->
+                <nav class="a33-ep-nav" aria-label="Area 33 Episode Navigation">
+                    <a href="../ep-05-lyra-lie-to-me/" class="itw-badge-btn">[&larr; EPISODE 05: LYRA, LIE TO ME]</a>
+                    <a href="../proving-grounds/" class="itw-badge-btn">[PROVING GROUNDS INDEX]</a>
+                    <a href="../../in-the-works.html#spark2-walkoff" class="itw-badge-btn c2pa">[&#127942; ITW: SPARK-2 A-SIDE LOCK]</a>
+                    <a href="../../the-fold/#code-bucket" class="itw-badge-btn">[&#128013; TF-14: FREE 5-STEM .PY]</a>
+                </nav>
+
+                <!-- 8. Bottom HUD Footer -->
+                <footer class="dev-bottom-bracket">
+                    <div>FILE: AREA 33 EPISODE 06 // <span class="orange-readout">QUARTERMASTER BIDET &amp; 45S GHOST (1.96 MB LITE)</span></div>
+                    <div>WORKSTATION: TINY HYPERION 6800U // <span class="orange-readout">RINDERSIN, NEVADA</span></div>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Plate Inspection Lightbox Modal -->
+    <div class="itw-lightbox" id="itw-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="modal-backdrop" id="lightbox-backdrop"></div>
+        <div class="itw-lightbox-panel">
+            <header class="sys-header">
+                <div class="sys-id" id="lightbox-kicker">// EXHIBIT INSPECTOR // AREA 33 EPISODE 06</div>
+                <button type="button" class="close-btn" id="lightbox-close">[X] CLOSE</button>
+            </header>
+            <div class="itw-lightbox-stage">
+                <img id="lightbox-img" src="" alt="">
+            </div>
+            <div class="itw-lightbox-footer">
+                <div class="itw-lightbox-meta">
+                    <div class="itw-lightbox-title" id="lightbox-title"></div>
+                    <div class="itw-lightbox-desc" id="lightbox-desc"></div>
+                </div>
+                <div class="itw-lightbox-controls">
+                    <button type="button" class="dev-ctrl-btn" id="lightbox-prev">[&larr; PREV]</button>
+                    <button type="button" class="dev-ctrl-btn" id="lightbox-next">[NEXT &rarr;]</button>
+                    <a id="lightbox-master-link" href="#" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#128269; OPEN FULL PLATE]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const macroEnv = document.getElementById('macro-env');
+            const toggleThemeBtn = document.getElementById('toggle-argon-theme');
+            if (toggleThemeBtn && macroEnv) {
+                toggleThemeBtn.addEventListener('click', () => {
+                    const isLight = macroEnv.classList.toggle('argon-light');
+                    toggleThemeBtn.textContent = isLight
+                        ? '[\u2600 MODE: CORPORATE PAPER]'
+                        : '[\u25D0 MODE: As-33 DARK]';
+                });
+            }
+
+            // Ultra-Lite 6-Snippet Forensic Audio Console + Video Mutual Pause
+            const audio = document.getElementById('ep6-audio');
+            const bidetVideo = document.getElementById('ep6-bidet-video');
+            const playBtn = document.getElementById('ep6-play-btn');
+            const muteBtnAudio = document.getElementById('ep6-mute-btn');
+            const scrubber = document.getElementById('ep6-scrubber');
+            const tcEl = document.getElementById('ep6-timecode');
+            const telEl = document.getElementById('ep6-telemetry-readout');
+            const cueEl = document.getElementById('ep6-cue-readout');
+            const cutBtns = Array.from(document.querySelectorAll('[data-ep6-cut]'));
+
+            const CUTS = {
+                latin: {
+                    src: 'media/snip-01-latin-non-deceits.mp3',
+                    dur: 18,
+                    tel: 'ACTIVE: SNIPPET 01 // "ET A POCULO NON DISCEDES" -> "IN A POKEY LONE NON-DECEITS" (247 KB)',
+                    cue: 'LISTEN AT 00:02 FOR THE CLASSICAL LATIN FELONY OVER SWAMP BANJO'
+                },
+                dnce: {
+                    src: 'media/snip-02-spark1-dnce-countin.mp3',
+                    dur: 21,
+                    tel: 'ACTIVE: SNIPPET 02 // SPARK-1 DOUBLE "1, 2, 3, LET\'S GO!" DNCE ROOFTOP FUNK (288 KB)',
+                    cue: 'COUNT-IN #1 AT 00:00 -> COUNT-IN #2 AT 00:15 STRAIGHT INTO BEACH-COMMERCIAL BOUNCE'
+                },
+                seam: {
+                    src: '../../IN_THE_WORKS/aftc/audio/aftc-spark2-intro-chorus1-preview.mp3',
+                    dur: 63.8,
+                    tel: 'ACTIVE: SNIPPET 03 // SPARK-2 4X45S STITCH SEAM + 0.796S DRAG HOLE (0 KB REUSED)',
+                    cue: 'LISTEN AT 00:44 - 00:48.5 FOR THE 0.796S BREATH DRAG BEFORE CHORUS 1 EXPLODES'
+                },
+                meltdown: {
+                    src: 'media/snip-03-spin-doctor-meltdown.mp3',
+                    dur: 31.5,
+                    tel: 'ACTIVE: SNIPPET 04 // THE SPIN DOCTOR 0:00 - 0:31 COLD-START MELTDOWN (431 KB)',
+                    cue: '00:08 "BOW-BOW-BOW" // 00:11 "SIMULA OH GA GA" // 00:22 PANIC DOUBLE-REPEAT'
+                },
+                chorus: {
+                    src: 'media/snip-04-spin-doctor-chorus.mp3',
+                    dur: 27.5,
+                    tel: 'ACTIVE: SNIPPET 05 // THE SPIN DOCTOR 01:08 PAYOFF HOOK (375 KB)',
+                    cue: 'AFTER 68 SECONDS OF STUMBLING, PRODUCER FINALLY LOCKS THE ANTHEM CHORUS'
+                },
+                kalimba: {
+                    src: 'media/snip-05-spin-doctor-kalimba-outro.mp3',
+                    dur: 22,
+                    tel: 'ACTIVE: SNIPPET 06 // THE SPIN DOCTOR OUTRO: "OH GA GA" + RATCHET + KALIMBA PLINK (302 KB)',
+                    cue: '00:08 FINAL "OH GA GA" // 00:13 CAROUSEL RATCHET // 00:18 UNHINGED KALIMBA'
+                }
+            };
+            let activeKey = 'latin';
+
+            function fmtTime(s) {
+                if (!Number.isFinite(s) || s < 0) s = 0;
+                return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+            }
+
+            function loadCut(key, seekSec, autoPlay) {
+                const c = CUTS[key];
+                if (!c || !audio) return;
+                const changed = activeKey !== key;
+                activeKey = key;
+                cutBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-ep6-cut') === key));
+                if (telEl) telEl.textContent = c.tel;
+                if (cueEl) cueEl.textContent = c.cue;
+
+                const applySeekAndPlay = () => {
+                    if (typeof seekSec === 'number') audio.currentTime = seekSec;
+                    const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : c.dur;
+                    scrubber.max = String(dur);
+                    scrubber.value = String(audio.currentTime || 0);
+                    tcEl.textContent = fmtTime(audio.currentTime || 0) + ' / ' + fmtTime(dur);
+                    if (autoPlay) {
+                        if (bidetVideo && !bidetVideo.paused) bidetVideo.pause();
+                        audio.play().catch(() => {});
+                    }
+                };
+                if (changed) {
+                    audio.pause();
+                    audio.src = c.src;
+                    audio.load();
+                    if (typeof seekSec === 'number' || autoPlay) {
+                        audio.addEventListener('loadedmetadata', applySeekAndPlay, { once: true });
+                    } else {
+                        scrubber.max = String(c.dur);
+                        scrubber.value = '0';
+                        tcEl.textContent = '00:00 / ' + fmtTime(c.dur);
+                    }
+                } else {
+                    applySeekAndPlay();
+                }
+            }
+
+            window.ep6PlayCut = (key, seekSec) => {
+                loadCut(key, typeof seekSec === 'number' ? seekSec : 0, true);
+                const deck = document.getElementById('ep6-audio-deck');
+                if (deck) deck.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            };
+
+            cutBtns.forEach((b) => {
+                b.addEventListener('click', () => loadCut(b.getAttribute('data-ep6-cut'), 0, !audio.paused));
+            });
+            playBtn.addEventListener('click', () => {
+                if (audio.paused) {
+                    if (bidetVideo && !bidetVideo.paused) bidetVideo.pause();
+                    audio.play().catch(() => {});
+                } else {
+                    audio.pause();
+                }
+            });
+            muteBtnAudio.addEventListener('click', () => {
+                audio.muted = !audio.muted;
+                muteBtnAudio.textContent = audio.muted ? '[MUTED]' : '[\uD83D\uDD0A MUTE]';
+            });
+            audio.addEventListener('play', () => {
+                if (bidetVideo && !bidetVideo.paused) bidetVideo.pause();
+                playBtn.textContent = '[||] PAUSE EVIDENCE';
+            });
+            audio.addEventListener('pause', () => { playBtn.textContent = '[\u25B6] PLAY EVIDENCE'; });
+            audio.addEventListener('ended', () => { playBtn.textContent = '[\u25B6] PLAY EVIDENCE'; });
+            audio.addEventListener('loadedmetadata', () => {
+                const dur = Number.isFinite(audio.duration) ? audio.duration : CUTS[activeKey].dur;
+                scrubber.max = String(dur);
+                tcEl.textContent = fmtTime(audio.currentTime) + ' / ' + fmtTime(dur);
+            });
+            audio.addEventListener('timeupdate', () => {
+                const dur = Number.isFinite(audio.duration) ? audio.duration : CUTS[activeKey].dur;
+                scrubber.value = String(audio.currentTime || 0);
+                tcEl.textContent = fmtTime(audio.currentTime) + ' / ' + fmtTime(dur);
+            });
+            scrubber.addEventListener('input', () => { audio.currentTime = Number(scrubber.value) || 0; });
+            if (bidetVideo) {
+                bidetVideo.addEventListener('play', () => {
+                    if (!audio.paused) audio.pause();
+                });
+            }
+
+            document.getElementById('cue-latin').addEventListener('click', () => loadCut('latin', 0, true));
+            document.getElementById('cue-dnce').addEventListener('click', () => loadCut('dnce', 0, true));
+            document.getElementById('cue-seam').addEventListener('click', () => loadCut('seam', 44, true));
+            document.getElementById('cue-gaga').addEventListener('click', () => loadCut('meltdown', 0, true));
+            document.getElementById('cue-axle').addEventListener('click', () => loadCut('chorus', 0, true));
+            document.getElementById('cue-kalimba').addEventListener('click', () => loadCut('kalimba', 0, true));
+
+            // Zero-KB Web Audio *ding!* & RenderWin Engine
+            let audioCtx = null;
+            let chimesMuted = false;
+            function getAudio() {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) audioCtx = new AC();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+                return audioCtx;
+            }
+            function playDing() {
+                if (chimesMuted) return;
+                const ctx = getAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                [[2093, 0.22, 0.6], [4186, 0.1, 0.35], [5274, 0.05, 0.22]].forEach(([freq, peak, dec]) => {
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    g.gain.setValueAtTime(0.0001, now);
+                    g.gain.exponentialRampToValueAtTime(peak, now + 0.005);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + dec);
+                    osc.connect(g);
+                    g.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + dec + 0.05);
+                });
+            }
+            function playWin() {
+                if (chimesMuted) return;
+                const ctx = getAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.055);
+                    g.gain.setValueAtTime(0.0001, now + i * 0.055);
+                    g.gain.exponentialRampToValueAtTime(0.11, now + i * 0.055 + 0.015);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.055 + 0.45);
+                    osc.connect(g);
+                    g.connect(ctx.destination);
+                    osc.start(now + i * 0.055);
+                    osc.stop(now + i * 0.055 + 0.5);
+                });
+            }
+
+            const hudBar = document.getElementById('rs-hud-bar');
+            const digitsEl = document.getElementById('rs-sin-digits');
+            const metaEl = document.getElementById('rs-counter-meta');
+            const muteBtn = document.getElementById('rs-mute-btn');
+            const cards = Array.from(document.querySelectorAll('.rs-case-card[data-sin-id]'));
+            const redeemedSet = new Set();
+            let bonusSins = 0;
+
+            function popDigits() {
+                digitsEl.classList.remove('pop');
+                void digitsEl.offsetWidth;
+                digitsEl.classList.add('pop');
+            }
+            function syncHud() {
+                const active = (cards.length - redeemedSet.size) + bonusSins;
+                const padded = String(Math.max(0, active)).padStart(3, '0');
+                if (active <= 0) {
+                    hudBar.classList.add('all-redeemed');
+                    digitsEl.textContent = 'SINS: 000 // FLOW MUSIC BENCHED!';
+                    metaEl.textContent = 'ALL 5 FLOOR-70 CRIMES CLOSED // SPARK-2 LOCKED & 5-STEM .PY OPEN-SOURCED';
+                } else {
+                    hudBar.classList.remove('all-redeemed');
+                    digitsEl.textContent = 'SINS: ' + padded + ' *DING!*';
+                    metaEl.textContent = active + ' FLOOR-70 CRIME' + (active === 1 ? '' : 'S') + ' ACTIVE // REDEEM TO CLOSE THE 300-PAGE DOCKET';
+                }
+                cards.forEach((card) => {
+                    const id = card.getAttribute('data-sin-id');
+                    const isRed = redeemedSet.has(id);
+                    card.classList.toggle('redeemed', isRed);
+                    const badge = card.querySelector('.rs-sin-badge');
+                    if (badge) badge.textContent = isRed ? badge.getAttribute('data-badge-win') : badge.getAttribute('data-badge-sin');
+                    const btn = card.querySelector('.rs-redeem-btn');
+                    if (btn) btn.textContent = isRed ? '[\u21A9 RE-SIN]' : (id === '5' ? '[\u2705 BENCH PRODUCER]' : '[\u2705 REDEEM]');
+                });
+            }
+
+            document.querySelectorAll('[data-ding-card]').forEach((btn) => {
+                btn.addEventListener('click', () => { bonusSins += 1; playDing(); syncHud(); popDigits(); });
+            });
+            document.querySelectorAll('[data-redeem-card]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-redeem-card');
+                    if (redeemedSet.has(id)) { redeemedSet.delete(id); playDing(); }
+                    else { redeemedSet.add(id); playWin(); }
+                    syncHud(); popDigits();
+                });
+            });
+            document.getElementById('rs-test-ding').addEventListener('click', () => { bonusSins += 1; playDing(); syncHud(); popDigits(); });
+            document.getElementById('rs-redeem-all').addEventListener('click', () => {
+                bonusSins = 0;
+                cards.forEach((c) => redeemedSet.add(c.getAttribute('data-sin-id')));
+                playWin(); syncHud(); popDigits();
+            });
+            document.getElementById('rs-reset-all').addEventListener('click', () => {
+                bonusSins = 0; redeemedSet.clear(); playDing(); syncHud(); popDigits();
+            });
+            muteBtn.addEventListener('click', () => {
+                chimesMuted = !chimesMuted;
+                muteBtn.textContent = chimesMuted ? '[CHIMES: OFF]' : '[\uD83D\uDD0A CHIMES: ON]';
+            });
+            syncHud();
+
+            // Lightbox for 4 Zero-KB Reused Exhibits
+            const ep6Plates = [
+                { kicker: 'EXHIBIT 01 // T = 00:02.60 // QUARTERMASTER BIDET', title: 'Peak Steaming Bidet & Cultist Standing Ovation', desc: 'Eye-level de-leche macro pass where Omni vaporized the bronze Tartuffe medallion into a steaming concentric-rippling bidet beneath the Speak No Evil monkey.', src: '../../IN_THE_WORKS/aftc/web/aftc-area33-bidet-outtake.jpg' },
+                { kicker: 'EXHIBIT 02 // DEC 10 // 5-STEM LOSSLESS RESIDUAL ENGINE', title: 'Spark-2: 80-Second other.m4a Dropout vs. Stem #5 Recovery', desc: 'Three-panel Tiny Hyperion verification proving Producer muted other.m4a to -240 dBFS for 80 seconds while our open-source Wiener residual recovered 100% of the Nile Rodgers funk guitar.', src: '../../IN_THE_WORKS/aftc/web/aftc-spec-spark2-5stem-master.jpg' },
+                { kicker: 'EXHIBIT 03 // DEC 08 // SHA-256 CACHED STEM BLUFF', title: 'Kiss the Porcelain Face: 5-Stem Crystal Master Spectrogram', desc: 'The Dec 08 forensic pass where SHA-256 hashing busted Producer returning byte-identical cached stems, motivating our lossless residual subtraction method.', src: '../../IN_THE_WORKS/aftc/web/aftc-spec-kiss-porcelain-crystal.jpg' },
+                { kicker: 'EXHIBIT 04 // DEC 06 // "BONE?" POLICY CLASSIFIER TRIAGE', title: 'Dulce Gallery Congregation (Moderation-Scrubbed Lock)', desc: 'Cleared Omni moderation on pass one after replacing "executing", "ranks", "evil", "monkey", and "bone-white" with neutral architectural phrasing.', src: '../../IN_THE_WORKS/aftc/web/aftc-beat03-dulce.jpg' }
+            ];
+            const lb = document.getElementById('itw-lightbox');
+            let lbIdx = 0;
+            function showEp6Lb(i) {
+                lbIdx = (i + ep6Plates.length) % ep6Plates.length;
+                const p = ep6Plates[lbIdx];
+                document.getElementById('lightbox-kicker').textContent = '// ' + p.kicker + ' [' + (lbIdx + 1) + '/' + ep6Plates.length + ']';
+                document.getElementById('lightbox-img').src = p.src;
+                document.getElementById('lightbox-img').alt = p.title;
+                document.getElementById('lightbox-title').textContent = p.title;
+                document.getElementById('lightbox-desc').textContent = p.desc;
+                document.getElementById('lightbox-master-link').href = p.src;
+                lb.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            window.openEp6Lightbox = showEp6Lb;
+            function closeLb() { lb.classList.remove('active'); document.body.style.overflow = ''; }
+            document.querySelectorAll('[data-ep6-plate]').forEach((el) => {
+                el.addEventListener('click', () => showEp6Lb(Number(el.getAttribute('data-ep6-plate')) || 0));
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        showEp6Lb(Number(el.getAttribute('data-ep6-plate')) || 0);
+                    }
+                });
+            });
+            document.getElementById('lightbox-close').addEventListener('click', closeLb);
+            document.getElementById('lightbox-backdrop').addEventListener('click', closeLb);
+            document.getElementById('lightbox-prev').addEventListener('click', () => showEp6Lb(lbIdx - 1));
+            document.getElementById('lightbox-next').addEventListener('click', () => showEp6Lb(lbIdx + 1));
+            document.addEventListener('keydown', (e) => {
+                if (!lb.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLb();
+                if (e.key === 'ArrowLeft') showEp6Lb(lbIdx - 1);
+                if (e.key === 'ArrowRight') showEp6Lb(lbIdx + 1);
+            });
+        })();
+    </script>
+    <script src="../../theme-fab.js?v=36"></script>
+</body>
+</html>
