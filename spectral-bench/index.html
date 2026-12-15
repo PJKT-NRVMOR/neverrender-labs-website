@@ -1,0 +1,1163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NRL Spectral Bench // Optics, Open-Gate &amp; Prompt Instrument - NeverRender Labs</title>
+    <meta name="description" content="NRL Spectral Bench by NeverRender Labs: interactive 6-gas NIST emission switchboard (Ne-10 640.2nm, H-1 656.3nm, Ar-18, Kr-36, Xe-54, He-2), Open-Gate aspect-ratio pixel-retention calculator, and Plain-Prose video prompt scrubber with zero login required.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="../favicon-svg.svg">
+    <style>
+        :root {
+            --bg-void: #060609;
+            --bg-panel: #0E0E14;
+            --bg-well: #09090D;
+            --bg-chip: #15151E;
+            --bg-chip-hover: #1D1D2A;
+            --border-subtle: #232332;
+            --border-strong: #35354A;
+            --accent-uv: #A78BFA;
+            --accent-uv-bg: rgba(167, 139, 250, 0.14);
+            --accent-uv-solid: #9F85F7;
+            --accent-ink: #0B0A12;
+            --text-primary: #F3F2F8;
+            --text-secondary: #A6A5B8;
+            --text-muted: #717087;
+            --gas-color: #FF4F1F;
+            --gas-rgb: 255, 79, 31;
+            --mono: 'Space Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+            --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: radial-gradient(circle at 50% -10%, rgba(167, 139, 250, 0.08), transparent 45%), var(--bg-void);
+            color: var(--text-primary);
+            font-family: var(--sans);
+            min-height: 100vh;
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .top-bar {
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            background: rgba(6, 6, 9, 0.88);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 12px 20px;
+        }
+
+        .top-bar-inner {
+            max-width: 820px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .brand-lock {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            letter-spacing: 0.04em;
+            color: var(--text-primary);
+            text-decoration: none;
+        }
+
+        .brand-badge {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3px 8px;
+            border-radius: 6px;
+            background: var(--accent-uv-bg);
+            border: 1px solid rgba(167, 139, 250, 0.4);
+            color: var(--accent-uv);
+            font-weight: 700;
+            font-size: 0.72rem;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .nav-pill {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 5px 10px;
+            border-radius: 7px;
+            background: var(--bg-chip);
+            border: 1px solid var(--border-subtle);
+            transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+        }
+
+        .nav-pill:hover {
+            border-color: var(--accent-uv);
+            color: var(--text-primary);
+            background: var(--bg-chip-hover);
+        }
+
+        .bench-shell {
+            max-width: 820px;
+            margin: 0 auto;
+            padding: 28px 18px 56px;
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .hero-intro {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            padding-bottom: 4px;
+        }
+
+        .hero-kicker {
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            letter-spacing: 0.08em;
+            color: var(--accent-uv);
+            text-transform: uppercase;
+        }
+
+        .hero-title {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .hero-sub {
+            font-size: 0.92rem;
+            color: var(--text-secondary);
+            max-width: 68ch;
+        }
+
+        .module-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-subtle);
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+        }
+
+        .module-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .module-title {
+            font-size: 1.06rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .module-meta {
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            color: var(--text-muted);
+        }
+
+        /* 1. Noble Gas Emission Switchboard */
+        .gas-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 620px) {
+            .gas-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .gas-btn {
+            appearance: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-align: left;
+            padding: 12px 14px;
+            border-radius: 11px;
+            background: var(--bg-chip);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: transform 0.12s ease, border-color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
+        }
+
+        .gas-btn:hover {
+            background: var(--bg-chip-hover);
+            border-color: var(--border-strong);
+        }
+
+        .gas-btn.active {
+            background: var(--accent-uv-solid);
+            border-color: #C4B5FD;
+            color: var(--accent-ink);
+            box-shadow: 0 0 22px rgba(167, 139, 250, 0.25);
+        }
+
+        .gas-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            box-shadow: 0 0 10px currentColor;
+        }
+
+        .gas-btn-label {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .gas-name {
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            font-weight: 700;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .gas-nm {
+            font-family: var(--mono);
+            font-size: 0.7rem;
+            color: var(--text-muted);
+        }
+
+        .gas-btn.active .gas-nm {
+            color: rgba(11, 10, 18, 0.75);
+        }
+
+        .plasma-chamber {
+            background: #040407;
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 24px 20px 16px;
+            margin-bottom: 18px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .plasma-chamber::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 50% 42%, rgba(var(--gas-rgb), 0.24), transparent 72%);
+            pointer-events: none;
+            transition: background 0.25s ease;
+        }
+
+        .plasma-tube-wrap {
+            position: relative;
+            padding: 12px 4px 16px;
+        }
+
+        .plasma-tube {
+            height: 8px;
+            width: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, var(--gas-color) 0%, #FFFFFF 12%, #FFFFFF 88%, var(--gas-color) 100%);
+            box-shadow:
+                0 0 8px #FFFFFF,
+                0 0 16px var(--gas-color),
+                0 0 34px rgba(var(--gas-rgb), 0.9),
+                0 0 64px rgba(var(--gas-rgb), 0.55);
+            transition: box-shadow 0.25s ease, background 0.25s ease;
+        }
+
+        .plasma-caption {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+        }
+
+        .readout-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+            gap: 12px;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 1px solid var(--border-subtle);
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 620px) {
+            .readout-row {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        .readout-cell {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .readout-label {
+            font-family: var(--mono);
+            font-size: 0.68rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .readout-val {
+            font-family: var(--mono);
+            font-size: 0.88rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .btn-action {
+            appearance: none;
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 9px 14px;
+            border-radius: 9px;
+            border: 1px solid var(--border-strong);
+            background: var(--bg-chip);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+            white-space: nowrap;
+        }
+
+        .btn-action:hover {
+            background: var(--bg-chip-hover);
+            border-color: var(--accent-uv);
+        }
+
+        .btn-action.primary {
+            background: var(--accent-uv-solid);
+            border-color: #C4B5FD;
+            color: var(--accent-ink);
+        }
+
+        .btn-action.primary:hover {
+            background: #B39DFA;
+        }
+
+        .caravaggio-block {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .section-micro-label {
+            font-family: var(--mono);
+            font-size: 0.69rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            margin-bottom: 2px;
+        }
+
+        .caravaggio-row {
+            display: grid;
+            grid-template-columns: 44px 1fr;
+            gap: 8px;
+            font-family: var(--mono);
+            font-size: 0.8rem;
+            color: var(--text-primary);
+        }
+
+        .caravaggio-pct {
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        /* 2. Open-Gate Aspect Ratio Calculator */
+        .ratio-group {
+            margin-bottom: 14px;
+        }
+
+        .pill-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 7px;
+        }
+
+        .ratio-pill {
+            appearance: none;
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            font-weight: 700;
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-chip);
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.14s ease;
+        }
+
+        .ratio-pill:hover {
+            border-color: var(--border-strong);
+            color: var(--text-primary);
+        }
+
+        .ratio-pill.active {
+            border-color: var(--accent-uv);
+            background: var(--accent-uv-bg);
+            color: #DDD6FE;
+        }
+
+        .ratio-stage {
+            background: var(--bg-well);
+            border: 1px solid var(--border-subtle);
+            border-radius: 12px;
+            padding: 24px 16px 16px;
+            margin: 16px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .frame-viewport {
+            width: 100%;
+            height: 210px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .source-box {
+            border: 1.5px dashed #52526B;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: width 0.2s ease, height 0.2s ease;
+        }
+
+        .target-box {
+            border: 1.5px solid var(--accent-uv);
+            background: rgba(167, 139, 250, 0.16);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent-uv);
+            font-family: var(--mono);
+            font-size: 0.9rem;
+            font-weight: 700;
+            transition: width 0.2s ease, height 0.2s ease;
+        }
+
+        .frame-legend {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+
+        .legend-swatch {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            vertical-align: -1px;
+            margin-right: 5px;
+            border-radius: 2px;
+        }
+
+        .legend-swatch.src {
+            border: 1px dashed #6B6B88;
+        }
+
+        .legend-swatch.tgt {
+            border: 1px solid var(--accent-uv);
+            background: rgba(167, 139, 250, 0.22);
+        }
+
+        .retention-footer {
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-between;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .retention-notes {
+            font-family: var(--mono);
+            font-size: 0.76rem;
+            color: var(--text-secondary);
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .retention-number {
+            font-family: var(--mono);
+            font-size: 2rem;
+            font-weight: 700;
+            line-height: 1;
+            color: var(--text-primary);
+            letter-spacing: -0.02em;
+        }
+
+        /* 3. Plain-Prose Prompt Scrubber */
+        .scrubber-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .toggle-label {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .toggle-label input {
+            accent-color: var(--accent-uv);
+            width: 15px;
+            height: 15px;
+            cursor: pointer;
+        }
+
+        .scrubber-box {
+            width: 100%;
+            min-height: 112px;
+            background: var(--bg-well);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 13px 14px;
+            color: var(--text-primary);
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            line-height: 1.55;
+            resize: vertical;
+            outline: none;
+            transition: border-color 0.16s ease;
+        }
+
+        .scrubber-box:focus {
+            border-color: var(--accent-uv);
+        }
+
+        .cleaned-output {
+            width: 100%;
+            min-height: 98px;
+            background: var(--bg-well);
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            padding: 13px 14px;
+            color: var(--text-primary);
+            font-family: var(--mono);
+            font-size: 0.82rem;
+            line-height: 1.55;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .cleaned-output.empty {
+            color: var(--text-muted);
+        }
+
+        .scrubber-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 14px 0 8px;
+        }
+
+        .scrubber-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 14px;
+        }
+
+        .action-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        /* 4. Grounded Physics Shelf */
+        .refs-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        @media (max-width: 620px) {
+            .refs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ref-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            padding: 9px 12px;
+            border-radius: 9px;
+            background: var(--bg-well);
+            border: 1px solid var(--border-subtle);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-family: var(--mono);
+            font-size: 0.74rem;
+            transition: border-color 0.15s ease, color 0.15s ease;
+        }
+
+        .ref-link:hover {
+            border-color: var(--accent-uv);
+            color: var(--text-primary);
+        }
+
+        .bench-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 8px;
+            padding-top: 10px;
+            border-top: 1px solid var(--border-subtle);
+            font-family: var(--mono);
+            font-size: 0.72rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="top-bar-inner">
+            <a href="../index.html" class="brand-lock">
+                <span class="brand-badge">NRL</span>
+                <span>SPECTRAL BENCH // OPTICS &amp; PROMPT INSTRUMENT</span>
+            </a>
+            <nav class="nav-links" aria-label="NeverRender Labs Navigation">
+                <a href="../index.html" class="nav-pill">[&larr; Ne-10 TERMINAL]</a>
+                <a href="../si-14/" class="nav-pill">[Si-14 NEON LAB]</a>
+                <a href="../the-fold/" class="nav-pill">[TF-14 THE FOLD]</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="bench-shell">
+        <section class="hero-intro">
+            <div class="hero-kicker">NEVERRENDER LABS // PROTOTYPED ON GOOGLE LABS TABLETOP // ZERO-LOGIN NATIVE INSTRUMENT</div>
+            <h1 class="hero-title">NRL Spectral Bench</h1>
+            <p class="hero-sub">
+                Browser-local optical reference, Open-Gate aspect-ratio geometry calculator, and plain-prose video prompt scrubber. Zero sign-in, zero backend telemetry, 100% local execution.
+            </p>
+        </section>
+
+        <!-- MODULE 1: NOBLE GAS EMISSION SWITCHBOARD -->
+        <section class="module-card" aria-labelledby="gas-heading">
+            <div class="module-header">
+                <h2 class="module-title" id="gas-heading">Noble Gas Emission Switchboard</h2>
+                <span class="module-meta">6 lines</span>
+            </div>
+
+            <div class="gas-grid" id="gas-grid"></div>
+
+            <div class="plasma-chamber">
+                <div class="plasma-tube-wrap">
+                    <div class="plasma-tube" id="plasma-tube"></div>
+                </div>
+                <div class="plasma-caption">
+                    <span id="plasma-name">Neon (Ne-10)</span>
+                    <span id="plasma-lambda">&lambda; = 640.2 nm</span>
+                </div>
+            </div>
+
+            <div class="readout-row">
+                <div class="readout-cell">
+                    <span class="readout-label">Wavelength</span>
+                    <span class="readout-val" id="val-wavelength">640.2 nm</span>
+                </div>
+                <div class="readout-cell">
+                    <span class="readout-label">Hex</span>
+                    <span class="readout-val" id="val-hex">#FF4F1F</span>
+                </div>
+                <div class="readout-cell">
+                    <span class="readout-label">RGB</span>
+                    <span class="readout-val" id="val-rgb">255, 79, 31</span>
+                </div>
+                <button type="button" class="btn-action" id="copy-hex-btn">Copy Hex</button>
+            </div>
+
+            <div class="caravaggio-block">
+                <div class="section-micro-label">CARAVAGGIO 60 / 30 / 10 LIGHTING NOTES</div>
+                <div class="caravaggio-row"><span class="caravaggio-pct">60%</span><span id="caravaggio-60">Deep obsidian shadow void</span></div>
+                <div class="caravaggio-row"><span class="caravaggio-pct">30%</span><span id="caravaggio-30">Warm tungsten-amber chiaroscuro fill</span></div>
+                <div class="caravaggio-row"><span class="caravaggio-pct">10%</span><span id="caravaggio-10">Ne-10 640.2nm crimson-orange rim key</span></div>
+            </div>
+        </section>
+
+        <!-- MODULE 2: OPEN-GATE ASPECT RATIO CALCULATOR -->
+        <section class="module-card" aria-labelledby="ratio-heading">
+            <div class="module-header">
+                <h2 class="module-title" id="ratio-heading">Open-Gate Aspect Ratio Calculator</h2>
+                <span class="module-meta" id="ratio-pair-meta">4:5 -&gt; 16:9</span>
+            </div>
+
+            <div class="ratio-group">
+                <div class="section-micro-label">SOURCE OPEN-GATE RATIO</div>
+                <div class="pill-row" id="source-pills"></div>
+            </div>
+
+            <div class="ratio-group">
+                <div class="section-micro-label">TARGET DELIVERY RATIO</div>
+                <div class="pill-row" id="target-pills"></div>
+            </div>
+
+            <div class="ratio-stage">
+                <div class="frame-viewport">
+                    <div class="source-box" id="source-box">
+                        <div class="target-box" id="target-box">+</div>
+                    </div>
+                </div>
+                <div class="frame-legend">
+                    <span><span class="legend-swatch src"></span><span id="legend-src">Source 4:5</span></span>
+                    <span><span class="legend-swatch tgt"></span><span id="legend-tgt">Target 16:9</span></span>
+                </div>
+            </div>
+
+            <div class="retention-footer">
+                <div class="retention-notes">
+                    <span>Locked Master-Pixel Retention</span>
+                    <span id="crop-note" style="color: var(--text-muted);">Vertical letterbox crop (55.0% top/bottom trim)</span>
+                </div>
+                <div class="retention-number" id="retention-pct">45.0%</div>
+            </div>
+        </section>
+
+        <!-- MODULE 3: PLAIN-PROSE PROMPT SCRUBBER -->
+        <section class="module-card" aria-labelledby="scrubber-heading">
+            <div class="module-header">
+                <h2 class="module-title" id="scrubber-heading">Plain-Prose Prompt Scrubber</h2>
+                <span class="module-meta" id="raw-stats">0 words &middot; 0 chars</span>
+            </div>
+
+            <div class="scrubber-controls">
+                <span class="section-micro-label" style="margin: 0;">RAW INPUT</span>
+                <div class="action-group">
+                    <label class="toggle-label" title="Prevents Veo/Flow/Omni video decoders from stenciling raw #RRGGBB hex text onto surfaces">
+                        <input type="checkbox" id="strip-hex-toggle">
+                        <span>Strip #HEX for Video</span>
+                    </label>
+                    <button type="button" class="btn-action" id="load-sample-btn" style="padding: 5px 10px; font-size: 0.7rem;">Load Xe-54 Test</button>
+                </div>
+            </div>
+
+            <textarea class="scrubber-box" id="raw-prompt" placeholder="Paste rough Flow, Veo, or Omni prompt text with XML tags or typographic dashes..."></textarea>
+
+            <div class="scrubber-bar">
+                <span class="section-micro-label" style="margin: 0;">CLEANED OUTPUT</span>
+                <span class="module-meta" id="scrub-stats">0 tags stripped &middot; 0 dashes replaced</span>
+            </div>
+
+            <div class="cleaned-output empty" id="cleaned-output">Cleaned plain prose appears here.</div>
+
+            <div class="scrubber-actions">
+                <span class="module-meta" id="clean-stats">0 words &middot; 0 chars</span>
+                <div class="action-group">
+                    <button type="button" class="btn-action" id="clear-btn">Clear</button>
+                    <button type="button" class="btn-action primary" id="copy-clean-btn">Copy Clean Prompt</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MODULE 4: GROUNDED PLASMA-PHYSICS & SPECTROSCOPY SOURCES -->
+        <section class="module-card" aria-labelledby="refs-heading">
+            <div class="module-header">
+                <h2 class="module-title" id="refs-heading">Spectroscopy &amp; Plasma-Physics Grounding</h2>
+                <span class="module-meta">open references</span>
+            </div>
+            <p class="hero-sub" style="font-size: 0.84rem;">
+                Primary open physics and atomic-spectra sources backing NeverRender Labs emission calibrations and Si-14 Neon stress benchmarks.
+            </p>
+            <div class="refs-grid">
+                <a class="ref-link" href="https://physics.nist.gov/PhysRefData/ASD/lines_form.html" target="_blank" rel="noopener"><span>NIST Atomic Spectra Database (ASD)</span><span>&nearr;</span></a>
+                <a class="ref-link" href="http://hyperphysics.phy-astr.gsu.edu/hbase/hyde.html" target="_blank" rel="noopener"><span>HyperPhysics // Hydrogen &amp; Atomic Spectra</span><span>&nearr;</span></a>
+                <a class="ref-link" href="https://en.wikipedia.org/wiki/Gas-discharge_lamp" target="_blank" rel="noopener"><span>Gas-Discharge Lamp Physics</span><span>&nearr;</span></a>
+                <a class="ref-link" href="https://en.wikipedia.org/wiki/Noble_gas" target="_blank" rel="noopener"><span>Noble Gas Emission Lines</span><span>&nearr;</span></a>
+                <a class="ref-link" href="https://en.wikipedia.org/wiki/Electron_avalanche" target="_blank" rel="noopener"><span>Electron Avalanche &amp; Breakdown</span><span>&nearr;</span></a>
+                <a class="ref-link" href="https://en.wikipedia.org/wiki/Maxwell%E2%80%93Boltzmann_distribution" target="_blank" rel="noopener"><span>Maxwell-Boltzmann Distribution</span><span>&nearr;</span></a>
+                <a class="ref-link" href="https://en.wikipedia.org/wiki/Kinetic_theory_of_gases" target="_blank" rel="noopener"><span>Kinetic Theory of Gases</span><span>&nearr;</span></a>
+                <a class="ref-link" href="../neon-physics-benchmark-pt3.html"><span>NRL Si-14 Run #03: The Barbie Trap Proof</span><span>&rarr;</span></a>
+            </div>
+        </section>
+
+        <footer class="bench-footer">
+            <span>NEVERRENDER LABS // RENDERWITHOUTCODE.COM</span>
+            <span>NRL SPECTRAL BENCH v1.1 // ZERO-LOGIN CLIENT-LOCAL</span>
+        </footer>
+    </main>
+
+    <script>
+        (() => {
+            const GASES = [
+                {
+                    id: 'ne10',
+                    label: 'Ne-10',
+                    fullName: 'Neon (Ne-10)',
+                    wavelength: '640.2 nm',
+                    shortNm: '640.2nm',
+                    hex: '#FF4F1F',
+                    rgb: '255, 79, 31',
+                    c60: 'Deep obsidian shadow void',
+                    c30: 'Warm tungsten-amber chiaroscuro fill',
+                    c10: 'Ne-10 640.2nm crimson-orange rim key'
+                },
+                {
+                    id: 'h1',
+                    label: 'H-1 Balmer-Alpha',
+                    fullName: 'Hydrogen (H-1)',
+                    wavelength: '656.3 nm',
+                    shortNm: '656.3nm',
+                    hex: '#E84A5F',
+                    rgb: '232, 74, 95',
+                    c60: 'Carbon-black void floor',
+                    c30: 'Muted rose-slate atmospheric haze',
+                    c10: 'H-1 656.3nm Balmer-alpha crimson rim'
+                },
+                {
+                    id: 'ar18',
+                    label: 'Ar-18',
+                    fullName: 'Argon (Ar-18)',
+                    wavelength: '415.9 nm',
+                    shortNm: '415.9nm',
+                    hex: '#7A6CFF',
+                    rgb: '122, 108, 255',
+                    c60: 'Pitch-indigo darkroom base',
+                    c30: 'Cool slate-violet midtone wash',
+                    c10: 'Ar-18 415.9nm electric lavender edge'
+                },
+                {
+                    id: 'kr36',
+                    label: 'Kr-36',
+                    fullName: 'Krypton (Kr-36)',
+                    wavelength: '557.0 nm',
+                    shortNm: '557.0nm',
+                    hex: '#7CE86A',
+                    rgb: '124, 232, 106',
+                    c60: 'Wet graphite shadow bed',
+                    c30: 'Muted celadon-ash ambient fill',
+                    c10: 'Kr-36 557.0nm phosphor-green tube glow'
+                },
+                {
+                    id: 'xe54',
+                    label: 'Xe-54',
+                    fullName: 'Xenon (Xe-54)',
+                    wavelength: '467.1 nm',
+                    shortNm: '467.1nm',
+                    hex: '#4DD2FF',
+                    rgb: '77, 210, 255',
+                    c60: 'Abyssal navy shadow bed',
+                    c30: 'Steel-cyan diffused fill',
+                    c10: 'Xe-54 467.1nm ice-blue arc highlight'
+                },
+                {
+                    id: 'he2',
+                    label: 'He-2',
+                    fullName: 'Helium (He-2)',
+                    wavelength: '587.6 nm',
+                    shortNm: '587.6nm',
+                    hex: '#FFD166',
+                    rgb: '255, 209, 102',
+                    c60: 'Burnt-sienna darkroom ground',
+                    c30: 'Warm ochre atmospheric midtones',
+                    c10: 'He-2 587.6nm D3 golden-sodium flare'
+                }
+            ];
+
+            let activeGas = GASES[0];
+            const gasGrid = document.getElementById('gas-grid');
+            const plasmaName = document.getElementById('plasma-name');
+            const plasmaLambda = document.getElementById('plasma-lambda');
+            const valWavelength = document.getElementById('val-wavelength');
+            const valHex = document.getElementById('val-hex');
+            const valRgb = document.getElementById('val-rgb');
+            const c60 = document.getElementById('caravaggio-60');
+            const c30 = document.getElementById('caravaggio-30');
+            const c10 = document.getElementById('caravaggio-10');
+            const copyHexBtn = document.getElementById('copy-hex-btn');
+
+            function renderGas(gas) {
+                activeGas = gas;
+                document.documentElement.style.setProperty('--gas-color', gas.hex);
+                document.documentElement.style.setProperty('--gas-rgb', gas.rgb);
+                plasmaName.textContent = gas.fullName;
+                plasmaLambda.textContent = `\u03BB = ${gas.wavelength}`;
+                valWavelength.textContent = gas.wavelength;
+                valHex.textContent = gas.hex;
+                valRgb.textContent = gas.rgb;
+                c60.textContent = gas.c60;
+                c30.textContent = gas.c30;
+                c10.textContent = gas.c10;
+
+                gasGrid.querySelectorAll('.gas-btn').forEach((btn) => {
+                    btn.classList.toggle('active', btn.dataset.gas === gas.id);
+                });
+            }
+
+            GASES.forEach((gas) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'gas-btn' + (gas.id === activeGas.id ? ' active' : '');
+                btn.dataset.gas = gas.id;
+                btn.innerHTML = `<span class="gas-dot" style="background:${gas.hex};color:${gas.hex};"></span><span class="gas-btn-label"><span class="gas-name">${gas.label}</span><span class="gas-nm">${gas.shortNm}</span></span>`;
+                btn.addEventListener('click', () => renderGas(gas));
+                gasGrid.appendChild(btn);
+            });
+
+            renderGas(GASES[0]);
+
+            copyHexBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(activeGas.hex);
+                    copyHexBtn.textContent = 'Copied ' + activeGas.hex;
+                    setTimeout(() => { copyHexBtn.textContent = 'Copy Hex'; }, 1400);
+                } catch {
+                    copyHexBtn.textContent = activeGas.hex;
+                }
+            });
+
+            /* 2. Open-Gate Aspect Ratio Calculator */
+            const SOURCE_RATIOS = [
+                { label: '4:5', w: 4, h: 5 },
+                { label: '5:4', w: 5, h: 4 },
+                { label: '1:1', w: 1, h: 1 },
+                { label: '9:16', w: 9, h: 16 },
+                { label: '16:9', w: 16, h: 9 }
+            ];
+
+            const TARGET_RATIOS = [
+                { label: '9:16', w: 9, h: 16 },
+                { label: '16:9', w: 16, h: 9 },
+                { label: '21:9', w: 21, h: 9 },
+                { label: '4:1', w: 4, h: 1 }
+            ];
+
+            let srcRatio = SOURCE_RATIOS[0];
+            let tgtRatio = TARGET_RATIOS[1];
+
+            const sourcePills = document.getElementById('source-pills');
+            const targetPills = document.getElementById('target-pills');
+            const sourceBox = document.getElementById('source-box');
+            const targetBox = document.getElementById('target-box');
+            const ratioPairMeta = document.getElementById('ratio-pair-meta');
+            const legendSrc = document.getElementById('legend-src');
+            const legendTgt = document.getElementById('legend-tgt');
+            const cropNote = document.getElementById('crop-note');
+            const retentionPct = document.getElementById('retention-pct');
+
+            function updateAspect() {
+                const s = srcRatio.w / srcRatio.h;
+                const t = tgtRatio.w / tgtRatio.h;
+                const maxW = 260;
+                const maxH = 180;
+
+                let srcW, srcH;
+                if (s >= maxW / maxH) {
+                    srcW = maxW;
+                    srcH = maxW / s;
+                } else {
+                    srcH = maxH;
+                    srcW = maxH * s;
+                }
+
+                let tgtW, tgtH, retention, note;
+                if (Math.abs(s - t) < 0.001) {
+                    tgtW = srcW;
+                    tgtH = srcH;
+                    retention = 100;
+                    note = 'Exact 1:1 native ratio match (0.0% trim)';
+                } else if (t > s) {
+                    tgtW = srcW;
+                    tgtH = srcW / t;
+                    retention = (s / t) * 100;
+                    note = `Vertical letterbox crop (${(100 - retention).toFixed(1)}% top/bottom trim)`;
+                } else {
+                    tgtH = srcH;
+                    tgtW = srcH * t;
+                    retention = (t / s) * 100;
+                    note = `Horizontal pillarbox crop (${(100 - retention).toFixed(1)}% left/right trim)`;
+                }
+
+                sourceBox.style.width = `${srcW.toFixed(1)}px`;
+                sourceBox.style.height = `${srcH.toFixed(1)}px`;
+                targetBox.style.width = `${tgtW.toFixed(1)}px`;
+                targetBox.style.height = `${tgtH.toFixed(1)}px`;
+
+                ratioPairMeta.textContent = `${srcRatio.label} -> ${tgtRatio.label}`;
+                legendSrc.textContent = `Source ${srcRatio.label}`;
+                legendTgt.textContent = `Target ${tgtRatio.label}`;
+                cropNote.textContent = note;
+                retentionPct.textContent = `${retention.toFixed(1)}%`;
+
+                sourcePills.querySelectorAll('.ratio-pill').forEach((p) => {
+                    p.classList.toggle('active', p.dataset.label === srcRatio.label);
+                });
+                targetPills.querySelectorAll('.ratio-pill').forEach((p) => {
+                    p.classList.toggle('active', p.dataset.label === tgtRatio.label);
+                });
+            }
+
+            SOURCE_RATIOS.forEach((r) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'ratio-pill';
+                btn.dataset.label = r.label;
+                btn.textContent = r.label;
+                btn.addEventListener('click', () => { srcRatio = r; updateAspect(); });
+                sourcePills.appendChild(btn);
+            });
+
+            TARGET_RATIOS.forEach((r) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'ratio-pill';
+                btn.dataset.label = r.label;
+                btn.textContent = r.label;
+                btn.addEventListener('click', () => { tgtRatio = r; updateAspect(); });
+                targetPills.appendChild(btn);
+            });
+
+            updateAspect();
+
+            /* 3. Plain-Prose Prompt Scrubber */
+            const rawPrompt = document.getElementById('raw-prompt');
+            const stripHexToggle = document.getElementById('strip-hex-toggle');
+            const cleanedOutput = document.getElementById('cleaned-output');
+            const rawStats = document.getElementById('raw-stats');
+            const scrubStats = document.getElementById('scrub-stats');
+            const cleanStats = document.getElementById('clean-stats');
+            const clearBtn = document.getElementById('clear-btn');
+            const copyCleanBtn = document.getElementById('copy-clean-btn');
+            const loadSampleBtn = document.getElementById('load-sample-btn');
+
+            let currentClean = '';
+
+            function countWords(str) {
+                const trimmed = str.trim();
+                return trimmed ? trimmed.split(/\s+/).length : 0;
+            }
+
+            function runScrubber() {
+                const raw = rawPrompt.value;
+                rawStats.textContent = `${countWords(raw)} words \u00B7 ${raw.length} chars`;
+
+                if (!raw.trim()) {
+                    currentClean = '';
+                    cleanedOutput.textContent = 'Cleaned plain prose appears here.';
+                    cleanedOutput.classList.add('empty');
+                    scrubStats.textContent = '0 tags stripped \u00B7 0 dashes replaced';
+                    cleanStats.textContent = '0 words \u00B7 0 chars';
+                    return;
+                }
+
+                const tagMatches = raw.match(/<\/?[a-zA-Z][^>]*>/g) || [];
+                const dashMatches = raw.match(/[\u2014\u2013]/g) || [];
+                let cleaned = raw
+                    .replace(/<\/?[a-zA-Z][^>]*>/g, '')
+                    .replace(/[\u2014\u2013]/g, '-');
+
+                let hexCount = 0;
+                if (stripHexToggle.checked) {
+                    const hexParenMatches = cleaned.match(/\s*\(\s*#[0-9A-Fa-f]{3,8}\s*\)/g) || [];
+                    cleaned = cleaned.replace(/\s*\(\s*#[0-9A-Fa-f]{3,8}\s*\)/g, '');
+                    const bareHexMatches = cleaned.match(/#[0-9A-Fa-f]{3,8}\b/g) || [];
+                    cleaned = cleaned.replace(/#[0-9A-Fa-f]{3,8}\b/g, '');
+                    hexCount = hexParenMatches.length + bareHexMatches.length;
+                }
+
+                cleaned = cleaned
+                    .replace(/[ \t]{2,}/g, ' ')
+                    .replace(/\s+([.,;:!?])/g, '$1')
+                    .trim();
+
+                currentClean = cleaned;
+                cleanedOutput.textContent = cleaned;
+                cleanedOutput.classList.remove('empty');
+
+                let statsLine = `${tagMatches.length} tags stripped \u00B7 ${dashMatches.length} dashes replaced`;
+                if (stripHexToggle.checked) {
+                    statsLine += ` \u00B7 ${hexCount} hex stripped`;
+                }
+                scrubStats.textContent = statsLine;
+                cleanStats.textContent = `${countWords(cleaned)} words \u00B7 ${cleaned.length} chars`;
+            }
+
+            rawPrompt.addEventListener('input', runScrubber);
+            stripHexToggle.addEventListener('change', runScrubber);
+
+            clearBtn.addEventListener('click', () => {
+                rawPrompt.value = '';
+                runScrubber();
+                rawPrompt.focus();
+            });
+
+            loadSampleBtn.addEventListener('click', () => {
+                renderGas(GASES[4]);
+                rawPrompt.value = '<scene>Cold Xenon Xe-54 discharge chamber at 467.1nm \u2014 deep obsidian steel floor, wet concrete reflections.</scene> <lighting>Caravaggio 60/30/10 split \u2013 10% ice-cyan rim key (#4DD2FF), 30% slate haze, 60% dark void \u2014 zero highlight clip.</lighting> <camera>Open-gate 4:5 frame \u2013 slow push past frosted quartz tubes.</camera>';
+                runScrubber();
+            });
+
+            copyCleanBtn.addEventListener('click', async () => {
+                if (!currentClean) return;
+                try {
+                    await navigator.clipboard.writeText(currentClean);
+                    copyCleanBtn.textContent = 'Copied Clean Prompt!';
+                    setTimeout(() => { copyCleanBtn.textContent = 'Copy Clean Prompt'; }, 1400);
+                } catch {
+                    copyCleanBtn.textContent = 'Copy Failed';
+                }
+            });
+        })();
+    </script>
+</body>
+</html>
