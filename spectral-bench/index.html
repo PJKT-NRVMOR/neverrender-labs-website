@@ -48,10 +48,27 @@
             position: sticky;
             top: 0;
             z-index: 20;
-            background: rgba(6, 6, 9, 0.88);
+            background: rgba(6, 6, 9, 0.92);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-subtle);
             padding: 12px 20px;
+        }
+
+        @media (max-width: 680px) {
+            .top-bar {
+                position: static;
+                padding: 12px 14px;
+            }
+            .bench-shell {
+                padding-top: 18px;
+            }
+            .gas-btn {
+                padding: 10px 11px;
+                gap: 8px;
+            }
+            .gas-name {
+                font-size: 0.74rem;
+            }
         }
 
         .top-bar-inner {
@@ -854,8 +871,8 @@
                 },
                 {
                     id: 'h1',
-                    label: 'H-1 Balmer-Alpha',
-                    fullName: 'Hydrogen (H-1)',
+                    label: 'H-1 Balmer',
+                    fullName: 'Hydrogen (H-1 Balmer-Alpha)',
                     wavelength: '656.3 nm',
                     shortNm: '656.3nm',
                     hex: '#E84A5F',
