@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="robots" content="noindex, nofollow">
+<title>SHAPE UP // RELAY 33 - NeverRender Labs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --petrol-deep: #06131a;
+    --petrol-hull: #0b222d;
+    --petrol-panel: #102d3b;
+    --petrol-edge: #1e4659;
+    --solar-orange: #ff6b2b;
+    --solar-amber: #ffb347;
+    --cyan-jet: #00e5ff;
+    --ne10-violet: #a855f7;
+    --ne10-glow: #d49bff;
+    --brass-light: #e2b866;
+    --brass-mid: #b38336;
+    --brass-dark: #5e4114;
+    --ink-bright: #e8f4f8;
+    --ink-dim: #7ba0b0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #030a0e;
+    color: var(--ink-bright);
+    font-family: "JetBrains Mono", Consolas, Monaco, monospace;
+  }
+
+  .chassis {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    background:
+      radial-gradient(circle at 50% 0%, rgba(0, 229, 255, 0.06), transparent 55%),
+      linear-gradient(180deg, #0b222d 0%, #07161e 55%, #050f15 100%);
+    padding: 10px;
+    gap: 8px;
+  }
+
+  /* Subtle rivets on outer brutalist bezel */
+  .chassis::before,
+  .chassis::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 1px solid rgba(255, 107, 43, 0.22);
+    border-radius: 10px;
+    pointer-events: none;
+  }
+  .chassis::after {
+    inset: 7px;
+    border: 1px solid rgba(0, 229, 255, 0.12);
+    border-radius: 8px;
+  }
+
+  /* TOP HUD BAR */
+  .hud-top {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(180deg, #102a38 0%, #091b24 100%);
+    border: 1px solid var(--petrol-edge);
+    border-radius: 6px;
+    padding: 8px 12px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 4px 16px rgba(0, 0, 0, 0.45);
+  }
+
+  .brand-block {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .brand-title {
+    font-family: "Press Start 2P", monospace;
+    font-size: 11px;
+    letter-spacing: 0.8px;
+    color: var(--solar-orange);
+    text-shadow: 0 0 10px rgba(255, 107, 43, 0.55);
+    white-space: nowrap;
+  }
+
+  .brand-sub {
+    font-size: 10px;
+    color: var(--ink-dim);
+    letter-spacing: 0.6px;
+    white-space: nowrap;
+  }
+
+  .lock-meter-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 140px;
+    max-width: 440px;
+    width: 100%;
+    justify-self: center;
+  }
+
+  .lock-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-size: 10px;
+    letter-spacing: 0.7px;
+  }
+
+  .stage-label {
+    color: var(--cyan-jet);
+    font-weight: 700;
+    text-transform: uppercase;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .lock-pct {
+    font-family: "Press Start 2P", monospace;
+    font-size: 10px;
+    color: var(--solar-amber);
+    white-space: nowrap;
+    margin-left: 8px;
+  }
+
+  .meter-track {
+    position: relative;
+    height: 12px;
+    background: #040d12;
+    border: 1px solid #204b5f;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8);
+  }
+
+  .meter-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--solar-orange) 0%, var(--cyan-jet) 60%, var(--ne10-glow) 100%);
+    transition: width 0.08s linear;
+    box-shadow: 0 0 12px rgba(0, 229, 255, 0.6);
+  }
+
+  .meter-hold {
+    position: absolute;
+    inset: 0;
+    width: 0%;
+    background: linear-gradient(90deg, rgba(255, 255, 255, 0.25), rgba(212, 155, 255, 0.85));
+    pointer-events: none;
+  }
+
+  .meter-threshold {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 86%;
+    width: 2px;
+    background: rgba(255, 255, 255, 0.65);
+    box-shadow: 0 0 6px #ffffff;
+  }
+
+  .hud-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+  }
+
+  .hud-btn {
+    background: #0a1f2a;
+    color: var(--ink-bright);
+    border: 1px solid #26546a;
+    border-radius: 4px;
+    padding: 5px 8px;
+    font-family: "JetBrains Mono", monospace;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    white-space: nowrap;
+  }
+
+  .hud-btn:hover {
+    border-color: var(--solar-orange);
+    color: var(--solar-amber);
+    box-shadow: 0 0 8px rgba(255, 107, 43, 0.35);
+  }
+
+  .hud-btn.active {
+    background: rgba(0, 229, 255, 0.14);
+    border-color: var(--cyan-jet);
+    color: var(--cyan-jet);
+  }
+
+  .hud-btn.mp3-loaded {
+    background: rgba(168, 85, 247, 0.2);
+    border-color: var(--ne10-glow);
+    color: var(--ne10-glow);
+  }
+
+  /* MAIN CRT VIEWPORT */
+  .viewport-shell {
+    position: relative;
+    flex: 1 1 auto;
+    min-height: 220px;
+    background: #030a0f;
+    border: 2px solid #1c4457;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow:
+      inset 0 0 36px rgba(0, 0, 0, 0.88),
+      0 0 0 1px rgba(255, 107, 43, 0.18);
+  }
+
+  #stageCanvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: grab;
+    touch-action: none;
+  }
+
+  #stageCanvas:active {
+    cursor: grabbing;
+  }
+
+  /* CRT Scanline + Glass Vignette Overlay */
+  .crt-overlay {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(
+        0deg,
+        rgba(0, 0, 0, 0.18) 0px,
+        rgba(0, 0, 0, 0.18) 1px,
+        transparent 1px,
+        transparent 3px
+      ),
+      radial-gradient(ellipse at center, transparent 58%, rgba(2, 8, 12, 0.62) 100%);
+    z-index: 3;
+    transition: opacity 0.2s ease;
+  }
+
+  .crt-overlay.off {
+    opacity: 0;
+  }
+
+  /* Top-Left Telemetry Readout inside Bay */
+  .bay-telemetry {
+    position: absolute;
+    top: 10px;
+    left: 12px;
+    z-index: 4;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    max-width: 44%;
+  }
+
+  .bay-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(5, 16, 23, 0.88);
+    border: 1px solid rgba(0, 229, 255, 0.3);
+    border-radius: 4px;
+    padding: 4px 8px;
+    font-size: 10px;
+    letter-spacing: 0.6px;
+    color: var(--ink-bright);
+    width: fit-content;
+  }
+
+  .led-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--solar-orange);
+    box-shadow: 0 0 8px var(--solar-orange);
+  }
+
+  .led-dot.locked {
+    background: var(--cyan-jet);
+    box-shadow: 0 0 10px var(--cyan-jet);
+  }
+
+  .nomad-ticker {
+    background: rgba(6, 19, 26, 0.74);
+    border-left: 2px solid var(--solar-orange);
+    padding: 5px 8px;
+    font-size: 10.5px;
+    line-height: 1.38;
+    color: #cde4ee;
+    border-radius: 0 4px 4px 0;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.9);
+  }
+
+  /* Top-Right Inset Oscilloscope */
+  .scope-box {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 176px;
+    height: 102px;
+    z-index: 4;
+    background: rgba(4, 15, 21, 0.86);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 6px;
+    padding: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    pointer-events: none;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.6), inset 0 0 14px rgba(0, 229, 255, 0.08);
+  }
+
+  .scope-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 8.5px;
+    letter-spacing: 0.7px;
+    color: var(--cyan-jet);
+    padding: 0 2px;
+  }
+
+  #scopeCanvas {
+    width: 100%;
+    flex: 1;
+    display: block;
+    border-radius: 3px;
+    background: #020a0e;
+  }
+
+  /* Hint toast bottom center of viewport */
+  .bay-hint {
+    position: absolute;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    pointer-events: none;
+    background: rgba(6, 19, 26, 0.8);
+    border: 1px solid rgba(255, 179, 71, 0.35);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    color: var(--solar-amber);
+    white-space: nowrap;
+    max-width: 92%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* START / VICTORY OVERLAY MODAL */
+  .modal-backdrop {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 45%, rgba(11, 34, 45, 0.84), rgba(3, 10, 14, 0.94));
+    padding: 16px;
+    transition: opacity 0.25s ease;
+  }
+
+  .modal-backdrop.hidden {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .modal-card {
+    max-width: 540px;
+    width: 100%;
+    max-height: 92%;
+    overflow-y: auto;
+    background: linear-gradient(180deg, #0d2633 0%, #07161e 100%);
+    border: 2px solid var(--solar-orange);
+    border-radius: 10px;
+    padding: 20px 22px;
+    box-shadow: 0 0 40px rgba(255, 107, 43, 0.22), 0 18px 40px rgba(0, 0, 0, 0.75);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
+  }
+
+  /* Cover-capture clean mode (used only when ?cover=1 is set) */
+  body.cover-mode .hud-top,
+  body.cover-mode .control-deck,
+  body.cover-mode .bay-telemetry,
+  body.cover-mode .bay-hint,
+  body.cover-mode .modal-backdrop {
+    display: none !important;
+  }
+  body.cover-mode .chassis {
+    padding: 8px;
+  }
+  body.cover-mode .scope-box {
+    width: 152px;
+    height: 86px;
+    top: 12px;
+    right: 12px;
+  }
+  .cover-banner {
+    display: none;
+    position: absolute;
+    top: 14px;
+    left: 14px;
+    z-index: 6;
+    pointer-events: none;
+    flex-direction: column;
+    gap: 5px;
+    background: rgba(6, 19, 26, 0.84);
+    border: 1px solid rgba(255, 107, 43, 0.55);
+    border-left: 3px solid var(--solar-orange);
+    border-radius: 5px;
+    padding: 9px 12px;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, 0.75);
+  }
+  body.cover-mode .cover-banner {
+    display: flex;
+  }
+  .cover-title {
+    font-family: "Press Start 2P", monospace;
+    font-size: 14px;
+    color: var(--solar-orange);
+    text-shadow: 0 0 12px rgba(255, 107, 43, 0.65);
+    letter-spacing: 0.6px;
+  }
+  .cover-sub {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--cyan-jet);
+    letter-spacing: 1px;
+  }
+  .cover-footer {
+    display: none;
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    z-index: 6;
+    pointer-events: none;
+    background: rgba(6, 19, 26, 0.82);
+    border: 1px solid rgba(0, 229, 255, 0.35);
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--solar-amber);
+    letter-spacing: 0.8px;
+  }
+  body.cover-mode .cover-footer {
+    display: block;
+  }
+
+  .modal-kicker {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--cyan-jet);
+    text-transform: uppercase;
+  }
+
+  .modal-title {
+    font-family: "Press Start 2P", monospace;
+    font-size: 18px;
+    line-height: 1.45;
+    color: var(--solar-orange);
+    text-shadow: 0 0 16px rgba(255, 107, 43, 0.55);
+  }
+
+  .modal-copy {
+    font-size: 12px;
+    line-height: 1.55;
+    color: #d6eaf2;
+  }
+
+  .modal-specs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    text-align: left;
+  }
+
+  .spec-chip {
+    background: rgba(4, 14, 20, 0.75);
+    border: 1px solid #1f485c;
+    border-radius: 6px;
+    padding: 8px;
+    font-size: 10px;
+    line-height: 1.4;
+    color: var(--ink-dim);
+  }
+
+  .spec-chip strong {
+    display: block;
+    color: var(--solar-amber);
+    margin-bottom: 2px;
+    font-size: 10px;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+
+  .cta-primary {
+    font-family: "Press Start 2P", monospace;
+    font-size: 12px;
+    padding: 13px 22px;
+    background: linear-gradient(180deg, #ff7d40 0%, #d94c14 100%);
+    color: #081217;
+    border: 2px solid #ffb347;
+    border-radius: 6px;
+    cursor: pointer;
+    box-shadow: 0 0 22px rgba(255, 107, 43, 0.45);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
+  }
+
+  .cta-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 30px rgba(255, 107, 43, 0.72);
+  }
+
+  .cta-secondary {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 11px 16px;
+    background: rgba(0, 229, 255, 0.1);
+    color: var(--cyan-jet);
+    border: 1px solid var(--cyan-jet);
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  /* BOTTOM CONTROL DECK (Mirrored Center-Clustered Knobs Directly Below Burner!) */
+  .control-deck {
+    position: relative;
+    z-index: 4;
+    display: grid;
+    grid-template-columns: minmax(0, 440px) minmax(0, 440px);
+    justify-content: center;
+    gap: 10px;
+    background: linear-gradient(180deg, #0f2936 0%, #08171f 100%);
+    border: 1px solid var(--petrol-edge);
+    border-radius: 8px;
+    padding: 10px 14px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 -4px 16px rgba(0, 0, 0, 0.35);
+  }
+
+  .dial-module {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: rgba(5, 15, 21, 0.72);
+    border: 1px solid #1b4154;
+    border-radius: 6px;
+    padding: 8px 12px;
+  }
+
+  /* Mirror Air Collar module on desktop so Brass & Coil knobs sit side-by-side dead center! */
+  .dial-module.brass-mod {
+    flex-direction: row-reverse;
+  }
+
+  .rotary-knob {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    cursor: ew-resize;
+    touch-action: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow:
+      0 4px 12px rgba(0, 0, 0, 0.7),
+      inset 0 2px 3px rgba(255, 255, 255, 0.25);
+  }
+
+  .rotary-knob.brass {
+    background:
+      repeating-conic-gradient(from 0deg, #9a6e2a 0deg 6deg, #cfa352 6deg 12deg);
+    border: 2px solid #f0cb7f;
+  }
+
+  .rotary-knob.coil {
+    background:
+      repeating-conic-gradient(from 0deg, #1b3f52 0deg 6deg, #2d627d 6deg 12deg);
+    border: 2px solid var(--cyan-jet);
+  }
+
+  .knob-cap {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #263842, #091318 75%);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    position: relative;
+    pointer-events: none;
+  }
+
+  .knob-pointer {
+    position: absolute;
+    top: 4px;
+    left: 50%;
+    width: 3px;
+    height: 12px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: var(--solar-orange);
+    box-shadow: 0 0 8px var(--solar-orange);
+  }
+
+  .rotary-knob.coil .knob-pointer {
+    background: var(--cyan-jet);
+    box-shadow: 0 0 8px var(--cyan-jet);
+  }
+
+  .dial-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+  }
+
+  .dial-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 6px;
+  }
+
+  .dial-name {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    color: var(--ink-bright);
+    white-space: nowrap;
+  }
+
+  .dial-readout {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--solar-amber);
+    white-space: nowrap;
+  }
+
+  .dial-module.coil-mod .dial-readout {
+    color: var(--cyan-jet);
+  }
+
+  .slider-wrap {
+    position: relative;
+    display: flex;
+    align-items: center;
+    height: 22px;
+  }
+
+  input[type="range"].console-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    outline: none;
+    cursor: pointer;
+    background: linear-gradient(90deg, #ff6b2b 0%, #00e5ff 52%, #a855f7 100%);
+    box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.85);
+  }
+
+  input[type="range"].console-slider.coil-slider {
+    background: linear-gradient(90deg, #1b4d63 0%, #00e5ff 55%, #d49bff 100%);
+  }
+
+  input[type="range"].console-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #f5d896, #9b6c22 80%);
+    border: 2px solid #fff3d6;
+    box-shadow: 0 0 10px rgba(255, 179, 71, 0.7);
+    cursor: pointer;
+  }
+
+  input[type="range"].console-slider.coil-slider::-webkit-slider-thumb {
+    background: radial-gradient(circle at 35% 35%, #b8f6ff, #007a94 80%);
+    border: 2px solid #e6fcff;
+    box-shadow: 0 0 10px rgba(0, 229, 255, 0.75);
+  }
+
+  .dial-sub {
+    display: flex;
+    justify-content: space-between;
+    font-size: 9px;
+    color: var(--ink-dim);
+    letter-spacing: 0.4px;
+  }
+
+  .nudge-flag {
+    color: var(--solar-amber);
+    font-weight: 700;
+  }
+
+  #mp3Input {
+    display: none;
+  }
+
+  /* Responsive adjustments for mobile portrait / compact iframes */
+  @media (max-width: 760px) {
+    .chassis {
+      padding: 6px;
+      gap: 6px;
+      max-width: 100vw;
+      overflow: hidden;
+    }
+    .hud-top {
+      grid-template-columns: 1fr;
+      padding: 6px 8px;
+      gap: 6px;
+      min-width: 0;
+    }
+    .brand-block {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      min-width: 0;
+    }
+    .brand-title {
+      font-size: 9px;
+    }
+    .brand-sub {
+      display: none;
+    }
+    .hud-actions {
+      justify-content: flex-start;
+      gap: 4px;
+    }
+    .hud-btn {
+      padding: 4px 6px;
+      font-size: 9px;
+      letter-spacing: 0.3px;
+    }
+    .lock-meter-wrap {
+      max-width: none;
+      min-width: 0;
+    }
+    .stage-label {
+      font-size: 9px;
+    }
+    .lock-pct {
+      font-size: 8.5px;
+    }
+    .scope-box {
+      width: 128px;
+      height: 68px;
+      top: 8px;
+      right: 8px;
+    }
+    .scope-header {
+      font-size: 7.5px;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .bay-telemetry {
+      max-width: calc(100% - 148px);
+      top: 8px;
+      left: 8px;
+    }
+    .bay-pill {
+      font-size: 8.5px;
+      padding: 3px 6px;
+    }
+    .nomad-ticker {
+      font-size: 9px;
+      line-height: 1.3;
+      padding: 4px 6px;
+    }
+    .bay-hint {
+      font-size: 8.5px;
+      padding: 3px 8px;
+      max-width: calc(100% - 16px);
+    }
+    .control-deck {
+      grid-template-columns: 1fr;
+      gap: 6px;
+      padding: 6px 8px;
+      min-width: 0;
+    }
+    .dial-module {
+      padding: 6px 8px;
+      gap: 8px;
+      min-width: 0;
+    }
+    .dial-module.brass-mod {
+      flex-direction: row;
+    }
+    .dial-name,
+    .dial-readout {
+      font-size: 9px;
+    }
+    .rotary-knob {
+      width: 40px;
+      height: 40px;
+    }
+    .knob-cap {
+      width: 28px;
+      height: 28px;
+    }
+    .modal-specs {
+      grid-template-columns: 1fr;
+    }
+    .modal-title {
+      font-size: 13px;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="chassis" id="chassis">
+
+  <!-- TOP TELEMETRY HUD -->
+  <header class="hud-top">
+    <div class="brand-block">
+      <div class="brand-title">SHAPE UP // RELAY 33</div>
+      <div class="brand-sub">NEVERRENDER LABS · DESERT PLASMA TUNER</div>
+    </div>
+
+    <div class="lock-meter-wrap">
+      <div class="lock-meta">
+        <span class="stage-label" id="stageLabel">CH 01 // BADWATER IGNITION</span>
+        <span class="lock-pct" id="lockPct">LOCK 00%</span>
+      </div>
+      <div class="meter-track">
+        <div class="meter-fill" id="meterFill"></div>
+        <div class="meter-hold" id="meterHold"></div>
+        <div class="meter-threshold" id="meterThreshold" title="Resonance Lock Threshold"></div>
+      </div>
+    </div>
+
+    <div class="hud-actions">
+      <button class="hud-btn" id="modeBtn" title="Switch between 5-Stage Broadcast Campaign and Free Sculpt">CAMPAIGN</button>
+      <button class="hud-btn" id="mp3Btn" title="Load a custom Google Flow Music MP3 into the reactive desert tuner">LOAD MP3</button>
+      <button class="hud-btn active" id="audioBtn" title="Toggle WebAudio Desert Blues Engine">AUDIO ON</button>
+      <button class="hud-btn active" id="crtBtn" title="Toggle CRT Glass Scanlines">CRT ON</button>
+      <input type="file" id="mp3Input" accept="audio/*">
+    </div>
+  </header>
+
+  <!-- MAIN PLASMA CHAMBER VIEWPORT -->
+  <main class="viewport-shell" id="viewportShell">
+    <canvas id="stageCanvas"></canvas>
+    <div class="crt-overlay" id="crtOverlay"></div>
+
+    <div class="bay-telemetry">
+      <div class="bay-pill">
+        <span class="led-dot" id="ledDot"></span>
+        <span id="statusPill">STANDBY · IGNITE MANIFOLD</span>
+      </div>
+      <div class="nomad-ticker" id="nomadTicker">
+        RELAY 33 // MOJAVE SECTOR. Twist the brass air collar and field coil to sculpt the plasma column into the target ghost silhouette.
+      </div>
+    </div>
+
+    <div class="scope-box">
+      <div class="scope-header">
+        <span>OSCILLOSCOPE</span>
+        <span id="scopeFreq">74.0 Hz</span>
+      </div>
+      <canvas id="scopeCanvas" width="320" height="160"></canvas>
+    </div>
+
+    <div class="bay-hint" id="bayHint">
+      DRAG DIRECTLY ON CHAMBER (OR USE DIALS / ARROW KEYS) TO SHAPE THE PLASMA JET
+    </div>
+
+    <div class="cover-banner" id="coverBanner">
+      <div class="cover-title">SHAPE UP // RELAY 33</div>
+      <div class="cover-sub" id="coverSub">SOLAR ORANGE · CYAN JET · NE-10 VIOLET</div>
+    </div>
+    <div class="cover-footer" id="coverFooter">NEVERRENDER LABS · PLAY IN BROWSER</div>
+
+    <!-- LAUNCH / COMPLETION MODAL -->
+    <div class="modal-backdrop" id="modalBackdrop">
+      <div class="modal-card" id="modalCard">
+        <div class="modal-kicker" id="modalKicker">AI BROWSER GAME JAM 6 // THEME: SHAPE UP</div>
+        <div class="modal-title" id="modalTitle">SHAPE UP // RELAY 33</div>
+        <p class="modal-copy" id="modalCopy">
+          A derelict 1950s Mojave plasma broadcast tower is drifting out of phase. Twist the machined brass air-intake collar and borosilicate field coil to physically shape the plasma jet from roaring Solar Orange to superheated Ne-10 Violet, clearing the static until the desert-blues carrier locks in.
+        </p>
+        <div class="modal-specs" id="modalSpecs">
+          <div class="spec-chip">
+            <strong>01 // AIR COLLAR</strong>
+            Sculpts flame width &amp; heat spectrum: Solar Orange to Cyan Jet to Ne-10 Violet.
+          </div>
+          <div class="spec-chip">
+            <strong>02 // FIELD COIL</strong>
+            Shapes plasma geometry: Broad Plume, Spear, Pinch Nodes, or Double Helix.
+          </div>
+          <div class="spec-chip">
+            <strong>03 // CALM FLOW</strong>
+            Zero twitch reflexes. Drag the glass, twist dials, or use Arrow / WASD keys.
+          </div>
+        </div>
+        <div class="cta-row" id="modalActions">
+          <button class="cta-primary" id="startBtn">IGNITE RELAY 33</button>
+          <button class="cta-secondary" id="freeStartBtn">FREE SCULPT SANDBOX</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- BOTTOM TACTILE BRASS CONTROL DECK -->
+  <section class="control-deck">
+    <div class="dial-module brass-mod">
+      <div class="rotary-knob brass" id="airKnob" title="Drag left/right or scroll to twist Air Collar">
+        <div class="knob-cap" id="airCap"><div class="knob-pointer"></div></div>
+      </div>
+      <div class="dial-body">
+        <div class="dial-head">
+          <span class="dial-name">AIR COLLAR // SPECTRUM</span>
+          <span class="dial-readout" id="airReadout">1,450 K · SOLAR</span>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" min="0" max="100" step="0.2" value="14" class="console-slider" id="airSlider" aria-label="Air Collar Spectrum">
+        </div>
+        <div class="dial-sub">
+          <span>SOLAR ORANGE</span>
+          <span class="nudge-flag" id="airNudge">A / D</span>
+          <span>NE-10 VIOLET</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="dial-module coil-mod">
+      <div class="rotary-knob coil" id="coilKnob" title="Drag left/right or scroll to tune Field Coil">
+        <div class="knob-cap" id="coilCap"><div class="knob-pointer"></div></div>
+      </div>
+      <div class="dial-body">
+        <div class="dial-head">
+          <span class="dial-name">FIELD COIL // GEOMETRY</span>
+          <span class="dial-readout" id="coilReadout">PLUME · 22%</span>
+        </div>
+        <div class="slider-wrap">
+          <input type="range" min="0" max="100" step="0.2" value="22" class="console-slider coil-slider" id="coilSlider" aria-label="Field Coil Geometry">
+        </div>
+        <div class="dial-sub">
+          <span>BROAD PLUME</span>
+          <span class="nudge-flag" id="coilNudge">W / S</span>
+          <span>HELIX LOCK</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // =========================================================================
+  // 1. RELAY 33 CAMPAIGN STAGES (ESCALATING 5-STAGE MOJAVE DIFFICULTY CURVE)
+  // =========================================================================
+  const STAGES = [
+    {
+      id: "01",
+      name: "BADWATER IGNITION",
+      targetAir: 20,
+      targetCoil: 18,
+      driftAir: 0,
+      driftCoil: 0,
+      speedAir: 0.40,
+      speedCoil: 0.32,
+      gustAmp: 0,
+      lockThreshold: 84,
+      holdNeeded: 2.8,
+      holdDecay: 0.45,
+      freqHz: "74.0 Hz",
+      intro: "CH 01 // BADWATER IGNITION: Calm calibration warmup. Match the broad Solar Orange safety plume.",
+      clear: "[RX 74.0 Hz] \"BADWATER RELAY WARM. HIGHWAY 190 STILL HUMMING.\" Tower 01 lit!"
+    },
+    {
+      id: "02",
+      name: "JOSHUA CARRIER",
+      targetAir: 54,
+      targetCoil: 44,
+      driftAir: 4.5,
+      driftCoil: 3.8,
+      speedAir: 0.52,
+      speedCoil: 0.41,
+      gustAmp: 0,
+      lockThreshold: 85,
+      holdNeeded: 3.2,
+      holdDecay: 0.55,
+      freqHz: "110.4 Hz",
+      intro: "CH 02 // JOSHUA CARRIER: Light desert breeze drifting the cyan jet. Keep both dials nudged inside the target.",
+      clear: "[RX 110.4 Hz] \"JOSHUA CARRIER CLEAN. GUITAR LINE BREAKING STATIC.\" Tower 02 lit!"
+    },
+    {
+      id: "03",
+      name: "FLOOR 70 PINCH",
+      targetAir: 71,
+      targetCoil: 68,
+      driftAir: 8.5,
+      driftCoil: 7.5,
+      speedAir: 0.76,
+      speedCoil: 0.61,
+      gustAmp: 1.5,
+      lockThreshold: 86,
+      holdNeeded: 3.6,
+      holdDecay: 0.72,
+      freqHz: "148.2 Hz",
+      intro: "CH 03 // FLOOR 70 PINCH: Cross-axis thermal drift rising. Track both the Air Collar and Field Coil to carve Mach diamonds.",
+      clear: "[RX 148.2 Hz] \"FLOOR 70 HOLDING PHASE. MACH DIAMONDS LOCKED.\" Tower 03 lit!"
+    },
+    {
+      id: "04",
+      name: "ELECTRIC SHEEP HELIX",
+      targetAir: 81,
+      targetCoil: 79,
+      driftAir: 12.0,
+      driftCoil: 11.0,
+      speedAir: 0.68,
+      speedCoil: 0.56,
+      gustAmp: 1.8,
+      lockThreshold: 86,
+      holdNeeded: 4.0,
+      holdDecay: 0.60,
+      freqHz: "222.0 Hz",
+      intro: "CH 04 // ELECTRIC SHEEP HELIX: High-voltage Ne-10 sway! Work the center knobs (or drag right on the glass) to hold lock.",
+      clear: "[RX 222.0 Hz] \"NE-10 HELIX ONLINE. VALLEY GRID LIT END TO END.\" Tower 04 lit!"
+    },
+    {
+      id: "05",
+      name: "BROADCAST NOMAD FINAL",
+      targetAir: 54,
+      targetCoil: 56,
+      driftAir: 13.5,
+      driftCoil: 12.5,
+      speedAir: 0.82,
+      speedCoil: 0.68,
+      gustAmp: 2.6,
+      lockThreshold: 86,
+      holdNeeded: 4.5,
+      holdDecay: 0.68,
+      freqHz: "333.3 Hz",
+      intro: "CH 05 // MOJAVE GALE FINALE: Cross-winds pulling both axes out of phase! Ride the center knobs or surf the plasma glass to lock Relay 33!",
+      clear: "[RX 333.3 Hz] \"ALL 5 MOJAVE TOWERS LOCKED. RELAY 33 BROADCAST CLEAR!\""
+    }
+  ];
+
+  // =========================================================================
+  // 2. STATE
+  // =========================================================================
+  const state = {
+    started: false,
+    freeSculpt: false,
+    finished: false,
+    stageIdx: 0,
+    clearedCount: 0,  // 0..5 Mojave horizon relay towers illuminated
+    air: 14,          // 0..100 (Solar Orange -> Cyan -> Ne-10 Violet)
+    coil: 22,         // 0..100 (Plume -> Lance -> Pinch -> Helix)
+    smoothAir: 14,
+    smoothCoil: 22,
+    lockPct: 0,       // 0..100 alignment accuracy
+    holdTimer: 0,     // seconds held above threshold
+    stageFlash: 0,    // celebratory burst decay 0..1
+    skyAurora: 0,     // final broadcast aurora 0..1
+    totalTime: 0,
+    score: 0,
+    audioOn: true,
+    crtOn: true,
+    customTrackName: "",
+    keys: {},
+    pointerDrag: false,
+    dragStartX: 0,
+    dragStartY: 0,
+    dragStartAir: 14,
+    dragStartCoil: 22,
+    lastDetentAir: 2,
+    lastDetentCoil: 4,
+    kickEnergy: 0,    // 0..1 normalized sub/kick pulse from AnalyserNode (bins 1-5)
+    midHighEnergy: 0, // 0..1 normalized guitar/synth pulse from AnalyserNode (bins 12-48)
+    ptrX: 0,          // -1..1 target normalized pointer offset for multi-plane parallax
+    ptrY: 0,
+    smoothPtrX: 0,
+    smoothPtrY: 0,
+    frameCount: 0,
+    t: 0
+  };
+
+  // Bundled default NeverRender Labs desert-blues soundtrack (falls back cleanly to synth if absent)
+  const DEFAULT_TRACK_URL = "./audio/radio-mojave.mp3";
+  const DEFAULT_TRACK_NAME = "Radio Mojave (NeverRender Labs)";
+
+  // Helper: only set crossOrigin="anonymous" on genuinely cross-origin http(s):// URLs
+  function isCrossOriginHttp(url) {
+    if (!url || !/^https?:\/\//i.test(url)) return false;
+    try {
+      return new URL(url, window.location.href).origin !== window.location.origin;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  // Optional cleared custom plate hooks (set window.RELAY33_PLATES = { sky, ridge, midground } with URLs)
+  const customPlates = { sky: null, ridge: null, midground: null };
+  function initCustomPlates() {
+    const cfg = window.RELAY33_PLATES;
+    if (!cfg) return;
+    ["sky", "ridge", "midground"].forEach(key => {
+      if (!cfg[key]) return;
+      const img = new Image();
+      if (isCrossOriginHttp(cfg[key])) {
+        img.crossOrigin = "anonymous";
+      }
+      img.onload = () => {
+        customPlates[key] = img;
+        rebuildStaticBackdrop();
+      };
+      img.src = cfg[key];
+    });
+  }
+
+  // Dirty-check cache to prevent per-frame DOM layout thrashing
+  const uiCache = {};
+  function setTextIfChanged(el, key, val) {
+    if (uiCache[key] !== val) {
+      uiCache[key] = val;
+      el.textContent = val;
+    }
+  }
+  function setStyleIfChanged(el, prop, key, val) {
+    if (uiCache[key] !== val) {
+      uiCache[key] = val;
+      el.style[prop] = val;
+    }
+  }
+
+  // DOM References
+  const canvas = document.getElementById("stageCanvas");
+  const ctx = canvas.getContext("2d", { alpha: false });
+  const scopeCanvas = document.getElementById("scopeCanvas");
+  const scopeCtx = scopeCanvas.getContext("2d");
+
+  const stageLabel = document.getElementById("stageLabel");
+  const lockPctEl = document.getElementById("lockPct");
+  const meterFill = document.getElementById("meterFill");
+  const meterHold = document.getElementById("meterHold");
+  const meterThreshold = document.getElementById("meterThreshold");
+  const ledDot = document.getElementById("ledDot");
+  const statusPill = document.getElementById("statusPill");
+  const nomadTicker = document.getElementById("nomadTicker");
+  const scopeFreq = document.getElementById("scopeFreq");
+  const bayHint = document.getElementById("bayHint");
+
+  const airSlider = document.getElementById("airSlider");
+  const coilSlider = document.getElementById("coilSlider");
+  const airCap = document.getElementById("airCap");
+  const coilCap = document.getElementById("coilCap");
+  const airKnob = document.getElementById("airKnob");
+  const coilKnob = document.getElementById("coilKnob");
+  const airReadout = document.getElementById("airReadout");
+  const coilReadout = document.getElementById("coilReadout");
+  const airNudge = document.getElementById("airNudge");
+  const coilNudge = document.getElementById("coilNudge");
+
+  const modeBtn = document.getElementById("modeBtn");
+  const mp3Btn = document.getElementById("mp3Btn");
+  const mp3Input = document.getElementById("mp3Input");
+  const audioBtn = document.getElementById("audioBtn");
+  const crtBtn = document.getElementById("crtBtn");
+  const crtOverlay = document.getElementById("crtOverlay");
+
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const modalKicker = document.getElementById("modalKicker");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalCopy = document.getElementById("modalCopy");
+  const modalSpecs = document.getElementById("modalSpecs");
+  const modalActions = document.getElementById("modalActions");
+  const startBtn = document.getElementById("startBtn");
+  const freeStartBtn = document.getElementById("freeStartBtn");
+
+  // =========================================================================
+  // 3. COLOR SCIENCE & PLASMA SPECTRUM HELPERS
+  // =========================================================================
+  function clamp(v, min, max) {
+    return v < min ? min : (v > max ? max : v);
+  }
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function lerpColor(c1, c2, t) {
+    return [
+      Math.round(lerp(c1[0], c2[0], t)),
+      Math.round(lerp(c1[1], c2[1], t)),
+      Math.round(lerp(c1[2], c2[2], t))
+    ];
+  }
+
+  // Maps air (0..100) using physical Bunsen two-zone oxidation + ionized plasma ramp (ZERO muddy RGB grey!)
+  // Below 44%: upper flame stays rich Solar Orange while electric blue-cyan oxidation rises from the muzzle!
+  // Above 44%: pure electric blue -> cyan -> indigo -> Ne-10 violet at 100% chroma!
+  function getSpectrum(airVal) {
+    const u = clamp(airVal / 100, 0, 1);
+    const stops = [
+      { t: 0.00, outer: [255, 68, 10],   mid: [255, 142, 32],  core: [255, 224, 128] }, // Deep Solar
+      { t: 0.28, outer: [255, 107, 43],  mid: [255, 178, 56],  core: [255, 240, 180] }, // Solar Orange #FF6B2B
+      { t: 0.42, outer: [255, 126, 36],  mid: [255, 190, 72],  core: [220, 248, 255] }, // Dual-Zone Bunsen Crest
+      { t: 0.50, outer: [0, 148, 255],   mid: [0, 229, 255],   core: [204, 252, 255] }, // Electric Cyan #00E5FF
+      { t: 0.74, outer: [82, 68, 248],   mid: [142, 94, 255],  core: [232, 212, 255] }, // Plasma Indigo
+      { t: 1.00, outer: [158, 44, 248],  mid: [216, 158, 255], core: [252, 242, 255] }  // Ne-10 Violet #D49BFF
+    ];
+
+    let s0 = stops[0], s1 = stops[stops.length - 1];
+    for (let i = 0; i < stops.length - 1; i++) {
+      if (u >= stops[i].t && u <= stops[i + 1].t) {
+        s0 = stops[i];
+        s1 = stops[i + 1];
+        break;
+      }
+    }
+    const localK = s1.t > s0.t ? (u - s0.t) / (s1.t - s0.t) : 0;
+    const outer = lerpColor(s0.outer, s1.outer, localK);
+    const mid = lerpColor(s0.mid, s1.mid, localK);
+    const core = lerpColor(s0.core, s1.core, localK);
+
+    // Physical height (0..1) of the blue-cyan Bunsen oxidation core climbing from muzzle!
+    const blueRise = u < 0.50 ? clamp((u - 0.06) / 0.42, 0.14, 1.0) : 0;
+
+    const kelvin = Math.round(1200 + u * u * 5600);
+    let label = "SOLAR";
+    if (u >= 0.72) label = "NE-10";
+    else if (u >= 0.44) label = "CYAN";
+    else if (u >= 0.30) label = "DUAL-OX";
+
+    // Ambient relight color stays vibrant blue/orange instead of washing to pale beige in dual-zone!
+    const ambient = (u >= 0.34 && u < 0.50) ? [0, 180, 255] : outer;
+
+    return {
+      outer,
+      mid,
+      core,
+      ambient,
+      blueRise,
+      outerCss: `rgb(${outer[0]},${outer[1]},${outer[2]})`,
+      midCss: `rgb(${mid[0]},${mid[1]},${mid[2]})`,
+      coreCss: `rgb(${core[0]},${core[1]},${core[2]})`,
+      rgba: (c, a) => `rgba(${c[0]},${c[1]},${c[2]},${a})`,
+      kelvin,
+      label
+    };
+  }
+
+  function getCoilLabel(coilVal) {
+    if (coilVal < 28) return "PLUME";
+    if (coilVal < 56) return "LANCE";
+    if (coilVal < 82) return "PINCH";
+    return "HELIX";
+  }
+
+  // Returns dynamic escalating dual-axis drifted target for current stage
+  function getCurrentTarget() {
+    if (state.freeSculpt) {
+      return { air: state.smoothAir, coil: state.smoothCoil };
+    }
+    const st = STAGES[state.stageIdx];
+    const t = state.t;
+    const gustA = st.gustAmp ? Math.sin(t * 2.12 + 0.4) * st.gustAmp : 0;
+    const gustC = st.gustAmp ? Math.cos(t * 1.79 + 1.6) * (st.gustAmp * 0.9) : 0;
+    const air = clamp(st.targetAir + Math.sin(t * st.speedAir) * st.driftAir + gustA, 6, 94);
+    const coil = clamp(st.targetCoil + Math.cos(t * st.speedCoil + 0.9) * st.driftCoil + gustC, 6, 94);
+    return { air, coil };
+  }
+
+  // Computes organic Bunsen/plasma half-width profile along normalized height y (0 = muzzle, 1 = tip)
+  function computeFlameProfile(y, airVal, coilVal, t, phaseOffset) {
+    const a = airVal / 100;
+    const c = coilVal / 100;
+    const baseHeight = lerp(0.68, 0.92, 0.4 * a + 0.6 * Math.sin(c * Math.PI * 0.72 + 0.25));
+
+    // Anchor tightly to the brass muzzle diameter (~11px half-width) at y=0,
+    // bloom organically outward through the waist, then taper into a sharp licking tip!
+    const muzzleRadius = 10.5;
+    const bellyRadius = lerp(38, 17, a) * lerp(1.18, 0.72, c);
+    const bloom = Math.sin(Math.pow(clamp(y, 0, 1), 0.58) * Math.PI);
+    const tipTaper = Math.pow(Math.max(0, 1 - y), lerp(0.45, 0.95, a));
+    let rawWidth = muzzleRadius * Math.pow(Math.max(0, 1 - y * 1.45), 1.6) + bellyRadius * bloom * (0.42 + 0.58 * tipTaper);
+
+    // Organic flame licking ripples (stronger on Solar Orange, razor-laminar on Cyan/Violet)
+    const lick = 1 + lerp(0.18, 0.04, a) * (
+      Math.sin(y * 13.0 - t * 9.5 + phaseOffset) * 0.65 +
+      Math.sin(y * 23.0 - t * 14.0 - phaseOffset * 1.3) * 0.35
+    ) * Math.sin(y * Math.PI);
+
+    // Sculpting envelopes: Plume -> Lance -> Pinch Nodes -> Helix
+    const pinchAmt = clamp((c - 0.32) / 0.45, 0, 1);
+    const pinchWave = 1 + pinchAmt * 0.38 * Math.sin(y * Math.PI * 6.5 - t * 6.5);
+
+    const helixAmt = clamp((c - 0.60) / 0.40, 0, 1);
+    const sway =
+      (Math.sin(y * 6.5 - t * lerp(5.4, 10.5, a) + phaseOffset) * lerp(16, 3.0, a) +
+       Math.sin(y * 12.5 - t * 8.2 + phaseOffset * 0.7) * lerp(5.5, 1.0, a)) * Math.pow(y, 1.15) +
+      helixAmt * Math.sin(y * Math.PI * 4.2 - t * 5.2 + phaseOffset) * 26 * Math.sin(y * Math.PI);
+
+    const width = Math.max(1.8, rawWidth * lick * pinchWave);
+    return { width, sway, heightFactor: baseHeight, helixAmt, pinchAmt };
+  }
+
+  // =========================================================================
+  // 4. PROCEDURAL DESERT-PSYCH WEBAUDIO ENGINE + HOT-SWAP MP3 FILTER
+  // =========================================================================
+  const audio = {
+    ctx: null,
+    masterGain: null,
+    burnerFilter: null,
+    burnerGain: null,
+    staticFilter: null,
+    staticGain: null,
+    musicFilter: null,
+    musicGain: null,
+    droneOsc1: null,
+    droneOsc2: null,
+    droneGain: null,
+    reverbNode: null,
+    reverbWet: null,
+    delayNode: null,
+    delayFeedback: null,
+    delayWet: null,
+    analyser: null,
+    freqData: null,
+    timeData: null,
+    customEl: null,
+    customSource: null,
+    nativeEl: null,
+    usingNativeFileAudio: false,
+    usingCustomMp3: false,
+    stepTimer: null,
+    stepIndex: 0
+  };
+
+  // Dusty Mojave D-minor / blues-pentatonic desert guitar riff (74 BPM, 16th/8th feel)
+  const DESERT_NOTES = [
+    146.83, // D3
+    0,
+    174.61, // F3
+    196.00, // G3
+    207.65, // G#3 (blue note)
+    196.00, // G3
+    174.61, // F3
+    146.83, // D3
+    130.81, // C3
+    0,
+    146.83, // D3
+    220.00, // A3
+    261.63, // C4
+    220.00, // A3
+    196.00, // G3
+    174.61  // F3
+  ];
+
+  function createNoiseBuffer(ctxAudio, seconds) {
+    const sampleRate = ctxAudio.sampleRate;
+    const len = Math.floor(sampleRate * seconds);
+    const buf = ctxAudio.createBuffer(1, len, sampleRate);
+    const data = buf.getChannelData(0);
+    let b0 = 0, b1 = 0, b2 = 0;
+    for (let i = 0; i < len; i++) {
+      const white = Math.random() * 2 - 1;
+      b0 = 0.997 * b0 + white * 0.029;
+      b1 = 0.985 * b1 + white * 0.032;
+      b2 = 0.950 * b2 + white * 0.048;
+      data[i] = (b0 + b1 + b2 + white * 0.05) * 1.4;
+    }
+    return buf;
+  }
+
+  function createSpringImpulse(ctxAudio) {
+    // Lean 0.65s vintage spring reverb tail (~65% lower DSP load than 1.8s stereo)
+    const rate = ctxAudio.sampleRate;
+    const len = Math.floor(rate * 0.65);
+    const buf = ctxAudio.createBuffer(2, len, rate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = buf.getChannelData(ch);
+      for (let i = 0; i < len; i++) {
+        const decay = Math.pow(1 - i / len, 2.8);
+        const springRipple = Math.sin(i * 0.019 + ch * 1.1) * 0.3 + 0.7;
+        d[i] = (Math.random() * 2 - 1) * decay * springRipple * 0.52;
+      }
+    }
+    return buf;
+  }
+
+  function playBrassTick(pitch) {
+    if (!audio.ctx || !state.audioOn) return;
+    const ac = audio.ctx;
+    const now = ac.currentTime;
+    const o = ac.createOscillator();
+    const g = ac.createGain();
+    o.type = "triangle";
+    o.frequency.setValueAtTime(pitch, now);
+    o.frequency.exponentialRampToValueAtTime(pitch * 0.45, now + 0.018);
+    g.gain.setValueAtTime(0.045, now);
+    g.gain.exponentialRampToValueAtTime(0.0001, now + 0.02);
+    o.connect(g);
+    g.connect(audio.masterGain);
+    o.start(now);
+    o.stop(now + 0.022);
+  }
+
+  function initAudio() {
+    if (audio.ctx) {
+      if (audio.ctx.state === "suspended") audio.ctx.resume();
+      return;
+    }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ac = new AC();
+    audio.ctx = ac;
+
+    audio.masterGain = ac.createGain();
+    audio.masterGain.gain.value = state.audioOn ? 0.8 : 0.0;
+    audio.masterGain.connect(ac.destination);
+
+    // 1) Burner Gas / Plasma Hiss Bed
+    const noiseBuf = createNoiseBuffer(ac, 3.0);
+    const burnerSrc = ac.createBufferSource();
+    burnerSrc.buffer = noiseBuf;
+    burnerSrc.loop = true;
+
+    audio.burnerFilter = ac.createBiquadFilter();
+    audio.burnerFilter.type = "bandpass";
+    audio.burnerFilter.frequency.value = 260;
+    audio.burnerFilter.Q.value = 1.6;
+
+    audio.burnerGain = ac.createGain();
+    audio.burnerGain.gain.value = 0.16;
+
+    burnerSrc.connect(audio.burnerFilter);
+    audio.burnerFilter.connect(audio.burnerGain);
+    audio.burnerGain.connect(audio.masterGain);
+    burnerSrc.start();
+
+    // 2) Shortwave Radio Static Layer (fades down as plasma locks!)
+    const staticSrc = ac.createBufferSource();
+    staticSrc.buffer = noiseBuf;
+    staticSrc.loop = true;
+
+    audio.staticFilter = ac.createBiquadFilter();
+    audio.staticFilter.type = "highpass";
+    audio.staticFilter.frequency.value = 1800;
+
+    audio.staticGain = ac.createGain();
+    audio.staticGain.gain.value = 0.07;
+
+    staticSrc.connect(audio.staticFilter);
+    audio.staticFilter.connect(audio.staticGain);
+    audio.staticGain.connect(audio.masterGain);
+    staticSrc.start();
+
+    // 3) Clean Mastering Bus (Filtered by Resonance Lock + Bypassable Reverb/Delay + AnalyserNode)
+    audio.musicFilter = ac.createBiquadFilter();
+    audio.musicFilter.type = "lowpass";
+    audio.musicFilter.frequency.value = 650;
+    audio.musicFilter.Q.value = 2.4;
+
+    audio.musicGain = ac.createGain();
+    audio.musicGain.gain.value = 0.55;
+
+    audio.analyser = ac.createAnalyser();
+    audio.analyser.fftSize = 1024; // ~46.9 Hz/bin at 48 kHz for crisp D-sub & broken-glass chime bands
+    audio.analyser.smoothingTimeConstant = 0.78;
+    audio.freqData = new Uint8Array(audio.analyser.frequencyBinCount);
+    audio.timeData = new Uint8Array(audio.analyser.fftSize);
+
+    audio.reverbNode = ac.createConvolver();
+    audio.reverbNode.buffer = createSpringImpulse(ac);
+    audio.reverbWet = ac.createGain();
+    audio.reverbWet.gain.value = 0.36;
+
+    audio.delayNode = ac.createDelay(1.0);
+    audio.delayNode.delayTime.value = 0.405; // dotted 8th at 74 BPM (synth only)
+    audio.delayFeedback = ac.createGain();
+    audio.delayFeedback.gain.value = 0.34;
+    audio.delayWet = ac.createGain();
+    audio.delayWet.gain.value = 0.28;
+
+    audio.musicFilter.connect(audio.musicGain);
+    audio.musicGain.connect(audio.analyser);
+    audio.analyser.connect(audio.masterGain);
+
+    audio.musicFilter.connect(audio.reverbNode);
+    audio.reverbNode.connect(audio.reverbWet);
+    audio.reverbWet.connect(audio.masterGain);
+
+    audio.musicFilter.connect(audio.delayNode);
+    audio.delayNode.connect(audio.delayFeedback);
+    audio.delayFeedback.connect(audio.delayNode);
+    audio.delayNode.connect(audio.delayWet);
+    audio.delayWet.connect(audio.masterGain);
+
+    // 4) Warm Analog Reese Sub-Bass Drone (D1 / D2)
+    audio.droneOsc1 = ac.createOscillator();
+    audio.droneOsc2 = ac.createOscillator();
+    audio.droneOsc1.type = "sawtooth";
+    audio.droneOsc2.type = "triangle";
+    audio.droneOsc1.frequency.value = 73.42; // D2
+    audio.droneOsc2.frequency.value = 73.92; // gentle detune
+
+    const droneLow = ac.createBiquadFilter();
+    droneLow.type = "lowpass";
+    droneLow.frequency.value = 220;
+
+    audio.droneGain = ac.createGain();
+    audio.droneGain.gain.value = 0.14;
+
+    audio.droneOsc1.connect(droneLow);
+    audio.droneOsc2.connect(droneLow);
+    droneLow.connect(audio.droneGain);
+    audio.droneGain.connect(audio.masterGain);
+    audio.droneOsc1.start();
+    audio.droneOsc2.start();
+
+    // 5) Start 74 BPM Desert-Blues Guitar Stepper
+    if (!audio.stepTimer) {
+      const stepMs = (60 / 74) * 500; // 8th-note pocket at 74 BPM (~405ms)
+      audio.stepTimer = setInterval(playDesertStep, stepMs);
+    }
+  }
+
+  function playDesertStep() {
+    if (!audio.ctx || !state.started || !state.audioOn || audio.usingCustomMp3) return;
+    const ac = audio.ctx;
+    const now = ac.currentTime;
+    const lockNorm = clamp(state.lockPct / 100, 0, 1);
+
+    const note = DESERT_NOTES[audio.stepIndex % DESERT_NOTES.length];
+    audio.stepIndex++;
+    if (!note) return;
+
+    // Sparse dusty feel at low lock, richer harmonic slide phrasing at high lock
+    if (lockNorm < 0.35 && audio.stepIndex % 2 === 0) return;
+
+    const osc = ac.createOscillator();
+    const oscBody = ac.createOscillator();
+    const env = ac.createGain();
+    const toneFilter = ac.createBiquadFilter();
+
+    osc.type = "sawtooth";
+    oscBody.type = "triangle";
+
+    // Subtle dusty slide-guitar bend into the note!
+    const octaveShift = (state.smoothAir > 65 && audio.stepIndex % 4 === 0) ? 2 : 1;
+    const targetFreq = note * octaveShift;
+    osc.frequency.setValueAtTime(targetFreq * 0.965, now);
+    osc.frequency.exponentialRampToValueAtTime(targetFreq, now + 0.085);
+    oscBody.frequency.setValueAtTime(targetFreq * 0.5, now);
+
+    toneFilter.type = "lowpass";
+    toneFilter.frequency.setValueAtTime(lerp(520, 2600, lockNorm), now);
+    toneFilter.frequency.exponentialRampToValueAtTime(340, now + 0.72);
+
+    const peak = lerp(0.06, 0.21, lockNorm);
+    env.gain.setValueAtTime(0.0001, now);
+    env.gain.linearRampToValueAtTime(peak, now + 0.018);
+    env.gain.exponentialRampToValueAtTime(0.0001, now + 0.85);
+
+    osc.connect(toneFilter);
+    oscBody.connect(toneFilter);
+    toneFilter.connect(env);
+    env.connect(audio.musicFilter);
+
+    osc.start(now);
+    oscBody.start(now);
+    osc.stop(now + 0.9);
+    oscBody.stop(now + 0.9);
+  }
+
+  function playLockChime(isFinal) {
+    if (!audio.ctx || !state.audioOn) return;
+    const ac = audio.ctx;
+    const now = ac.currentTime;
+    const notes = isFinal ? [293.66, 349.23, 440.0, 587.33, 880.0] : [293.66, 440.0, 587.33];
+    notes.forEach((f, idx) => {
+      const o = ac.createOscillator();
+      const g = ac.createGain();
+      o.type = "sine";
+      const t0 = now + idx * 0.07;
+      o.frequency.setValueAtTime(f, t0);
+      g.gain.setValueAtTime(0.0001, t0);
+      g.gain.linearRampToValueAtTime(0.14, t0 + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.4);
+      o.connect(g);
+      g.connect(audio.reverbNode || audio.masterGain);
+      g.connect(audio.masterGain);
+      o.start(t0);
+      o.stop(t0 + 1.45);
+    });
+  }
+
+  function updateAudioTelemetry() {
+    if (!audio.ctx) return;
+    const now = audio.ctx.currentTime;
+    const a = state.smoothAir / 100;
+    const c = state.smoothCoil / 100;
+    const lockNorm = state.freeSculpt ? 1.0 : clamp(state.lockPct / 100, 0, 1);
+    const isCustom = audio.usingCustomMp3;
+
+    // Master mute
+    audio.masterGain.gain.setTargetAtTime(state.audioOn ? 0.85 : 0.0, now, 0.06);
+
+    // Burner gas acoustic sweep (subtle when custom MP3 plays so mix stays crisp!)
+    audio.burnerFilter.frequency.setTargetAtTime(lerp(170, 2400, a * a), now, 0.08);
+    audio.burnerFilter.Q.setTargetAtTime(lerp(1.0, 4.5, a), now, 0.08);
+    const burnerFloor = isCustom ? 0.07 : 0.14;
+    const burnerCeil = isCustom ? 0.14 : 0.24;
+    audio.burnerGain.gain.setTargetAtTime(lerp(burnerFloor, burnerCeil, a * 0.6 + c * 0.4), now, 0.08);
+
+    // Radio static clears smoothly as plasma aligns
+    audio.staticGain.gain.setTargetAtTime(lerp(0.09, 0.004, lockNorm * lockNorm), now, 0.1);
+
+    // Clean Mastering Music Filter: opens all the way to 18,000 Hz (Q = 1.1 on lock!)
+    // Tracks each stage's dynamic lockThreshold so CH 01 (84%) & CH 02 (85%) bloom cleanly on lock!
+    const lockMin = state.freeSculpt ? 0.86 : (STAGES[state.stageIdx].lockThreshold / 100);
+    const cutoff = lockNorm >= lockMin
+      ? lerp(8500, 18000, clamp((lockNorm - lockMin) / Math.max(0.05, 1 - lockMin), 0, 1))
+      : lerp(380, 8500, Math.pow(lockNorm / Math.max(0.1, lockMin), 1.55));
+    const targetQ = lockNorm >= lockMin ? 1.1 : lerp(2.6, 1.35, lockNorm / Math.max(0.1, lockMin));
+    audio.musicFilter.frequency.setTargetAtTime(cutoff, now, 0.09);
+    audio.musicFilter.Q.setTargetAtTime(targetQ, now, 0.1);
+    audio.musicGain.gain.setTargetAtTime(lerp(0.32, isCustom ? 0.92 : 0.72, lockNorm), now, 0.09);
+
+    // Sync local file:// direct native Audio element volume cleanly so Chrome never zeroes it
+    if (audio.nativeEl && audio.usingNativeFileAudio) {
+      audio.nativeEl.volume = state.audioOn ? clamp(lerp(0.34, 0.92, lockNorm), 0, 1) : 0;
+    }
+
+    // When custom MP3 plays, smoothly bypass 73.42 Hz D2 drone + 74 BPM delay + reverb
+    // so the user's pre-mixed Flow track stays 100% in-key, on-tempo, and smear-free!
+    if (isCustom) {
+      audio.droneGain.gain.setTargetAtTime(0.0, now, 0.12);
+      if (audio.reverbWet) audio.reverbWet.gain.setTargetAtTime(0.0, now, 0.12);
+      if (audio.delayWet) audio.delayWet.gain.setTargetAtTime(0.0, now, 0.12);
+    } else {
+      audio.droneOsc1.frequency.setTargetAtTime(73.42 * (1 + (c - 0.5) * 0.012), now, 0.15);
+      audio.droneGain.gain.setTargetAtTime(lerp(0.11, 0.2, lockNorm), now, 0.15);
+      if (audio.reverbWet) audio.reverbWet.gain.setTargetAtTime(0.36, now, 0.12);
+      if (audio.delayWet) audio.delayWet.gain.setTargetAtTime(0.28, now, 0.12);
+    }
+  }
+
+  function sampleAudioEnergy() {
+    if (!state.audioOn || !state.started) {
+      state.kickEnergy *= 0.88;
+      state.midHighEnergy *= 0.88;
+      return;
+    }
+    // Fallback rhythmic 84-BPM Mojave pulse only when playing local file:// native audio directly
+    // (On itch.io / https:// / blob: LOAD MP3, true 1024-FFT WebAudio analyser drives everything!)
+    if (audio.usingNativeFileAudio && audio.nativeEl && !audio.nativeEl.paused) {
+      const beatPhase = (audio.nativeEl.currentTime * (84 / 60)) % 1.0;
+      const synthKick = Math.pow(Math.max(0, 1 - beatPhase * 3.4), 2.2) * 0.65;
+      const chimePhase = (audio.nativeEl.currentTime * (84 / 30) + 0.35) % 1.0;
+      const synthChime = Math.pow(Math.max(0, 1 - chimePhase * 4.5), 2.5) * 0.52;
+      state.kickEnergy = lerp(state.kickEnergy, synthKick, 0.35);
+      state.midHighEnergy = lerp(state.midHighEnergy, synthChime, 0.30);
+      return;
+    }
+    if (!audio.analyser || !audio.freqData) {
+      state.kickEnergy *= 0.88;
+      state.midHighEnergy *= 0.88;
+      return;
+    }
+    audio.analyser.getByteFrequencyData(audio.freqData);
+    // 1024-FFT (~46.9 Hz/bin): Sub & floor-tom throb (bins 1-4, ~47-188 Hz)
+    let kickSum = 0;
+    for (let i = 1; i <= 4; i++) kickSum += audio.freqData[i];
+    const kickRaw = clamp(kickSum / (4 * 215), 0, 1);
+
+    // 1024-FFT: Weeping tube-guitar bends & chimes tuned to Radio Mojave (bins 20-140, ~938 Hz - 6.56 kHz)
+    let midSum = 0;
+    for (let i = 20; i <= 140; i++) midSum += audio.freqData[i];
+    const midRaw = clamp(midSum / (121 * 92), 0, 1);
+
+    // Punchy attack, smooth decay
+    state.kickEnergy = kickRaw > state.kickEnergy
+      ? lerp(state.kickEnergy, kickRaw, 0.55)
+      : lerp(state.kickEnergy, kickRaw, 0.18);
+    state.midHighEnergy = midRaw > state.midHighEnergy
+      ? lerp(state.midHighEnergy, midRaw, 0.52)
+      : lerp(state.midHighEnergy, midRaw, 0.18);
+  }
+
+  function loadAudioSourceUrl(url, displayName) {
+    initAudio();
+    const isBlob = /^blob:/i.test(url);
+    const isFileLocal = window.location.protocol === "file:" && !isBlob;
+
+    // On file:// double-click, Chrome zeroes relative MP3s attached to createMediaElementSource().
+    // Route relative default MP3 through native <audio> on file:// so it ALWAYS plays clean stereo,
+    // while itch.io (https://) and drag-dropped blob: MP3s run through the full 1024-FFT WebAudio bus!
+    if (isFileLocal) {
+      if (audio.customEl) audio.customEl.pause();
+      if (!audio.nativeEl) {
+        const nel = new Audio();
+        nel.loop = true;
+        nel.addEventListener("playing", () => {
+          audio.usingNativeFileAudio = true;
+          audio.usingCustomMp3 = true;
+          mp3Btn.textContent = "RADIO MOJAVE";
+          mp3Btn.classList.add("mp3-loaded");
+        });
+        nel.addEventListener("error", () => {
+          audio.usingNativeFileAudio = false;
+          audio.usingCustomMp3 = false;
+          mp3Btn.textContent = "LOAD MP3";
+          mp3Btn.classList.remove("mp3-loaded");
+        });
+        audio.nativeEl = nel;
+      } else {
+        audio.nativeEl.pause();
+      }
+      state.customTrackName = displayName;
+      audio.nativeEl.volume = state.audioOn ? 0.65 : 0;
+      audio.nativeEl.src = url;
+      audio.nativeEl.play().catch(() => {
+        audio.usingNativeFileAudio = false;
+        audio.usingCustomMp3 = false;
+      });
+      return;
+    }
+
+    // Standard https:// (itch.io / renderwithoutcode.com) or blob: (LOAD MP3 / drag-and-drop)
+    if (audio.nativeEl) {
+      audio.nativeEl.pause();
+      audio.usingNativeFileAudio = false;
+    }
+    const isCross = isCrossOriginHttp(url);
+    if (!audio.customEl) {
+      const el = new Audio();
+      if (isCross) el.crossOrigin = "anonymous";
+      el.loop = true;
+
+      el.addEventListener("playing", () => {
+        audio.usingCustomMp3 = true;
+        mp3Btn.textContent = isBlob ? "FLOW MP3 ON" : "RADIO MOJAVE";
+        mp3Btn.classList.add("mp3-loaded");
+        if (isBlob) {
+          nomadTicker.textContent = `CLEAN MASTER BUS: "${state.customTrackName}" active (1024-FFT tuned, drone & delay bypassed, 18 kHz open lock)!`;
+        }
+      });
+
+      el.addEventListener("error", () => {
+        audio.usingCustomMp3 = false;
+        mp3Btn.textContent = "LOAD MP3";
+        mp3Btn.classList.remove("mp3-loaded");
+        if (isBlob) {
+          nomadTicker.textContent = "CUSTOM AUDIO FALLBACK: Local file unavailable, running built-in Mojave synth cleanly.";
+        }
+      });
+
+      const src = audio.ctx.createMediaElementSource(el);
+      src.connect(audio.musicFilter);
+      audio.customEl = el;
+      audio.customSource = src;
+    } else {
+      audio.customEl.pause();
+      if (isCross) audio.customEl.crossOrigin = "anonymous";
+      else audio.customEl.removeAttribute("crossorigin");
+    }
+    state.customTrackName = displayName;
+    audio.customEl.src = url;
+    audio.customEl.play().catch(() => {
+      audio.usingCustomMp3 = false;
+    });
+  }
+
+  function loadCustomAudioFile(file) {
+    const url = URL.createObjectURL(file);
+    loadAudioSourceUrl(url, file.name.replace(/\.[^.]+$/, ""));
+  }
+
+  // =========================================================================
+  // 5. PARTICLES & MOJAVE ENVIRONMENT
+  // =========================================================================
+  const sparks = [];
+  const dust = [];
+  const stars = [];
+
+  for (let i = 0; i < 65; i++) {
+    stars.push({
+      x: Math.random(),
+      y: Math.random() * 0.56,
+      r: 0.6 + Math.random() * 1.4,
+      tw: Math.random() * Math.PI * 2
+    });
+  }
+  for (let i = 0; i < 28; i++) {
+    dust.push({
+      x: Math.random(),
+      y: Math.random(),
+      vx: 0.006 + Math.random() * 0.012,
+      vy: (Math.random() - 0.5) * 0.004,
+      r: 1 + Math.random() * 1.8
+    });
+  }
+
+  function spawnSpark(x, y, spec, airVal, coilVal) {
+    if (sparks.length > 140) return;
+    const a = airVal / 100;
+    const c = coilVal / 100;
+    sparks.push({
+      x: x + (Math.random() - 0.5) * lerp(28, 12, a),
+      y: y - Math.random() * 20,
+      vx: (Math.random() - 0.5) * lerp(26, 68, c),
+      vy: -lerp(90, 260, a) * (0.65 + Math.random() * 0.7),
+      life: 0.55 + Math.random() * 0.75,
+      maxLife: 1.0,
+      size: 1.2 + Math.random() * 2.4,
+      color: Math.random() < 0.5 ? spec.outer : spec.mid
+    });
+  }
+
+  // =========================================================================
+  // 6. BARE-METAL CANVAS RESIZE & 3-PLANE PARALLAX OFFSCREEN CACHE
+  // =========================================================================
+  let cw = 960;
+  let ch = 540;
+  let onAfterResize = null;
+  const PARALLAX_PAD = 20; // Overscan margin so shifted parallax layers never expose edges!
+  const skyCanvas = document.createElement("canvas");
+  const skyCtx = skyCanvas.getContext("2d", { alpha: false });
+  const ridgeCanvas = document.createElement("canvas");
+  const ridgeCtx = ridgeCanvas.getContext("2d");
+  const midCanvas = document.createElement("canvas");
+  const midCtx = midCanvas.getContext("2d");
+  const benchCanvas = document.createElement("canvas");
+  const benchCtx = benchCanvas.getContext("2d");
+
+  // 5 Mojave Horizon Relay Towers (light up one-by-one as stages lock!)
+  const HORIZON_TOWERS = [
+    { xFrac: 0.08, ridgeOffset: 8,   h: 40, color: [255, 107, 43] },
+    { xFrac: 0.20, ridgeOffset: -6,  h: 44, color: [0, 229, 255]  },
+    { xFrac: 0.72, ridgeOffset: 6,   h: 42, color: [0, 229, 255]  },
+    { xFrac: 0.85, ridgeOffset: -16, h: 48, color: [168, 85, 247] },
+    { xFrac: 0.94, ridgeOffset: -4,  h: 38, color: [216, 158, 255]}
+  ];
+
+  function drawJoshuaTreeOn(targetCtx, x, groundY, scale, silhouetteColor) {
+    targetCtx.save();
+    targetCtx.translate(x, groundY);
+    targetCtx.scale(scale, scale);
+    targetCtx.strokeStyle = silhouetteColor;
+    targetCtx.fillStyle = silhouetteColor;
+    targetCtx.lineCap = "round";
+    targetCtx.lineJoin = "round";
+
+    targetCtx.lineWidth = 7;
+    targetCtx.beginPath();
+    targetCtx.moveTo(0, 0);
+    targetCtx.quadraticCurveTo(-3, -35, 1, -68);
+    targetCtx.stroke();
+
+    const branches = [
+      [0, -34, -22, -46, -26, -70],
+      [1, -44, 24, -56, 28, -82],
+      [-1, -58, -14, -76, -16, -94],
+      [2, -62, 13, -78, 12, -96]
+    ];
+    targetCtx.lineWidth = 4.5;
+    branches.forEach(b => {
+      targetCtx.beginPath();
+      targetCtx.moveTo(b[0], b[1]);
+      targetCtx.quadraticCurveTo(b[2], b[3], b[4], b[5]);
+      targetCtx.stroke();
+      targetCtx.beginPath();
+      targetCtx.arc(b[4], b[5], 8, 0, Math.PI * 2);
+      targetCtx.fill();
+    });
+    targetCtx.beginPath();
+    targetCtx.arc(1, -74, 9, 0, Math.PI * 2);
+    targetCtx.fill();
+    targetCtx.restore();
+  }
+
+  function rebuildStaticBackdrop() {
+    const pad = PARALLAX_PAD;
+    const pw = cw + pad * 2;
+    const ph = ch + pad * 2;
+    const benchY = ch * 0.80;
+    const ridgeY = benchY - ch * 0.13;
+
+    // LAYER 1: Mojave Twilight Sky + Starfield (skip procedural stars when custom sky plate is active!)
+    skyCanvas.width = pw;
+    skyCanvas.height = ph;
+    if (customPlates.sky) {
+      skyCtx.drawImage(customPlates.sky, 0, 0, pw, ph);
+    } else {
+      const skyGrad = skyCtx.createLinearGradient(0, pad, 0, pad + benchY);
+      skyGrad.addColorStop(0, "#030b11");
+      skyGrad.addColorStop(0.55, "#081b26");
+      skyGrad.addColorStop(1, "#112834");
+      skyCtx.fillStyle = skyGrad;
+      skyCtx.fillRect(0, 0, pw, ph);
+
+      for (let i = 0; i < stars.length; i++) {
+        const s = stars[i];
+        const alpha = 0.25 + (i % 5) * 0.12;
+        skyCtx.fillStyle = `rgba(220, 245, 255, ${alpha.toFixed(2)})`;
+        skyCtx.beginPath();
+        skyCtx.arc(pad + s.x * cw, pad + s.y * benchY, s.r, 0, Math.PI * 2);
+        skyCtx.fill();
+      }
+    }
+
+    // LAYER 2: Distant Mojave Ridge & 5 Steel Relay Towers (or optional custom ridge plate)
+    ridgeCanvas.width = pw;
+    ridgeCanvas.height = ph;
+    ridgeCtx.clearRect(0, 0, pw, ph);
+    if (customPlates.ridge) {
+      ridgeCtx.drawImage(customPlates.ridge, 0, 0, pw, ph);
+    } else {
+      ridgeCtx.fillStyle = "#06141c";
+      ridgeCtx.beginPath();
+      ridgeCtx.moveTo(0, ph);
+      ridgeCtx.lineTo(0, pad + ridgeY + 18);
+      ridgeCtx.lineTo(pad + cw * 0.14, pad + ridgeY - 12);
+      ridgeCtx.lineTo(pad + cw * 0.29, pad + ridgeY + 6);
+      ridgeCtx.lineTo(pad + cw * 0.47, pad + ridgeY - 6);
+      ridgeCtx.lineTo(pad + cw * 0.68, pad + ridgeY + 10);
+      ridgeCtx.lineTo(pad + cw * 0.85, pad + ridgeY - 18);
+      ridgeCtx.lineTo(pw, pad + ridgeY + 2);
+      ridgeCtx.lineTo(pw, ph);
+      ridgeCtx.closePath();
+      ridgeCtx.fill();
+
+      ridgeCtx.strokeStyle = "rgba(115, 168, 190, 0.36)";
+      ridgeCtx.lineWidth = 1.3;
+      HORIZON_TOWERS.forEach(tw => {
+        const tx = pad + cw * tw.xFrac;
+        const baseY = pad + ridgeY + tw.ridgeOffset;
+        ridgeCtx.beginPath();
+        ridgeCtx.moveTo(tx - 6, baseY);
+        ridgeCtx.lineTo(tx, baseY - tw.h);
+        ridgeCtx.lineTo(tx + 6, baseY);
+        ridgeCtx.moveTo(tx - 3.5, baseY - tw.h * 0.42);
+        ridgeCtx.lineTo(tx + 3.5, baseY - tw.h * 0.42);
+        ridgeCtx.stroke();
+      });
+    }
+
+    // LAYER 3: Mid-ground Twin Joshua Trees (or optional custom midground plate)
+    midCanvas.width = pw;
+    midCanvas.height = ph;
+    midCtx.clearRect(0, 0, pw, ph);
+    if (customPlates.midground) {
+      midCtx.drawImage(customPlates.midground, 0, 0, pw, ph);
+    } else {
+      drawJoshuaTreeOn(midCtx, pad + cw * 0.13, pad + benchY - 8, Math.min(1.05, ch / 470), "#051017");
+      drawJoshuaTreeOn(midCtx, pad + cw * 0.89, pad + benchY - 8, Math.min(0.86, ch / 530), "#051017");
+    }
+
+    // LAYER 4 (FIXED 0px FOREGROUND): Lab Window Mullions + Dark Slate Benchtop
+    benchCanvas.width = cw;
+    benchCanvas.height = ch;
+    benchCtx.clearRect(0, 0, cw, ch);
+    benchCtx.strokeStyle = "rgba(30, 70, 89, 0.42)";
+    benchCtx.lineWidth = 2;
+    benchCtx.beginPath();
+    benchCtx.moveTo(cw * 0.25, 0);
+    benchCtx.lineTo(cw * 0.25, benchY);
+    benchCtx.moveTo(cw * 0.75, 0);
+    benchCtx.lineTo(cw * 0.75, benchY);
+    benchCtx.stroke();
+
+    const benchGrad = benchCtx.createLinearGradient(0, benchY, 0, ch);
+    benchGrad.addColorStop(0, "#10222b");
+    benchGrad.addColorStop(0.22, "#09151c");
+    benchGrad.addColorStop(1, "#040a0e");
+    benchCtx.fillStyle = benchGrad;
+    benchCtx.fillRect(0, benchY, cw, ch - benchY);
+  }
+
+  function resizeCanvas() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    const rawW = Math.max(240, Math.floor(rect.width));
+    const rawH = Math.max(180, Math.floor(rect.height));
+    // Smart internal resolution cap (<= 1280px wide, 1x pixel buffer on desktop)
+    // Eliminates 4x-9x GPU overdraw on 1440p/4K displays while keeping DOM HUD native crisp!
+    const scaleDown = rawW > 1280 ? 1280 / rawW : 1;
+    const nextW = Math.max(240, Math.round(rawW * scaleDown));
+    const nextH = Math.max(180, Math.round(rawH * scaleDown));
+    if (canvas.width !== nextW || canvas.height !== nextH) {
+      cw = nextW;
+      ch = nextH;
+      canvas.width = nextW;
+      canvas.height = nextH;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      rebuildStaticBackdrop();
+      if (onAfterResize) onAfterResize();
+    }
+  }
+  window.addEventListener("resize", resizeCanvas);
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(resizeCanvas).observe(canvas.parentElement);
+  }
+  initCustomPlates();
+  resizeCanvas();
+
+  function drawBackdrop(spec, t) {
+    const cx = cw * 0.5;
+    const benchY = ch * 0.80;
+    const ridgeY = benchY - ch * 0.13;
+    const muzzleY = benchY - Math.min(118, ch * 0.22);
+    const pad = PARALLAX_PAD;
+    const px = state.smoothPtrX;
+    const py = state.smoothPtrY;
+
+    // Multi-plane parallax offsets: Sky (2px), Ridge & Towers (7px), Joshua Trees (14px), Chamber (0px)
+    const skyDx = -px * 2;
+    const skyDy = -py * 1.5;
+    const ridgeDx = -px * 7;
+    const ridgeDy = -py * 4;
+    const midDx = -px * 14;
+    const midDy = -py * 7;
+
+    // 1) Blit Sky & Stars (Plane 1)
+    ctx.drawImage(skyCanvas, -pad + skyDx, -pad + skyDy);
+
+    // 2) Live Plasma Ambient Sky Wash (Zero shadowBlur, pulses subtly with audio kick!)
+    const ambCol = spec.ambient || spec.outer;
+    const kickBoost = state.kickEnergy * 0.14;
+    const glowBoost = 0.24 + (state.lockPct / 100) * 0.22 + state.stageFlash * 0.34 + state.skyAurora * 0.35 + kickBoost;
+    const plasmaAmbient = ctx.createRadialGradient(cx, muzzleY - ch * 0.18, 12, cx, muzzleY - ch * 0.1, Math.max(cw, ch) * (0.58 + state.kickEnergy * 0.08));
+    plasmaAmbient.addColorStop(0, spec.rgba(ambCol, Math.min(0.62, glowBoost)));
+    plasmaAmbient.addColorStop(0.45, spec.rgba(spec.mid, Math.min(0.20, glowBoost * 0.30)));
+    plasmaAmbient.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = plasmaAmbient;
+    ctx.fillRect(0, 0, cw, benchY);
+
+    // 3) Blit Mojave Ridge & 5 Relay Tower Lattices (Plane 2)
+    ctx.drawImage(ridgeCanvas, -pad + ridgeDx, -pad + ridgeDy);
+
+    // 4) Dynamic Neon Relay Beacons & Microwave Arcs (tracked strictly to Plane 2!)
+    const litTowers = state.freeSculpt ? Math.min(5, Math.ceil((state.smoothAir / 100) * 5)) : state.clearedCount;
+    let prevLit = null;
+    for (let i = 0; i < HORIZON_TOWERS.length; i++) {
+      const tw = HORIZON_TOWERS[i];
+      const tx = cw * tw.xFrac + ridgeDx;
+      const tipY = ridgeY + tw.ridgeOffset - tw.h - 2 + ridgeDy;
+      const isLit = i < litTowers || state.skyAurora > 0.2;
+      const blink = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(t * 3.4 + i * 1.1));
+
+      if (isLit) {
+        const tc = tw.color;
+        const beamGrad = ctx.createLinearGradient(tx, tipY, tx, tipY - ch * 0.35);
+        beamGrad.addColorStop(0, `rgba(${tc[0]},${tc[1]},${tc[2]},${(0.42 + state.midHighEnergy * 0.24).toFixed(2)})`);
+        beamGrad.addColorStop(1, `rgba(${tc[0]},${tc[1]},${tc[2]},0)`);
+        ctx.strokeStyle = beamGrad;
+        ctx.lineWidth = 3 + state.kickEnergy * 1.8;
+        ctx.beginPath();
+        ctx.moveTo(tx, tipY);
+        ctx.lineTo(tx, tipY - ch * 0.35);
+        ctx.stroke();
+
+        ctx.fillStyle = `rgba(${tc[0]},${tc[1]},${tc[2]},${0.34 * blink})`;
+        ctx.beginPath();
+        ctx.arc(tx, tipY, 9 + state.kickEnergy * 4, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = `rgba(255,255,255,${0.90 * blink})`;
+        ctx.beginPath();
+        ctx.arc(tx, tipY, 2.8, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (prevLit) {
+          ctx.strokeStyle = `rgba(${tc[0]},${tc[1]},${tc[2]},${(0.22 + state.midHighEnergy * 0.22).toFixed(2)})`;
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(prevLit.x, prevLit.y);
+          ctx.quadraticCurveTo((prevLit.x + tx) * 0.5, Math.min(prevLit.y, tipY) - 24, tx, tipY);
+          ctx.stroke();
+        }
+        prevLit = { x: tx, y: tipY };
+      } else {
+        ctx.fillStyle = `rgba(255, 90, 40, ${0.32 * blink})`;
+        ctx.beginPath();
+        ctx.arc(tx, tipY, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    // 5) Blit Mid-Ground Twin Joshua Trees (Plane 3)
+    ctx.drawImage(midCanvas, -pad + midDx, -pad + midDy);
+
+    // 6) Blit Fixed Foreground Lab Window Mullions & Slate Benchtop (0px shift)
+    ctx.drawImage(benchCanvas, 0, 0);
+
+    // 7) Live Plasma Rim Line & Beat-Reactive Specular Reflection Pool on Benchtop
+    ctx.strokeStyle = spec.rgba(ambCol, 0.52 + state.kickEnergy * 0.25);
+    ctx.lineWidth = 1.5;
+    ctx.beginPath();
+    ctx.moveTo(0, benchY);
+    ctx.lineTo(cw, benchY);
+    ctx.stroke();
+
+    const poolRad = cw * (0.32 + state.kickEnergy * 0.10);
+    const pool = ctx.createRadialGradient(cx, benchY + 14, 8, cx, benchY + 24, poolRad);
+    pool.addColorStop(0, spec.rgba(ambCol, 0.34 + state.kickEnergy * 0.22));
+    pool.addColorStop(0.5, spec.rgba(spec.mid, 0.11 + state.kickEnergy * 0.08));
+    pool.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = pool;
+    ctx.fillRect(0, benchY, cw, ch - benchY);
+
+    return { cx, benchY, muzzleY };
+  }
+
+  function drawBorosilicateRings(cx, muzzleY, maxH, coilVal, spec, lockNorm, t) {
+    const c = coilVal / 100;
+    const ambCol = spec.ambient || spec.outer;
+    const ringCount = 3;
+    ctx.save();
+    for (let i = 0; i < ringCount; i++) {
+      const frac = 0.22 + i * 0.26;
+      const ry = muzzleY - maxH * frac;
+      const rx = lerp(74, 42, c) + Math.sin(t * 2.4 + i * 1.3) * (3 + c * 6);
+      const ryRad = lerp(11, 16, c);
+      const glowAlpha = 0.26 + lockNorm * 0.44 + state.stageFlash * 0.28;
+
+      // Outer glass bloom pass (replaces expensive shadowBlur!)
+      ctx.strokeStyle = spec.rgba(ambCol, glowAlpha * 0.34);
+      ctx.lineWidth = 7.5 + lockNorm * 2.5;
+      ctx.beginPath();
+      ctx.ellipse(cx, ry, rx, ryRad, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Crisp ring core
+      ctx.strokeStyle = spec.rgba(spec.mid, Math.min(0.95, glowAlpha + 0.12));
+      ctx.lineWidth = 2.0 + lockNorm * 1.1;
+      ctx.beginPath();
+      ctx.ellipse(cx, ry, rx, ryRad, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      // Inner specular glass highlight + broken-glass guitar chime glint (bins 55-190)
+      const glint = clamp(state.midHighEnergy * 0.72, 0, 0.72);
+      ctx.strokeStyle = `rgba(235, 252, 255, ${Math.min(0.98, 0.24 + lockNorm * 0.45 + glint).toFixed(2)})`;
+      ctx.lineWidth = 1 + glint * 1.4;
+      ctx.beginPath();
+      ctx.ellipse(cx, ry, rx - 3, ryRad - 1.5, 0, Math.PI * 0.08, Math.PI * 0.92);
+      ctx.stroke();
+
+      // Shattered-glass specular glint spark traveling along the borosilicate rim on chime peaks
+      if (state.midHighEnergy > 0.28) {
+        const ang = (t * 2.6 + i * 2.1) % (Math.PI * 2);
+        const gx = cx + Math.cos(ang) * (rx - 2);
+        const gy = ry + Math.sin(ang) * (ryRad - 1);
+        const gAlpha = clamp((state.midHighEnergy - 0.24) * 1.45, 0, 0.95);
+        ctx.fillStyle = `rgba(255, 255, 255, ${gAlpha.toFixed(2)})`;
+        ctx.fillRect(gx - 2.2, gy - 0.8, 4.4, 1.6);
+        ctx.fillRect(gx - 0.8, gy - 2.2, 1.6, 4.4);
+      }
+
+      // Side brass support struts
+      ctx.strokeStyle = "rgba(190, 142, 64, 0.55)";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - rx - 2, ry);
+      ctx.lineTo(cx - rx - 18, ry);
+      ctx.moveTo(cx + rx + 2, ry);
+      ctx.lineTo(cx + rx + 18, ry);
+      ctx.stroke();
+
+      // High-voltage resonance lock arcs crackling off the struts on active stage lock!
+      const lockMin = state.freeSculpt ? 0.86 : STAGES[state.stageIdx].lockThreshold / 100;
+      if ((lockNorm >= lockMin || (state.freeSculpt && c > 0.65)) && ((i + Math.floor(t * 10)) % 2 === 0)) {
+        const side = i % 2 === 0 ? -1 : 1;
+        const x0 = cx + side * (rx + 14);
+        const x1 = cx + side * (rx * 0.55);
+        const xm = (x0 + x1) * 0.5;
+        const ym = ry + Math.sin(t * 37 + i * 5) * 9;
+        ctx.strokeStyle = spec.rgba(ambCol, 0.35);
+        ctx.lineWidth = 4;
+        ctx.beginPath();
+        ctx.moveTo(x0, ry);
+        ctx.lineTo(xm, ym);
+        ctx.lineTo(x1, ry + Math.cos(t * 29 + i) * 5);
+        ctx.stroke();
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.88)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+
+  // Draws Target Ghost Plasma Silhouette ON TOP with Glowing Calibration Calipers (Campaign Mode)
+  function drawTargetGhost(cx, muzzleY, maxH, target, lockNorm, t) {
+    if (state.freeSculpt) return;
+    const targetSpec = getSpectrum(target.air);
+    const tCol = targetSpec.ambient || targetSpec.outer;
+    const steps = 36;
+    const leftPts = [];
+    const rightPts = [];
+    let midLeft = [cx - 30, muzzleY - maxH * 0.36];
+    let midRight = [cx + 30, muzzleY - maxH * 0.36];
+
+    for (let i = 0; i <= steps; i++) {
+      const yNorm = i / steps;
+      const prof = computeFlameProfile(yNorm, target.air, target.coil, t * 0.85, 0);
+      const py = muzzleY - yNorm * maxH * prof.heightFactor;
+      const lp = [cx + prof.sway - prof.width, py];
+      const rp = [cx + prof.sway + prof.width, py];
+      leftPts.push(lp);
+      rightPts.push(rp);
+      if (i === 14) {
+        midLeft = lp;
+        midRight = rp;
+      }
+    }
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(leftPts[0][0], leftPts[0][1]);
+    for (let i = 1; i <= steps; i++) ctx.lineTo(leftPts[i][0], leftPts[i][1]);
+    for (let i = steps; i >= 0; i--) ctx.lineTo(rightPts[i][0], rightPts[i][1]);
+    ctx.closePath();
+
+    // Soft outer hologram halo pass (zero shadowBlur!)
+    const lockMin = STAGES[state.stageIdx].lockThreshold / 100;
+    const isHit = lockNorm >= lockMin;
+    ctx.setLineDash([7, 5]);
+    ctx.lineDashOffset = -t * 28;
+    ctx.strokeStyle = targetSpec.rgba(tCol, isHit ? 0.42 : 0.30);
+    ctx.lineWidth = isHit ? 6.5 : 4.5;
+    ctx.stroke();
+
+    // Sharp laser-dashed target contour
+    ctx.strokeStyle = isHit
+      ? "rgba(255, 255, 255, 0.96)"
+      : targetSpec.rgba(targetSpec.mid, 0.86);
+    ctx.lineWidth = isHit ? 2.2 : 1.8;
+    ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Calibration caliper brackets flanking the target waist so target width is instant-read!
+    const calColor = isHit ? "rgba(0, 229, 255, 0.95)" : targetSpec.rgba(targetSpec.mid, 0.78);
+    ctx.strokeStyle = calColor;
+    ctx.lineWidth = 1.6;
+    const pad = 10;
+    const arm = 8;
+    ctx.beginPath();
+    // Left bracket [
+    ctx.moveTo(midLeft[0] - pad + arm, midLeft[1] - 12);
+    ctx.lineTo(midLeft[0] - pad, midLeft[1] - 12);
+    ctx.lineTo(midLeft[0] - pad, midLeft[1] + 12);
+    ctx.lineTo(midLeft[0] - pad + arm, midLeft[1] + 12);
+    // Right bracket ]
+    ctx.moveTo(midRight[0] + pad - arm, midRight[1] - 12);
+    ctx.lineTo(midRight[0] + pad, midRight[1] - 12);
+    ctx.lineTo(midRight[0] + pad, midRight[1] + 12);
+    ctx.lineTo(midRight[0] + pad - arm, midRight[1] + 12);
+    ctx.stroke();
+
+    ctx.fillStyle = calColor;
+    ctx.font = "700 9px 'JetBrains Mono', monospace";
+    ctx.textAlign = "left";
+    ctx.fillText(isHit ? "LOCKED" : "TARGET", midRight[0] + pad + 6, midRight[1] + 3);
+    ctx.restore();
+  }
+
+  // Draws Multi-Layer Real-Time Volumetric Plasma Column (ZERO shadowBlur!)
+  function drawPlasmaJet(cx, muzzleY, maxH, airVal, coilVal, spec, lockNorm, t) {
+    const a = airVal / 100;
+    const c = coilVal / 100;
+    const steps = 38;
+    const ambCol = spec.ambient || spec.outer;
+
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+
+    // Soft Volumetric Bloom Backdrop around Flame (replaces shadowBlur=34 at 1/10th GPU cost!)
+    const bloomH = maxH * 0.72;
+    const flameHalo = ctx.createRadialGradient(cx, muzzleY - bloomH * 0.42, 8, cx, muzzleY - bloomH * 0.45, Math.max(85, bloomH * 0.62));
+    flameHalo.addColorStop(0, spec.rgba(ambCol, 0.34));
+    flameHalo.addColorStop(0.5, spec.rgba(spec.outer, 0.14));
+    flameHalo.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = flameHalo;
+    ctx.fillRect(cx - bloomH * 0.75, muzzleY - maxH * 1.05, bloomH * 1.5, maxH * 1.1);
+
+    // Draw 4 ultra-fast layered plasma envelopes (Soft Halo -> Saturated Plume -> Luminous Body -> Tight Core)
+    const layers = [
+      { scaleW: 1.72, scaleH: 1.08, alpha: 0.19, color: spec.outer, phase: 0.1 },
+      { scaleW: 1.32, scaleH: 1.03, alpha: 0.38, color: spec.outer, phase: 0.0 },
+      { scaleW: 0.88, scaleH: 0.95, alpha: 0.56, color: spec.mid,   phase: 0.42 },
+      { scaleW: 0.32, scaleH: 0.62, alpha: 0.68, color: spec.core,  phase: -0.22 }
+    ];
+
+    // Subtle beat-reactive flame waist punch + height swell from AnalyserNode kick transients
+    const kickPunch = 1 + state.kickEnergy * 0.14;
+    const midShimmer = 1 + state.midHighEnergy * 0.08;
+
+    for (let li = 0; li < layers.length; li++) {
+      const layer = layers[li];
+      const leftPts = [];
+      const rightPts = [];
+      let topY = muzzleY;
+      for (let i = 0; i <= steps; i++) {
+        const yNorm = i / steps;
+        const prof = computeFlameProfile(yNorm, airVal, coilVal, t, layer.phase);
+        const py = muzzleY - yNorm * maxH * prof.heightFactor * layer.scaleH * (1 + state.kickEnergy * 0.05);
+        if (i === steps) topY = py;
+        const wobble = Math.sin(yNorm * 14 - t * 14 + li * 2) * lerp(4.5, 1.0, a) * yNorm * midShimmer;
+        const waistPulse = 1 + (kickPunch - 1) * Math.sin(yNorm * Math.PI);
+        const w = prof.width * layer.scaleW * waistPulse;
+        leftPts.push([cx + prof.sway + wobble - w, py]);
+        rightPts.push([cx + prof.sway + wobble + w, py]);
+      }
+
+      const grad = ctx.createLinearGradient(cx, muzzleY, cx, topY);
+      // True dual-zone Bunsen physics: electric blue-cyan oxidation rises smoothly from muzzle up through orange!
+      if (spec.blueRise > 0 && li >= 1) {
+        const rise = clamp(spec.blueRise * (li === 3 ? 1.15 : 0.92), 0.12, 0.95);
+        grad.addColorStop(0.0, `rgba(0, 224, 255, ${layer.alpha * 0.98})`);
+        grad.addColorStop(Math.max(0.06, rise * 0.68), `rgba(0, 145, 255, ${layer.alpha * 0.92})`);
+        grad.addColorStop(Math.min(0.96, rise), spec.rgba(layer.color, layer.alpha));
+      } else {
+        grad.addColorStop(0.0, spec.rgba(li === 3 ? spec.core : spec.mid, layer.alpha * 0.94));
+      }
+      grad.addColorStop(0.68, spec.rgba(layer.color, layer.alpha * 0.9));
+      grad.addColorStop(1.0, spec.rgba(spec.outer, 0));
+
+      ctx.beginPath();
+      ctx.moveTo(leftPts[0][0], leftPts[0][1]);
+      for (let i = 1; i <= steps; i++) ctx.lineTo(leftPts[i][0], leftPts[i][1]);
+      for (let i = steps; i >= 0; i--) ctx.lineTo(rightPts[i][0], rightPts[i][1]);
+      ctx.closePath();
+
+      ctx.fillStyle = grad;
+      ctx.fill();
+    }
+
+    // Crisp Bunsen inner blue-cyan / violet oxidation cone seated right on the brass muzzle
+    const coneH = maxH * (spec.blueRise > 0 ? lerp(0.18, 0.52, spec.blueRise) : lerp(0.20, 0.28, a));
+    const coneGrad = ctx.createLinearGradient(cx, muzzleY, cx, muzzleY - coneH);
+    coneGrad.addColorStop(0.0, a > 0.72 ? "rgba(216, 158, 255, 0.88)" : "rgba(0, 232, 255, 0.92)");
+    coneGrad.addColorStop(0.62, a > 0.72 ? "rgba(152, 42, 246, 0.45)" : "rgba(0, 125, 255, 0.48)");
+    coneGrad.addColorStop(1.0, "rgba(0, 229, 255, 0)");
+    ctx.fillStyle = coneGrad;
+    ctx.beginPath();
+    ctx.moveTo(cx - 10.5, muzzleY);
+    ctx.quadraticCurveTo(cx - 9, muzzleY - coneH * 0.55, cx, muzzleY - coneH);
+    ctx.quadraticCurveTo(cx + 9, muzzleY - coneH * 0.55, cx + 10.5, muzzleY);
+    ctx.closePath();
+    ctx.fill();
+
+    // Mach Shock-Diamonds inside the Core (pulsed by AnalyserNode kick & mid-high transients!)
+    const diamondStrength = clamp((c - 0.35) * 1.4, 0, 1) * clamp((a - 0.25) * 1.4, 0, 1);
+    if (diamondStrength > 0.05) {
+      const pulseAlpha = clamp(0.46 + state.kickEnergy * 0.35 + state.midHighEnergy * 0.25, 0.45, 0.96);
+      const pulseScale = 1 + state.kickEnergy * 0.22;
+      for (let d = 1; d <= 5; d++) {
+        const yNorm = d * 0.145;
+        const prof = computeFlameProfile(yNorm, airVal, coilVal, t, 0);
+        const py = muzzleY - yNorm * maxH * prof.heightFactor;
+        const px = cx + prof.sway;
+        const dw = Math.max(4, prof.width * 0.42) * pulseScale;
+        const dh = (10 + d * 1.5) * pulseScale;
+
+        ctx.fillStyle = `rgba(255, 255, 255, ${(pulseAlpha * diamondStrength).toFixed(2)})`;
+        ctx.beginPath();
+        ctx.moveTo(px, py - dh);
+        ctx.lineTo(px + dw, py);
+        ctx.lineTo(px, py + dh);
+        ctx.lineTo(px - dw, py);
+        ctx.closePath();
+        ctx.fill();
+      }
+    }
+
+    // Twin-Helix Secondary Plasma Filament (Double-stroke bloom, ZERO shadowBlur!)
+    const helixAmt = clamp((c - 0.60) / 0.40, 0, 1);
+    if (helixAmt > 0.05) {
+      ctx.beginPath();
+      for (let i = 0; i <= steps; i++) {
+        const yNorm = i / steps;
+        const prof = computeFlameProfile(yNorm, airVal, coilVal, t, Math.PI);
+        const py = muzzleY - yNorm * maxH * prof.heightFactor;
+        const px = cx + prof.sway;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.lineWidth = 7.5 * helixAmt;
+      ctx.strokeStyle = spec.rgba(ambCol, 0.28 * helixAmt);
+      ctx.stroke();
+      ctx.lineWidth = 2.4 * helixAmt;
+      ctx.strokeStyle = spec.rgba(spec.core, 0.85 * helixAmt);
+      ctx.stroke();
+    }
+
+    // Celebratory Lock Pulse Shockwave Ring
+    if (state.stageFlash > 0.02) {
+      const r = (1 - state.stageFlash) * Math.min(cw, ch) * 0.44;
+      ctx.strokeStyle = spec.rgba(ambCol, state.stageFlash * 0.35);
+      ctx.lineWidth = 9 * state.stageFlash;
+      ctx.beginPath();
+      ctx.arc(cx, muzzleY - maxH * 0.35, r, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.strokeStyle = spec.rgba(spec.core, state.stageFlash * 0.9);
+      ctx.lineWidth = 2.5 * state.stageFlash;
+      ctx.stroke();
+    }
+
+    ctx.restore();
+  }
+
+  // Draws Detailed Machined-Brass Bunsen Burner Hardware
+  function drawBrassBurner(cx, benchY, muzzleY, airVal, spec) {
+    const barrelH = benchY - muzzleY;
+    const barrelW = 24;
+    const a = airVal / 100;
+
+    ctx.save();
+
+    // Rubber braided fuel hose entering right side of base
+    ctx.strokeStyle = "#18242b";
+    ctx.lineWidth = 10;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(cx + 22, benchY - 12);
+    ctx.bezierCurveTo(cx + 78, benchY - 12, cx + 96, benchY + 14, cx + 145, benchY + 10);
+    ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,0.1)";
+    ctx.lineWidth = 2;
+    ctx.stroke();
+
+    // Heavy Cast Iron & Brass Hexagonal Base
+    const baseGrad = ctx.createLinearGradient(cx - 56, benchY - 18, cx + 56, benchY + 8);
+    baseGrad.addColorStop(0, "#1c2a33");
+    baseGrad.addColorStop(0.4, "#3b4c57");
+    baseGrad.addColorStop(0.7, "#1b2830");
+    baseGrad.addColorStop(1, "#0d161b");
+    ctx.fillStyle = baseGrad;
+    ctx.beginPath();
+    ctx.moveTo(cx - 56, benchY + 10);
+    ctx.lineTo(cx - 42, benchY - 10);
+    ctx.lineTo(cx + 42, benchY - 10);
+    ctx.lineTo(cx + 56, benchY + 10);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = "rgba(226, 184, 102, 0.45)";
+    ctx.lineWidth = 1.2;
+    ctx.stroke();
+
+    // Brass Needle Valve Knob (Right side of pedestal)
+    const valveGrad = ctx.createLinearGradient(cx + 18, benchY - 26, cx + 44, benchY - 10);
+    valveGrad.addColorStop(0, "#f5d78c");
+    valveGrad.addColorStop(0.5, "#b38336");
+    valveGrad.addColorStop(1, "#5c3f11");
+    ctx.fillStyle = valveGrad;
+    ctx.fillRect(cx + 14, benchY - 22, 22, 10);
+    ctx.beginPath();
+    ctx.arc(cx + 38, benchY - 17, 7.5, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Main Vertical Burner Tube (Heat-Blued Steel + Live Plasma Specular Edge)
+    const tubeGrad = ctx.createLinearGradient(cx - barrelW / 2, 0, cx + barrelW / 2, 0);
+    tubeGrad.addColorStop(0, "#3a2e1f");
+    tubeGrad.addColorStop(0.25, "#c9a45f");
+    tubeGrad.addColorStop(0.55, "#f0d494");
+    tubeGrad.addColorStop(0.82, "#755523");
+    tubeGrad.addColorStop(1, "#2a2013");
+    ctx.fillStyle = tubeGrad;
+    ctx.fillRect(cx - barrelW / 2, muzzleY, barrelW, barrelH - 8);
+
+    // Subtle heat-temper violet/cyan sheen right below muzzle
+    const temperGrad = ctx.createLinearGradient(0, muzzleY, 0, muzzleY + 38);
+    temperGrad.addColorStop(0, spec.rgba(spec.outer, 0.55));
+    temperGrad.addColorStop(0.5, "rgba(120, 80, 190, 0.25)");
+    temperGrad.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.fillStyle = temperGrad;
+    ctx.fillRect(cx - barrelW / 2, muzzleY, barrelW, 38);
+
+    // Knurled Machined Brass Air-Intake Collar (Visibly rotates/opens vent slot!)
+    const collarY = benchY - 46;
+    const collarH = 26;
+    const collarW = barrelW + 12;
+    const collarGrad = ctx.createLinearGradient(cx - collarW / 2, 0, cx + collarW / 2, 0);
+    collarGrad.addColorStop(0, "#5e4114");
+    collarGrad.addColorStop(0.28, "#e8c474");
+    collarGrad.addColorStop(0.52, "#fff0bd");
+    collarGrad.addColorStop(0.78, "#9c6d23");
+    collarGrad.addColorStop(1, "#452e0c");
+    ctx.fillStyle = collarGrad;
+    ctx.beginPath();
+    ctx.roundRect(cx - collarW / 2, collarY, collarW, collarH, 4);
+    ctx.fill();
+
+    // Rotating knurl ribs shifting horizontally with airVal
+    ctx.strokeStyle = "rgba(60, 38, 8, 0.55)";
+    ctx.lineWidth = 1.2;
+    const shift = (a * 16) % 5;
+    for (let x = -collarW / 2 + 4 + shift; x < collarW / 2 - 2; x += 5) {
+      ctx.beginPath();
+      ctx.moveTo(cx + x, collarY + 2);
+      ctx.lineTo(cx + x, collarY + collarH - 2);
+      ctx.stroke();
+    }
+
+    // Physically Opening Air-Intake Vent Window in Collar!
+    const ventW = Math.max(2, a * 14);
+    ctx.fillStyle = "#060e12";
+    ctx.beginPath();
+    ctx.roundRect(cx - ventW / 2, collarY + 6, ventW, collarH - 12, 3);
+    ctx.fill();
+    if (a > 0.2) {
+      ctx.fillStyle = spec.rgba(spec.outer, 0.35 * a);
+      ctx.fillRect(cx - ventW / 2 + 1, collarY + 8, Math.max(1, ventW - 2), collarH - 16);
+    }
+
+    // Glowing Muzzle Crown Rim
+    ctx.fillStyle = "#e8c474";
+    ctx.fillRect(cx - barrelW / 2 - 2, muzzleY - 3, barrelW + 4, 5);
+    ctx.fillStyle = spec.rgba(spec.core, 0.85);
+    ctx.fillRect(cx - barrelW / 2 + 2, muzzleY - 3, barrelW - 4, 2);
+
+    ctx.restore();
+  }
+
+  // Draws Inset CRT Oscilloscope
+  function drawScope(spec, target, lockNorm, t) {
+    const w = scopeCanvas.width;
+    const h = scopeCanvas.height;
+    scopeCtx.fillStyle = "#020a0e";
+    scopeCtx.fillRect(0, 0, w, h);
+
+    // Graticule grid
+    scopeCtx.strokeStyle = "rgba(0, 229, 255, 0.14)";
+    scopeCtx.lineWidth = 1;
+    for (let gx = 40; gx < w; gx += 40) {
+      scopeCtx.beginPath();
+      scopeCtx.moveTo(gx, 0);
+      scopeCtx.lineTo(gx, h);
+      scopeCtx.stroke();
+    }
+    for (let gy = 40; gy < h; gy += 40) {
+      scopeCtx.beginPath();
+      scopeCtx.moveTo(0, gy);
+      scopeCtx.lineTo(w, gy);
+      scopeCtx.stroke();
+    }
+
+    // Target ghost trace (Campaign only)
+    if (!state.freeSculpt) {
+      const tFreq = 1.6 + (target.air / 100) * 5.2;
+      const tHarm = (target.coil / 100) * 2.4;
+      scopeCtx.strokeStyle = "rgba(255, 179, 71, 0.45)";
+      scopeCtx.lineWidth = 2;
+      scopeCtx.setLineDash([5, 4]);
+      scopeCtx.beginPath();
+      for (let x = 0; x <= w; x += 4) {
+        const u = x / w;
+        const y = h * 0.5 +
+          Math.sin(u * Math.PI * 2 * tFreq - t * 4.0) * (h * 0.28) +
+          Math.sin(u * Math.PI * 2 * tFreq * 2 - t * 6.0) * (h * 0.08 * tHarm);
+        if (x === 0) scopeCtx.moveTo(x, y);
+        else scopeCtx.lineTo(x, y);
+      }
+      scopeCtx.stroke();
+      scopeCtx.setLineDash([]);
+    }
+
+    // Live player plasma trace blended with real AnalyserNode audio waveform!
+    const pFreq = 1.6 + (state.smoothAir / 100) * 5.2;
+    const pHarm = (state.smoothCoil / 100) * 2.4;
+    const jitter = (1 - lockNorm) * 10;
+    const scopeCol = spec.ambient || spec.outer;
+    const hasLiveAudio = !!(audio.analyser && audio.timeData && state.audioOn && state.started && !isStaticCapture);
+    if (hasLiveAudio) {
+      audio.analyser.getByteTimeDomainData(audio.timeData);
+    }
+
+    scopeCtx.beginPath();
+    for (let x = 0; x <= w; x += 4) {
+      const u = x / w;
+      const noise = (Math.random() - 0.5) * jitter;
+      const synthY =
+        Math.sin(u * Math.PI * 2 * pFreq - t * 4.0) * (h * 0.25) +
+        Math.sin(u * Math.PI * 2 * pFreq * 2 - t * 6.0) * (h * 0.07 * pHarm);
+      let audioOffset = 0;
+      if (hasLiveAudio) {
+        // Downsample 1024-sample timeData by stride 4 (256 buckets) so scope cost stays flat!
+        const downLen = audio.timeData.length >> 2;
+        const bin = Math.min(downLen - 1, Math.floor(u * downLen)) << 2;
+        const sample = (audio.timeData[bin] - 128) / 128; // -1..1
+        audioOffset = sample * (h * (audio.usingCustomMp3 ? 0.36 : 0.24));
+      }
+      const blend = hasLiveAudio && audio.usingCustomMp3 ? 0.45 : 0.85;
+      const y = h * 0.5 + synthY * blend + audioOffset + noise;
+      if (x === 0) scopeCtx.moveTo(x, y);
+      else scopeCtx.lineTo(x, y);
+    }
+    scopeCtx.strokeStyle = spec.rgba(scopeCol, 0.28);
+    scopeCtx.lineWidth = 7;
+    scopeCtx.stroke();
+    scopeCtx.strokeStyle = spec.rgba(scopeCol, 0.96);
+    scopeCtx.lineWidth = 2.4;
+    scopeCtx.stroke();
+  }
+
+  // =========================================================================
+  // 7. INPUT WIRING (SLIDERS, KNOBS, DIRECT CANVAS DRAG, SCROLL, KEYBOARD)
+  // =========================================================================
+  function setAir(val) {
+    state.air = clamp(val, 0, 100);
+    airSlider.value = state.air.toFixed(1);
+    const notch = Math.floor(state.air / 5);
+    if (notch !== state.lastDetentAir) {
+      state.lastDetentAir = notch;
+      if (state.started) playBrassTick(620 + notch * 24);
+    }
+  }
+  function setCoil(val) {
+    state.coil = clamp(val, 0, 100);
+    coilSlider.value = state.coil.toFixed(1);
+    const notch = Math.floor(state.coil / 5);
+    if (notch !== state.lastDetentCoil) {
+      state.lastDetentCoil = notch;
+      if (state.started) playBrassTick(860 + notch * 22);
+    }
+  }
+
+  airSlider.addEventListener("input", () => {
+    initAudio();
+    setAir(parseFloat(airSlider.value));
+  });
+  coilSlider.addEventListener("input", () => {
+    initAudio();
+    setCoil(parseFloat(coilSlider.value));
+  });
+
+  function wireKnob(knobEl, getVal, setVal) {
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+    let startVal = 0;
+
+    knobEl.addEventListener("pointerdown", e => {
+      initAudio();
+      dragging = true;
+      startX = e.clientX;
+      startY = e.clientY;
+      startVal = getVal();
+      knobEl.setPointerCapture(e.pointerId);
+    });
+    knobEl.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      const delta = (e.clientX - startX) * 0.45 - (e.clientY - startY) * 0.45;
+      setVal(startVal + delta);
+    });
+    knobEl.addEventListener("pointerup", () => { dragging = false; });
+    knobEl.addEventListener("pointercancel", () => { dragging = false; });
+    knobEl.addEventListener("wheel", e => {
+      e.preventDefault();
+      initAudio();
+      setVal(getVal() - Math.sign(e.deltaY) * 3.2);
+    }, { passive: false });
+  }
+
+  wireKnob(airKnob, () => state.air, setAir);
+  wireKnob(coilKnob, () => state.coil, setCoil);
+
+  // Direct 1-Finger / Mouse Sculpting Straight on the Plasma Chamber!
+  canvas.addEventListener("pointerdown", e => {
+    initAudio();
+    state.pointerDrag = true;
+    state.dragStartX = e.clientX;
+    state.dragStartY = e.clientY;
+    state.dragStartAir = state.air;
+    state.dragStartCoil = state.coil;
+    canvas.setPointerCapture(e.pointerId);
+  });
+  canvas.addEventListener("pointermove", e => {
+    if (!state.pointerDrag) return;
+    const dx = (e.clientX - state.dragStartX) * 0.24;
+    const dy = (state.dragStartY - e.clientY) * 0.24;
+    setAir(state.dragStartAir + dx);
+    setCoil(state.dragStartCoil + dy);
+  });
+  canvas.addEventListener("pointerup", () => { state.pointerDrag = false; });
+  canvas.addEventListener("pointercancel", () => { state.pointerDrag = false; });
+  canvas.addEventListener("wheel", e => {
+    e.preventDefault();
+    initAudio();
+    if (e.shiftKey) setCoil(state.coil - Math.sign(e.deltaY) * 3.0);
+    else setAir(state.air - Math.sign(e.deltaY) * 3.0);
+  }, { passive: false });
+
+  // Drag-and-Drop MP3 directly onto the viewport!
+  const shell = document.getElementById("viewportShell");
+  shell.addEventListener("dragover", e => { e.preventDefault(); });
+  shell.addEventListener("drop", e => {
+    e.preventDefault();
+    const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+    if (f && f.type.startsWith("audio/")) loadCustomAudioFile(f);
+  });
+
+  window.addEventListener("keydown", e => {
+    const k = e.key.toLowerCase();
+    if (["arrowup", "arrowdown", "arrowleft", "arrowright", " "].includes(k)) {
+      e.preventDefault();
+    }
+    state.keys[k] = true;
+  });
+  window.addEventListener("keyup", e => {
+    state.keys[e.key.toLowerCase()] = false;
+  });
+  window.addEventListener("blur", () => {
+    state.keys = {};
+  });
+
+  // Pointer tracking for subtle multi-plane parallax across the Mojave horizon
+  window.addEventListener("pointermove", e => {
+    const nx = (e.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
+    const ny = (e.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
+    state.ptrX = clamp(nx, -1, 1);
+    state.ptrY = clamp(ny, -1, 1);
+  }, { passive: true });
+  window.addEventListener("pointerleave", () => {
+    state.ptrX = 0;
+    state.ptrY = 0;
+  });
+
+  // Buttons
+  function startSession(isFree) {
+    initAudio();
+    if (DEFAULT_TRACK_URL && !audio.usingCustomMp3) {
+      loadAudioSourceUrl(DEFAULT_TRACK_URL, DEFAULT_TRACK_NAME);
+    }
+    state.started = true;
+    state.freeSculpt = isFree;
+    state.finished = false;
+    state.stageIdx = 0;
+    state.clearedCount = 0;
+    state.holdTimer = 0;
+    state.score = 0;
+    state.totalTime = 0;
+    state.skyAurora = 0;
+    setAir(14);
+    setCoil(22);
+    modeBtn.textContent = isFree ? "FREE SCULPT" : "CAMPAIGN";
+    modeBtn.classList.toggle("active", isFree);
+    modalBackdrop.classList.add("hidden");
+    if (isFree) {
+      stageLabel.textContent = "FREE SCULPT // MOJAVE LAB";
+      nomadTicker.textContent = "FREE SCULPT SANDBOX: Twist the brass air collar and borosilicate coil freely, or drop a Flow Music MP3 onto the chamber!";
+      scopeFreq.textContent = "OPEN BAND";
+      bayHint.textContent = "SANDBOX ACTIVE · DRAG CHAMBER OR DROP ANY MP3 TO JAM";
+    } else {
+      loadStage(0);
+    }
+  }
+
+  function getStageHint(idx) {
+    const st = STAGES[idx];
+    if (idx >= 3) {
+      return "TIP: DRAG DIRECTLY ON THE PLASMA CHAMBER TO TRACK BOTH AXES AT ONCE";
+    }
+    return `MATCH THE DASHED GHOST SILHOUETTE & HOLD LOCK ABOVE ${st.lockThreshold}%`;
+  }
+
+  function loadStage(idx) {
+    state.stageIdx = idx;
+    state.holdTimer = 0;
+    const st = STAGES[idx];
+    stageLabel.textContent = `CH ${st.id}/${STAGES.length} // ${st.name}`;
+    nomadTicker.textContent = st.intro;
+    scopeFreq.textContent = st.freqHz;
+    if (meterThreshold) meterThreshold.style.left = `${st.lockThreshold}%`;
+    bayHint.textContent = getStageHint(idx);
+  }
+
+  function showVictoryModal() {
+    state.finished = true;
+    state.skyAurora = 1.0;
+    playLockChime(true);
+    const secs = Math.max(1, Math.round(state.totalTime));
+    const mins = Math.floor(secs / 60);
+    const rem = String(secs % 60).padStart(2, "0");
+    const grade = secs < 130 ? "S" : (secs < 200 ? "A" : "B");
+
+    modalKicker.textContent = "ALL 5 RELAY CHANNELS LOCKED // MOJAVE CARRIER ONLINE";
+    modalTitle.textContent = `BROADCAST OPEN · RANK ${grade}`;
+    modalCopy.textContent = `You shaped Relay 33 back into harmonic phase in ${mins}:${rem} with a containment score of ${Math.round(state.score).toLocaleString()}. Jump into Free Sculpt Sandbox to jam with the plasma jet or replay the 5-stage broadcast.`;
+    modalSpecs.innerHTML = `
+      <div class="spec-chip"><strong>CLEAR TIME</strong>${mins}:${rem} across 5 Mojave stages</div>
+      <div class="spec-chip"><strong>HARMONIC SCORE</strong>${Math.round(state.score).toLocaleString()} PTS (RANK ${grade})</div>
+      <div class="spec-chip"><strong>STUDIO AUDIO</strong>${state.customTrackName ? state.customTrackName : "Procedural 74 BPM Desert Blues"}</div>
+    `;
+    modalActions.innerHTML = `
+      <button class="cta-primary" id="replayBtn">REPLAY BROADCAST</button>
+      <button class="cta-secondary" id="sandboxBtn">ENTER FREE SCULPT</button>
+    `;
+    modalBackdrop.classList.remove("hidden");
+    document.getElementById("replayBtn").addEventListener("click", () => startSession(false));
+    document.getElementById("sandboxBtn").addEventListener("click", () => startSession(true));
+  }
+
+  startBtn.addEventListener("click", () => startSession(false));
+  freeStartBtn.addEventListener("click", () => startSession(true));
+
+  modeBtn.addEventListener("click", () => {
+    if (!state.started) return startSession(!state.freeSculpt);
+    startSession(!state.freeSculpt);
+  });
+
+  mp3Btn.addEventListener("click", () => mp3Input.click());
+  mp3Input.addEventListener("change", () => {
+    if (mp3Input.files && mp3Input.files[0]) loadCustomAudioFile(mp3Input.files[0]);
+  });
+
+  audioBtn.addEventListener("click", () => {
+    initAudio();
+    state.audioOn = !state.audioOn;
+    audioBtn.textContent = state.audioOn ? "AUDIO ON" : "AUDIO OFF";
+    audioBtn.classList.toggle("active", state.audioOn);
+    if (audio.customEl && !audio.usingNativeFileAudio) {
+      if (state.audioOn) audio.customEl.play().catch(() => {});
+      else audio.customEl.pause();
+    }
+    if (audio.nativeEl && audio.usingNativeFileAudio) {
+      if (state.audioOn) audio.nativeEl.play().catch(() => {});
+      else audio.nativeEl.pause();
+    }
+  });
+
+  crtBtn.addEventListener("click", () => {
+    state.crtOn = !state.crtOn;
+    crtBtn.textContent = state.crtOn ? "CRT ON" : "CRT OFF";
+    crtBtn.classList.toggle("active", state.crtOn);
+    crtOverlay.classList.toggle("off", !state.crtOn);
+  });
+
+  // Optional URL preview/capture parameters (?demo=1&air=54&coil=44&stage=1&t=2.5&cover=1&static=1)
+  const params = new URLSearchParams(window.location.search);
+  const isDemoMode = params.get("demo") === "1";
+  const isCoverMode = params.get("cover") === "1";
+  const isStaticCapture = params.get("static") === "1" || isCoverMode;
+  const fixedTimeParam = params.has("t") ? parseFloat(params.get("t")) : null;
+
+  if (isCoverMode) {
+    document.body.classList.add("cover-mode");
+  }
+  if (isDemoMode || isCoverMode) {
+    state.started = true;
+    state.freeSculpt = params.get("free") === "1";
+    const stIdx = clamp(parseInt(params.get("stage") || "0", 10) || 0, 0, STAGES.length - 1);
+    const airP = params.has("air") ? parseFloat(params.get("air")) : STAGES[stIdx].targetAir;
+    const coilP = params.has("coil") ? parseFloat(params.get("coil")) : STAGES[stIdx].targetCoil;
+    modalBackdrop.classList.add("hidden");
+    if (!state.freeSculpt) {
+      loadStage(stIdx);
+      state.clearedCount = stIdx;
+    }
+    setAir(airP);
+    setCoil(coilP);
+    state.smoothAir = state.air;
+    state.smoothCoil = state.coil;
+    state.lockPct = params.has("lock") ? parseFloat(params.get("lock")) : 94;
+    if (fixedTimeParam !== null && !Number.isNaN(fixedTimeParam)) {
+      state.t = fixedTimeParam;
+    }
+    const specDemo = getSpectrum(state.smoothAir);
+    const coverSubEl = document.getElementById("coverSub");
+    if (coverSubEl && isCoverMode) {
+      coverSubEl.textContent = `${specDemo.kelvin.toLocaleString()} K · ${specDemo.label} · ${getCoilLabel(state.smoothCoil)}`;
+      const dynHz = (74 + (state.smoothAir / 100) * 259.3).toFixed(1);
+      scopeFreq.textContent = `${dynHz} Hz`;
+    }
+    resizeCanvas();
+  }
+
+  // =========================================================================
+  // 8. MAIN BARE-METAL RENDER LOOP (TAB-SLEEP + DIRTY-CHECKED HUD)
+  // =========================================================================
+  let lastTs = performance.now();
+  let rafId = null;
+
+  function scheduleNext() {
+    if (!isStaticCapture && !document.hidden) {
+      rafId = requestAnimationFrame(tick);
+    }
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    } else if (!isStaticCapture && rafId === null) {
+      lastTs = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+  });
+
+  function tick(now) {
+    rafId = null;
+    const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
+    lastTs = now;
+    state.frameCount++;
+    if (fixedTimeParam !== null && !Number.isNaN(fixedTimeParam)) {
+      state.t = fixedTimeParam;
+    } else {
+      state.t += dt;
+    }
+
+    // Gentle spectral attract sweep behind the title modal before Ignite
+    if (!state.started && !isDemoMode && !isCoverMode) {
+      state.air = 50 + Math.sin(state.t * 0.45) * 38;
+      state.coil = 52 + Math.cos(state.t * 0.38) * 36;
+      airSlider.value = state.air.toFixed(1);
+      coilSlider.value = state.coil.toFixed(1);
+    }
+
+    // Responsive keyboard sculpting (smooth precision speed that keeps up with CH 05 Mojave gale)
+    const keySpeed = 42 * dt;
+    if (state.keys["a"] || state.keys["arrowleft"])  setAir(state.air - keySpeed);
+    if (state.keys["d"] || state.keys["arrowright"]) setAir(state.air + keySpeed);
+    if (state.keys["s"] || state.keys["arrowdown"])  setCoil(state.coil - keySpeed);
+    if (state.keys["w"] || state.keys["arrowup"])    setCoil(state.coil + keySpeed);
+
+    // Smooth analog inertia on brass hardware + damped pointer parallax + audio energy sampling
+    state.smoothAir += (state.air - state.smoothAir) * Math.min(1, dt * 11);
+    state.smoothCoil += (state.coil - state.smoothCoil) * Math.min(1, dt * 11);
+    state.smoothPtrX += (state.ptrX - state.smoothPtrX) * Math.min(1, dt * 5);
+    state.smoothPtrY += (state.ptrY - state.smoothPtrY) * Math.min(1, dt * 5);
+    state.stageFlash = Math.max(0, state.stageFlash - dt * 1.15);
+    sampleAudioEnergy();
+
+    const spec = getSpectrum(state.smoothAir);
+    const target = getCurrentTarget();
+
+    // Calculate alignment accuracy
+    if (state.freeSculpt) {
+      state.lockPct = 100;
+    } else {
+      const dAir = Math.abs(state.smoothAir - target.air);
+      const dCoil = Math.abs(state.smoothCoil - target.coil);
+      const dist = Math.hypot(dAir, dCoil);
+      const rawAcc = clamp(100 - dist * 2.15, 0, 100);
+      state.lockPct += (rawAcc - state.lockPct) * Math.min(1, dt * 8);
+
+      if (state.started && !state.finished) {
+        state.totalTime += dt;
+        const st = STAGES[state.stageIdx];
+        if (state.lockPct >= st.lockThreshold) {
+          state.holdTimer += dt;
+          state.score += dt * state.lockPct * 4.5;
+          if (state.holdTimer >= st.holdNeeded) {
+            state.stageFlash = 1.0;
+            state.clearedCount = Math.max(state.clearedCount, state.stageIdx + 1);
+            state.score += 1000;
+            playLockChime(false);
+            nomadTicker.textContent = st.clear;
+            if (state.stageIdx + 1 < STAGES.length) {
+              const nextIdx = state.stageIdx + 1;
+              state.holdTimer = 0;
+              state.stageIdx = nextIdx;
+              const nextSt = STAGES[nextIdx];
+              stageLabel.textContent = `CH ${nextSt.id}/${STAGES.length} // ${nextSt.name}`;
+              scopeFreq.textContent = nextSt.freqHz;
+              if (meterThreshold) meterThreshold.style.left = `${nextSt.lockThreshold}%`;
+              bayHint.textContent = getStageHint(nextIdx);
+              setTimeout(() => {
+                if (!state.freeSculpt && !state.finished && state.stageIdx === nextIdx) {
+                  nomadTicker.textContent = nextSt.intro;
+                }
+              }, 3200);
+            } else {
+              showVictoryModal();
+            }
+          }
+        } else {
+          state.holdTimer = Math.max(0, state.holdTimer - dt * st.holdDecay);
+        }
+      }
+    }
+
+    // Dirty-checked HUD & Dials (zero wasted layout recalcs!)
+    const lockNorm = clamp(state.lockPct / 100, 0, 1);
+    setStyleIfChanged(airCap, "transform", "airRot", `rotate(${((state.smoothAir / 100) * 270 - 135).toFixed(1)}deg)`);
+    setStyleIfChanged(coilCap, "transform", "coilRot", `rotate(${((state.smoothCoil / 100) * 270 - 135).toFixed(1)}deg)`);
+    setTextIfChanged(airReadout, "airTxt", `${spec.kelvin.toLocaleString()} K · ${spec.label}`);
+    setTextIfChanged(coilReadout, "coilTxt", `${getCoilLabel(state.smoothCoil)} · ${Math.round(state.smoothCoil)}%`);
+    setStyleIfChanged(meterFill, "width", "mFill", `${state.lockPct.toFixed(0)}%`);
+
+    if (state.freeSculpt) {
+      setTextIfChanged(lockPctEl, "lPct", "SANDBOX");
+      setStyleIfChanged(meterHold, "width", "mHold", "0%");
+      if (!uiCache.ledLocked) { uiCache.ledLocked = true; ledDot.classList.add("locked"); }
+      setTextIfChanged(statusPill, "stPill", `FREE SCULPT · ${spec.label} / ${getCoilLabel(state.smoothCoil)}`);
+      setTextIfChanged(airNudge, "aNudge", "A / D");
+      setTextIfChanged(coilNudge, "cNudge", "W / S");
+    } else {
+      const st = STAGES[state.stageIdx];
+      const holdPct = clamp((state.holdTimer / st.holdNeeded) * 100, 0, 100);
+      setStyleIfChanged(meterHold, "width", "mHold", `${holdPct.toFixed(0)}%`);
+      setTextIfChanged(lockPctEl, "lPct", state.holdTimer > 0.1
+        ? `HOLD ${Math.round(holdPct)}%`
+        : `LOCK ${String(Math.round(state.lockPct)).padStart(2, "0")}%`);
+      const isLocked = state.lockPct >= st.lockThreshold;
+      if (uiCache.ledLocked !== isLocked) {
+        uiCache.ledLocked = isLocked;
+        ledDot.classList.toggle("locked", isLocked);
+      }
+      setTextIfChanged(statusPill, "stPill", isLocked
+        ? "RESONANCE LOCK · HOLD STEADY"
+        : `TUNING · SCORE ${Math.round(state.score)}`);
+
+      const airDiff = target.air - state.smoothAir;
+      const coilDiff = target.coil - state.smoothCoil;
+      setTextIfChanged(airNudge, "aNudge", Math.abs(airDiff) < 4 ? "LOCKED" : (airDiff > 0 ? "TURN >>" : "<< TURN"));
+      setTextIfChanged(coilNudge, "cNudge", Math.abs(coilDiff) < 4 ? "LOCKED" : (coilDiff > 0 ? "TUNE >>" : "<< TUNE"));
+    }
+
+    if (state.frameCount % 2 === 0 || isStaticCapture) {
+      updateAudioTelemetry();
+    }
+
+    // Render Main Canvas (Zero shadowBlur, cached horizon!)
+    const { cx, benchY, muzzleY } = drawBackdrop(spec, state.t);
+    const maxFlameH = Math.max(130, muzzleY - 36);
+
+    // Floating Mojave dust motes lit by plasma
+    ctx.fillStyle = spec.rgba(spec.mid, 0.28);
+    for (let i = 0; i < dust.length; i++) {
+      const d = dust[i];
+      d.x += d.vx * dt;
+      d.y += d.vy * dt;
+      if (d.x > 1.05) d.x = -0.05;
+      if (d.y < 0) d.y = 1;
+      if (d.y > 1) d.y = 0;
+      ctx.fillRect(d.x * cw, d.y * benchY, d.r * 1.4, d.r * 1.4);
+    }
+
+    drawBorosilicateRings(cx, muzzleY, maxFlameH, state.smoothCoil, spec, lockNorm, state.t);
+    drawPlasmaJet(cx, muzzleY, maxFlameH, state.smoothAir, state.smoothCoil, spec, lockNorm, state.t);
+    // Draw Target Ghost ON TOP of plasma so target shape & calipers are 100% unmistakable!
+    drawTargetGhost(cx, muzzleY, maxFlameH, target, lockNorm, state.t);
+    drawBrassBurner(cx, benchY, muzzleY, state.smoothAir, spec);
+
+    // Deterministic rising sparks when rendering static / GIF cover frames
+    if (isStaticCapture && sparks.length === 0) {
+      for (let s = 0; s < 24; s++) {
+        const u = ((s * 0.37 + state.t * 0.42) % 1.0);
+        const side = Math.sin(s * 12.7 + state.t * 2.1) * lerp(34, 18, state.smoothAir / 100);
+        sparks.push({
+          x: cx + side * (0.4 + u * 0.9),
+          y: muzzleY - u * maxFlameH * 0.96,
+          vx: 0,
+          vy: 0,
+          life: (1 - u) * 0.95,
+          maxLife: 1.0,
+          size: 1.8 + (s % 3) * 0.9,
+          color: s % 2 === 0 ? (spec.ambient || spec.outer) : spec.mid
+        });
+      }
+    } else if (!isStaticCapture) {
+      const baseChance = 0.32 + (state.smoothAir / 100) * 0.40 + state.midHighEnergy * 0.45;
+      if (Math.random() < baseChance) {
+        spawnSpark(cx, muzzleY - 12, spec, state.smoothAir, state.smoothCoil);
+      }
+      // Broken-glass harmonic burst: emit extra twin sparks on sharp 2.6-8.9 kHz chime peaks!
+      if (state.midHighEnergy > 0.42 && Math.random() < state.midHighEnergy) {
+        spawnSpark(cx, muzzleY - 26, spec, state.smoothAir, state.smoothCoil);
+        spawnSpark(cx, muzzleY - 42, spec, state.smoothAir, state.smoothCoil);
+      }
+    }
+
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    for (let i = sparks.length - 1; i >= 0; i--) {
+      const p = sparks[i];
+      if (!isStaticCapture) {
+        p.life -= dt;
+        if (p.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        p.x += p.vx * dt;
+        p.y += p.vy * dt;
+        p.vx *= 0.98;
+      }
+      const a = clamp(p.life / p.maxLife, 0, 1);
+      const sz = Math.max(1.2, p.size * a * 1.4);
+      ctx.fillStyle = `rgba(${p.color[0]},${p.color[1]},${p.color[2]},${(a * 0.92).toFixed(2)})`;
+      ctx.fillRect(p.x - sz * 0.5, p.y - sz * 0.5, sz, sz);
+    }
+    ctx.restore();
+
+    // Update CRT oscilloscope at smooth 30 Hz (half CPU cost, looks identically fluid!)
+    if (state.frameCount % 2 === 0 || isStaticCapture) {
+      drawScope(spec, target, lockNorm, state.t);
+    }
+
+    scheduleNext();
+  }
+
+  if (isStaticCapture) {
+    onAfterResize = () => {
+      sparks.length = 0;
+      tick(performance.now());
+    };
+    tick(performance.now());
+    window.addEventListener("load", () => {
+      resizeCanvas();
+      sparks.length = 0;
+      tick(performance.now());
+    });
+  } else {
+    rafId = requestAnimationFrame(tick);
+  }
+})();
+</script>
+</body>
+</html>
