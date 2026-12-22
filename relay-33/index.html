@@ -399,7 +399,7 @@
   .modal-backdrop {
     position: absolute;
     inset: 0;
-    z-index: 10;
+    z-index: 20;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1005,6 +1005,122 @@
       display: inline;
     }
   }
+
+  /* Short landscape phone / compact iframe fit (e.g. itch.io mobile landscape 844x390) */
+  @media (max-height: 540px) {
+    .chassis {
+      padding: 5px 8px;
+      gap: 4px;
+    }
+    .hud-top {
+      padding: 4px 10px;
+      gap: 8px;
+    }
+    .brand-title {
+      font-size: 9.5px;
+    }
+    .brand-sub {
+      display: none;
+    }
+    .viewport-shell {
+      min-height: 120px;
+    }
+    .scope-box {
+      width: 112px;
+      height: 58px;
+      top: 6px;
+      right: 8px;
+      background: rgba(4, 15, 21, 0.56);
+    }
+    .scope-word {
+      display: none;
+    }
+    .scope-header {
+      justify-content: flex-end;
+    }
+    .control-deck {
+      padding: 5px 10px;
+      gap: 8px;
+    }
+    .dial-module {
+      padding: 4px 10px;
+      gap: 8px;
+    }
+    .rotary-knob {
+      width: 38px;
+      height: 38px;
+    }
+    .knob-cap {
+      width: 26px;
+      height: 26px;
+    }
+    .dial-body {
+      gap: 2px;
+    }
+    .slider-wrap {
+      height: 18px;
+    }
+    .target-tick {
+      top: 2px;
+    }
+    .dial-sub {
+      display: none;
+    }
+    .nudge-inline {
+      display: inline;
+    }
+    .modal-backdrop {
+      padding: 8px;
+    }
+    .modal-card {
+      max-width: 580px;
+      max-height: 96%;
+      padding: 10px 16px;
+      gap: 7px;
+    }
+    .modal-kicker {
+      font-size: 8.5px;
+      letter-spacing: 1.4px;
+    }
+    .modal-title {
+      font-size: 13px;
+      line-height: 1.3;
+    }
+    .modal-copy {
+      font-size: 10.5px;
+      line-height: 1.35;
+    }
+    .modal-specs {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+    .spec-chip {
+      padding: 5px 7px;
+      font-size: 8.5px;
+      line-height: 1.25;
+    }
+    .spec-chip strong {
+      font-size: 8.5px;
+    }
+    .cta-row {
+      margin-top: 2px;
+      gap: 8px;
+    }
+    .cta-primary {
+      font-size: 10px;
+      padding: 9px 16px;
+    }
+    .cta-secondary {
+      font-size: 10px;
+      padding: 8px 12px;
+    }
+  }
+
+  @media (max-height: 390px) {
+    .modal-card:not(.victory-mode) .modal-specs {
+      display: none;
+    }
+  }
 </style>
 </head>
 <body>
@@ -1070,35 +1186,6 @@
       <div class="cover-sub" id="coverSub">SOLAR ORANGE · CYAN JET · NE-10 VIOLET</div>
     </div>
     <div class="cover-footer" id="coverFooter">NEVERRENDER LABS · PLAY IN BROWSER</div>
-
-    <!-- LAUNCH / COMPLETION MODAL -->
-    <div class="modal-backdrop" id="modalBackdrop">
-      <div class="modal-card" id="modalCard">
-        <div class="modal-kicker" id="modalKicker">AI BROWSER GAME JAM 6 // THEME: SHAPE UP</div>
-        <div class="modal-title" id="modalTitle">SHAPE UP // RELAY 33</div>
-        <p class="modal-copy" id="modalCopy">
-          A derelict 1950s Mojave plasma broadcast tower is drifting out of phase. Twist the machined brass air-intake collar and borosilicate field coil to physically shape the plasma jet from roaring Solar Orange to superheated Ne-10 Violet, clearing the static until the desert-blues carrier locks in.
-        </p>
-        <div class="modal-specs" id="modalSpecs">
-          <div class="spec-chip">
-            <strong>01 // AIR COLLAR</strong>
-            Sculpts flame width &amp; heat spectrum: Solar Orange to Cyan Jet to Ne-10 Violet.
-          </div>
-          <div class="spec-chip">
-            <strong>02 // FIELD COIL</strong>
-            Shapes plasma geometry: Broad Plume, Spear, Pinch Nodes, or Double Helix.
-          </div>
-          <div class="spec-chip">
-            <strong>03 // CALM FLOW</strong>
-            Zero twitch reflexes. Drag the glass, twist dials, or use Arrow / WASD keys.
-          </div>
-        </div>
-        <div class="cta-row" id="modalActions">
-          <button class="cta-primary" id="startBtn">IGNITE RELAY 33</button>
-          <button class="cta-secondary" id="freeStartBtn">FREE SCULPT SANDBOX</button>
-        </div>
-      </div>
-    </div>
   </main>
 
   <!-- BOTTOM TACTILE BRASS CONTROL DECK -->
@@ -1151,6 +1238,35 @@
       </div>
     </div>
   </section>
+
+  <!-- LAUNCH / COMPLETION MODAL (Full-chassis overlay so short landscape phones never clip!) -->
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal-card" id="modalCard">
+      <div class="modal-kicker" id="modalKicker">AI BROWSER GAME JAM 6 // THEME: SHAPE UP</div>
+      <div class="modal-title" id="modalTitle">SHAPE UP // RELAY 33</div>
+      <p class="modal-copy" id="modalCopy">
+        A derelict 1950s Mojave plasma broadcast tower is drifting out of phase. Twist the machined brass air-intake collar and borosilicate field coil to physically shape the plasma jet from roaring Solar Orange to superheated Ne-10 Violet, clearing the static until the desert-blues carrier locks in.
+      </p>
+      <div class="modal-specs" id="modalSpecs">
+        <div class="spec-chip">
+          <strong>01 // AIR COLLAR</strong>
+          Sculpts flame width &amp; heat spectrum: Solar Orange to Cyan Jet to Ne-10 Violet.
+        </div>
+        <div class="spec-chip">
+          <strong>02 // FIELD COIL</strong>
+          Shapes plasma geometry: Broad Plume, Spear, Pinch Nodes, or Double Helix.
+        </div>
+        <div class="spec-chip">
+          <strong>03 // CALM FLOW</strong>
+          Zero twitch reflexes. Drag the glass, twist dials, or use Arrow / WASD keys.
+        </div>
+      </div>
+      <div class="cta-row" id="modalActions">
+        <button class="cta-primary" id="startBtn">IGNITE RELAY 33</button>
+        <button class="cta-secondary" id="freeStartBtn">FREE SCULPT SANDBOX</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 <script>
