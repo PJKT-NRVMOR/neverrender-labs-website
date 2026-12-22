@@ -925,11 +925,54 @@
       width: 28px;
       height: 28px;
     }
-    .modal-specs {
-      grid-template-columns: 1fr;
+    .modal-card {
+      padding: 12px 14px;
+      gap: 8px;
+    }
+    .modal-kicker {
+      font-size: 8.5px;
+      letter-spacing: 1.2px;
     }
     .modal-title {
-      font-size: 13px;
+      font-size: 12px;
+      line-height: 1.35;
+    }
+    .modal-copy {
+      font-size: 10.5px;
+      line-height: 1.38;
+    }
+    .modal-specs {
+      grid-template-columns: 1fr;
+      gap: 5px;
+    }
+    .modal-card.victory-mode .modal-specs {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .spec-chip {
+      padding: 6px 7px;
+      font-size: 9px;
+      line-height: 1.3;
+    }
+    .spec-chip strong {
+      font-size: 8.5px;
+    }
+    .cta-row {
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .modal-card.victory-mode .cta-row {
+      flex-wrap: nowrap;
+    }
+    .cta-primary {
+      font-size: 9.5px;
+      padding: 10px 12px;
+      flex: 1;
+    }
+    .cta-secondary {
+      font-size: 9.5px;
+      padding: 9px 10px;
+      flex: 1;
     }
   }
 
@@ -1388,6 +1431,7 @@
   const crtOverlay = document.getElementById("crtOverlay");
 
   const modalBackdrop = document.getElementById("modalBackdrop");
+  const modalCard = document.getElementById("modalCard");
   const modalKicker = document.getElementById("modalKicker");
   const modalTitle = document.getElementById("modalTitle");
   const modalCopy = document.getElementById("modalCopy");
@@ -2411,7 +2455,7 @@
 
   // Draws Target Ghost Plasma Silhouette ON TOP with Glowing Calibration Calipers (Campaign Mode)
   function drawTargetGhost(cx, muzzleY, maxH, target, lockNorm, t) {
-    if (state.freeSculpt) return;
+    if (state.freeSculpt || state.finished || isCoverMode) return;
     const targetSpec = getSpectrum(target.air);
     const tCol = targetSpec.ambient || targetSpec.outer;
     const steps = 36;
@@ -2973,6 +3017,7 @@
     ch01HintFadeArmed = false;
     modeBtn.classList.toggle("active", isFree);
     syncHudButtonLabels();
+    modalCard.classList.remove("victory-mode");
     modalBackdrop.classList.add("hidden");
     if (isFree) {
       stageLabel.textContent = "FREE SCULPT // MOJAVE LAB";
@@ -3013,24 +3058,30 @@
 
   function showVictoryModal() {
     state.finished = true;
+    state.clearedCount = 5;
+    state.lockPct = 100;
     state.skyAurora = 1.0;
     playLockChime(true);
     const secs = Math.max(1, Math.round(state.totalTime));
     const mins = Math.floor(secs / 60);
     const rem = String(secs % 60).padStart(2, "0");
     const grade = secs < 130 ? "S" : (secs < 200 ? "A" : "B");
+    const shortAudio = state.customTrackName
+      ? state.customTrackName.replace(/\s*\(NeverRender Labs\)$/i, "")
+      : "Mojave Synth";
 
-    modalKicker.textContent = "ALL 5 RELAY CHANNELS LOCKED // MOJAVE CARRIER ONLINE";
+    modalCard.classList.add("victory-mode");
+    modalKicker.textContent = "ALL 5 RELAY TOWERS LIT // CARRIER ONLINE";
     modalTitle.textContent = `BROADCAST OPEN · RANK ${grade}`;
-    modalCopy.textContent = `You shaped Relay 33 back into harmonic phase in ${mins}:${rem} with a containment score of ${Math.round(state.score).toLocaleString()}. Jump into Free Sculpt Sandbox to jam with the plasma jet or replay the 5-stage broadcast.`;
+    modalCopy.textContent = `Relay 33 locked back into harmonic phase in ${mins}:${rem} (${Math.round(state.score).toLocaleString()} PTS). Jam freely in Sandbox or run the 5-stage broadcast again.`;
     modalSpecs.innerHTML = `
-      <div class="spec-chip"><strong>CLEAR TIME</strong>${mins}:${rem} across 5 Mojave stages</div>
-      <div class="spec-chip"><strong>HARMONIC SCORE</strong>${Math.round(state.score).toLocaleString()} PTS (RANK ${grade})</div>
-      <div class="spec-chip"><strong>STUDIO AUDIO</strong>${state.customTrackName ? state.customTrackName : "Procedural 74 BPM Desert Blues"}</div>
+      <div class="spec-chip"><strong>TIME</strong>${mins}:${rem}</div>
+      <div class="spec-chip"><strong>SCORE</strong>${Math.round(state.score).toLocaleString()} · ${grade}</div>
+      <div class="spec-chip"><strong>AUDIO</strong>${shortAudio}</div>
     `;
     modalActions.innerHTML = `
-      <button class="cta-primary" id="replayBtn">REPLAY BROADCAST</button>
-      <button class="cta-secondary" id="sandboxBtn">ENTER FREE SCULPT</button>
+      <button class="cta-primary" id="replayBtn">REPLAY</button>
+      <button class="cta-secondary" id="sandboxBtn">FREE SCULPT</button>
     `;
     modalBackdrop.classList.remove("hidden");
     document.getElementById("replayBtn").addEventListener("click", () => startSession(false));
@@ -3115,6 +3166,12 @@
       nomadTicker.classList.add("is-faded");
       bayHint.classList.add("is-faded");
     }
+    if (params.get("victory") === "1") {
+      state.totalTime = 57;
+      state.score = 14984;
+      state.customTrackName = DEFAULT_TRACK_NAME;
+      showVictoryModal();
+    }
     syncHudButtonLabels();
     resizeCanvas();
   }
@@ -3181,7 +3238,7 @@
     const target = getCurrentTarget();
 
     // Calculate alignment accuracy
-    if (state.freeSculpt) {
+    if (state.freeSculpt || state.finished) {
       state.lockPct = 100;
     } else {
       const dAir = Math.abs(state.smoothAir - target.air);
@@ -3256,6 +3313,21 @@
       setTextIfChanged(coilNudge, "cNudge", "W / S");
       setTextIfChanged(airNudgeInline, "aNudgeIn", "");
       setTextIfChanged(coilNudgeInline, "cNudgeIn", "");
+    } else if (state.finished) {
+      // Settle console cleanly on broadcast clear while Radio Mojave plays wide open at 18 kHz!
+      if (uiCache.ticksHidden !== true) {
+        uiCache.ticksHidden = true;
+        airTargetTick.classList.add("hidden");
+        coilTargetTick.classList.add("hidden");
+      }
+      setStyleIfChanged(meterHold, "width", "mHold", "100%");
+      setTextIfChanged(lockPctEl, "lPct", "ONLINE");
+      if (!uiCache.ledLocked) { uiCache.ledLocked = true; ledDot.classList.add("locked"); }
+      setTextIfChanged(statusPill, "stPill", "RELAY 33 ONLINE · ALL 5 TOWERS LIT");
+      setTextIfChanged(airNudge, "aNudge", "LOCKED");
+      setTextIfChanged(coilNudge, "cNudge", "LOCKED");
+      setTextIfChanged(airNudgeInline, "aNudgeIn", "LOCKED");
+      setTextIfChanged(coilNudgeInline, "cNudgeIn", "LOCKED");
     } else {
       if (uiCache.ticksHidden !== false) {
         uiCache.ticksHidden = false;
@@ -3383,6 +3455,12 @@
       if (params.get("faded") === "1") {
       nomadTicker.classList.add("is-faded");
       bayHint.classList.add("is-faded");
+    }
+    if (params.get("victory") === "1") {
+      state.totalTime = 57;
+      state.score = 14984;
+      state.customTrackName = DEFAULT_TRACK_NAME;
+      showVictoryModal();
     }
     syncHudButtonLabels();
     resizeCanvas();
