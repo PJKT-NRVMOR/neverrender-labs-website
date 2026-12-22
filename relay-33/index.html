@@ -708,6 +708,22 @@
     height: 22px;
   }
 
+  /* Subtle shortwave tuning target needle riding live along each slider track (Campaign only) */
+  .target-tick {
+    pointer-events: none;
+    position: absolute;
+    top: 4px;
+    width: 2px;
+    height: 14px;
+    border-radius: 1px;
+    background: rgba(255, 255, 255, 0.88);
+    box-shadow: 0 0 6px var(--cyan-jet);
+    z-index: 2;
+  }
+  .target-tick.hidden {
+    display: none;
+  }
+
   input[type="range"].console-slider {
     -webkit-appearance: none;
     appearance: none;
@@ -936,6 +952,9 @@
     .slider-wrap {
       height: 20px;
     }
+    .target-tick {
+      top: 3px;
+    }
     .dial-sub {
       display: none;
     }
@@ -1054,6 +1073,7 @@
           </span>
         </div>
         <div class="slider-wrap">
+          <div class="target-tick" id="airTargetTick"></div>
           <input type="range" min="0" max="100" step="0.2" value="14" class="console-slider" id="airSlider" aria-label="Air Collar Spectrum">
         </div>
         <div class="dial-sub">
@@ -1077,6 +1097,7 @@
           </span>
         </div>
         <div class="slider-wrap">
+          <div class="target-tick" id="coilTargetTick"></div>
           <input type="range" min="0" max="100" step="0.2" value="22" class="console-slider coil-slider" id="coilSlider" aria-label="Field Coil Geometry">
         </div>
         <div class="dial-sub">
@@ -1159,8 +1180,8 @@
       speedCoil: 0.56,
       gustAmp: 1.8,
       lockThreshold: 86,
-      holdNeeded: 4.0,
-      holdDecay: 0.60,
+      holdNeeded: 3.4,
+      holdDecay: 0.40,
       freqHz: "222.0 Hz",
       intro: "CH 04 // ELECTRIC SHEEP HELIX: High-voltage Ne-10 sway! Work the center knobs (or drag right on the glass) to hold lock.",
       clear: "[RX 222.0 Hz] \"NE-10 HELIX ONLINE. VALLEY GRID LIT END TO END.\" Tower 04 lit!"
@@ -1176,8 +1197,8 @@
       speedCoil: 0.68,
       gustAmp: 2.6,
       lockThreshold: 86,
-      holdNeeded: 4.5,
-      holdDecay: 0.68,
+      holdNeeded: 3.6,
+      holdDecay: 0.45,
       freqHz: "333.3 Hz",
       intro: "CH 05 // MOJAVE GALE FINALE: Cross-winds pulling both axes out of phase! Ride the center knobs or surf the plasma glass to lock Relay 33!",
       clear: "[RX 333.3 Hz] \"ALL 5 MOJAVE TOWERS LOCKED. RELAY 33 BROADCAST CLEAR!\""
@@ -1291,6 +1312,8 @@
 
   const airSlider = document.getElementById("airSlider");
   const coilSlider = document.getElementById("coilSlider");
+  const airTargetTick = document.getElementById("airTargetTick");
+  const coilTargetTick = document.getElementById("coilTargetTick");
   const airCap = document.getElementById("airCap");
   const coilCap = document.getElementById("coilCap");
   const airKnob = document.getElementById("airKnob");
@@ -2835,22 +2858,23 @@
 
   function wireKnob(knobEl, getVal, setVal) {
     let dragging = false;
-    let startX = 0;
-    let startY = 0;
-    let startVal = 0;
+    let lastX = 0;
+    let lastY = 0;
 
     knobEl.addEventListener("pointerdown", e => {
       initAudio();
+      scheduleCh01HintFade();
       dragging = true;
-      startX = e.clientX;
-      startY = e.clientY;
-      startVal = getVal();
+      lastX = e.clientX;
+      lastY = e.clientY;
       knobEl.setPointerCapture(e.pointerId);
     });
     knobEl.addEventListener("pointermove", e => {
       if (!dragging) return;
-      const delta = (e.clientX - startX) * 0.45 - (e.clientY - startY) * 0.45;
-      setVal(startVal + delta);
+      const delta = (e.clientX - lastX) * 0.45 - (e.clientY - lastY) * 0.45;
+      lastX = e.clientX;
+      lastY = e.clientY;
+      setVal(getVal() + delta);
     });
     knobEl.addEventListener("pointerup", () => { dragging = false; });
     knobEl.addEventListener("pointercancel", () => { dragging = false; });
@@ -2864,24 +2888,26 @@
   wireKnob(airKnob, () => state.air, setAir);
   wireKnob(coilKnob, () => state.coil, setCoil);
 
-  // Direct 1-Finger / Mouse Sculpting Straight on the Plasma Chamber!
+  // Direct 1-Finger / Mouse Sculpting Straight on the Plasma Chamber (incremental deltas: zero 0%/100% dead zone!)
+  let canvasLastX = 0;
+  let canvasLastY = 0;
   canvas.addEventListener("pointerdown", e => {
     initAudio();
     scheduleCh01HintFade();
     state.pointerDrag = true;
-    state.dragStartX = e.clientX;
-    state.dragStartY = e.clientY;
-    state.dragStartAir = state.air;
-    state.dragStartCoil = state.coil;
+    canvasLastX = e.clientX;
+    canvasLastY = e.clientY;
     canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener("pointermove", e => {
     if (!state.pointerDrag) return;
     const dragScale = window.innerWidth <= 760 ? 0.38 : 0.24;
-    const dx = (e.clientX - state.dragStartX) * dragScale;
-    const dy = (state.dragStartY - e.clientY) * dragScale;
-    setAir(state.dragStartAir + dx);
-    setCoil(state.dragStartCoil + dy);
+    const dx = (e.clientX - canvasLastX) * dragScale;
+    const dy = (canvasLastY - e.clientY) * dragScale;
+    canvasLastX = e.clientX;
+    canvasLastY = e.clientY;
+    setAir(state.air + dx);
+    setCoil(state.coil + dy);
   });
   canvas.addEventListener("pointerup", () => { state.pointerDrag = false; });
   canvas.addEventListener("pointercancel", () => { state.pointerDrag = false; });
@@ -2961,7 +2987,7 @@
   function getStageHint(idx) {
     const st = STAGES[idx];
     if (idx >= 3) {
-      return "TIP: DRAG DIRECTLY ON THE PLASMA CHAMBER TO TRACK BOTH AXES AT ONCE";
+      return "TIP: DRAG THE CHAMBER GLASS TO TUNE BOTH AXES";
     }
     return `MATCH THE DASHED GHOST SILHOUETTE & HOLD LOCK ABOVE ${st.lockThreshold}%`;
   }
@@ -3161,7 +3187,7 @@
       const dAir = Math.abs(state.smoothAir - target.air);
       const dCoil = Math.abs(state.smoothCoil - target.coil);
       const dist = Math.hypot(dAir, dCoil);
-      const rawAcc = clamp(100 - dist * 2.15, 0, 100);
+      const rawAcc = clamp(100 - dist * 1.72, 0, 100);
       state.lockPct += (rawAcc - state.lockPct) * Math.min(1, dt * 8);
 
       if (state.started && !state.finished) {
@@ -3217,6 +3243,11 @@
     setStyleIfChanged(meterFill, "width", "mFill", `${state.lockPct.toFixed(0)}%`);
 
     if (state.freeSculpt) {
+      if (uiCache.ticksHidden !== true) {
+        uiCache.ticksHidden = true;
+        airTargetTick.classList.add("hidden");
+        coilTargetTick.classList.add("hidden");
+      }
       setTextIfChanged(lockPctEl, "lPct", "SANDBOX");
       setStyleIfChanged(meterHold, "width", "mHold", "0%");
       if (!uiCache.ledLocked) { uiCache.ledLocked = true; ledDot.classList.add("locked"); }
@@ -3226,6 +3257,14 @@
       setTextIfChanged(airNudgeInline, "aNudgeIn", "");
       setTextIfChanged(coilNudgeInline, "cNudgeIn", "");
     } else {
+      if (uiCache.ticksHidden !== false) {
+        uiCache.ticksHidden = false;
+        airTargetTick.classList.remove("hidden");
+        coilTargetTick.classList.remove("hidden");
+      }
+      // Align target needle dead-center with the 20px slider thumb across 0..100%!
+      setStyleIfChanged(airTargetTick, "left", "airTickL", `calc(10px + (100% - 20px) * ${(target.air / 100).toFixed(3)} - 1px)`);
+      setStyleIfChanged(coilTargetTick, "left", "coilTickL", `calc(10px + (100% - 20px) * ${(target.coil / 100).toFixed(3)} - 1px)`);
       const st = STAGES[state.stageIdx];
       const holdPct = clamp((state.holdTimer / st.holdNeeded) * 100, 0, 100);
       setStyleIfChanged(meterHold, "width", "mHold", `${holdPct.toFixed(0)}%`);
