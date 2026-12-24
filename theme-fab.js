@@ -352,7 +352,7 @@
         if (p.indexOf('/area-33') !== -1 || p.indexOf('rendersins') !== -1) return 'as33';
         if (p.indexOf('/si-14') !== -1 || p.indexOf('neon-physics') !== -1) return 'si14';
         if (p.indexOf('/the-fold') !== -1 || p.indexOf('/tf-14') !== -1 || p.indexOf('tech-logs') !== -1 || p.indexOf('notebook-research') !== -1) return 'tf14';
-        if (p.indexOf('in-the-works') !== -1) return 'itw';
+        if (p.indexOf('in-the-works') !== -1 || p.indexOf('jax-googie-eyed-beats') !== -1 || p.indexOf('jax-wurlitzer-garage') !== -1 || p.indexOf('and-from-the-cup') !== -1 || p.indexOf('outpost-cruise-night') !== -1) return 'itw';
         if (p === '/' || p.endsWith('/index.html') || p.endsWith('/argon.html')) return 'home';
         return '';
     }
