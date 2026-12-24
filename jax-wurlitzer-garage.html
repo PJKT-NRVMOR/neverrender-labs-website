@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>In the Works // Jax's 2:15 AM Wurlitzer Garage (NB3 -> Flow Short) - NeverRender Labs</title>
+    <meta name="description" content="Active NeverRender Labs In The Works devblog chronicling how the Stagecoach Wurlitzer Nano Banana 3 knolled-parts demo mutated into a 2.5-story Anthropolis suburban garage-door opener short film: 1.34 MAE pixel-locked plates, Griswold emerald bedroom flashbang, fractal BIG-on-Plate macro architecture, and Holst Uranus-to-Neptune closing-door foley.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css?v=35">
+    <link rel="icon" type="image/svg+xml" href="favicon-svg.svg">
+    <style>
+        .wurl-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+        .wurl-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+        .wurl-console {
+            background: rgba(8, 22, 31, 0.94);
+            border: 1px solid rgba(44, 229, 246, 0.45);
+            border-radius: 4px;
+            padding: 16px;
+            margin: 0 0 18px;
+        }
+        .macro-environment.argon-light .wurl-console {
+            background: #F8FAFC;
+            border-color: #0E7490;
+        }
+        .wurl-stage-frame {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #04070B;
+            border: 1px solid rgba(44, 229, 246, 0.42);
+            border-radius: 3px;
+            overflow: hidden;
+            margin: 12px 0;
+            cursor: pointer;
+        }
+        .wurl-stage-frame img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.28s ease;
+        }
+        #stage-xray-overlay {
+            opacity: 0;
+            pointer-events: none;
+        }
+        .wurl-stage-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 4;
+            padding: 4px 10px;
+            border-radius: 3px;
+            background: rgba(6, 14, 20, 0.86);
+            border: 1px solid rgba(44, 229, 246, 0.55);
+            color: #67E8F9;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+        }
+        .wurl-stage-badge.emerald {
+            border-color: rgba(52, 211, 153, 0.72);
+            color: #6EE7B7;
+        }
+        .wurl-stage-badge.orange {
+            border-color: rgba(255, 107, 43, 0.75);
+            color: #FDBA74;
+        }
+        .wurl-xray-bar {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 10px 12px;
+            background: rgba(6, 15, 22, 0.86);
+            border: 1px solid rgba(52, 211, 153, 0.35);
+            border-radius: 3px;
+            margin-top: 10px;
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: #93B7C4;
+        }
+        .macro-environment.argon-light .wurl-xray-bar {
+            background: #FFFFFF;
+            border-color: rgba(14, 116, 144, 0.35);
+            color: #334155;
+        }
+        .wurl-xray-bar input[type="range"] {
+            flex: 1 1 200px;
+            accent-color: #34D399;
+            cursor: pointer;
+        }
+        .wurl-plate-card {
+            background: rgba(6, 15, 22, 0.92);
+            border: 1px solid rgba(44, 229, 246, 0.36);
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .macro-environment.argon-light .wurl-plate-card {
+            background: #FFFFFF;
+            border-color: rgba(14, 116, 144, 0.35);
+        }
+        .wurl-plate-card:hover {
+            border-color: var(--color-solar-orange);
+            box-shadow: 0 0 20px rgba(255, 107, 43, 0.22);
+            transform: translateY(-2px);
+        }
+        .wurl-plate-media {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: #04070B;
+            overflow: hidden;
+        }
+        .wurl-plate-media.ratio-43 {
+            aspect-ratio: 4 / 3;
+        }
+        .wurl-plate-media.ratio-34 {
+            aspect-ratio: 3 / 4;
+        }
+        .wurl-plate-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .wurl-plate-card:hover .wurl-plate-media img {
+            transform: scale(1.03);
+        }
+        .wurl-plate-body {
+            padding: 12px 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .wurl-plate-title {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--color-hud-cyan);
+            letter-spacing: 0.4px;
+        }
+        .macro-environment.argon-light .wurl-plate-title {
+            color: #0E7490;
+        }
+        .wurl-plate-caption {
+            font-size: 0.83rem;
+            line-height: 1.52;
+            color: var(--color-base-light);
+        }
+        .macro-environment.argon-light .wurl-plate-caption {
+            color: #334155;
+        }
+        .wurl-table-wrap {
+            overflow-x: auto;
+            margin: 14px 0 18px;
+            border: 1px solid rgba(44, 229, 246, 0.38);
+            border-radius: 4px;
+            background: rgba(6, 15, 22, 0.92);
+        }
+        .macro-environment.argon-light .wurl-table-wrap {
+            background: #FFFFFF;
+            border-color: rgba(14, 116, 144, 0.35);
+        }
+        .wurl-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+        }
+        .wurl-table th,
+        .wurl-table td {
+            padding: 9px 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(44, 229, 246, 0.18);
+            vertical-align: top;
+        }
+        .wurl-table th {
+            color: var(--color-hud-cyan);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: rgba(12, 34, 46, 0.9);
+            white-space: nowrap;
+        }
+        .macro-environment.argon-light .wurl-table th {
+            background: #F1F5F9;
+            color: #0E7490;
+            border-bottom-color: rgba(14, 116, 144, 0.22);
+        }
+        .wurl-table td {
+            color: var(--color-base-light);
+            line-height: 1.48;
+        }
+        .macro-environment.argon-light .wurl-table td {
+            color: #1E293B;
+            border-bottom-color: rgba(14, 116, 144, 0.14);
+        }
+        .wurl-win {
+            color: #34D399;
+            font-weight: 700;
+        }
+        .macro-environment.argon-light .wurl-win {
+            color: #047857;
+        }
+        .wurl-warn {
+            color: #FB923C;
+            font-weight: 700;
+        }
+        .macro-environment.argon-light .wurl-warn {
+            color: #C2410C;
+        }
+        .wurl-callout {
+            background: rgba(255, 107, 43, 0.08);
+            border-left: 3px solid var(--color-solar-orange);
+            padding: 13px 15px;
+            border-radius: 0 4px 4px 0;
+            margin: 14px 0;
+            font-size: 0.87rem;
+            line-height: 1.62;
+            color: var(--color-base-light);
+        }
+        .macro-environment.argon-light .wurl-callout {
+            background: #FFF7ED;
+            color: #1E293B;
+        }
+        .wurl-callout.emerald {
+            background: rgba(52, 211, 153, 0.08);
+            border-left-color: #34D399;
+        }
+        .macro-environment.argon-light .wurl-callout.emerald {
+            background: #ECFDF5;
+            border-left-color: #059669;
+        }
+        .wurl-hero-split {
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 18px;
+            align-items: center;
+            background: rgba(8, 25, 34, 0.92);
+            border: 1px solid rgba(44, 229, 246, 0.44);
+            border-radius: 4px;
+            padding: 16px;
+            margin-top: 14px;
+        }
+        .macro-environment.argon-light .wurl-hero-split {
+            background: #F8FAFC;
+            border-color: #0E7490;
+        }
+        @media (max-width: 900px) {
+            .wurl-grid-3,
+            .wurl-hero-split {
+                grid-template-columns: 1fr;
+            }
+            .wurl-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="macro-environment theme-itw" id="macro-env">
+        <!-- Energy Conduits -->
+        <div class="conduit-grid">
+            <div class="conduit-line horizontal top"></div>
+            <div class="conduit-line vertical left"></div>
+            <div class="conduit-line horizontal bottom"></div>
+            <div class="conduit-line vertical right"></div>
+        </div>
+
+        <div class="viewport-container itw-viewport" id="main-viewport">
+            <div class="glass-panel">
+
+                <!-- 1. Top Masthead Bar -->
+                <header class="dev-top-bracket">
+                    <div class="dev-brand-pill">
+                        <span class="nrl-elem-tile" title="In The Works // Active Studio Devblog">ITW</span>
+                        <span>NEVERRENDER LABS <span class="slash-orange">//</span> IN THE WORKS</span>
+                    </div>
+                    <div class="dev-header-controls">
+                        <button class="dev-ctrl-btn" id="toggle-argon-theme" type="button" title="Switch between ITW Dark HUD and Corporate Paper Light">[&#9680; MODE: ITW DARK]</button>
+                        <a href="in-the-works.html" class="dev-ctrl-btn" style="text-decoration: none;">[&larr; CH. 2 FLOOR]</a>
+                        <a href="index.html" class="dev-ctrl-btn" style="text-decoration: none;">[TERMINAL]</a>
+                    </div>
+                </header>
+
+                <!-- 1B. Unified Switchboard Nav Rail -->
+                <nav class="nrl-nav-rail" aria-label="Studio Sector Switchboard">
+                    <div class="nrl-wing-tabs">
+                        <a href="index.html" class="nrl-wing-tab" style="--tab-color: #FF5522;">
+                            <span class="tab-dot" style="background: #FF5522;"></span>Ne-10 TERMINAL
+                        </a>
+                        <a href="area-33/" class="nrl-wing-tab" style="--tab-color: #38E8FF;">
+                            <span class="tab-dot" style="background: #38E8FF;"></span>As-33 AREA 33
+                        </a>
+                        <a href="club-19/" class="nrl-wing-tab" style="--tab-color: #B97CFF;">
+                            <span class="tab-dot" style="background: #B97CFF;"></span>K-19 KEYSTONE
+                        </a>
+                        <a href="si-14/" class="nrl-wing-tab" style="--tab-color: #38BDF8;">
+                            <span class="tab-dot" style="background: #38BDF8;"></span>Si-14 NEON LAB
+                        </a>
+                        <a href="the-fold/" class="nrl-wing-tab" style="--tab-color: #34D399;">
+                            <span class="tab-dot" style="background: #34D399;"></span>TF-14 THE FOLD
+                        </a>
+                        <a href="in-the-works.html" class="nrl-wing-tab active" style="--tab-color: #FF6B2B;">
+                            <span class="tab-dot" style="background: #FF6B2B;"></span>ITW DEVBLOG
+                        </a>
+                        <a href="h-1/" class="nrl-wing-tab" style="--tab-color: #FF4D8D;">
+                            <span class="tab-dot" style="background: #FF4D8D;"></span>H-1 OPS
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- 1C. Breadcrumb Path -->
+                <div class="nrl-breadcrumb">
+                    <div class="nrl-breadcrumb-path">
+                        <span>&gt;</span>
+                        <a href="index.html">TERMINAL</a>
+                        <span class="bc-sep">/</span>
+                        <a href="in-the-works.html">ITW // IN THE WORKS</a>
+                        <span class="bc-sep">/</span>
+                        <span class="bc-current">JAX'S 2:15 AM WURLITZER GARAGE (DEC 18 SHORT FILM)</span>
+                    </div>
+                    <span>ANTHROPOLIS ENTROPY // ACTIVE PRE-PRODUCTION</span>
+                </div>
+
+                <!-- 2. Hero Stage -->
+                <section class="dev-hero-stage itw-hero-stage">
+                    <div class="retro-browser-window itw-hero-window">
+                        <div class="retro-window-bar">
+                            <div class="retro-window-dots">
+                                <span class="retro-dot d-pink"></span>
+                                <span class="retro-dot d-amber"></span>
+                                <span class="retro-dot d-mint"></span>
+                            </div>
+                            <span class="retro-window-tag">PRODUCTION LOG // DEC 18, 2026 // NB3 PART-OUT -&gt; FLOW SHORT FILM</span>
+                        </div>
+                        <div class="retro-window-body">
+                            <div class="dsuite-kicker">NEW ITW DEVBLOG <span class="slash-accent">//</span> ANTHROPOLIS HOLIDAY SPECIAL</div>
+                            <h1 class="retro-window-title">
+                                JAX'S 2:15 AM WURLITZER GARAGE
+                            </h1>
+                            <div class="dsuite-subkicker">STAGECOACH NB3 PART-OUT // 2.5-STORY CLOCKTOWER GARAGE OPENER // 1.34 MAE PIXEL LOCK</div>
+                            <p class="itw-hero-intro">
+                                What started as a quick <strong>Nano Banana 3</strong> experiment parting out the <em>Outpost Cruise Night</em> Stagecoach Wurlitzer into 12 RGBA sprites refused to stay trapped inside a cheesy retro-diner needle-drop demo. One midnight brainstorm later, we evicted the diner, bolted a weathered <strong>2.5-story mechanical Wurlitzer house</strong> straight between two sleeping suburban homes, parked <strong>Jax and the widebody Super Dross</strong> in the driveway at <code>2:15 AM</code>, and turned the entire 24-foot brass clockwork cathedral into an absurdly loud residential garage-door opener that flashbangs the neighbors like <em>Christmas Vacation</em>.
+                            </p>
+                            <div class="itw-meta-pills">
+                                <a href="jax-googie-eyed-beats.html" class="itw-meta-pill" style="text-decoration: none; border-color: rgba(44, 229, 246, 0.85); color: #67E8F9; background: rgba(11, 46, 60, 0.65);">&#128208; NEW DEC 23 UPGRADE: JAX &amp; THE K-GOOGIE-EYED BEATS &rarr;</a>
+                                <a href="#culdesac-console" class="itw-meta-pill orange" style="text-decoration: none;">&#9889; LIVE 5-BEAT PLATE SWITCHER + X-RAY</a>
+                                <a href="#flow-blueprint" class="itw-meta-pill" style="text-decoration: none; border-color: rgba(52, 211, 153, 0.55); color: #6EE7B7;">&#127916; BIG-ON-PLATE FLOW PIPELINE</a>
+                                <a href="#pixel-locked-plates" class="itw-meta-pill" style="text-decoration: none;">&#128269; 1.34 MAE PIXEL-LOCK GALLERY</a>
+                                <a href="#trope-break" class="itw-meta-pill" style="text-decoration: none;">&#127942; DEEP THOUGHT SCALE &amp; GRAIL TEST</a>
+                                <a href="#nb3-origin" class="itw-meta-pill" style="text-decoration: none;">&#128295; NB3 STAGECOACH ORIGIN VAULT</a>
+                                <a href="in-the-works.html" class="itw-meta-pill" style="text-decoration: none; border-color: rgba(185, 124, 255, 0.55); color: #D8B4FE;">&#127925; CH. 2: AND FROM THE CUP &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Interactive 5-Beat Cul-de-Sac Plate Switcher & Live 1.34 MAE X-Ray Scrub -->
+                <section class="wurl-console" id="culdesac-console" aria-label="Interactive Cul-de-Sac Plate Switcher">
+                    <div class="itw-deck-top">
+                        <div class="itw-deck-label">
+                            &gt; LIVE PIXEL-LOCKED STORYBOARD CONSOLE // <span class="accent-orange">JAX'S 2:15 AM GARAGE SEQUENCE</span> (1344x756 NATIVE // 1.34 MAE)
+                        </div>
+                        <div class="itw-stem-tabs" role="tablist" aria-label="Sequence State Selection">
+                            <button type="button" class="itw-stem-btn active" data-state="standby">01: 2:15 AM STANDBY</button>
+                            <button type="button" class="itw-stem-btn" data-state="ignition">02: GRISWOLD IGNITION</button>
+                            <button type="button" class="itw-stem-btn" data-state="cutaway">03: CLOCKTOWER v3 (1.34 MAE)</button>
+                            <button type="button" class="itw-stem-btn" data-state="flashbang">04: BEDROOM FLASHBANG</button>
+                            <button type="button" class="itw-stem-btn" data-state="open">05: GARAGE OPEN + NEIGHBORS</button>
+                        </div>
+                    </div>
+
+                    <div class="wurl-stage-frame" id="console-stage" title="Click plate to open full-screen lightbox inspector">
+                        <span class="wurl-stage-badge" id="console-badge">BEAT 01 // MASTER PLATE 01 // 2:15 AM DORMANT STANDBY</span>
+                        <img id="stage-primary-img" src="IN_THE_WORKS/wurlitzer/web/wurl-08-culdesac-plate01-standby.jpg" alt="Master Plate 01 showing Jax's 2.5-story weathered Wurlitzer House in quiet 2:15 AM standby between two dark suburban homes with the widebody Super Dross idling in the driveway">
+                        <img id="stage-xray-overlay" src="IN_THE_WORKS/wurlitzer/web/wurl-10-culdesac-plate03-cutaway-v3.jpg" alt="Pixel-locked Plate 03 v3 clocktower cutaway overlay">
+                    </div>
+
+                    <div class="itw-deck-controls" style="margin-top: 6px;">
+                        <button type="button" class="itw-play-btn" id="btn-auto-cycle">[&#9654;] AUTO-CYCLE 2:15 AM SEQUENCE</button>
+                        <button type="button" class="itw-cue-btn" id="btn-inspect-active">[&#128269; INSPECT ACTIVE PLATE FULL-SIZE]</button>
+                    </div>
+
+                    <div class="wurl-xray-bar">
+                        <span><strong>LIVE PIXEL-LOCK TEST (PLATE 02 &lt;-&gt; PLATE 03 v3):</strong></span>
+                        <input type="range" id="xray-slider" min="0" max="100" value="0" aria-label="Blend sealed Griswold Ignition into Clocktower Cutaway v3">
+                        <span id="xray-readout" style="color: #6EE7B7; font-weight: 700;">0% CUTAWAY</span>
+                    </div>
+
+                    <div class="itw-deck-telemetry" style="margin-top: 10px;">
+                        <span id="console-telemetry">LOCKED MASTER PLATE 01 // 2.5-STORY SCALE // FULL 4-PANEL WHITE GARAGE DOOR // ZERO NEIGHBOR LIGHTS ON</span>
+                        <span id="console-sub">DRAG THE X-RAY SLIDER TO VERIFY 1.34 MAE EXTERIOR + GARAGE DOOR LOCK</span>
+                    </div>
+                </section>
+
+                <!-- Quick-Jump Anchor Bar -->
+                <nav class="itw-jump-nav" aria-label="Wurlitzer Garage Devblog Entries">
+                    <a href="jax-googie-eyed-beats.html" class="itw-jump-link" style="border-color: rgba(44, 229, 246, 0.82); color: #67E8F9;">[&#128208; NEXT DEC 23 UPGRADE] JAX &amp; THE K-GOOGIE-EYED BEATS (REV 3.0 CAD LOCK + 10-ANGLE PIPELINE) &rarr;</a>
+                    <a href="#flow-blueprint" class="itw-jump-link featured-cut">[#04 &#127916; WEEKEND SHOOT] BRANDON HAVARD'S BIG-ON-PLATE RULE &amp; URANUS-&gt;NEPTUNE ARC</a>
+                    <a href="#pixel-locked-plates" class="itw-jump-link">[#03 &#9889; DEC 18 PLATES] 1.34 MAE CLOCKTOWER v3 &amp; BEDROOM FLASHBANG</a>
+                    <a href="#trope-break" class="itw-jump-link">[#02 &#127942; CONCEPT PIVOT] DEEP THOUGHT SCALE, ANTHROPOLIS ENTROPY &amp; GRAIL TEST</a>
+                    <a href="#nb3-origin" class="itw-jump-link">[#01 &#128295; ORIGIN VAULT] STAGECOACH NB3 KNOLLING, 12 RGBA SPRITES &amp; WHISKEY STOWAWAY</a>
+                </nav>
+
+                <!-- ENTRY #04: WEEKEND FLOW PIPELINE & BIG-ON-PLATE ARCHITECTURE -->
+                <article class="itw-entry-card" id="flow-blueprint">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">ENTRY #04 // DEC 18 // WEEKEND FLOW ARCHITECTURE</span>
+                        <span class="itw-entry-date">2026-12-18 // 6-SHOT F2L BLUEPRINT // BIG-ON-PLATE FRACTAL PIPELINE</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        "For Video, Everything Is Huge": Fractal BIG-on-Plate Macros &amp; Holst's Uranus-to-Neptune Closing-Door Fade
+                    </h2>
+                    <p class="itw-prose">
+                        Midway through calibrating 2D HTML5 canvas sprites onto the cul-de-sac moodboards, the plates started carrying way too much cinematic weight to stay bottled up inside a browser widget. We greenlit the full NeverRender Labs theatrical short-film route in <strong>Google Flow</strong> (backed by commercial GA Firefly credits for clean 1K hero inserts), built around a quote from MKBHD / <em>The Studio</em> producer Brandon Havard that refuses to leave Matthew's head: <em>"For video, everything is huge - scale is just illusion."</em>
+                    </p>
+                    <p class="itw-prose">
+                        Trying to animate a 25-pixel copper solenoid inside a wide 2.5-story exterior shot is how you get AI mush. Instead, we are running a <strong>fractal BIG-on-Plate asset ladder</strong>: the wide cul-de-sac plates lock the architectural punchline (<code>1.34 MAE</code> across the exterior and full 4-panel garage door), while every individual internal mechanism gets its own dedicated full-frame <code>16:9</code> hero macro plate blown up HUGE across the screen before it ever touches video. Open tight on thunderous 100-foot-feeling brass clockwork, smash-cut to two pajamas-clad neighbors getting blinded at <code>2:15 AM</code>, then pull wide to expose the whole cathedral as Jax's residential garage-door opener.
+                    </p>
+
+                    <div class="wurl-callout emerald">
+                        <strong>// SOUND DESIGN ARC (THE HUGH WOLFF / HOLST RULE):</strong> Scored mentally during a full <code>54:42</code> run of Hugh Wolff and the <code>hr-Sinfonieorchester</code> (Frankfurt) playing Holst's <em>Die Planeten</em>. Act I hits like <strong><em>Uranus, the Magician</em></strong>: booming 60Hz fluorescent ballast buzz, 110 dB brass roller-chains, twin solenoid thunderclaps, and screaming torsion springs. The finale drops straight into <strong><em>Neptune, the Mystic</em></strong>: as Jax glides the Super Dross inside and the ordinary white residential garage door rolls slowly shut, the entire roaring machine muffles behind the closing door into dead, detached <code>2:16 AM</code> winter crickets, leaving both neighbors blazing wide awake in their windows staring into pitch darkness.
+                    </div>
+
+                    <!-- 6-Shot Flow F2L Shot List Table -->
+                    <div class="wurl-table-wrap">
+                        <table class="wurl-table" aria-label="6-Shot Weekend Flow F2L Production Blueprint">
+                            <thead>
+                                <tr>
+                                    <th>SHOT</th>
+                                    <th>ROLE / LENS</th>
+                                    <th>KEYFRAME ANCHORS (F2L / MACRO)</th>
+                                    <th>FOLEY &amp; COMEDY BEAT</th>
+                                    <th>STATUS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>SHOT 01</strong></td>
+                                    <td>Wide Establishing (35mm)</td>
+                                    <td><code>Plate 03-Dormant v3</code> -&gt; <code>Plate 03-Ignited v3</code></td>
+                                    <td>Quiet 2:15 AM idle -&gt; 60Hz ballast flicker -&gt; 40,000-lumen nuclear emerald detonation across sleeping homes.</td>
+                                    <td class="wurl-warn">END PLATE LOCKED (1.34 MAE)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>SHOT 02</strong></td>
+                                    <td>Cockpit Insert (50mm)</td>
+                                    <td><code>BIG</code> Canonical Jax + Super Dross Visor Clicker</td>
+                                    <td>Deadpan porcelain droid bathed in green windshield spill tapping a cheap beige plastic residential garage remote once.</td>
+                                    <td class="wurl-warn">QUEUED FOR PLATING</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>SHOT 03</strong></td>
+                                    <td>Fractal Macro Montage (85-100mm)</td>
+                                    <td>4 <code>BIG-on-Plate</code> Hero Sub-Assemblies (Solenoids, 4-Tube Rack, Brass Helix, Torsion Spring + White Door Panel)</td>
+                                    <td>Submarine-hatch brass clanks, cyan plasma arc <code>KRA-KOW</code>, 4 amber vacuum tubes surging 1-2-3-4, steel spring winding taut.</td>
+                                    <td class="wurl-warn">QUEUED FOR PLATING</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>SHOT 04</strong></td>
+                                    <td>Bedroom Reverse Cut (35mm)</td>
+                                    <td><code>Dark 2:15 AM Bedroom</code> -&gt; <code>Plate 05 Flashbang</code></td>
+                                    <td>Blinding radioactive emerald god-rays slice through venetian blinds; couple jolts bolt upright next to the <code>2:15</code> clock.</td>
+                                    <td class="wurl-win">END PLATE LOCKED</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>SHOT 05</strong></td>
+                                    <td>Wide Payoff (35mm)</td>
+                                    <td><code>Plate 03-Ignited v3</code> -&gt; <code>Plate 04-Open v3</code></td>
+                                    <td>Full 4-panel white garage door rattles up cleanly; both neighbors' porch &amp; bedroom lights snap ON; Super Dross glides inside.</td>
+                                    <td class="wurl-warn">v2 MOODBOARD DONE / v3 NEXT</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>SHOT 06</strong></td>
+                                    <td>Final Neptune Button (35mm)</td>
+                                    <td><code>Empty Driveway v3</code> (Garage Shut, Wurlitzer Dark)</td>
+                                    <td>Garage door rolls shut, muffling all foley into dead <code>2:16 AM</code> silence while both furious neighbors stay blazing awake.</td>
+                                    <td class="wurl-warn">QUEUED FOR PLATING</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <!-- ENTRY #03: PIXEL-LOCKED CUL-DE-SAC PRODUCTION PLATES -->
+                <article class="itw-entry-card" id="pixel-locked-plates">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">ENTRY #03 // DEC 18 // PIXEL-LOCKED PRODUCTION PLATES</span>
+                        <span class="itw-entry-date">1344x756 NATIVE // 0.9884 EDGE CORR // 1.34 EXTERIOR MAE</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        2:15 AM on Lot 42: Griswold Emerald Detonation, True 2.5-Story Clocktower Scale (v3) &amp; The Venetian-Blind Flashbang
+                    </h2>
+                    <p class="itw-prose">
+                        Before slicing a single macro plate, we locked the external world first so the <strong>Super Dross</strong> actually fits the ordinary residential garage bay and zero exterior pixels drift between lighting states. After our first cutaway moodboard (<code>v2</code>) exposed oversized four-foot vacuum tubes that subtly shrank the perceived scale of the 24-foot monolith, we ran <strong>Production Hero Plate 03 (<code>v3</code>)</strong> anchored 1:1 to <code>Plate 02</code>: preserving all four panels of the ordinary white garage door untouched (<code>1.34 MAE</code> / <code>0.9884</code> edge correlation!) while tightening every internal gear, chute, solenoid, and vacuum tube rack <code>2.5x</code> finer into real architectural clocktower proportions.
+                    </p>
+
+                    <div class="wurl-grid-2">
+                        <div class="wurl-plate-card" data-plate-index="7" role="button" tabindex="0" aria-label="Inspect Master Plate 01 Standby">
+                            <div class="wurl-plate-media">
+                                <span class="itw-plate-tag">MASTER PLATE 01 // LOCKED</span>
+                                <img src="IN_THE_WORKS/wurlitzer/web/wurl-08-culdesac-plate01-standby.jpg" alt="Master Plate 01 dormant 2:15 AM suburban cul-de-sac with weathered 2.5-story Wurlitzer House and Super Dross" loading="lazy">
+                            </div>
+                            <div class="wurl-plate-body">
+                                <div class="wurl-plate-title">Master Plate 01 // 2:15 AM External Scale Lock</div>
+                                <div class="wurl-plate-caption">Weathered 2.5-story Anthropolis Wurlitzer House wedged between two pitch-dark December homes. Notice the two human-sized white garage doors peeking in on the far left and far right borders doubling the scale joke!</div>
+                            </div>
+                        </div>
+
+                        <div class="wurl-plate-card" data-plate-index="8" role="button" tabindex="0" aria-label="Inspect Plate 02 Griswold Emerald Ignition">
+                            <div class="wurl-plate-media">
+                                <span class="itw-plate-tag hero-orange">PLATE 02 // GRISWOLD IGNITION</span>
+                                <img src="IN_THE_WORKS/wurlitzer/web/wurl-09-culdesac-plate02-ignition.jpg" alt="Plate 02 sealed Wurlitzer House erupting in blinding emerald neon flooding both dark neighboring houses" loading="lazy">
+                            </div>
+                            <div class="wurl-plate-body">
+                                <div class="wurl-plate-title">Plate 02 // Nuclear Emerald Light-Spill Pass</div>
+                                <div class="wurl-plate-caption">Exact 1:1 relight off Master Plate 01. Blinding emerald neon washes over both neighbors' vinyl siding, the curbside mailbox, the Super Dross roof, and wet cul-de-sac asphalt while every neighbor lamp stays dark.</div>
+                            </div>
+                        </div>
+
+                        <div class="wurl-plate-card" data-plate-index="9" role="button" tabindex="0" aria-label="Inspect Locked Hero Plate 03 v3 Clocktower Cutaway">
+                            <div class="wurl-plate-media">
+                                <span class="itw-plate-tag" style="background: rgba(6, 78, 59, 0.9); color: #6EE7B7; border-color: #34D399;">HERO PLATE 03 v3 // 1.34 MAE</span>
+                                <img src="IN_THE_WORKS/wurlitzer/web/wurl-10-culdesac-plate03-cutaway-v3.jpg" alt="Locked Hero Plate 03 v3 showing true 2.5-story clocktower horology above the full untouched 4-panel white garage door" loading="lazy">
+                            </div>
+                            <div class="wurl-plate-body">
+                                <div class="wurl-plate-title">Hero Plate 03 (v3) // True 2.5-Story Clocktower Scale</div>
+                                <div class="wurl-plate-caption"><code>0.9884</code> edge correlation and <code>1.34 MAE</code> against Plate 02! Full 4-row white garage door stays unclipped while watchmaker gear clusters, 4 compact 10-inch amber vacuum tubes, cyan solenoid arc, 9-turn helix, and torsion spring wire straight to the lintel.</div>
+                            </div>
+                        </div>
+
+                        <div class="wurl-plate-card" data-plate-index="11" role="button" tabindex="0" aria-label="Inspect Plate 05 Bedroom Emerald Flashbang">
+                            <div class="wurl-plate-media">
+                                <span class="itw-plate-tag hero-orange">PLATE 05 // REVERSE SHOT LOCKED</span>
+                                <img src="IN_THE_WORKS/wurlitzer/web/wurl-12-culdesac-plate05-bedroom-flashbang.jpg" alt="Plate 05 reverse shot inside next door suburban bedroom at 2:15 AM blasted with blinding emerald neon god-rays through venetian blinds" loading="lazy">
+                            </div>
+                            <div class="wurl-plate-body">
+                                <div class="wurl-plate-title">Plate 05 // "Todd &amp; Margo" 2:15 AM Bedroom Flashbang</div>
+                                <div class="wurl-plate-caption">Reverse angle inside next door's floral bedroom: analog alarm clock pinned at <code>2:15</code>, tabletop Christmas wreath on the dresser, and 50,000 lumens of emerald god-rays blasting straight through the blinds.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="wurl-hero-split">
+                        <div class="wurl-plate-media" data-plate-index="10" role="button" tabindex="0" aria-label="Inspect Plate 04 Open Garage and Angry Neighbors Moodboard" style="border: 1px solid rgba(255, 107, 43, 0.45); border-radius: 3px; cursor: pointer;">
+                            <span class="itw-plate-tag">PLATE 04 // PAYOFF MOODBOARD (v2 LOCK)</span>
+                            <img src="IN_THE_WORKS/wurlitzer/web/wurl-11-culdesac-plate04-garage-open.jpg" alt="Plate 04 moodboard showing Jax's open residential workshop garage bay and both flanking suburban houses snapping on warm yellow porch and bedroom lights" loading="lazy">
+                        </div>
+                        <div class="itw-pick-body">
+                            <div>
+                                <div class="itw-pick-kicker">// PAYOFF LIGHTING LOCK // 0.9911 CUTAWAY CORRELATION</div>
+                                <h3 class="itw-pick-title">Open Workshop Bay &amp; The Furious Upstairs Silhouette</h3>
+                                <p class="itw-prose" style="margin-top: 10px;">
+                                    Our <code>v2</code> moodboard payoff proved the exact warm-vs-emerald color clash we are carrying into <code>v3</code>: every porch light and bedroom window snaps ON in angry incandescent yellow across the green-drenched siding, the Super Dross's cyan low-beams spill straight onto Jax's bare-bulb concrete workshop floor, and a tiny furious silhouette peeks out past the left upstairs venetian blind staring dead at Lot 42.
+                                </p>
+                            </div>
+                            <div class="itw-plate-actions">
+                                <button type="button" class="itw-badge-btn c2pa" onclick="openLightboxByIndex(10)">[&#128269; INSPECT UPSTAIRS SILHOUETTE]</button>
+                                <button type="button" class="itw-badge-btn" onclick="openLightboxByIndex(9)">[&#9889; COMPARE AGAINST v3 SCALE]</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ENTRY #02: BREAKING THE TROPE (DEEP THOUGHT SCALE & GRAIL CHAMBER TEST) -->
+                <article class="itw-entry-card" id="trope-break">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">ENTRY #02 // DEC 18 // CONCEPT PIVOT &amp; BLIND GRAIL TEST</span>
+                        <span class="itw-entry-date">ZERO CHEESE SAUCE // 2.5-STORY SCALE BREAKTHROUGH</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Evicting the Diner Cliché: From "Deep Thought" Monument Scale to Anthropolis Suburban Entropy
+                    </h2>
+                    <p class="itw-prose">
+                        A Rube Goldberg jukebox that drops a needle on a 45 is stock museum cheese sauce. To make it true NeverRender Labs, we ripped the Wurlitzer straight out of the diner and asked one question: <em>what happens if you build this like Deep Thought from The Hitchhiker's Guide to the Galaxy, dial the height to an exact 2.5 stories (~24 feet, 4x human height), and make it perform the most mundane task imaginable?</em>
+                    </p>
+                    <p class="itw-prose">
+                        That led straight to our blind multi-agent <strong>Grail Chamber Test</strong> pitting a polished pastel <em>Truman Show</em> cul-de-sac against dark-asphalt Midwest suburban entropy. The carpenter's cup won unanimously on three hard cinematography checks: pitch-black sleeping neighbor porches protect the lights-snapping-on escalation, drab vinyl siding and damp dark asphalt obey our <strong>Anthropolis entropy</strong> canon rule, and those two normal human-sized garage doors peeking in at the left and right edges sell the 2.5-story joke instantly with zero explanation.
+                    </p>
+
+                    <div class="wurl-hero-split">
+                        <div class="wurl-plate-media" data-plate-index="6" role="button" tabindex="0" aria-label="Inspect Deep Thought 2.5-Story Plaza Scale Study" style="border: 1px solid rgba(44, 229, 246, 0.45); border-radius: 3px; cursor: pointer;">
+                            <span class="itw-plate-tag">SCALE BREAKTHROUGH // 2.5 STORIES (~24 FT)</span>
+                            <img src="IN_THE_WORKS/wurlitzer/web/wurl-07-plaza-scale-study.jpg" alt="2.5-story twilight civic plaza scale study placing the Stagecoach Wurlitzer cutaway on a 3-step stone dais before a hushed crowd on wet cobblestones" loading="lazy">
+                        </div>
+                        <div class="itw-pick-body">
+                            <div>
+                                <div class="itw-pick-kicker">// SCALE STUDY // 4X HUMAN HEIGHT ON WET COBBLESTONES</div>
+                                <h3 class="itw-pick-title">The Deep Thought Scale Pull That Cracked the Whole Film</h3>
+                                <p class="itw-prose" style="margin-top: 10px;">
+                                    Before moving the monolith onto Jax's suburban lot, this single twilight plaza study proved the exact <code>2.5-story</code> camera distance: towering enough to feel ceremonial and mythic, grounded enough to keep human silhouettes and wet puddle reflections readable in the bottom 20% of the frame (plus one solitary civic safety cone standing guard on the lower-right stone step).
+                                </p>
+                            </div>
+                            <div class="itw-plate-actions">
+                                <button type="button" class="itw-badge-btn c2pa" onclick="openLightboxByIndex(6)">[&#128269; INSPECT PLAZA SCALE PLATE]</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- ENTRY #01: ORIGIN ARCHIVE (STAGECOACH WURLITZER NB3 DEMO) -->
+                <article class="itw-entry-card" id="nb3-origin">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">ENTRY #01 // ORIGIN ARCHIVE // STAGECOACH WURLITZER NB3 DEMO</span>
+                        <span class="itw-entry-date">NOV 18 PLATE -&gt; DEC NB3 PART-OUT // 12 RGBA SPRITES // 3.02 MAE</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Where It All Started: Parting Out the Stagecoach Wurlitzer With Nano Banana 3 (And Catching the Sideways Bourbon Stowaway)
+                    </h2>
+                    <p class="itw-prose">
+                        Everything above grew directly out of our original <strong>Nano Banana 3</strong> launch-week teardown experiment: taking Matthew's graded <em>Outpost Cruise Night</em> jukebox plate (<code>ocn-plate-002-start</code>), exploding both a steampunk Rube Goldberg arcade donor and the emerald Wurlitzer itself into clean museum-grade knolled flat-lays, kitbashing the mechanical guts back inside the diner shell at <code>3.02 MAE</code> exterior pixel lock, and slicing <strong>12 verified 4-channel RGBA hardware sprites</strong> via our open-source Python bundler (<code>build_wurlitzer_rube_demo.py</code>) into a playable zero-CDN HTML5 needle-drop prototype.
+                    </p>
+
+                    <div class="wurl-callout">
+                        <strong>// AREA 33 <em>*DING!*</em> BONUS DISCOVERY (ONE MONTH LATER):</strong> While revisiting <code>ocn-plate-002-start</code> as a dark-pixel New Tab wallpaper, Matthew finally noticed why he had never spotted a hilarious latent-space stowaway hiding right inside the glowing amber top dome: his editor OCD zoomed straight onto the 15-degree crooked ribbed panel on the upper right every single time, acting like magician's misdirection while the model had calmly parked a <strong>ribbed amber whiskey bottle lying completely flat on its side</strong> two inches to the left (and stamped the brass Wurlitzer badge <code>MMRRINSSSRUP</code>). Nano Banana 3 quietly evicted the bottle during disassembly.
+                    </div>
+
+                    <div class="wurl-grid-3">
+                        <div class="wurl-plate-card" data-plate-index="0" role="button" tabindex="0" aria-label="Inspect Original Outpost Cruise Night Stagecoach Wurlitzer Plate">
+                            <div class="wurl-plate-media">
+                                <span class="itw-plate-tag">ORIGIN // OCN PLATE 002</span>
+                                <img src="IN_THE_WORKS/wurlitzer/web/wurl-01-ocn-diner-origin.jpg" alt="Original graded Outpost Cruise Night Stagecoach Wurlitzer plate in a rain-streaked midnight diner" loading="lazy">
+                            </div>
+                            <div class="wurl-plate-body">
+                                <div class="wurl-plate-title">01 // Original Stagecoach Plate (Spot the Bottle!)</div>
+                                <div class="wurl-plate-caption">Nov 18 NRL-graded <em>Outpost Cruise Night</em> plate. Zoom into the lower-left shelf of the glowing amber dome for the sideways bootleg bottle sleeping beside the skewed ribbed panel.</div>
+                            </div>
+                        </div>
+
+                        <div class="wurl-plate-card" data-plate-index="1" role="button" tabindex="0" aria-label="Inspect Beat 1 Rube Goldberg Arcade Donor Cabinet">
+                            <div class="wurl-plate-media ratio-43">
+                                <span class="itw-plate-tag">BEAT 01A // DONOR RIG</span>
+                                <img src="IN_THE_WORKS/wurlitzer/web/wurl-02-arcade-rube-donor.jpg" alt="Art-deco steampunk Rube Goldberg arcade cabinet donor with exposed brass chain lift, helix, and solenoids" loading="lazy">
+                            </div>
+                            <div class="wurl-plate-body">
+                                <div class="wurl-plate-title">02 // Rube Goldberg Arcade Donor Cabinet</div>
+                                <div class="wurl-plate-caption">Mechanical parts donor establishing the brass chain lift, helical coil, copper solenoids, chrome bearings, and warm filament tube vocabulary.</div>
+                            </div>
+                        </div>
+
+                        <div class="wurl-plate-card" data-plate-index="2" role="button" tabindex="0" aria-label="Inspect Beat 1 Arcade Knolled Parts Flat-Lay">
+                            <div class="wurl-plate-media ratio-43">
+                                <span class="itw-plate-tag">BEAT 01B // NB3 KNOLL</span>
+                                <img src="IN_THE_WORKS/wurlitzer/web/wurl-03-arcade-knolled-parts.jpg" alt="Nano Banana 3 knolled overhead flat-lay of disassembled arcade Rube Goldberg mechanical parts" loading="lazy">
+                            </div>
+                            <div class="wurl-plate-body">
+                                <div class="wurl-plate-title">03 // Arcade Guts Knolled Flat-Lay (NB3)</div>
+                                <div class="wurl-plate-caption">Overhead NB3 teardown laying out the side cabinets, roller chain, sprockets, brass helix, slotted chutes, copper coils, vacuum tubes, and steel bearings.</div>
+                            </div>
+                        </div>
+
+                        <div class="wurl-plate-card" data-plate-index="3" role="button" tabindex="0" aria-label="Inspect Beat 2 Stagecoach Wurlitzer Knolled Parts">
+                            <div class="wurl-plate-media ratio-43">
+                                <span class="itw-plate-tag hero-orange">BEAT 02 // JUKE PART-OUT</span>
+                                <img src="IN_THE_WORKS/wurlitzer/web/wurl-04-wurlitzer-knolled-parts.jpg" alt="Nano Banana 3 knolled overhead flat-lay exploding the emerald Stagecoach Wurlitzer into individual neon tubes, mahogany cabinets, 45 RPM vinyls, and brass mechanisms" loading="lazy">
+                            </div>
+                            <div class="wurl-plate-body">
+                                <div class="wurl-plate-title">04 // Stagecoach Wurlitzer Knolled Teardown</div>
+                                <div class="wurl-plate-caption">Full NB3 disassembly of our exact emerald Wurlitzer: translucent neon arch, amber lower U-tube, red crown crest, mahogany sides, fanned 45s, brushed platter, tonearm, and twin solenoids.</div>
+                            </div>
+                        </div>
+
+                        <div class="wurl-plate-card" data-plate-index="4" role="button" tabindex="0" aria-label="Inspect Beat 3 Diner Pixel-Locked Cutaway">
+                            <div class="wurl-plate-media">
+                                <span class="itw-plate-tag">BEAT 03 // 3.02 MAE CUTAWAY</span>
+                                <img src="IN_THE_WORKS/wurlitzer/web/wurl-05-diner-cutaway-locked.jpg" alt="Pixel-locked diner cutaway peeling open the Wurlitzer grille to expose brass clockwork while keeping raindrops and booth reflections unchanged" loading="lazy">
+                            </div>
+                            <div class="wurl-plate-body">
+                                <div class="wurl-plate-title">05 // Pixel-Locked Diner Cutaway (3.02 MAE)</div>
+                                <div class="wurl-plate-caption">Proof-of-concept in-situ peel: not a single raindrop or leather booth reflection moved while NB3 swapped the sealed grille for exposed clockwork and a vertical 45-RPM platter.</div>
+                            </div>
+                        </div>
+
+                        <div class="wurl-plate-card" data-plate-index="5" role="button" tabindex="0" aria-label="Inspect Beat 4 12 Extracted RGBA Hardware Sprites">
+                            <div class="wurl-plate-media ratio-43">
+                                <span class="itw-plate-tag">BEAT 04 // 12 RGBA SPRITES</span>
+                                <img src="IN_THE_WORKS/wurlitzer/web/wurl-06-rgba-sprites-sheet.jpg" alt="Contact sheet showing 12 isolated 4-channel RGBA PNG mechanical sprites sliced from the Nano Banana 3 knolled flat-lays" loading="lazy">
+                            </div>
+                            <div class="wurl-plate-body">
+                                <div class="wurl-plate-title">06 // 12 Isolated RGBA Hardware Sprites</div>
+                                <div class="wurl-plate-caption">Sliced straight off the knolled sheets (<code>platter</code>, <code>vinyl_45</code>, <code>tonearm</code>, <code>solenoid_twin</code>, <code>vacuum_tube_wurl</code>, <code>gear_1-3</code>, <code>chrome_ball</code>, <code>brass_chute</code>) for the v1.0 HTML5 physics prototype.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="itw-plate-actions" style="margin-top: 16px;">
+                        <a href="in-the-works.html" class="itw-badge-btn">[&larr; BACK TO CH. 2: AND FROM THE CUP]</a>
+                        <a href="outpost-cruise-night.html" class="itw-badge-btn">[&#128193; OUTPOST CRUISE NIGHT ARCHIVE]</a>
+                        <a href="club-19/ep-02-nano-banana-3-debut/" class="itw-badge-btn c2pa">[&#127942; CLUB 19 // NANO BANANA 3 DEBUT]</a>
+                    </div>
+                </article>
+
+                <!-- 6. Bottom HUD Footer -->
+                <footer class="dev-bottom-bracket">
+                    <div>ACTIVE ITW SHORT: JAX'S 2:15 AM WURLITZER GARAGE // <span class="orange-readout">PLATE 03 v3 LOCKED (DEC 18, 2026)</span></div>
+                    <div>WORKSTATION: TINY HYPERION 6800U // <span class="orange-readout">SAN DIEGO, CA</span></div>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Plate Inspection Lightbox Modal -->
+    <div class="itw-lightbox" id="itw-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="modal-backdrop" id="lightbox-backdrop"></div>
+        <div class="itw-lightbox-panel">
+            <header class="sys-header">
+                <div class="sys-id" id="lightbox-kicker">// PLATE INSPECTOR // JAX'S WURLITZER GARAGE</div>
+                <button type="button" class="close-btn" id="lightbox-close">[X] CLOSE</button>
+            </header>
+            <div class="itw-lightbox-stage">
+                <img id="lightbox-img" src="" alt="">
+            </div>
+            <div class="itw-lightbox-footer">
+                <div class="itw-lightbox-meta">
+                    <div class="itw-lightbox-title" id="lightbox-title"></div>
+                    <div class="itw-lightbox-desc" id="lightbox-desc"></div>
+                </div>
+                <div class="itw-lightbox-controls">
+                    <button type="button" class="dev-ctrl-btn" id="lightbox-prev">[&larr; PREV]</button>
+                    <button type="button" class="dev-ctrl-btn" id="lightbox-next">[NEXT &rarr;]</button>
+                    <a id="lightbox-master-link" href="#" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#128269; OPEN FULL WEB PLATE]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const macroEnv = document.getElementById('macro-env');
+            const toggleThemeBtn = document.getElementById('toggle-argon-theme');
+            if (toggleThemeBtn && macroEnv) {
+                toggleThemeBtn.addEventListener('click', () => {
+                    const isLight = macroEnv.classList.toggle('argon-light');
+                    toggleThemeBtn.textContent = isLight
+                        ? '[\u2600 MODE: CORPORATE PAPER]'
+                        : '[\u25D0 MODE: ITW DARK]';
+                });
+            }
+
+            // All 12 Production & Origin Plates for Lightbox
+            const plates = [
+                {
+                    kicker: 'ORIGIN ARCHIVE // NOV 18 // OUTPOST CRUISE NIGHT PLATE 002',
+                    title: 'Original Stagecoach Wurlitzer Plate (Spot the Sideways Bourbon Bottle)',
+                    desc: 'NRL-graded 16:9 midnight diner plate. Look inside the lower-left shelf of the amber glass dome beside the skewed diagonal ribbed panel for the sideways amber bottle the model quietly tucked in.',
+                    web: 'IN_THE_WORKS/wurlitzer/web/wurl-01-ocn-diner-origin.jpg',
+                    masterLabel: 'OPEN ORIGIN PLATE'
+                },
+                {
+                    kicker: 'NB3 DEMO BEAT 01A // STEAMPUNK RUBE GOLDBERG DONOR',
+                    title: 'Art-Deco Rube Goldberg Arcade Donor Cabinet',
+                    desc: 'Hardware vocabulary donor providing the vertical brass roller-chain hoist, copper solenoids, helical coil, and warm filament vacuum tubes.',
+                    web: 'IN_THE_WORKS/wurlitzer/web/wurl-02-arcade-rube-donor.jpg',
+                    masterLabel: 'OPEN DONOR PLATE'
+                },
+                {
+                    kicker: 'NB3 DEMO BEAT 01B // KNOLLING FLAT-LAY',
+                    title: 'Arcade Rube Goldberg Knolled Parts Teardown',
+                    desc: 'Nano Banana 3 overhead flat-lay cleanly isolating side cabinets, chains, sprockets, brass helix, slotted chutes, coils, vacuum tubes, and steel bearings.',
+                    web: 'IN_THE_WORKS/wurlitzer/web/wurl-03-arcade-knolled-parts.jpg',
+                    masterLabel: 'OPEN KNOLL SHEET'
+                },
+                {
+                    kicker: 'NB3 DEMO BEAT 02 // STAGECOACH WURLITZER PART-OUT',
+                    title: 'Stagecoach Wurlitzer Knolled Overhead Teardown',
+                    desc: 'Nano Banana 3 explosion of our exact emerald Wurlitzer into translucent neon arch, green-to-amber U-tube, red chrome crest, mahogany cabinets, fanned 45s, brushed platter, tonearm, and twin copper solenoids.',
+                    web: 'IN_THE_WORKS/wurlitzer/web/wurl-04-wurlitzer-knolled-parts.jpg',
+                    masterLabel: 'OPEN JUKE KNOLL'
+                },
+                {
+                    kicker: 'NB3 DEMO BEAT 03 // IN-SITU PEEL (3.02 MAE)',
+                    title: 'Pixel-Locked Stagecoach Diner Mechanical Cutaway',
+                    desc: 'First proof-of-concept in-situ cutaway replacing only the sealed jukebox front grille with brass horology while locking every raindrop and booth reflection at 3.02 exterior MAE.',
+                    web: 'IN_THE_WORKS/wurlitzer/web/wurl-05-diner-cutaway-locked.jpg',
+                    masterLabel: 'OPEN CUTAWAY PLATE'
+                },
+                {
+                    kicker: 'NB3 DEMO BEAT 04 // RGBA SPRITE EXTRACTION',
+                    title: '12 Isolated 4-Channel RGBA Hardware Sprites',
+                    desc: 'Verified RGBA PNG components sliced directly from the knolled sheets for our zero-CDN HTML5 2D rigid-body physics prototype.',
+                    web: 'IN_THE_WORKS/wurlitzer/web/wurl-06-rgba-sprites-sheet.jpg',
+                    masterLabel: 'OPEN SPRITE SHEET'
+                },
+                {
+                    kicker: 'DEC 18 SCALE STUDY // DEEP THOUGHT MONUMENT PROPORTIONS',
+                    title: '2.5-Story (~24 ft) Twilight Civic Plaza Scale Breakthrough',
+                    desc: 'Proved the exact 4x-human-height monument scale on a 3-step dais over wet cobblestones, balancing towering mechanical legibility against readable human silhouettes (plus one solitary orange safety cone).',
+                    web: 'IN_THE_WORKS/wurlitzer/web/wurl-07-plaza-scale-study.jpg',
+                    masterLabel: 'OPEN SCALE STUDY'
+                },
+                {
+                    kicker: 'MASTER PLATE 01 // EXTERNAL SCALE LOCK // 2:15 AM STANDBY',
+                    title: 'Jax\'s 2.5-Story Wurlitzer House & Super Dross (Dormant Standby)',
+                    desc: 'Grail Chamber unanimous winner: weathered Anthropolis Wurlitzer House with a 4-panel residential garage door wedged between two pitch-black suburban homes (with two human-sized garage doors on the outer borders doubling the scale gag).',
+                    web: 'IN_THE_WORKS/wurlitzer/web/wurl-08-culdesac-plate01-standby.jpg',
+                    masterLabel: 'OPEN MASTER PLATE 01'
+                },
+                {
+                    kicker: 'PLATE 02 // GRISWOLD NUCLEAR EMERALD IGNITION (SEALED)',
+                    title: '40,000-Lumen Emerald Detonation Across Sleeping Neighbors',
+                    desc: '1:1 pixel-locked relight off Master Plate 01 flooding both neighbors\' vinyl siding, curbside mailbox, wet asphalt, and the Super Dross roof in radioactive emerald light while every neighbor lamp stays dark.',
+                    web: 'IN_THE_WORKS/wurlitzer/web/wurl-09-culdesac-plate02-ignition.jpg',
+                    masterLabel: 'OPEN PLATE 02'
+                },
+                {
+                    kicker: 'LOCKED HERO PLATE 03 v3 // 1.34 MAE // 0.9884 EDGE CORRELATION',
+                    title: 'True 2.5-Story Architectural Clocktower Cutaway Above Full 4-Panel Garage Door',
+                    desc: 'Dialed 2.5x finer than the v2 moodboard: 4 realistic 10-inch amber vacuum tubes, compact twin copper solenoids with cyan spark, watchmaker gear clusters, 9-turn slender helix, counterweight hoist, and residential torsion spring wired straight above the unclipped 4-panel white garage door.',
+                    web: 'IN_THE_WORKS/wurlitzer/web/wurl-10-culdesac-plate03-cutaway-v3.jpg',
+                    masterLabel: 'OPEN HERO PLATE 03 v3'
+                },
+                {
+                    kicker: 'PLATE 04 // PAYOFF MOODBOARD // 0.9911 CUTAWAY CORRELATION',
+                    title: 'Garage Door Open + Angry Neighbors Awake (Spot the Left Upstairs Blind!)',
+                    desc: 'Moodboard payoff proving the warm-yellow-vs-emerald color clash: bare-bulb concrete workshop bay exposed beneath the torsion spring, cyan headlights spilling inside, every neighbor porch light snapped ON, and a tiny furious silhouette glaring through the left upstairs blind.',
+                    web: 'IN_THE_WORKS/wurlitzer/web/wurl-11-culdesac-plate04-garage-open.jpg',
+                    masterLabel: 'OPEN PLATE 04'
+                },
+                {
+                    kicker: 'PLATE 05 // REVERSE SHOT LOCKED // 2:15 AM BEDROOM FLASHBANG',
+                    title: 'Next-Door Bedroom Blinds Emerald Flashbang (Todd & Margo Beat)',
+                    desc: 'Reverse interior shot: analog clock pinned at 2:15, holiday wreath on the bedroom wall, and blinding radioactive emerald god-rays blasting straight through white venetian blinds onto a stunned couple in flannel pajamas.',
+                    web: 'IN_THE_WORKS/wurlitzer/web/wurl-12-culdesac-plate05-bedroom-flashbang.jpg',
+                    masterLabel: 'OPEN PLATE 05'
+                }
+            ];
+
+            // Interactive 5-Beat Console Switcher + Live 1.34 MAE X-Ray Slider
+            const stateMap = {
+                standby: {
+                    plateIdx: 7,
+                    badge: 'BEAT 01 // MASTER PLATE 01 // 2:15 AM DORMANT STANDBY',
+                    badgeCls: '',
+                    telemetry: 'LOCKED MASTER PLATE 01 // 2.5-STORY SCALE // FULL 4-PANEL WHITE GARAGE DOOR // ZERO NEIGHBOR LIGHTS ON',
+                    sub: 'DRAG THE X-RAY SLIDER TO VERIFY 1.34 MAE EXTERIOR + GARAGE DOOR LOCK'
+                },
+                ignition: {
+                    plateIdx: 8,
+                    badge: 'BEAT 02 // PLATE 02 // GRISWOLD NUCLEAR EMERALD IGNITION',
+                    badgeCls: 'emerald',
+                    telemetry: '1:1 PIXEL-LOCKED RELIGHT // 40,000-LUMEN GREEN SPILL ON SLEEPING NEIGHBORS & SUPER DROSS ROOF',
+                    sub: 'DRAG THE X-RAY SLIDER RIGHT TO PEEL STRAIGHT INTO CLOCKTOWER CUTAWAY v3 (1.34 MAE)'
+                },
+                cutaway: {
+                    plateIdx: 9,
+                    badge: 'BEAT 03 // LOCKED HERO PLATE 03 v3 // CLOCKTOWER SCALE (1.34 MAE)',
+                    badgeCls: 'emerald',
+                    telemetry: '0.9884 EDGE CORRELATION // 1.34 EXTERIOR MAE // FULL 4-ROW WHITE GARAGE DOOR UNCLIPPED',
+                    sub: '4 COMPACT 10-INCH VACUUM TUBES // CYAN SOLENOID ARC // 9-TURN HELIX // TORSION SPRING HEADER'
+                },
+                flashbang: {
+                    plateIdx: 11,
+                    badge: 'BEAT 04 // PLATE 05 REVERSE SHOT // 2:15 AM BEDROOM BLINDS FLASHBANG',
+                    badgeCls: 'orange',
+                    telemetry: 'REVERSE INTERIOR CUT // 2:15 ALARM CLOCK // 50,000-LUMEN EMERALD VENETIAN-BLIND GOD-RAYS',
+                    sub: 'PURE CHRISTMAS VACATION DEADPAN PAYOFF RIGHT BEFORE PULLING BACK WIDE'
+                },
+                open: {
+                    plateIdx: 10,
+                    badge: 'BEAT 05 // PLATE 04 PAYOFF // GARAGE OPEN + ANGRY NEIGHBORS AWAKE',
+                    badgeCls: 'orange',
+                    telemetry: 'WORKSHOP BAY OPEN + CYAN HEADLIGHT SPILL // ALL PORCH & BEDROOM LIGHTS SNAPPED ON',
+                    sub: 'SPOT THE FURIOUS SILHOUETTE PEEKING OUT THE LEFT UPSTAIRS BEDROOM BLIND'
+                }
+            };
+
+            const stateOrder = ['standby', 'ignition', 'cutaway', 'flashbang', 'open'];
+            let activeStateKey = 'standby';
+            let autoCycleTimer = null;
+
+            const stagePrimaryImg = document.getElementById('stage-primary-img');
+            const stageXrayOverlay = document.getElementById('stage-xray-overlay');
+            const consoleBadge = document.getElementById('console-badge');
+            const consoleTelemetry = document.getElementById('console-telemetry');
+            const consoleSub = document.getElementById('console-sub');
+            const consoleStage = document.getElementById('console-stage');
+            const xraySlider = document.getElementById('xray-slider');
+            const xrayReadout = document.getElementById('xray-readout');
+            const btnAutoCycle = document.getElementById('btn-auto-cycle');
+            const btnInspectActive = document.getElementById('btn-inspect-active');
+            const stateButtons = document.querySelectorAll('[data-state]');
+
+            function applyState(key, resetXray) {
+                const cfg = stateMap[key];
+                if (!cfg) return;
+                activeStateKey = key;
+                const p = plates[cfg.plateIdx];
+                stagePrimaryImg.src = p.web;
+                stagePrimaryImg.alt = p.title;
+                consoleBadge.textContent = cfg.badge;
+                consoleBadge.className = 'wurl-stage-badge' + (cfg.badgeCls ? ' ' + cfg.badgeCls : '');
+                consoleTelemetry.textContent = cfg.telemetry;
+                consoleSub.textContent = cfg.sub;
+                stateButtons.forEach((btn) => {
+                    btn.classList.toggle('active', btn.getAttribute('data-state') === key);
+                });
+                if (resetXray && xraySlider) {
+                    const v = key === 'cutaway' ? 100 : 0;
+                    xraySlider.value = String(v);
+                    stageXrayOverlay.style.opacity = '0';
+                    xrayReadout.textContent = v + '% CUTAWAY';
+                }
+            }
+
+            stateButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    stopAutoCycle();
+                    applyState(btn.getAttribute('data-state'), true);
+                });
+            });
+
+            if (xraySlider) {
+                xraySlider.addEventListener('input', () => {
+                    stopAutoCycle();
+                    const pct = Number(xraySlider.value) || 0;
+                    if (activeStateKey !== 'ignition' && activeStateKey !== 'cutaway') {
+                        applyState('ignition', false);
+                    }
+                    if (activeStateKey === 'cutaway') {
+                        stagePrimaryImg.src = plates[8].web;
+                    }
+                    stageXrayOverlay.style.opacity = String(pct / 100);
+                    xrayReadout.textContent = pct + '% CUTAWAY';
+                    consoleBadge.textContent = pct === 0
+                        ? 'X-RAY SCRUB // 0% SEALED GRISWOLD IGNITION (PLATE 02)'
+                        : pct === 100
+                            ? 'X-RAY SCRUB // 100% CLOCKTOWER CUTAWAY v3 (1.34 MAE)'
+                            : 'X-RAY SCRUB // ' + pct + '% PIXEL-LOCK BLEND (PLATE 02 <-> PLATE 03 v3)';
+                });
+            }
+
+            function stopAutoCycle() {
+                if (autoCycleTimer) {
+                    clearInterval(autoCycleTimer);
+                    autoCycleTimer = null;
+                    if (btnAutoCycle) btnAutoCycle.textContent = '[\u25B6] AUTO-CYCLE 2:15 AM SEQUENCE';
+                }
+            }
+
+            if (btnAutoCycle) {
+                btnAutoCycle.addEventListener('click', () => {
+                    if (autoCycleTimer) {
+                        stopAutoCycle();
+                        return;
+                    }
+                    let idx = stateOrder.indexOf(activeStateKey);
+                    btnAutoCycle.textContent = '[||] PAUSE SEQUENCE';
+                    autoCycleTimer = setInterval(() => {
+                        idx = (idx + 1) % stateOrder.length;
+                        applyState(stateOrder[idx], true);
+                    }, 2200);
+                });
+            }
+
+            // Lightbox Inspector
+            const lightboxEl = document.getElementById('itw-lightbox');
+            const lightboxBackdrop = document.getElementById('lightbox-backdrop');
+            const lightboxClose = document.getElementById('lightbox-close');
+            const lightboxPrev = document.getElementById('lightbox-prev');
+            const lightboxNext = document.getElementById('lightbox-next');
+            const lightboxImg = document.getElementById('lightbox-img');
+            const lightboxKicker = document.getElementById('lightbox-kicker');
+            const lightboxTitle = document.getElementById('lightbox-title');
+            const lightboxDesc = document.getElementById('lightbox-desc');
+            const lightboxMasterLink = document.getElementById('lightbox-master-link');
+
+            let activePlateIdx = 0;
+
+            function renderLightbox(idx) {
+                activePlateIdx = (idx + plates.length) % plates.length;
+                const item = plates[activePlateIdx];
+                lightboxKicker.textContent = '// ' + item.kicker + ' [' + (activePlateIdx + 1) + '/' + plates.length + ']';
+                lightboxImg.src = item.web;
+                lightboxImg.alt = item.title;
+                lightboxTitle.textContent = item.title;
+                lightboxDesc.textContent = item.desc;
+                lightboxMasterLink.href = item.web;
+                lightboxMasterLink.textContent = '[\uD83D\uDD0D ' + item.masterLabel + ']';
+            }
+
+            window.openLightboxByIndex = (idx) => {
+                stopAutoCycle();
+                renderLightbox(idx);
+                lightboxEl.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            };
+
+            function closeLightbox() {
+                lightboxEl.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+
+            if (consoleStage) {
+                consoleStage.addEventListener('click', () => {
+                    window.openLightboxByIndex(stateMap[activeStateKey].plateIdx);
+                });
+            }
+            if (btnInspectActive) {
+                btnInspectActive.addEventListener('click', () => {
+                    window.openLightboxByIndex(stateMap[activeStateKey].plateIdx);
+                });
+            }
+
+            document.querySelectorAll('[data-plate-index]').forEach((el) => {
+                el.addEventListener('click', () => {
+                    const idx = Number(el.getAttribute('data-plate-index')) || 0;
+                    window.openLightboxByIndex(idx);
+                });
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        const idx = Number(el.getAttribute('data-plate-index')) || 0;
+                        window.openLightboxByIndex(idx);
+                    }
+                });
+            });
+
+            if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+            if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+            if (lightboxPrev) lightboxPrev.addEventListener('click', () => renderLightbox(activePlateIdx - 1));
+            if (lightboxNext) lightboxNext.addEventListener('click', () => renderLightbox(activePlateIdx + 1));
+
+            document.addEventListener('keydown', (e) => {
+                if (!lightboxEl.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowLeft') renderLightbox(activePlateIdx - 1);
+                if (e.key === 'ArrowRight') renderLightbox(activePlateIdx + 1);
+            });
+        })();
+    </script>
+    <script src="theme-fab.js?v=36"></script>
+</body>
+</html>
