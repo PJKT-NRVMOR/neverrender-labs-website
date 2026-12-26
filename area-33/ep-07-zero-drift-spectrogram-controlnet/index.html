@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Episode 07: The 30-Second Fog Bank &amp; The Spectrogram ControlNet // Area 33, Rindersin, NV - NeverRender Labs</title>
+    <meta name="description" content="Area 33 Episode 07 (The 30-Second Fog Bank & The Spectrogram ControlNet): Forensic audio discovery proving Producer / Lyria 4 leaks -13.8 dB of cold-start HF diffusion haze across the first 30 seconds, how God-Mode v3 fixed a 0:08.1 stem-subtraction collision by -8.6 dB, and how a cold 3200x1800 synthetic spectrogram blueprint (Clear Air.wav, zero reference audio) shattered Bar-1 drift by -14.0 dB and obeyed all 7 section callouts within 0.5 seconds.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css?v=35">
+    <link rel="icon" type="image/svg+xml" href="../../favicon-svg.svg">
+    <style>
+        .viewport-container.itw-viewport {
+            min-width: 0;
+            width: 100%;
+            max-width: min(1080px, 100%) !important;
+        }
+        .glass-panel,
+        .itw-entry-card,
+        .rs-case-card,
+        .itw-audio-deck {
+            min-width: 0;
+            max-width: 100%;
+        }
+        .ep7-table-wrap {
+            overflow-x: auto;
+            margin: 14px 0 16px;
+            border: 1px solid rgba(56, 232, 255, 0.36);
+            border-radius: 4px;
+            background: rgba(6, 15, 22, 0.92);
+        }
+        .macro-environment.argon-light .ep7-table-wrap {
+            background: #FFFFFF;
+            border-color: rgba(14, 116, 144, 0.35);
+        }
+        .ep7-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-mono);
+            font-size: 0.76rem;
+        }
+        .ep7-table th,
+        .ep7-table td {
+            padding: 9px 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(56, 232, 255, 0.16);
+            vertical-align: top;
+        }
+        .ep7-table th {
+            color: var(--color-hud-cyan);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            background: rgba(12, 34, 46, 0.9);
+            white-space: nowrap;
+        }
+        .macro-environment.argon-light .ep7-table th {
+            background: #F1F5F9;
+            color: #0E7490;
+            border-bottom-color: rgba(14, 116, 144, 0.22);
+        }
+        .ep7-table td {
+            color: var(--color-base-light);
+            line-height: 1.48;
+        }
+        .macro-environment.argon-light .ep7-table td {
+            color: #1E293B;
+            border-bottom-color: rgba(14, 116, 144, 0.14);
+        }
+        .ep7-win {
+            color: #34D399;
+            font-weight: 700;
+        }
+        .macro-environment.argon-light .ep7-win {
+            color: #047857;
+        }
+        .ep7-warn {
+            color: #FB923C;
+            font-weight: 700;
+        }
+        .macro-environment.argon-light .ep7-warn {
+            color: #C2410C;
+        }
+        .ep7-xyz-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin: 14px 0 16px;
+        }
+        .ep7-xyz-card {
+            background: rgba(7, 20, 29, 0.9);
+            border: 1px solid rgba(56, 232, 255, 0.34);
+            border-radius: 4px;
+            padding: 12px 14px;
+        }
+        .macro-environment.argon-light .ep7-xyz-card {
+            background: #F8FAFC;
+            border-color: #CBD5E1;
+        }
+        .ep7-xyz-axis {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--color-solar-orange);
+            letter-spacing: 0.7px;
+            margin-bottom: 6px;
+        }
+        .ep7-xyz-card p {
+            font-size: 0.83rem;
+            line-height: 1.5;
+            color: var(--color-base-light);
+        }
+        .macro-environment.argon-light .ep7-xyz-card p {
+            color: #334155;
+        }
+        .ep7-prompt-box {
+            background: rgba(5, 13, 20, 0.96);
+            border: 1px solid rgba(52, 211, 153, 0.48);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 14px 0 16px;
+        }
+        .macro-environment.argon-light .ep7-prompt-box {
+            background: #F8FAFC;
+            border-color: #059669;
+        }
+        .ep7-prompt-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 9px 14px;
+            background: rgba(6, 78, 59, 0.32);
+            border-bottom: 1px solid rgba(52, 211, 153, 0.32);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #6EE7B7;
+        }
+        .macro-environment.argon-light .ep7-prompt-head {
+            background: #ECFDF5;
+            color: #047857;
+            border-bottom-color: rgba(5, 150, 105, 0.28);
+        }
+        .ep7-prompt-pre {
+            margin: 0;
+            padding: 14px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            line-height: 1.58;
+            color: #D7EEF5;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .macro-environment.argon-light .ep7-prompt-pre {
+            color: #0F172A;
+        }
+        .ep7-verdict-banner {
+            background: rgba(52, 211, 153, 0.09);
+            border: 1px solid rgba(52, 211, 153, 0.58);
+            border-left: 4px solid #34D399;
+            border-radius: 4px;
+            padding: 14px 16px;
+            margin-top: 14px;
+        }
+        .macro-environment.argon-light .ep7-verdict-banner {
+            background: #ECFDF5;
+            border-color: #059669;
+        }
+        .ep7-plates-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+        @media (max-width: 820px) {
+            .ep7-xyz-grid,
+            .ep7-plates-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 640px) {
+            .macro-environment {
+                padding: 12px 8px 40px 8px;
+            }
+            .glass-panel {
+                padding: 14px 12px;
+            }
+            .itw-hero-stage {
+                padding: 14px 10px;
+            }
+            .retro-window-title {
+                font-size: 1.38rem;
+                word-break: break-word;
+            }
+            .itw-stem-btn,
+            .itw-jump-link,
+            .itw-meta-pill {
+                white-space: normal;
+                text-align: left;
+            }
+        }
+        @media (max-height: 520px) {
+            .itw-lightbox {
+                padding: 8px;
+            }
+            .itw-lightbox-panel {
+                max-height: calc(100dvh - 16px);
+                padding: 10px 14px;
+                gap: 8px;
+                overflow-y: auto;
+            }
+            .itw-lightbox-stage img {
+                max-height: 50dvh;
+            }
+            .itw-lightbox-title {
+                font-size: 0.88rem;
+            }
+            .itw-lightbox-desc {
+                font-size: 0.76rem;
+                line-height: 1.38;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="macro-environment theme-as33" id="macro-env">
+        <!-- Energy Conduits -->
+        <div class="conduit-grid">
+            <div class="conduit-line horizontal top"></div>
+            <div class="conduit-line vertical left"></div>
+            <div class="conduit-line horizontal bottom"></div>
+            <div class="conduit-line vertical right"></div>
+        </div>
+
+        <div class="viewport-container itw-viewport" id="main-viewport">
+            <div class="glass-panel">
+
+                <!-- 1. Top Masthead Bar -->
+                <header class="dev-top-bracket">
+                    <div class="dev-brand-pill">
+                        <span class="nrl-elem-tile" title="Arsenic - Atomic Number 33 - 449 nm Spectral Cyan">As<sup>33</sup></span>
+                        <span>AREA 33 <span class="slash-orange">//</span> EPISODE 07: THE 30S FOG BANK &amp; SPECTROGRAM CONTROLNET</span>
+                    </div>
+                    <div class="dev-header-controls">
+                        <button class="dev-ctrl-btn" id="toggle-argon-theme" type="button" title="Switch between As-33 Dark HUD and Corporate Paper Light">[&#9680; MODE: As-33 DARK]</button>
+                        <a href="../" class="dev-ctrl-btn" style="text-decoration: none;">[&larr; AREA 33]</a>
+                        <a href="../ep-06-quartermaster-bidet-45s-ghost/" class="dev-ctrl-btn" style="text-decoration: none;">[&larr; EPISODE 06]</a>
+                        <a href="../../index.html" class="dev-ctrl-btn" style="text-decoration: none;">[TERMINAL]</a>
+                    </div>
+                </header>
+
+                <!-- 1B. Unified Switchboard Nav Rail -->
+                <nav class="nrl-nav-rail" aria-label="Studio Sector Switchboard">
+                    <div class="nrl-wing-tabs">
+                        <a href="../../index.html" class="nrl-wing-tab" style="--tab-color: #FF5522;">
+                            <span class="tab-dot" style="background: #FF5522;"></span>Ne-10 TERMINAL
+                        </a>
+                        <a href="../" class="nrl-wing-tab active" style="--tab-color: #38E8FF;">
+                            <span class="tab-dot" style="background: #38E8FF;"></span>As-33 AREA 33
+                        </a>
+                        <a href="../../club-19/" class="nrl-wing-tab" style="--tab-color: #B97CFF;">
+                            <span class="tab-dot" style="background: #B97CFF;"></span>K-19 KEYSTONE
+                        </a>
+                        <a href="../../si-14/" class="nrl-wing-tab" style="--tab-color: #38BDF8;">
+                            <span class="tab-dot" style="background: #38BDF8;"></span>Si-14 NEON LAB
+                        </a>
+                        <a href="../../the-fold/" class="nrl-wing-tab" style="--tab-color: #34D399;">
+                            <span class="tab-dot" style="background: #34D399;"></span>TF-14 THE FOLD
+                        </a>
+                        <a href="../../in-the-works.html" class="nrl-wing-tab" style="--tab-color: #FF6B2B;">
+                            <span class="tab-dot" style="background: #FF6B2B;"></span>ITW DEVBLOG
+                        </a>
+                        <a href="../../h-1/" class="nrl-wing-tab" style="--tab-color: #FF4D8D;">
+                            <span class="tab-dot" style="background: #FF4D8D;"></span>H-1 OPS
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- 1C. Breadcrumb Path -->
+                <div class="nrl-breadcrumb">
+                    <div class="nrl-breadcrumb-path">
+                        <span>&gt;</span>
+                        <a href="../../index.html">TERMINAL</a>
+                        <span class="bc-sep">/</span>
+                        <a href="../">As-33 AREA 33</a>
+                        <span class="bc-sep">/</span>
+                        <a href="../proving-grounds/">PROVING GROUNDS</a>
+                        <span class="bc-sep">/</span>
+                        <span class="bc-current">EPISODE 07</span>
+                    </div>
+                    <span>GIT-LIGHT AUDIO LAB // -14.0 DB COLD-START BREAKTHROUGH</span>
+                </div>
+
+                <!-- 2. Episode Hero -->
+                <section class="dev-hero-stage itw-hero-stage">
+                    <div class="retro-browser-window itw-hero-window">
+                        <div class="retro-window-bar">
+                            <div class="retro-window-dots">
+                                <span class="retro-dot d-pink"></span>
+                                <span class="retro-dot d-amber"></span>
+                                <span class="retro-dot d-mint"></span>
+                            </div>
+                            <span class="retro-window-tag">RINDER-FILE 2026-12-26-07 // LYRIA 4 FORENSIC AUDIT // 3.45 MB GIT-LIGHT</span>
+                        </div>
+                        <div class="retro-window-body">
+                            <div class="dsuite-kicker">AREA 33: RINDERSIN, NEVADA <span class="slash-accent">//</span> EPISODE 07 (NEW DEC 26)</div>
+                            <h1 class="retro-window-title">
+                                THE 30-SECOND FOG BANK &amp; THE SPECTROGRAM CONTROLNET
+                            </h1>
+                            <div class="dsuite-subkicker">COASTAL HAZE 0:08.1 STEM COLLISION // FIRST-30S COLD-START DRIFT LAW // CLEAR AIR.WAV (-14.0 DB ON TAKE 1)</div>
+                            <p class="itw-hero-intro">
+                                While mastering <strong>Coastal Haze</strong> (the 90 BPM Aotearoa dub-soul score for <em>Chapter 4: The Wingbat</em>), Matthew's eye caught two hidden anomalies inside Adobe Audition's 3D spectral display: a <strong><code>0:08.1 - 0:10.4</code> stem-subtraction double-vocal collision</strong>, and a recurring <strong>first-30-second cold-start diffusion fog bank</strong> that has plagued generative audio tracks since <em>And From The Cup</em>. After surgically curing <code>Coastal Haze</code> with <strong>God-Mode v3</strong> (<code>-8.6 dB</code> cleaner collision floor), we tested a wild Area 33 hypothesis: synthesize a mathematically pure <strong>3200x1800 Target Spectrogram Blueprint</strong> in NumPy + Pillow with zero reference audio uploaded. On Take 1, <strong><code>Clear Air.wav</code></strong> shattered Bar-1 cold-start haze by <strong><code>-14.0 dB</code></strong> and obeyed all seven blueprint timestamps within <strong><code>0.5 seconds</code></strong>, graduating straight across the highway into <a href="../../club-19/ep-03-wingbat-clear-air-rinderwin/" style="color: #D8B4FE; font-weight: 700;">Club 19 RinderWin #03</a>.
+                            </p>
+                            <div class="itw-meta-pills">
+                                <span class="itw-meta-pill orange">4 SINS -> -14.0 DB COLD-START CURE</span>
+                                <span class="itw-meta-pill">5 SURGICAL 128K MP3 SLICES (2.11 MB)</span>
+                                <span class="itw-meta-pill">4 FORENSIC SPECTROGRAMS (1.34 MB)</span>
+                                <a href="../../the-fold/code/generate_clean_spectrogram_blueprint.py" download class="itw-meta-pill" style="text-decoration: none; border-color: rgba(52, 211, 153, 0.65); color: #6EE7B7;">&#128013; DOWNLOAD BLUEPRINT .PY</a>
+                                <a href="../../club-19/ep-03-wingbat-clear-air-rinderwin/" class="itw-meta-pill" style="text-decoration: none; border-color: rgba(185, 124, 255, 0.72); color: #D8B4FE;">&#127942; CLUB 19 RINDERWIN #03 &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. Sticky Running Sin Counter HUD -->
+                <div class="rs-hud-bar" id="rs-hud-bar">
+                    <div class="rs-counter-readout">
+                        <span class="rs-sin-digits" id="rs-sin-digits">SINS: 004 *DING!*</span>
+                        <span class="rs-counter-meta" id="rs-counter-meta">4 AUDIO ANOMALIES ACTIVE // REDEEM TO LOCK THE CONTROL-SPLIT LAW</span>
+                    </div>
+                    <div class="rs-hud-actions">
+                        <button type="button" class="itw-rs-sync-btn" id="rs-test-ding">[&#128276; *DING!*]</button>
+                        <button type="button" class="itw-rs-sync-btn primary" id="rs-redeem-all">[&#9989; GRADUATE TO CLUB 19]</button>
+                        <button type="button" class="itw-rs-sync-btn" id="rs-reset-all">[&#8634; RESET]</button>
+                        <button type="button" class="itw-rs-sync-btn" id="rs-mute-btn">[&#128266; CHIMES: ON]</button>
+                    </div>
+                </div>
+
+                <!-- 4. Ultra-Lite 5-Slice Forensic A/B Audio Console -->
+                <section class="itw-audio-deck" id="ep7-audio-deck" aria-label="Episode 07 Ultra-Lite Forensic A/B Audio Console">
+                    <div class="itw-deck-top">
+                        <div class="itw-deck-label">
+                            &gt; EPISODE 07 FORENSIC A/B CONSOLE // <span class="accent-orange">5 TRIMMED 128K MP3 SLICES</span> (2.11 MB TOTAL // ZERO WAV BLOAT)
+                        </div>
+                        <div class="itw-stem-tabs" role="tablist" aria-label="Episode 07 Audio Evidence">
+                            <button type="button" class="itw-stem-btn active" data-ep7-cut="raw">01 // SIN: RAW COASTAL HAZE 0:00-0:36 [00:36]</button>
+                            <button type="button" class="itw-stem-btn" data-ep7-cut="v2">02 // SIN: v2 0:08.1 COLLISION [00:19]</button>
+                            <button type="button" class="itw-stem-btn" data-ep7-cut="v3">03 // FIX: GOD-MODE v3 SURGICAL [00:23]</button>
+                            <button type="button" class="itw-stem-btn" data-ep7-cut="clearair">04 // WIN: CLEAR AIR COLD BLUEPRINT [00:36]</button>
+                            <button type="button" class="itw-stem-btn" data-ep7-cut="bridge">05 // PROOF: CLEAR AIR 1:05.5 BLACKOUT [00:21]</button>
+                        </div>
+                    </div>
+
+                    <div class="itw-deck-controls">
+                        <button type="button" class="itw-play-btn" id="ep7-play-btn">[&#9654;] PLAY EVIDENCE</button>
+                        <button type="button" class="itw-cue-btn" id="cue-raw">[&#128276; RAW 0:11 COLD FOG]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-v2">[&#128680; v2 0:08.1 RUB]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-v3">[&#9989; v3 0:08.1 CLEAN]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-clearair">[&#127942; CLEAR AIR 0:11 LOCK]</button>
+                        <button type="button" class="itw-cue-btn" id="cue-bridge">[&#9889; 1:05.5 SUB BLACKOUT]</button>
+                        <div class="itw-scrubber-wrap">
+                            <input type="range" class="itw-scrubber" id="ep7-scrubber" min="0" max="36" step="0.1" value="0" aria-label="Seek Episode 07 audio position">
+                            <span class="itw-timecode" id="ep7-timecode">00:00 / 00:36</span>
+                        </div>
+                        <button type="button" class="itw-mute-btn" id="ep7-mute-btn">[&#128266; MUTE]</button>
+                    </div>
+
+                    <div class="itw-deck-telemetry">
+                        <span id="ep7-telemetry-readout">ACTIVE: CUT 01 // RAW COASTAL HAZE.WAV (0:00-0:36 // 563 KB) // -15.2 DB EARLY GROOVE HF FLOOR</span>
+                        <span id="ep7-cue-readout">A/B AGAINST CUT 04 AT 00:11 TO HEAR THE -14.0 DB COLD-START HAZE DROP IMMEDIATELY</span>
+                    </div>
+
+                    <audio id="ep7-audio" preload="metadata" src="media/cut-01-raw-coastal-haze-coldstart.mp3"></audio>
+                </section>
+
+                <!-- 5. Jump Nav -->
+                <nav class="itw-jump-nav" aria-label="Episode 07 Acts">
+                    <a href="#act-01" class="itw-jump-link">[01] HOLLOW 200-600 HZ BOXINESS &amp; 83K AAC</a>
+                    <a href="#act-02" class="itw-jump-link">[02] 0:08.1 COLLISION &amp; GOD-MODE v3 FIX</a>
+                    <a href="#act-03" class="itw-jump-link">[03] 30S COLD-START LAW &amp; 3D XYZ BLUEPRINT</a>
+                    <a href="#act-04" class="itw-jump-link featured-cut">[04 &#127942;] CLEAR AIR.WAV (-14.0 DB) &amp; FREE .PY</a>
+                    <a href="#exhibits" class="itw-jump-link">[4 SPECTROGRAM EXHIBITS]</a>
+                    <a href="../../club-19/ep-03-wingbat-clear-air-rinderwin/" class="itw-jump-link" style="border-color: rgba(185, 124, 255, 0.72); color: #D8B4FE;">[&#127942; CLUB 19 RINDERWIN #03 &rarr;]</a>
+                </nav>
+
+                <!-- ACT 01 (SIN #01): HOLLOW BOXINESS WALL & 83 KBPS AAC HOLES -->
+                <article class="rs-case-card" id="act-01" data-sin-id="1">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge" data-badge-sin="ACT 01 // SIN #01 // 200-600 HZ BOXINESS WALL, -29.7 DB PRESENCE CLIFF &amp; +0.6 DBTP OVERS" data-badge-win="ACT 01 // REDEEMED // SURGICAL BONE-DRY CONDENSER VOCAL REMIX + LOSSLESS SPINE">ACT 01 // SIN #01 // 200-600 HZ BOXINESS WALL, -29.7 DB PRESENCE CLIFF &amp; +0.6 DBTP OVERS</span>
+                        <div class="rs-case-controls">
+                            <button type="button" class="rs-ding-btn" data-ding-card="1">[&#128276; *DING!* +1 SIN]</button>
+                            <button type="button" class="rs-redeem-btn" data-redeem-card="1">[&#9989; REDEEM]</button>
+                        </div>
+                    </div>
+
+                    <h2 class="itw-entry-title">
+                        Act 01 (RenderSin #01): The Coastal Haze Vocal X-Ray (83 kbps AAC Diffusion Holes &amp; -29.7 dB Presence Cliff)
+                    </h2>
+
+                    <p class="itw-prose">
+                        <code>Coastal Haze</code> nailed the 90 BPM Aotearoa dub-soul groove for Chapter 4, but isolating the vocal stem exposed why raw AI vocals still sound like someone singing inside a tiled hallway: the vocal formants piled into a <strong><code>200 - 600 Hz</code> hollow boxiness peak (<code>-45.6 dB</code>)</strong> while <code>2.5 - 6 kHz</code> clarity plunged <strong><code>-29.7 dB</code></strong> into a void, topped by speckled <code>83 kbps AAC</code> spectral holes above <code>8 kHz</code> and <code>+0.6 dBTP</code> snare clipping on the raw mix. Feeding that exact 3-panel X-ray right back into Producer locked a bone-dry condenser vocal remix (<code>Coastal Haze Forensic Repair.wav</code>) without touching the 4/4 drum pocket.
+                    </p>
+
+                    <div class="itw-hcard-showcase" data-ep7-plate="0" role="button" tabindex="0" aria-label="Zoom Coastal Haze 3-Panel Forensic Audio X-Ray Spectrogram">
+                        <img src="media/spec-01-coastal-haze-xray.jpg" alt="Three-panel forensic audio X-ray spectrogram of Coastal Haze exposing +0.6 dBTP snare overs, 200-600 Hz hollow boxiness wall, -29.7 dB presence cliff, and 83 kbps AAC diffusion holes">
+                    </div>
+
+                    <div class="itw-plate-actions" style="margin-top: 12px;">
+                        <button type="button" class="itw-badge-btn c2pa" onclick="ep7PlayCut('raw', 0)">[&#9654; HEAR RAW COASTAL HAZE (0:00-0:36)]</button>
+                        <button type="button" class="itw-badge-btn" onclick="openEp7Lightbox(0)">[&#128269; ZOOM 3-PANEL X-RAY]</button>
+                    </div>
+                </article>
+
+                <!-- ACT 02 (SIN #02): AUDITION FFT WOOL BLANKET & 0:08.1 COLLISION -->
+                <article class="rs-case-card" id="act-02" data-sin-id="2">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge" data-badge-sin="ACT 02 // SIN #02 // 0:08.1 STEM-SUBTRACTION DOUBLE-VOCAL COLLISION (+7 DB FOG WALL)" data-badge-win="ACT 02 // REDEEMED // GOD-MODE v3 SURGICAL REPAIR (-8.6 DB FLOOR DROP, 0:26+ BIT-EXACT)">ACT 02 // SIN #02 // 0:08.1 STEM-SUBTRACTION DOUBLE-VOCAL COLLISION (+7 DB FOG WALL)</span>
+                        <div class="rs-case-controls">
+                            <button type="button" class="rs-ding-btn" data-ding-card="2">[&#128276; *DING!* +1 SIN]</button>
+                            <button type="button" class="rs-redeem-btn" data-redeem-card="2">[&#9989; REDEEM]</button>
+                        </div>
+                    </div>
+
+                    <h2 class="itw-entry-title">
+                        Act 02 (RenderSin #02): Catching the 0:08.1 Double-Vocal Collision by Eye &amp; Printing God-Mode v3
+                    </h2>
+
+                    <div class="a33-quote-callout">
+                        &gt; LOG 07:06 (DEC 26): "Acceptable-ish there image 1... WTF image 2 marked sections. Starts to tighten up image 3... I have been noticing since And From The Cup the producer drifts ~ first &gt;30 seconds."
+                    </div>
+
+                    <p class="itw-prose">
+                        First we caught a classic mastering trap: an Audition FFT notch meant for the intro accidentally printed across all <code>2:15</code> (<code>-9.14 dB @ 8.5 kHz</code>, throwing a wool blanket over the snare and hi-hats without curing the lower-mid wobble). Then Matthew zoomed straight into <code>0:08.1</code> in Audition's spectrogram and caught a <strong>stem-subtraction collision red-handed</strong>: at <code>0:08.1</code>, Flow's splitter muted <code>orig/vocals.m4a</code> to <code>-240 dB</code> dead silence, leaving the original vocal trapped inside <code>OrigMix</code> while <code>fr_stems/vocals.m4a</code> sang straight on top of it (<code>+7 dB</code> over-stacked RMS and <code>+9.5 dB</code> of 4-14 kHz broadband fizz!).
+                    </p>
+                    <p class="itw-prose">
+                        <strong>God-Mode v3 Fix:</strong> Swapped strictly <code>0:07.85 - 0:10.75</code> into clean single-layer Forensic Repair across the natural breath valley, added a subtle Side-only HF trim strictly on <code>0:00 - 0:26.5</code>, and bypassed to <code>0.00 dB</code> at <code>0:26.5</code> so the entire rest of the track stayed untouched. Result: <strong><code>-8.6 dB</code> lower collision fog floor</strong> (<code>-9.1 dB -&gt; -17.7 dB</code>), <strong><code>-14.6 LUFS / -1.2 dBTP</code></strong> gold master locked!
+                    </p>
+
+                    <div class="itw-hcard-showcase" data-ep7-plate="1" role="button" tabindex="0" aria-label="Zoom Coastal Haze v2 vs v3 Before and After Spectrogram Compare">
+                        <img src="media/spec-02-v2-vs-v3-collision-fix.jpg" alt="Before and after spectrogram comparison of Coastal Haze God-Mode v2 vs v3 showing the 0:08.1 to 0:10.4 double-vocal collision fog bank erased in v3" loading="lazy">
+                    </div>
+
+                    <div class="itw-plate-actions" style="margin-top: 12px;">
+                        <button type="button" class="itw-badge-btn" onclick="ep7PlayCut('v2', 2.5)">[&#128680; HEAR v2 COLLISION (0:08.1)]</button>
+                        <button type="button" class="itw-badge-btn c2pa" onclick="ep7PlayCut('v3', 2.5)">[&#9989; HEAR v3 CLEAN FIX (0:08.1)]</button>
+                        <button type="button" class="itw-badge-btn" onclick="openEp7Lightbox(1)">[&#128269; ZOOM v2 vs v3 COMPARE]</button>
+                    </div>
+                </article>
+
+                <!-- ACT 03 (SIN #03): THE FIRST-30-SECOND COLD-START DRIFT LAW & 3D XYZ BLUEPRINT -->
+                <article class="rs-case-card" id="act-03" data-sin-id="3">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge" data-badge-sin="ACT 03 // SIN #03 // EMPTY CONTEXT WINDOW: 30-SECOND COLD-START DIFFUSION DRIFT (-13.8 DB FOG)" data-badge-win="ACT 03 // REDEEMED // SYNTHETIC 3200x1800 ZERO-DRIFT SPECTROGRAM BLUEPRINT GENERATED">ACT 03 // SIN #03 // EMPTY CONTEXT WINDOW: 30-SECOND COLD-START DIFFUSION DRIFT (-13.8 DB FOG)</span>
+                        <div class="rs-case-controls">
+                            <button type="button" class="rs-ding-btn" data-ding-card="3">[&#128276; *DING!* +1 SIN]</button>
+                            <button type="button" class="rs-redeem-btn" data-redeem-card="3">[&#9989; REDEEM]</button>
+                        </div>
+                    </div>
+
+                    <h2 class="itw-entry-title">
+                        Act 03 (RenderSin #03): Proving Producer's 30-Second Cold-Start Drift &amp; Reading Audio Straight Down From Orbit
+                    </h2>
+
+                    <div class="a33-quote-callout">
+                        &gt; LOG 07:24 (DEC 26): "Spectrograms are XYZ, aren't they? It's literally a three-dimensional spatial map of the audio... straight down from orbit."
+                    </div>
+
+                    <p class="itw-prose">
+                        Measuring the <strong>4 - 14 kHz inter-beat noise floor</strong> across raw <code>Coastal Haze.wav</code> proved Matthew's hunch down to the decibel: generative audio models open Bar 1 with an <strong>empty acoustic context window ("cold start")</strong>. Across <code>0:11 - 0:19</code>, the floor between drum hits sits choked in red diffusion fog at <code>-13.8 dB</code> (only <code>18.9 dB</code> peak-to-floor gap). Not until 8 to 12 bars accumulate in context around <code>0:32</code> does self-attention lock its own pocket and plunge the floor <code>-15.6 dB</code> down to <code>-29.4 dB</code>!
+                    </p>
+
+                    <div class="ep7-xyz-grid">
+                        <div class="ep7-xyz-card">
+                            <div class="ep7-xyz-axis">X-AXIS // TIME (LEFT -> RIGHT)</div>
+                            <p>Seconds, beats, and bar lines moving forward. Razor-thin vertical pillars mark crisp snare cracks, hi-hat hits, and pick attacks.</p>
+                        </div>
+                        <div class="ep7-xyz-card">
+                            <div class="ep7-xyz-axis">Y-AXIS // FREQUENCY (BOTTOM -> TOP)</div>
+                            <p>Sub-bass canyon floor (40-120 Hz), vocals and guitars on mid shelves (300 Hz-4 kHz), cymbals and air up on the high ridge (6-18 kHz).</p>
+                        </div>
+                        <div class="ep7-xyz-card">
+                            <div class="ep7-xyz-axis">Z-AXIS // ELEVATION (COLOR = DB)</div>
+                            <p>Black valleys = clean silence (-90 dB). Straight yellow ledges = locked pitch. Wavy ribbons = vibrato drift. Solid orange fog = wash or collision.</p>
+                        </div>
+                    </div>
+
+                    <p class="itw-prose">
+                        Instead of accepting 21 seconds of cold-start mush on every song, we built an open-source Python CLI (<code>generate_clean_spectrogram_blueprint.py</code>) that synthesizes a mathematically pure <strong>90.0 BPM stereo acoustic skeleton</strong> with a <code>-76 dB</code> dark inter-beat floor from <code>0:00.0</code>, renders a true 2048-point Hann STFT through Audition's Inferno palette, and stamps seven numbered multimodal steering callouts (<code>[1]</code> through <code>[7]</code>).
+                    </p>
+
+                    <div class="itw-hcard-showcase" data-ep7-plate="2" role="button" tabindex="0" aria-label="Zoom Area 33 Zero-Drift Synthetic Target Spectrogram Blueprint 90 BPM">
+                        <img src="media/spec-03-zero-drift-blueprint-90bpm.jpg" alt="Area 33 Zero-Drift Target Spectrogram Blueprint 3200x1800 PNG at 90 BPM with seven numbered multimodal steering callout boxes from 0:00 to 2:15" loading="lazy">
+                    </div>
+
+                    <div class="itw-plate-actions" style="margin-top: 12px;">
+                        <a href="../../the-fold/code/generate_clean_spectrogram_blueprint.py" download class="itw-badge-btn c2pa">[&#11015; DOWNLOAD generate_clean_spectrogram_blueprint.py]</a>
+                        <button type="button" class="itw-badge-btn" onclick="openEp7Lightbox(2)">[&#128269; ZOOM 3200x1800 BLUEPRINT]</button>
+                    </div>
+                </article>
+
+                <!-- ACT 04 (SIN #04 -> BREAKTHROUGH): CLEAR AIR.WAV & THE CONTROL-SPLIT LAW -->
+                <article class="rs-case-card" id="act-04" data-sin-id="4">
+                    <div class="rs-case-top">
+                        <span class="rs-sin-badge" data-badge-sin="ACT 04 // SIN #04 // UNPROMPTED AI VOCALESE LYRICS ON TAKE 1 (5/10 LYRICS vs 9.5/10 SONICS)" data-badge-win="ACT 04 // BREAKTHROUGH // -14.0 DB COLD-START CURE + 0.5S LOCK -> CONTROL-SPLIT LAW PROVED">ACT 04 // SIN #04 // UNPROMPTED AI VOCALESE LYRICS ON TAKE 1 (5/10 LYRICS vs 9.5/10 SONICS)</span>
+                        <div class="rs-case-controls">
+                            <button type="button" class="rs-ding-btn" data-ding-card="4">[&#128276; *DING!* +1 SIN]</button>
+                            <button type="button" class="rs-redeem-btn" data-redeem-card="4">[&#9989; GRADUATE TO CLUB 19]</button>
+                        </div>
+                    </div>
+
+                    <h2 class="itw-entry-title">
+                        Act 04 (The Take-1 Breakthrough): Cold Blueprint "Clear Air.wav" Cuts Bar-1 Haze by -14.0 dB &amp; Locks All 7 Cues Within 0.5s
+                    </h2>
+
+                    <p class="itw-prose">
+                        Matthew uploaded <code>Area33-Zero-Drift-Target-Spectrogram-Blueprint-90BPM.png</code> into a completely fresh, cold Flow Music / Lyria 4 session with <strong>ZERO prior reference audio uploaded</strong>. Look at the top half vs. bottom half of the cold-start spectrogram comparison below (and A/B Cut 01 vs. Cut 04 in the console above): on Take 1, <strong><code>Clear Air.wav</code></strong> erased the entire 21-second cold-start warmup penalty, hitting at <code>0:11</code> the exact studio separation text-only tracks normally stumble into at <code>0:32</code>!
+                    </p>
+
+                    <div class="itw-hcard-showcase" data-ep7-plate="3" role="button" tabindex="0" aria-label="Zoom Area 33 Cold-Start Experiment Comparison Raw Coastal Haze vs Clear Air">
+                        <img src="media/spec-04-clear-air-vs-coastal-haze-coldstart.jpg" alt="Side-by-side Area 33 cold-start spectrogram comparison between raw text-only Coastal Haze top and synthetic blueprint Clear Air bottom showing -14.0 dB cleaner Bar-1 noise floor and crisp black inter-beat gaps at 0:11" loading="lazy">
+                    </div>
+
+                    <!-- Hard FFT Cold-Start Benchmark Table -->
+                    <div class="ep7-table-wrap">
+                        <table class="ep7-table" aria-label="Cold-Start 4-14 kHz Inter-Beat Noise Floor Benchmark">
+                            <thead>
+                                <tr>
+                                    <th>TIME WINDOW</th>
+                                    <th>CONTROL: RAW COASTAL HAZE (TEXT ONLY)</th>
+                                    <th>EXPERIMENT: CLEAR AIR (COLD BLUEPRINT)</th>
+                                    <th>MEASURED DELTA</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>0:11.0 - 0:19.0 (Bar 1 Groove)</strong></td>
+                                    <td class="ep7-warn">-15.2 dB floor (19.5 dB gap)</td>
+                                    <td class="ep7-win">-29.2 dB floor (30.5 dB gap)</td>
+                                    <td class="ep7-win">-14.0 dB cleaner / +11.0 dB sharper!</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>0:19.0 - 0:24.0 (Early Pocket)</strong></td>
+                                    <td class="ep7-warn">-16.6 dB floor</td>
+                                    <td class="ep7-win">-24.2 dB floor</td>
+                                    <td class="ep7-win">-7.5 dB cleaner</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>0:24.0 - 0:32.0 (Pre-Lock)</strong></td>
+                                    <td class="ep7-warn">-17.7 dB floor</td>
+                                    <td class="ep7-win">-25.5 dB floor</td>
+                                    <td class="ep7-win">-7.9 dB cleaner</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>[5] 1:05.5 Bridge Blackout</strong></td>
+                                    <td>Drums drop loosely</td>
+                                    <td class="ep7-win">4-14 kHz plunges -21.9 dB dead on 1:05.5</td>
+                                    <td class="ep7-win">&lt;0.5s blueprint lock (10.0s exact!)</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>[7] 1:59.5 Hard Cutout</strong></td>
+                                    <td>Hollow reverb tail smears to 2:11</td>
+                                    <td class="ep7-win">Hard exit dead on 1:59.5 (-20 dB sub / -30.9 dB air)</td>
+                                    <td class="ep7-win">Dry solo Rhodes into silence at 2:09.5</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="ep7-verdict-banner">
+                        <strong style="color: #6EE7B7;">// THE AREA 33 CONTROL-SPLIT LAW (PLUS ONE HONEST CAVEAT):</strong> Vocal sonics on <code>Clear Air.wav</code> hit <code>9.5/10</code> dead-booth condenser realism, while unprompted lyrics landed at <code>5/10</code> classic AI R&amp;B vocalese (<em>"I kind of the my way / Lover got love"</em>) because we left lyrics open. That proved the exact two-channel law: <strong>(1) Synthetic 3200x1800 Spectrogram PNG</strong> acts as a deterministic <em>temporal, spectral, and dryness ControlNet</em>, while <strong>(2) Text Prompt</strong> strictly locks <em>casting + exact written lyrics</em> (or hard-bans vocals with <code>"Strictly 100% instrumental, ZERO lyrics"</code>). Telemetry was submitted upstream straight to the Lyria 4 team four days after launch.
+                    </div>
+
+                    <!-- Copy-Ready Open-Source Prompt Box -->
+                    <div class="ep7-prompt-box">
+                        <div class="ep7-prompt-head">
+                            <span>&#128203; OPEN-SOURCE ZERO-DRIFT PRODUCER PROMPT (ATTACH BLUEPRINT PNG COLD // ZERO AUDIO)</span>
+                            <button type="button" class="itw-badge-btn c2pa" id="btn-copy-blueprint-prompt">[&#128203; COPY PROMPT]</button>
+                        </div>
+                        <pre class="ep7-prompt-pre" id="blueprint-prompt-text">Compose a brand-new 2:15 instrumental-and-wordless-harmony track strictly following the attached Area 33 Zero-Drift Target Spectrogram Blueprint (90.0 BPM locked, E Major / C# Minor, -14.6 LUFS / -1.2 dBTP headroom). Treat callouts [1] through [7] as hard acoustic engineering targets from Bar 1:
+[1] 0:00-0:11 ZERO-DRIFT INTRO: Razor-straight centered pitch on warm Rhodes chords and intimate close-mic female wordless vocal phrases; strictly ZERO slow vibrato wobble and ZERO 4-16 kHz spring-reverb fog.
+[2] 0:11-0:32 NO COLD-START HAZE: Lock the 90.0 BPM 4/4 drum pocket immediately at 0:11 with crisp vertical snare wire and hi-hat transients separated by clean dark room air between hits from the very first bar (zero early diffusion wash).
+[3] 48-120 Hz MONO SUB &amp; BASS: Tight mono kick and warm round flatwound bass anchor; clean 150-300 Hz low-mid separation with zero mud bleed.
+[4] 0:43-1:05 DRY CONDENSER VOCALS: Bone-dry dead-booth close-mic tenor and female octave harmonies (300 Hz-4 kHz presence), zero hollow tunnel echo.
+[5] 1:05-1:15 BRIDGE SUB BLACKOUT: Complete 20-160 Hz drum and sub-bass dropout leaving wide suspended Rhodes and delicate strings.
+[6] 1:36-2:00 WIDE CLIMAX POCKET: Full groove returns with singing clean electric guitar down the center and wide stereo harmonies wrapping around the sides with zero 2-8 kHz cymbal smear.
+[7] 2:00-2:15 CLEAN CUTOUT OUTRO: Hard drum and sub exit right at 2:00; dry intimate Rhodes harmonic decay into quiet room floor.</pre>
+                    </div>
+
+                    <div class="itw-plate-actions" style="margin-top: 12px;">
+                        <button type="button" class="itw-badge-btn c2pa" onclick="ep7PlayCut('clearair', 0)">[&#127942; HEAR CLEAR AIR BAR-1 LOCK]</button>
+                        <button type="button" class="itw-badge-btn" onclick="ep7PlayCut('bridge', 0)">[&#9889; HEAR 1:05.5 BRIDGE BLACKOUT]</button>
+                        <a href="../../club-19/ep-03-wingbat-clear-air-rinderwin/" class="itw-badge-btn c2pa">[&#127942; CROSS HIGHWAY TO CLUB 19 RINDERWIN #03 &rarr;]</a>
+                    </div>
+                </article>
+
+                <!-- 6. Forensic Spectrogram Exhibit Vault -->
+                <section class="itw-entry-card" id="exhibits">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">EXHIBIT VAULT // 4 HIGH-RESOLUTION SPECTROGRAM RECEIPTS</span>
+                        <span class="itw-entry-date">CLICK ANY EXHIBIT TO ZOOM FULL-SCREEN</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Declassified Episode 07 Spectrogram Exhibits
+                    </h2>
+                    <div class="ep7-plates-grid">
+                        <div class="itw-plate-card" data-ep7-plate="0" role="button" tabindex="0">
+                            <div class="itw-plate-media">
+                                <span class="itw-plate-tag">EXHIBIT 01 // 3-PANEL X-RAY</span>
+                                <img src="media/spec-01-coastal-haze-xray.jpg" alt="Coastal Haze 3-panel forensic audio X-ray" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">Coastal Haze Vocal Mud &amp; 83k AAC X-Ray</div>
+                                <div class="itw-plate-caption">Exposes 200-600 Hz boxiness, -29.7 dB presence cliff, and +0.6 dBTP snare overs.</div>
+                            </div>
+                        </div>
+                        <div class="itw-plate-card" data-ep7-plate="1" role="button" tabindex="0">
+                            <div class="itw-plate-media">
+                                <span class="itw-plate-tag">EXHIBIT 02 // v2 vs v3 FIX</span>
+                                <img src="media/spec-02-v2-vs-v3-collision-fix.jpg" alt="Coastal Haze v2 vs v3 collision repair compare" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">God-Mode v2 vs. v3 Surgical Repair</div>
+                                <div class="itw-plate-caption">Cyan box proves -8.6 dB drop across the 0:08.1-0:10.4 double-vocal collision zone.</div>
+                            </div>
+                        </div>
+                        <div class="itw-plate-card" data-ep7-plate="2" role="button" tabindex="0">
+                            <div class="itw-plate-media">
+                                <span class="itw-plate-tag hero-orange">EXHIBIT 03 // 3200x1800 BLUEPRINT</span>
+                                <img src="media/spec-03-zero-drift-blueprint-90bpm.jpg" alt="Area 33 Zero-Drift Target Spectrogram Blueprint 90 BPM" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">Zero-Drift Target Spectrogram Blueprint</div>
+                                <div class="itw-plate-caption">Pure NumPy + Pillow STFT floor plan with [1]-[7] steering boxes (-76 dB floor from Bar 1).</div>
+                            </div>
+                        </div>
+                        <div class="itw-plate-card" data-ep7-plate="3" role="button" tabindex="0">
+                            <div class="itw-plate-media">
+                                <span class="itw-plate-tag hero-orange">EXHIBIT 04 // -14.0 DB PROOF</span>
+                                <img src="media/spec-04-clear-air-vs-coastal-haze-coldstart.jpg" alt="Cold-start spectrogram comparison Clear Air vs Coastal Haze" loading="lazy">
+                            </div>
+                            <div class="itw-plate-body">
+                                <div class="itw-plate-title">Cold-Start Proof: Coastal Haze vs. Clear Air</div>
+                                <div class="itw-plate-caption">Shattered Bar-1 cold-start fog by -14.0 dB on Take 1 with zero reference audio uploaded.</div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 7. Cross-Episode Navigation -->
+                <nav class="a33-ep-nav" aria-label="Area 33 Episode Navigation">
+                    <a href="../ep-06-quartermaster-bidet-45s-ghost/" class="itw-badge-btn">[&larr; EPISODE 06: BIDET &amp; 45S GHOST]</a>
+                    <a href="../proving-grounds/" class="itw-badge-btn">[PROVING GROUNDS INDEX]</a>
+                    <a href="../../club-19/ep-03-wingbat-clear-air-rinderwin/" class="itw-badge-btn c2pa">[&#127942; CLUB 19 RINDERWIN #03 &rarr;]</a>
+                    <a href="../../the-fold/#code-bucket" class="itw-badge-btn">[&#128013; TF-14: FREE BLUEPRINT .PY]</a>
+                </nav>
+
+                <!-- 8. Bottom HUD Footer -->
+                <footer class="dev-bottom-bracket">
+                    <div>FILE: AREA 33 EPISODE 07 // <span class="orange-readout">30S FOG BANK &amp; SPECTROGRAM CONTROLNET (-14.0 DB CURE)</span></div>
+                    <div>WORKSTATION: TINY HYPERION 6800U // <span class="orange-readout">RINDERSIN, NEVADA</span></div>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Plate Inspection Lightbox Modal -->
+    <div class="itw-lightbox" id="itw-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="modal-backdrop" id="lightbox-backdrop"></div>
+        <div class="itw-lightbox-panel">
+            <header class="sys-header">
+                <div class="sys-id" id="lightbox-kicker">// EXHIBIT INSPECTOR // AREA 33 EPISODE 07</div>
+                <button type="button" class="close-btn" id="lightbox-close">[X] CLOSE</button>
+            </header>
+            <div class="itw-lightbox-stage">
+                <img id="lightbox-img" src="" alt="">
+            </div>
+            <div class="itw-lightbox-footer">
+                <div class="itw-lightbox-meta">
+                    <div class="itw-lightbox-title" id="lightbox-title"></div>
+                    <div class="itw-lightbox-desc" id="lightbox-desc"></div>
+                </div>
+                <div class="itw-lightbox-controls">
+                    <button type="button" class="dev-ctrl-btn" id="lightbox-prev">[&larr; PREV]</button>
+                    <button type="button" class="dev-ctrl-btn" id="lightbox-next">[NEXT &rarr;]</button>
+                    <a id="lightbox-master-link" href="#" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#128269; OPEN FULL PLATE]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const macroEnv = document.getElementById('macro-env');
+            const toggleThemeBtn = document.getElementById('toggle-argon-theme');
+            if (toggleThemeBtn && macroEnv) {
+                toggleThemeBtn.addEventListener('click', () => {
+                    const isLight = macroEnv.classList.toggle('argon-light');
+                    toggleThemeBtn.textContent = isLight
+                        ? '[\u2600 MODE: CORPORATE PAPER]'
+                        : '[\u25D0 MODE: As-33 DARK]';
+                });
+            }
+
+            // 5-Slice Git-Light Forensic Audio A/B Console
+            const audio = document.getElementById('ep7-audio');
+            const playBtn = document.getElementById('ep7-play-btn');
+            const muteBtnAudio = document.getElementById('ep7-mute-btn');
+            const scrubber = document.getElementById('ep7-scrubber');
+            const tcEl = document.getElementById('ep7-timecode');
+            const telEl = document.getElementById('ep7-telemetry-readout');
+            const cueEl = document.getElementById('ep7-cue-readout');
+            const cutBtns = Array.from(document.querySelectorAll('[data-ep7-cut]'));
+
+            const CUTS = {
+                raw: {
+                    src: 'media/cut-01-raw-coastal-haze-coldstart.mp3',
+                    dur: 36,
+                    tel: 'ACTIVE: CUT 01 // RAW COASTAL HAZE.WAV (0:00-0:36 // 563 KB) // -15.2 DB EARLY GROOVE HF FLOOR',
+                    cue: 'A/B AGAINST CUT 04 AT 00:11 TO HEAR THE -14.0 DB COLD-START HAZE DROP IMMEDIATELY'
+                },
+                v2: {
+                    src: 'media/cut-02-godmode-v2-collision-08s.mp3',
+                    dur: 19,
+                    tel: 'ACTIVE: CUT 02 // GOD-MODE v2 COLLISION SLICE (SOURCE 0:05-0:24 // 297 KB)',
+                    cue: 'LISTEN AT 00:03.1 (SOURCE 0:08.1) FOR THE +7 DB DOUBLE-VOCAL COLLISION RUB'
+                },
+                v3: {
+                    src: 'media/cut-03-godmode-v3-surgical-fix.mp3',
+                    dur: 23,
+                    tel: 'ACTIVE: CUT 03 // GOD-MODE v3 SURGICAL FIX (SOURCE 0:05-0:28 // 360 KB // -14.6 LUFS)',
+                    cue: 'LISTEN AT 00:03.1 (SOURCE 0:08.1): SINGLE SILKY FEMALE VOICE, -8.6 DB CLEANER FOG FLOOR'
+                },
+                clearair: {
+                    src: 'media/cut-04-clear-air-cold-blueprint-bar1.mp3',
+                    dur: 36,
+                    tel: 'ACTIVE: CUT 04 // CLEAR AIR.WAV COLD BLUEPRINT TAKE 1 (0:00-0:36 // 563 KB // ZERO REF AUDIO)',
+                    cue: 'DEAD-LOCKED 90 BPM RHODES INTRO -> RAZOR-DRY -29.2 DB BAR-1 GROOVE RIGHT AT 00:11'
+                },
+                bridge: {
+                    src: 'media/cut-05-clear-air-bridge-blackout.mp3',
+                    dur: 21,
+                    tel: 'ACTIVE: CUT 05 // CLEAR AIR BRIDGE BLACKOUT PROOF (SOURCE 1:00-1:21 // 328 KB)',
+                    cue: 'LISTEN AT 00:05.5 (SOURCE 1:05.5): FULL -21.9 DB DRUM & SUB BLACKOUT FOR 10.0 EXACT SECONDS'
+                }
+            };
+            let activeKey = 'raw';
+
+            function fmtTime(s) {
+                if (!Number.isFinite(s) || s < 0) s = 0;
+                return String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+            }
+
+            function loadCut(key, seekSec, autoPlay) {
+                const c = CUTS[key];
+                if (!c || !audio) return;
+                const changed = activeKey !== key;
+                activeKey = key;
+                cutBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-ep7-cut') === key));
+                if (telEl) telEl.textContent = c.tel;
+                if (cueEl) cueEl.textContent = c.cue;
+
+                const applySeekAndPlay = () => {
+                    if (typeof seekSec === 'number') audio.currentTime = seekSec;
+                    const dur = Number.isFinite(audio.duration) && audio.duration > 0 ? audio.duration : c.dur;
+                    scrubber.max = String(dur);
+                    scrubber.value = String(audio.currentTime || 0);
+                    tcEl.textContent = fmtTime(audio.currentTime || 0) + ' / ' + fmtTime(dur);
+                    if (autoPlay) audio.play().catch(() => {});
+                };
+                if (changed) {
+                    audio.pause();
+                    audio.src = c.src;
+                    audio.load();
+                    if (typeof seekSec === 'number' || autoPlay) {
+                        audio.addEventListener('loadedmetadata', applySeekAndPlay, { once: true });
+                    } else {
+                        scrubber.max = String(c.dur);
+                        scrubber.value = '0';
+                        tcEl.textContent = '00:00 / ' + fmtTime(c.dur);
+                    }
+                } else {
+                    applySeekAndPlay();
+                }
+            }
+
+            window.ep7PlayCut = (key, seekSec) => {
+                loadCut(key, typeof seekSec === 'number' ? seekSec : 0, true);
+                const deck = document.getElementById('ep7-audio-deck');
+                if (deck) deck.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            };
+
+            cutBtns.forEach((b) => {
+                b.addEventListener('click', () => loadCut(b.getAttribute('data-ep7-cut'), 0, !audio.paused));
+            });
+            playBtn.addEventListener('click', () => {
+                if (audio.paused) audio.play().catch(() => {});
+                else audio.pause();
+            });
+            muteBtnAudio.addEventListener('click', () => {
+                audio.muted = !audio.muted;
+                muteBtnAudio.textContent = audio.muted ? '[MUTED]' : '[\uD83D\uDD0A MUTE]';
+            });
+            audio.addEventListener('play', () => { playBtn.textContent = '[||] PAUSE EVIDENCE'; });
+            audio.addEventListener('pause', () => { playBtn.textContent = '[\u25B6] PLAY EVIDENCE'; });
+            audio.addEventListener('ended', () => { playBtn.textContent = '[\u25B6] PLAY EVIDENCE'; });
+            audio.addEventListener('loadedmetadata', () => {
+                const dur = Number.isFinite(audio.duration) ? audio.duration : CUTS[activeKey].dur;
+                scrubber.max = String(dur);
+                tcEl.textContent = fmtTime(audio.currentTime) + ' / ' + fmtTime(dur);
+            });
+            audio.addEventListener('timeupdate', () => {
+                const dur = Number.isFinite(audio.duration) ? audio.duration : CUTS[activeKey].dur;
+                scrubber.value = String(audio.currentTime || 0);
+                tcEl.textContent = fmtTime(audio.currentTime) + ' / ' + fmtTime(dur);
+            });
+            scrubber.addEventListener('input', () => { audio.currentTime = Number(scrubber.value) || 0; });
+
+            document.getElementById('cue-raw').addEventListener('click', () => loadCut('raw', 10.5, true));
+            document.getElementById('cue-v2').addEventListener('click', () => loadCut('v2', 2.5, true));
+            document.getElementById('cue-v3').addEventListener('click', () => loadCut('v3', 2.5, true));
+            document.getElementById('cue-clearair').addEventListener('click', () => loadCut('clearair', 10.5, true));
+            document.getElementById('cue-bridge').addEventListener('click', () => loadCut('bridge', 3.5, true));
+
+            // Copy Prompt Button
+            const copyBtn = document.getElementById('btn-copy-blueprint-prompt');
+            const promptEl = document.getElementById('blueprint-prompt-text');
+            if (copyBtn && promptEl) {
+                copyBtn.addEventListener('click', () => {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(promptEl.textContent).then(() => {
+                            copyBtn.textContent = '[\u2705 COPIED!]';
+                            setTimeout(() => { copyBtn.textContent = '[\uD83D\uDCCB COPY PROMPT]'; }, 1800);
+                        }).catch(() => {});
+                    }
+                });
+            }
+
+            // Zero-KB Web Audio *ding!* & RenderWin Engine
+            let audioCtx = null;
+            let chimesMuted = false;
+            function getAudio() {
+                if (!audioCtx) {
+                    const AC = window.AudioContext || window.webkitAudioContext;
+                    if (AC) audioCtx = new AC();
+                }
+                if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+                return audioCtx;
+            }
+            function playDing() {
+                if (chimesMuted) return;
+                const ctx = getAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                [[2093, 0.22, 0.6], [4186, 0.1, 0.35], [5274, 0.05, 0.22]].forEach(([freq, peak, dec]) => {
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, now);
+                    g.gain.setValueAtTime(0.0001, now);
+                    g.gain.exponentialRampToValueAtTime(peak, now + 0.005);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + dec);
+                    osc.connect(g);
+                    g.connect(ctx.destination);
+                    osc.start(now);
+                    osc.stop(now + dec + 0.05);
+                });
+            }
+            function playWin() {
+                if (chimesMuted) return;
+                const ctx = getAudio();
+                if (!ctx) return;
+                const now = ctx.currentTime;
+                [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const g = ctx.createGain();
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(freq, now + i * 0.055);
+                    g.gain.setValueAtTime(0.0001, now + i * 0.055);
+                    g.gain.exponentialRampToValueAtTime(0.11, now + i * 0.055 + 0.015);
+                    g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.055 + 0.45);
+                    osc.connect(g);
+                    g.connect(ctx.destination);
+                    osc.start(now + i * 0.055);
+                    osc.stop(now + i * 0.055 + 0.5);
+                });
+            }
+
+            const hudBar = document.getElementById('rs-hud-bar');
+            const digitsEl = document.getElementById('rs-sin-digits');
+            const metaEl = document.getElementById('rs-counter-meta');
+            const muteBtn = document.getElementById('rs-mute-btn');
+            const cards = Array.from(document.querySelectorAll('.rs-case-card[data-sin-id]'));
+            const redeemedSet = new Set();
+            let bonusSins = 0;
+
+            function popDigits() {
+                digitsEl.classList.remove('pop');
+                void digitsEl.offsetWidth;
+                digitsEl.classList.add('pop');
+            }
+            function syncHud() {
+                const active = (cards.length - redeemedSet.size) + bonusSins;
+                const padded = String(Math.max(0, active)).padStart(3, '0');
+                if (active <= 0) {
+                    hudBar.classList.add('all-redeemed');
+                    digitsEl.textContent = 'SINS: 000 // GRADUATED TO CLUB 19!';
+                    metaEl.textContent = 'COLD-START DRIFT SHATTERED BY -14.0 DB // CONTROL-SPLIT LAW LOCKED';
+                } else {
+                    hudBar.classList.remove('all-redeemed');
+                    digitsEl.textContent = 'SINS: ' + padded + ' *DING!*';
+                    metaEl.textContent = active + ' AUDIO ANOMAL' + (active === 1 ? 'Y' : 'IES') + ' ACTIVE // REDEEM TO LOCK THE CONTROL-SPLIT LAW';
+                }
+                cards.forEach((card) => {
+                    const id = card.getAttribute('data-sin-id');
+                    const isRed = redeemedSet.has(id);
+                    card.classList.toggle('redeemed', isRed);
+                    const badge = card.querySelector('.rs-sin-badge');
+                    if (badge) badge.textContent = isRed ? badge.getAttribute('data-badge-win') : badge.getAttribute('data-badge-sin');
+                    const btn = card.querySelector('.rs-redeem-btn');
+                    if (btn) btn.textContent = isRed ? '[\u21A9 RE-SIN]' : (id === '4' ? '[\u2705 GRADUATE TO CLUB 19]' : '[\u2705 REDEEM]');
+                });
+            }
+
+            document.querySelectorAll('[data-ding-card]').forEach((btn) => {
+                btn.addEventListener('click', () => { bonusSins += 1; playDing(); syncHud(); popDigits(); });
+            });
+            document.querySelectorAll('[data-redeem-card]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const id = btn.getAttribute('data-redeem-card');
+                    if (redeemedSet.has(id)) { redeemedSet.delete(id); playDing(); }
+                    else { redeemedSet.add(id); playWin(); }
+                    syncHud(); popDigits();
+                });
+            });
+            document.getElementById('rs-test-ding').addEventListener('click', () => { bonusSins += 1; playDing(); syncHud(); popDigits(); });
+            document.getElementById('rs-redeem-all').addEventListener('click', () => {
+                bonusSins = 0;
+                cards.forEach((c) => redeemedSet.add(c.getAttribute('data-sin-id')));
+                playWin(); syncHud(); popDigits();
+            });
+            document.getElementById('rs-reset-all').addEventListener('click', () => {
+                bonusSins = 0; redeemedSet.clear(); playDing(); syncHud(); popDigits();
+            });
+            muteBtn.addEventListener('click', () => {
+                chimesMuted = !chimesMuted;
+                muteBtn.textContent = chimesMuted ? '[CHIMES: OFF]' : '[\uD83D\uDD0A CHIMES: ON]';
+            });
+            syncHud();
+
+            // Lightbox for 4 Spectrogram Exhibits
+            const ep7Plates = [
+                { kicker: 'EXHIBIT 01 // COASTAL HAZE 3-PANEL FORENSIC X-RAY', title: 'Vocal Hollow Delay, 200-600 Hz Boxiness & 83 kbps AAC Holes', desc: 'Compares lossless 48 kHz mix (+0.6 dBTP snare overs) against isolated 83 kbps AAC vocals exposing the -29.7 dB presence cliff above 2 kHz.', src: 'media/spec-01-coastal-haze-xray.jpg' },
+                { kicker: 'EXHIBIT 02 // GOD-MODE v2 vs v3 SURGICAL REPAIR', title: '0:08.1 Double-Vocal Collision Cure (-8.6 dB Floor Drop)', desc: 'Cyan box isolates the 0:08.1-0:10.4 stem-subtraction collision where orig/vocals.m4a dropped to -240 dB while FR vocals stacked on top; Amber box shows 0:19.1-0:24.1 cold-start HF tightening.', src: 'media/spec-02-v2-vs-v3-collision-fix.jpg' },
+                { kicker: 'EXHIBIT 03 // AREA 33 ZERO-DRIFT TARGET BLUEPRINT', title: '3200x1800 Synthetic 90.0 BPM Spectrogram Blueprint ([1]-[7])', desc: 'Pure NumPy + Pillow acoustic skeleton rendered via 2048-point Hann STFT into Audition Inferno colormap with -76 dB Bar-1 inter-beat floor and 7 numbered steering boxes.', src: 'media/spec-03-zero-drift-blueprint-90bpm.jpg' },
+                { kicker: 'EXHIBIT 04 // TAKE-1 COLD-START BREAKTHROUGH', title: 'Raw Coastal Haze (Text Only) vs. Clear Air (Cold Blueprint)', desc: 'With ZERO reference audio uploaded, Clear Air cut Bar-1 4-14 kHz inter-beat noise floor by -14.0 dB (-15.2 dB -> -29.2 dB) and locked every blueprint cue within 0.5s.', src: 'media/spec-04-clear-air-vs-coastal-haze-coldstart.jpg' }
+            ];
+            const lb = document.getElementById('itw-lightbox');
+            let lbIdx = 0;
+            function showEp7Lb(i) {
+                lbIdx = (i + ep7Plates.length) % ep7Plates.length;
+                const p = ep7Plates[lbIdx];
+                document.getElementById('lightbox-kicker').textContent = '// ' + p.kicker + ' [' + (lbIdx + 1) + '/' + ep7Plates.length + ']';
+                document.getElementById('lightbox-img').src = p.src;
+                document.getElementById('lightbox-img').alt = p.title;
+                document.getElementById('lightbox-title').textContent = p.title;
+                document.getElementById('lightbox-desc').textContent = p.desc;
+                document.getElementById('lightbox-master-link').href = p.src;
+                lb.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            window.openEp7Lightbox = showEp7Lb;
+            function closeLb() { lb.classList.remove('active'); document.body.style.overflow = ''; }
+            document.querySelectorAll('[data-ep7-plate]').forEach((el) => {
+                el.addEventListener('click', () => showEp7Lb(Number(el.getAttribute('data-ep7-plate')) || 0));
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        showEp7Lb(Number(el.getAttribute('data-ep7-plate')) || 0);
+                    }
+                });
+            });
+            document.getElementById('lightbox-close').addEventListener('click', closeLb);
+            document.getElementById('lightbox-backdrop').addEventListener('click', closeLb);
+            document.getElementById('lightbox-prev').addEventListener('click', () => showEp7Lb(lbIdx - 1));
+            document.getElementById('lightbox-next').addEventListener('click', () => showEp7Lb(lbIdx + 1));
+            document.addEventListener('keydown', (e) => {
+                if (!lb.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLb();
+                if (e.key === 'ArrowLeft') showEp7Lb(lbIdx - 1);
+                if (e.key === 'ArrowRight') showEp7Lb(lbIdx + 1);
+            });
+        })();
+    </script>
+    <script src="../../theme-fab.js?v=36"></script>
+</body>
+</html>

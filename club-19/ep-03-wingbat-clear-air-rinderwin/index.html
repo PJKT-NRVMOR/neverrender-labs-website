@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Club 19 // RinderWin #03: The Wingbat Trilogy &amp; Cold Spectrogram ControlNet - NeverRender Labs</title>
+    <meta name="description" content="Club 19 Keystone Labs RinderWin Entry #03: Live audio-synced Chapter 4 Previs Theater (Coastal Haze God-Mode v3 locked to the 3-state pixel-locked Wingbat cul-de-sac trilogy and AM I BUGGING YOU? / GOOD. brutalist end cards) plus the Take-1 Clear Air.wav cold spectrogram ControlNet breakthrough (-14.0 dB Bar-1 haze cut, 0.5s section lock).">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../styles.css?v=35">
+    <link rel="icon" type="image/svg+xml" href="../../favicon-svg.svg">
+    <style>
+        .viewport-container.itw-viewport {
+            min-width: 0;
+            width: 100%;
+            max-width: min(1080px, 100%) !important;
+        }
+        .glass-panel,
+        .itw-entry-card,
+        .c19-theater-shell {
+            min-width: 0;
+            max-width: 100%;
+        }
+        .c19-win-hud {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            padding: 12px 16px;
+            border-radius: 4px;
+            background: rgba(14, 12, 32, 0.92);
+            border: 1px solid rgba(0, 255, 136, 0.58);
+            border-left: 4px solid #00FF88;
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.42), 0 0 20px rgba(0, 255, 136, 0.14);
+        }
+        .macro-environment.argon-light .c19-win-hud {
+            background: #ECFDF5;
+            border-color: #059669;
+            box-shadow: none;
+        }
+        .c19-win-digits {
+            font-family: var(--font-mono);
+            font-size: 0.92rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: #6EE7B7;
+            padding: 5px 10px;
+            border-radius: 3px;
+            background: rgba(0, 255, 136, 0.14);
+            border: 1px solid rgba(0, 255, 136, 0.52);
+            display: inline-block;
+            transition: transform 0.16s ease;
+        }
+        .c19-win-digits.pop {
+            transform: scale(1.06);
+        }
+        .macro-environment.argon-light .c19-win-digits {
+            color: #047857;
+            background: #D1FAE5;
+            border-color: #059669;
+        }
+        .c19-win-meta {
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            color: #D8B4FE;
+            margin-left: 8px;
+        }
+        .macro-environment.argon-light .c19-win-meta {
+            color: #4C1D95;
+        }
+        .c19-theater-shell {
+            background: rgba(9, 10, 22, 0.96);
+            border: 1px solid rgba(185, 124, 255, 0.52);
+            border-radius: 5px;
+            padding: 16px;
+        }
+        .macro-environment.argon-light .c19-theater-shell {
+            background: #F8FAFC;
+            border-color: #6D28D9;
+        }
+        .c19-cinema-stage {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: #050507;
+            border: 1px solid rgba(0, 255, 136, 0.45);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 12px 0;
+            cursor: pointer;
+        }
+        .c19-cinema-stage img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: opacity 0.22s ease;
+        }
+        .c19-flash-veil {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 50% 45%, #FFFFFF 0%, #6EE7B7 48%, #00FF88 100%);
+            opacity: 0;
+            pointer-events: none;
+            z-index: 4;
+            transition: opacity 0.14s ease;
+        }
+        .c19-endcard-layer {
+            position: absolute;
+            inset: 0;
+            background: #050507;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 24px;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 5;
+        }
+        .c19-endcard-layer.active {
+            opacity: 1;
+        }
+        .c19-endcard-text {
+            font-family: var(--font-primary);
+            font-weight: 900;
+            font-size: clamp(1.7rem, 5.2vw, 4.1rem);
+            letter-spacing: 0.08em;
+            color: #F8FAFC;
+            text-transform: uppercase;
+            text-shadow: 0 0 26px rgba(0, 255, 136, 0.18);
+        }
+        .c19-stage-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 6;
+            padding: 4px 10px;
+            border-radius: 3px;
+            background: rgba(5, 8, 16, 0.88);
+            border: 1px solid rgba(185, 124, 255, 0.65);
+            color: #E9D5FF;
+            font-family: var(--font-mono);
+            font-size: 0.7rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            max-width: calc(100% - 20px);
+        }
+        .c19-stage-badge.emerald {
+            border-color: rgba(0, 255, 136, 0.78);
+            color: #6EE7B7;
+        }
+        .c19-stage-badge.amber {
+            border-color: rgba(255, 140, 66, 0.82);
+            color: #FDBA74;
+        }
+        .c19-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+        .c19-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-top: 14px;
+        }
+        .c19-plate-card {
+            background: rgba(9, 12, 24, 0.94);
+            border: 1px solid rgba(185, 124, 255, 0.36);
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+        }
+        .c19-plate-card:hover {
+            border-color: #00FF88;
+            box-shadow: 0 0 22px rgba(0, 255, 136, 0.18);
+            transform: translateY(-2px);
+        }
+        .macro-environment.argon-light .c19-plate-card {
+            background: #FFFFFF;
+            border-color: #CBD5E1;
+        }
+        .c19-plate-media {
+            position: relative;
+            aspect-ratio: 16 / 9;
+            background: #05060C;
+            overflow: hidden;
+        }
+        .c19-plate-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.35s ease;
+        }
+        .c19-plate-card:hover .c19-plate-media img {
+            transform: scale(1.03);
+        }
+        .c19-plate-body {
+            padding: 12px 14px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .c19-plate-title {
+            font-family: var(--font-mono);
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #D8B4FE;
+        }
+        .macro-environment.argon-light .c19-plate-title {
+            color: #6D28D9;
+        }
+        .c19-plate-caption {
+            font-size: 0.83rem;
+            line-height: 1.5;
+            color: var(--color-base-light);
+        }
+        .macro-environment.argon-light .c19-plate-caption {
+            color: #334155;
+        }
+        .c19-table-wrap {
+            overflow-x: auto;
+            margin: 14px 0 16px;
+            border: 1px solid rgba(185, 124, 255, 0.38);
+            border-radius: 4px;
+            background: rgba(8, 11, 22, 0.94);
+        }
+        .macro-environment.argon-light .c19-table-wrap {
+            background: #FFFFFF;
+            border-color: #CBD5E1;
+        }
+        .c19-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+        }
+        .c19-table th,
+        .c19-table td {
+            padding: 9px 12px;
+            text-align: left;
+            border-bottom: 1px solid rgba(185, 124, 255, 0.18);
+            vertical-align: top;
+        }
+        .c19-table th {
+            color: #D8B4FE;
+            background: rgba(24, 18, 44, 0.92);
+            white-space: nowrap;
+        }
+        .macro-environment.argon-light .c19-table th {
+            background: #F3E8FF;
+            color: #6D28D9;
+        }
+        .c19-table td {
+            color: var(--color-base-light);
+            line-height: 1.48;
+        }
+        .macro-environment.argon-light .c19-table td {
+            color: #1E293B;
+        }
+        .c19-win-cell {
+            color: #6EE7B7;
+            font-weight: 700;
+        }
+        .macro-environment.argon-light .c19-win-cell {
+            color: #047857;
+        }
+        .c19-prompt-box {
+            background: rgba(7, 10, 20, 0.96);
+            border: 1px solid rgba(0, 255, 136, 0.45);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 14px;
+        }
+        .macro-environment.argon-light .c19-prompt-box {
+            background: #F8FAFC;
+            border-color: #059669;
+        }
+        .c19-prompt-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding: 9px 14px;
+            background: rgba(0, 255, 136, 0.12);
+            border-bottom: 1px solid rgba(0, 255, 136, 0.28);
+            font-family: var(--font-mono);
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #6EE7B7;
+        }
+        .macro-environment.argon-light .c19-prompt-head {
+            background: #ECFDF5;
+            color: #047857;
+        }
+        .c19-prompt-pre {
+            margin: 0;
+            padding: 14px;
+            font-family: var(--font-mono);
+            font-size: 0.75rem;
+            line-height: 1.56;
+            color: #E2F2F8;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+        .macro-environment.argon-light .c19-prompt-pre {
+            color: #0F172A;
+        }
+        .c19-access-callout {
+            background: rgba(185, 124, 255, 0.10);
+            border: 1px solid rgba(185, 124, 255, 0.48);
+            border-left: 4px solid #00FF88;
+            border-radius: 4px;
+            padding: 14px 16px;
+            margin: 14px 0;
+            font-size: 0.88rem;
+            line-height: 1.62;
+            color: var(--color-base-light);
+        }
+        .macro-environment.argon-light .c19-access-callout {
+            background: #FAF5FF;
+            border-color: #7C3AED;
+            color: #1E293B;
+        }
+        @media (max-width: 900px) {
+            .c19-grid-3,
+            .c19-grid-2 {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 640px) {
+            .macro-environment {
+                padding: 12px 8px 40px 8px;
+            }
+            .glass-panel {
+                padding: 14px 12px;
+            }
+            .itw-hero-stage {
+                padding: 14px 10px;
+            }
+            .retro-window-title {
+                font-size: 1.38rem;
+                word-break: break-word;
+            }
+            .itw-stem-btn,
+            .itw-jump-link,
+            .itw-meta-pill {
+                white-space: normal;
+                text-align: left;
+            }
+        }
+        @media (max-height: 520px) {
+            .itw-lightbox {
+                padding: 8px;
+            }
+            .itw-lightbox-panel {
+                max-height: calc(100dvh - 16px);
+                padding: 10px 14px;
+                gap: 8px;
+                overflow-y: auto;
+            }
+            .itw-lightbox-stage img {
+                max-height: 50dvh;
+            }
+            .itw-lightbox-title {
+                font-size: 0.88rem;
+            }
+            .itw-lightbox-desc {
+                font-size: 0.76rem;
+                line-height: 1.38;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="macro-environment theme-k19" id="macro-env">
+        <div class="conduit-grid">
+            <div class="conduit-line horizontal top"></div>
+            <div class="conduit-line vertical left"></div>
+            <div class="conduit-line horizontal bottom"></div>
+            <div class="conduit-line vertical right"></div>
+        </div>
+
+        <div class="viewport-container itw-viewport" id="main-viewport">
+            <div class="glass-panel">
+
+                <!-- 1. Top Masthead -->
+                <header class="dev-top-bracket">
+                    <div class="dev-brand-pill">
+                        <span class="nrl-elem-tile" title="Potassium - Atomic Number 19 - 404.4 nm Lilac-Violet">K<sup>19</sup></span>
+                        <span>CLUB 19 <span class="slash-orange">//</span> RINDERWIN ENTRY #03 (WINGBAT + CLEAR AIR)</span>
+                    </div>
+                    <div class="dev-header-controls">
+                        <button class="dev-ctrl-btn" id="toggle-argon-theme" type="button" title="Switch between K-19 Dark HUD and Corporate Paper Light">[&#9680; MODE: K-19 DARK]</button>
+                        <a href="../rinderwins/" class="dev-ctrl-btn" style="text-decoration: none;">[&larr; RINDERWINS]</a>
+                        <a href="../" class="dev-ctrl-btn" style="text-decoration: none;">[K-19 PARENT]</a>
+                    </div>
+                </header>
+
+                <!-- 1B. Unified Switchboard Nav Rail -->
+                <nav class="nrl-nav-rail" aria-label="Studio Sector Switchboard">
+                    <div class="nrl-wing-tabs">
+                        <a href="../../index.html" class="nrl-wing-tab" style="--tab-color: #FF5522;">
+                            <span class="tab-dot" style="background: #FF5522;"></span>Ne-10 TERMINAL
+                        </a>
+                        <a href="../../area-33/" class="nrl-wing-tab" style="--tab-color: #38E8FF;">
+                            <span class="tab-dot" style="background: #38E8FF;"></span>As-33 AREA 33
+                        </a>
+                        <a href="../" class="nrl-wing-tab active" style="--tab-color: #B97CFF;">
+                            <span class="tab-dot" style="background: #B97CFF;"></span>K-19 KEYSTONE
+                        </a>
+                        <a href="../../si-14/" class="nrl-wing-tab" style="--tab-color: #38BDF8;">
+                            <span class="tab-dot" style="background: #38BDF8;"></span>Si-14 NEON LAB
+                        </a>
+                        <a href="../../the-fold/" class="nrl-wing-tab" style="--tab-color: #34D399;">
+                            <span class="tab-dot" style="background: #34D399;"></span>TF-14 THE FOLD
+                        </a>
+                        <a href="../../in-the-works.html" class="nrl-wing-tab" style="--tab-color: #FF6B2B;">
+                            <span class="tab-dot" style="background: #FF6B2B;"></span>ITW DEVBLOG
+                        </a>
+                        <a href="../../h-1/" class="nrl-wing-tab" style="--tab-color: #FF4D8D;">
+                            <span class="tab-dot" style="background: #FF4D8D;"></span>H-1 OPS
+                        </a>
+                    </div>
+                </nav>
+
+                <!-- 1C. Breadcrumb Path -->
+                <div class="nrl-breadcrumb">
+                    <div class="nrl-breadcrumb-path">
+                        <span>&gt;</span>
+                        <a href="../../index.html">TERMINAL</a>
+                        <span class="bc-sep">/</span>
+                        <a href="../">K-19 KEYSTONE LABS</a>
+                        <span class="bc-sep">/</span>
+                        <a href="../rinderwins/">CLUB 19 RINDERWINS</a>
+                        <span class="bc-sep">/</span>
+                        <span class="bc-current">ENTRY #03 (WINGBAT + CLEAR AIR)</span>
+                    </div>
+                    <span>000 SINS // KEYSTONE CERTIFIED DOUBLE VICTORY</span>
+                </div>
+
+                <!-- 2. Hero Velvet-Rope Dossier -->
+                <section class="dev-hero-stage itw-hero-stage">
+                    <div class="retro-browser-window itw-hero-window">
+                        <div class="retro-window-bar">
+                            <div class="retro-window-dots">
+                                <span class="retro-dot d-mint"></span>
+                                <span class="retro-dot d-amber"></span>
+                                <span class="retro-dot d-pink"></span>
+                            </div>
+                            <span class="retro-window-tag">KEYSTONE FILE 2026-12-26-03 // CHAPTER 4 PREVIS + TAKE-1 SPECTROGRAM CONTROLNET</span>
+                        </div>
+                        <div class="retro-window-body">
+                            <div class="dsuite-kicker">CLUB 19 "RINDERWINS" <span class="slash-accent">//</span> ENTRY #03 (NEW DEC 26)</div>
+                            <h1 class="retro-window-title">
+                                THE WINGBAT TRILOGY &amp; COLD SPECTROGRAM CONTROLNET
+                            </h1>
+                            <div class="dsuite-subkicker">3 PIXEL-LOCKED LOT 42 PLATES // COASTAL HAZE v3 GOLD MASTER (-14.6 LUFS) // CLEAR AIR TAKE-1 (-14.0 DB)</div>
+                            <p class="itw-hero-intro">
+                                Right across the desert highway from <a href="../../area-33/ep-07-zero-drift-spectrogram-controlnet/" style="color: #67E8F9; font-weight: 700;">Area 33 Episode 07</a>, two separate studio breakthroughs graduated into <strong>Club 19</strong> on the exact same morning: <strong>(1) The Lot 42 Wingbat Cul-de-Sac Trilogy</strong> (planting Roger Walker &amp; Sir Ian Athfield's hyperbolic paraboloid shell straight between Lot 41's blue Volvo and Lot 43 Chesters across three tripod-locked 2K lighting states synced live below to <code>Coastal Haze God-Mode v3</code>), and <strong>(2) <code>Clear Air.wav</code></strong>, proving a cold <code>3200x1800</code> synthetic spectrogram blueprint breaks Lyria 4's Bar-1 drift by <strong><code>-14.0 dB</code></strong> on Take 1 with zero reference audio.
+                            </p>
+                            <div class="itw-meta-pills">
+                                <span class="itw-meta-pill" style="border-color: rgba(0, 255, 136, 0.72); color: #00FF88;">000 SINS // DOUBLE RINDERWIN</span>
+                                <a href="#wingbat-theater" class="itw-meta-pill orange" style="text-decoration: none;">&#127916; LIVE AUDIO-SYNCED CH. 4 THEATER</a>
+                                <a href="#clear-air-win" class="itw-meta-pill" style="text-decoration: none; border-color: rgba(56, 232, 255, 0.65); color: #67E8F9;">&#127942; -14.0 DB COLD CONTROLNET WIN</a>
+                                <a href="#wingbat-plates" class="itw-meta-pill" style="text-decoration: none;">&#128269; 6 GRADED 2K WINGBAT PLATES</a>
+                                <a href="../../area-33/ep-07-zero-drift-spectrogram-controlnet/" class="itw-meta-pill" style="text-decoration: none; border-color: rgba(255, 107, 43, 0.65); color: #FDBA74;">&#128760; AREA 33 EP. 07 AUTOPSY &rarr;</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2B. Secret Club 19 *RINDERWIN!* Chime Bar (Across the Hall From Area 33's *DING!* Bell) -->
+                <div class="c19-win-hud" id="c19-win-hud">
+                    <div>
+                        <span class="c19-win-digits" id="c19-win-digits">SINS: 000 // WINS: 003 *CHIME!*</span>
+                        <span class="c19-win-meta" id="c19-win-meta">VELVET-ROPE KEYSTONE LOUNGE // C#m9 -&gt; Emaj9 WEB AUDIO CHIME</span>
+                    </div>
+                    <div class="rs-hud-actions">
+                        <button type="button" class="itw-rs-sync-btn primary" id="btn-rinderwin-chime">[&#127942; *RINDERWIN!* CHIME]</button>
+                        <a href="../../area-33/ep-07-zero-drift-spectrogram-controlnet/" class="itw-rs-sync-btn" style="text-decoration: none;">[&#128276; AREA 33 *DING!* ACROSS THE HALL]</a>
+                    </div>
+                </div>
+
+                <!-- 3. LIVE AUDIO-SYNCED CHAPTER 4 PREVIS THEATER (ZERO MP4 BLOAT!) -->
+                <section class="c19-theater-shell" id="wingbat-theater" aria-label="Chapter 4 Live Audio-Synced Previs Theater">
+                    <div class="itw-deck-top">
+                        <div class="itw-deck-label">
+                            &gt; CHAPTER 4 PREVIS THEATER // <span class="accent-orange">THE WINGBAT // COASTAL HAZE v3</span> (1:14.0 -&gt; 2:15.5 LIVE BEAT-SYNCED // 961 KB MP3)
+                        </div>
+                        <div class="itw-stem-tabs" role="tablist" aria-label="Manual Wingbat Trilogy Lighting Switcher">
+                            <button type="button" class="itw-stem-btn active" data-trilogy="beat1">BEAT 1: JAX IS HOME (DORMANT)</button>
+                            <button type="button" class="itw-stem-btn" data-trilogy="beat2">BEAT 2: TRIUMPHANT BAT (IGNITED)</button>
+                            <button type="button" class="itw-stem-btn" data-trilogy="beat3">BEAT 3: PLAYING POSSUM (NEIGHBORS)</button>
+                            <button type="button" class="itw-stem-btn" data-trilogy="card1">CARD 1: AM I BUGGING YOU?</button>
+                            <button type="button" class="itw-stem-btn" data-trilogy="card2">CARD 2: GOOD.</button>
+                        </div>
+                    </div>
+
+                    <div class="c19-cinema-stage" id="theater-stage" title="Click stage to inspect active plate in full-screen lightbox">
+                        <span class="c19-stage-badge emerald" id="theater-badge">BEAT 1 // 1:14.0 HELD BREATH // TRY-US-TRI-JAX-IS-HOME</span>
+                        <img id="theater-img" src="media/wingbat-01-jax-is-home.jpg" alt="Beat 1 Dormant Wingbat under full moon with Super Dross docked nose-in under mushroom piers">
+                        <div class="c19-flash-veil" id="theater-flash"></div>
+                        <div class="c19-endcard-layer" id="theater-endcard">
+                            <div class="c19-endcard-text" id="theater-endcard-text">AM I BUGGING YOU?</div>
+                        </div>
+                    </div>
+
+                    <div class="itw-deck-controls" style="margin-top: 6px;">
+                        <button type="button" class="itw-play-btn" id="theater-play-btn">[&#9654;] PLAY SYNCED CH. 4 CLIMAX</button>
+                        <button type="button" class="itw-cue-btn" data-tc-jump="0">[1:14 BREATH]</button>
+                        <button type="button" class="itw-cue-btn" data-tc-jump="2.8">[&#9889; 1:16.8 DETONATION]</button>
+                        <button type="button" class="itw-cue-btn" data-tc-jump="23.5">[&#128165; 1:37.5 BILATERAL SPILL]</button>
+                        <button type="button" class="itw-cue-btn" data-tc-jump="46.0">[&#129437; 2:00.0 POSSUM CUTOUT]</button>
+                        <button type="button" class="itw-cue-btn" data-tc-jump="52.5">[2:06.5 END CARDS]</button>
+                        <div class="itw-scrubber-wrap">
+                            <input type="range" class="itw-scrubber" id="theater-scrubber" min="0" max="61.5" step="0.1" value="0" aria-label="Seek Chapter 4 Previs Theater">
+                            <span class="itw-timecode" id="theater-timecode">01:14 / 02:15</span>
+                        </div>
+                        <button type="button" class="itw-mute-btn" id="theater-mute-btn">[&#128266; MUTE]</button>
+                    </div>
+
+                    <div class="itw-deck-telemetry" style="margin-top: 10px;">
+                        <span id="theater-telemetry">AUDIO: COASTAL-HAZE-GOD-MODE-v3 (-14.6 LUFS / -1.2 DBTP) // HIT PLAY TO WATCH LIVE BEAT-LOCKED PLATES &amp; END CARDS</span>
+                        <span id="theater-sub">ZERO MP4 BLOAT: 961 KB 128K MP3 DRIVING ALL 3 TRIPOD-LOCKED WINGBAT PLATES + BRUTALIST CARDS IN VANILLA JS</span>
+                    </div>
+
+                    <audio id="theater-audio" preload="metadata" src="media/cut-06-coastal-haze-v3-climax-to-endcards.mp3"></audio>
+                </section>
+
+                <!-- 4. RINDERWIN VICTORY #1: COLD SPECTROGRAM CONTROLNET (CLEAR AIR.WAV) -->
+                <article class="itw-entry-card" id="clear-air-win">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">RINDERWIN #03A // DEC 26 // ACCESSIBILITY &amp; AUDIO ENGINEERING BREAKTHROUGH</span>
+                        <span class="itw-entry-date">CLEAR AIR.WAV // -14.0 DB COLD-START CURE // 0.5S LOCK ON TAKE 1</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        "A Legit Hack for Good": Directing a 90 BPM Studio Arrangement Visually via Cold Spectrogram ControlNet
+                    </h2>
+                    <p class="itw-prose">
+                        After proving that Lyria 4 / Producer suffers a 30-second empty-context cold-start fog penalty on text-only prompts, Matthew flipped the black box inside out using his visual-first film brain: <em>"if the model thinks in spectrograms before rendering audio, let's draft a clean zero-drift 3D floor plan in Python and upload it cold with zero reference audio."</em> On <strong>Take 1</strong>, <code>Clear Air.wav</code> dropped the <code>0:11 - 0:19</code> 4-14 kHz noise floor by <strong><code>-14.0 dB</code></strong> (<code>-15.2 dB -&gt; -29.2 dB</code>) and nailed every single blueprint section boundary (<code>0:10.8</code> drop, <code>0:43.8</code> hook, <code>1:05.5</code> full <code>-21.9 dB</code> bridge blackout, <code>1:37.5</code> climax, <code>1:59.5</code> hard drum cutout) within <strong><code>0.5 seconds</code></strong>.
+                    </p>
+
+                    <div class="c19-access-callout">
+                        <strong>// CREATE WITHOUT CODE // REAL ACCESSIBILITY ENGINEERING:</strong> With diminished use of his left arm, Matthew built a visual-first acoustic jig that lets a one-armed visual artist direct a full studio arrangement, lock Bar-1 stereo air, and cue exact bridge dropouts without needing two hands on a DAW keyboard. Four days after Lyria 4's launch, he submitted the telemetry straight upstream to the engineering team and open-sourced <code>generate_clean_spectrogram_blueprint.py</code> in The Fold so any visual creator can run the exact same play.
+                    </div>
+
+                    <div class="itw-hcard-showcase" data-c19-plate="6" role="button" tabindex="0" aria-label="Inspect Clear Air vs Coastal Haze Cold-Start Spectrogram Proof">
+                        <img src="../../area-33/ep-07-zero-drift-spectrogram-controlnet/media/spec-04-clear-air-vs-coastal-haze-coldstart.jpg" alt="Side-by-side spectrogram comparing raw text-only Coastal Haze against cold blueprint Clear Air proving -14.0 dB cleaner Bar-1 air gaps" loading="lazy">
+                    </div>
+
+                    <div class="itw-plate-actions" style="margin-top: 12px;">
+                        <button type="button" class="itw-badge-btn c2pa" id="btn-play-clearair-inline">[&#9654; HEAR CLEAR AIR TAKE-1 BAR-1 LOCK (0 KB REUSED)]</button>
+                        <a href="../../the-fold/code/generate_clean_spectrogram_blueprint.py" download class="itw-badge-btn">[&#11015; DOWNLOAD BLUEPRINT .PY]</a>
+                        <a href="../../area-33/ep-07-zero-drift-spectrogram-controlnet/" class="itw-badge-btn">[&#128300; FULL FFT MATH IN AREA 33 EP. 07]</a>
+                    </div>
+                    <audio id="clearair-inline-audio" preload="none" src="../../area-33/ep-07-zero-drift-spectrogram-controlnet/media/cut-04-clear-air-cold-blueprint-bar1.mp3"></audio>
+                </article>
+
+                <!-- 5. RINDERWIN VICTORY #2: ALL 6 NRL-GRADED WINGBAT CUL-DE-SAC BOARDS -->
+                <article class="itw-entry-card" id="wingbat-plates">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">RINDERWIN #03B // DEC 24 // 6 NRL-GRADED 2K WINGBAT CUL-DE-SAC BOARDS</span>
+                        <span class="itw-entry-date">2720x1530 MASTER RASTER // TRIPOD-LOCKED LOT 41 / 42 / 43</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        The Lot 42 Wingbat Trilogy: Dormant -&gt; Triumphant Bat -&gt; Playing Possum
+                    </h2>
+                    <p class="itw-prose">
+                        Instead of burying the <a href="../../in-the-works.html#walker-athfield-rd" style="color: #67E8F9; font-weight: 700;">Roger Walker x Sir Ian Athfield Parabolic Wingbat</a> in an R&amp;D subfolder, we dropped it straight onto <strong>Lot 42</strong> between Lot 41's crooked 1970s blue Volvo and Lot 43 Chesters, locking all three lighting states on one rock-steady 18mm nocturnal tripod plus three matching solo 2K elevation plates for bilateral spill intercuts.
+                    </p>
+
+                    <div class="c19-grid-3">
+                        <div class="c19-plate-card" data-c19-plate="0" role="button" tabindex="0">
+                            <div class="c19-plate-media">
+                                <span class="itw-plate-tag">BEAT 1 // 2:15 AM DORMANT</span>
+                                <img src="media/wingbat-01-jax-is-home.jpg" alt="Beat 1 try-us-tri-jax-is-home showing dark Wingbat under full moon with Super Dross under piers" loading="lazy">
+                            </div>
+                            <div class="c19-plate-body">
+                                <div class="c19-plate-title">01 // try-us-tri-jax-is-home</div>
+                                <div class="c19-plate-caption">Full moon, dark flanking lots, Super Dross docked nose-in under the flared mushroom piers with aqua-cyan pier bounce and twin red taillight streaks active.</div>
+                            </div>
+                        </div>
+
+                        <div class="c19-plate-card" data-c19-plate="1" role="button" tabindex="0">
+                            <div class="c19-plate-media">
+                                <span class="itw-plate-tag hero-orange">BEAT 2 // EMERALD DETONATION</span>
+                                <img src="media/wingbat-02-triumphant-bat.jpg" alt="Beat 2 try-us-tri-u-mphant-bat showing Wingbat detonating in emerald neon rim lighting" loading="lazy">
+                            </div>
+                            <div class="c19-plate-body">
+                                <div class="c19-plate-title">02 // try-us-tri-u-mphant-bat</div>
+                                <div class="c19-plate-caption">Right on the 1:16.8 crash cymbal: 250 ft of emerald neon, warm curved cedar ribs, and Sputnik chandelier ignite while Lot 43's upstairs blind snaps ON.</div>
+                            </div>
+                        </div>
+
+                        <div class="c19-plate-card" data-c19-plate="2" role="button" tabindex="0">
+                            <div class="c19-plate-media">
+                                <span class="itw-plate-tag" style="background: rgba(6, 78, 59, 0.92); color: #6EE7B7; border-color: #34D399;">BEAT 3 // PLAYING POSSUM</span>
+                                <img src="media/wingbat-03-playing-possum.jpg" alt="Beat 3 try-us-tri-possum showing pitch dark Wingbat playing innocent while both flanking houses blaze yellow" loading="lazy">
+                            </div>
+                            <div class="c19-plate-body">
+                                <div class="c19-plate-title">03 // try-us-tri-possum</div>
+                                <div class="c19-plate-caption">2:00.0 Neptune vacuum smash-cut: Wingbat and cold Super Dross go pitch-dark playing completely innocent while every window on Lots 41 &amp; 43 blazes angry 2800K yellow.</div>
+                            </div>
+                        </div>
+
+                        <div class="c19-plate-card" data-c19-plate="3" role="button" tabindex="0">
+                            <div class="c19-plate-media">
+                                <span class="itw-plate-tag">SOLO HERO // LOT 42 PREFAB</span>
+                                <img src="media/wingbat-04-solo-wingtip-prefab.jpg" alt="Isolated NRL-graded Wingbat prefab with glowing emerald hyperbolic eaves on black void" loading="lazy">
+                            </div>
+                            <div class="c19-plate-body">
+                                <div class="c19-plate-title">04 // Wing-Tip Prefab (NRL Graded)</div>
+                                <div class="c19-plate-caption">Pure isolated sculptural hero locking the hyperbolic paraboloid emerald rim, warm cedar ribs, Sputnik vault, spiral stair core, and Athfield porthole turret.</div>
+                            </div>
+                        </div>
+
+                        <div class="c19-plate-card" data-c19-plate="4" role="button" tabindex="0">
+                            <div class="c19-plate-media">
+                                <span class="itw-plate-tag">LOT 41 // VOLVO SPILL HERO</span>
+                                <img src="media/wingbat-05-lot41-flanking-volvo.jpg" alt="Lot 41 brown stucco home and 1970s blue Volvo drenched in green neon spill from Lot 42" loading="lazy">
+                            </div>
+                            <div class="c19-plate-body">
+                                <div class="c19-plate-title">05 // Lot 41 Flanking Home + Volvo</div>
+                                <div class="c19-plate-caption">NRL-graded 2K west neighbor elevation catching radioactive emerald bounce across the weathered blue Volvo hood, stucco gable, and bedroom blinds.</div>
+                            </div>
+                        </div>
+
+                        <div class="c19-plate-card" data-c19-plate="5" role="button" tabindex="0">
+                            <div class="c19-plate-media">
+                                <span class="itw-plate-tag">LOT 43 // CHESTERS SPILL HERO</span>
+                                <img src="media/wingbat-06-lot43-chesters-graded.jpg" alt="Lot 43 Chesters two-story dark board-and-batten home drenched in emerald spill from Lot 42" loading="lazy">
+                            </div>
+                            <div class="c19-plate-body">
+                                <div class="c19-plate-title">06 // Lot 43 Chesters (NRL Graded)</div>
+                                <div class="c19-plate-caption">NRL-graded 2K east neighbor elevation for the 1:37.5-2:00.0 bilateral spill climax, pairing Lot 42's green blast straight into Chesters' upstairs blinds.</div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- 6. CHAPTER 4 BEAT-LOCKED CUT SHEET & OPEN-SOURCE SHOT 3 PROMPT -->
+                <article class="itw-entry-card" id="cut-sheet">
+                    <div class="itw-entry-header">
+                        <span class="itw-entry-badge">CHAPTER 4 PRODUCTION SHEET // THE WINGBAT // COASTAL HAZE v3</span>
+                        <span class="itw-entry-date">90.0 BPM (2.67S / BAR) // 2:15.5 MASTER // ZERO INTERIOR SLOG</span>
+                    </div>
+                    <h2 class="itw-entry-title">
+                        Aurora-Style Beat-Locked Cut Sheet &amp; Open-Source Shot 3 Cul-de-Sac Turn-In Prompt
+                    </h2>
+                    <p class="itw-prose">
+                        Skipping HOA dialogue and interior sets completely lets <em>Chapter 4: The Wingbat</em> pick up cleanly under the rainy <code>WE ARE WHAT YOU SEE</code> theater marquee from <a href="../#c19-wawys-premiere" style="color: #D8B4FE; font-weight: 700;">Outpost Cruise Night</a>, glide through midnight cul-de-sac loops, detonate on the <code>1:16.8</code> crash, smash-cut into Neptune Possum on <code>2:00.0</code>, and close deadpan on two brutalist obsidian end cards.
+                    </p>
+
+                    <div class="c19-table-wrap">
+                        <table class="c19-table" aria-label="Chapter 4 Beat-Locked Cut Sheet">
+                            <thead>
+                                <tr>
+                                    <th>WINDOW</th>
+                                    <th>COASTAL HAZE v3 CUE</th>
+                                    <th>VISUAL PLATE / FLOW LOOP</th>
+                                    <th>CONTINUITY LOCK</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>0:00.0 - 0:10.8</strong></td>
+                                    <td>Dry Rhodes + v3 repaired 0:08.1 vocal</td>
+                                    <td><strong>Shot 1 (Marquee Handoff):</strong> Super Dross rolls off the lit <em>We Are What You See</em> strip onto damp blacktop.</td>
+                                    <td>Direct bridge out of Chapter 1 finale.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>0:10.8 - 0:43.8</strong></td>
+                                    <td>Locked 90 BPM 4/4 groove + singing lead guitar</td>
+                                    <td><strong>Shots 2A / 2B (Cruise):</strong> Alternate 24mm cockpit brass-hand glide and low 50mm wet-asphalt tracking.</td>
+                                    <td>Sub-8s Aurora cuts on 2.67s bar lines.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>0:43.8 - 1:05.0</strong></td>
+                                    <td>Close-mic harmony verse + flatwound bass</td>
+                                    <td><strong>Shot 3 (Cul-de-Sac Tuck-In):</strong> Super Dross rounds past Lot 41's blue Volvo and docks on Beat 1 (<code>jax-is-home</code>).</td>
+                                    <td>Beat 1 locked as exact Flow End Frame.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>1:05.0 - 1:16.8</strong></td>
+                                    <td>4-bar Bridge Dropout + 1:16 snare pickup</td>
+                                    <td><strong>Shot 4 (Held Breath):</strong> Locked 18mm hold on Beat 1 with full moon and Super Dross lights active under piers.</td>
+                                    <td class="c19-win-cell">Keeps lights ON for 1:1 Beat 1 -&gt; Beat 2 F2L lock.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>1:16.8 - 1:37.5</strong></td>
+                                    <td>Crash Cymbal + soaring center guitar solo</td>
+                                    <td><strong>Shot 5A (Emerald Detonation):</strong> Flow F2L Beat 1 -&gt; Beat 2 (<code>triumphant-bat</code>) dead on 1:16.8 crash.</td>
+                                    <td class="c19-win-cell">Single-tripod lighting explosion across all 3 lots.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>1:37.5 - 2:00.0</strong></td>
+                                    <td>Grand Climax Duet + stereo-wrapped harmonies</td>
+                                    <td><strong>Shot 5B (Bilateral Spill):</strong> Intercut Beat 2 with solo 2K Lot 43 &amp; Lot 41 plates swelling into emerald-white flash at 1:59.6.</td>
+                                    <td>Reuses graded 2K plates at zero extra renders.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2:00.0 - 2:06.5</strong></td>
+                                    <td>Hard Drum &amp; Sub Cutout -&gt; hushed Rhodes</td>
+                                    <td><strong>Shot 6 (Neptune Possum):</strong> Smash-cut onto Beat 3 (<code>playing-possum</code>), Wingbat cold/dark, Lots 41 &amp; 43 blazing 2800K yellow.</td>
+                                    <td class="c19-win-cell">Visual punchline lands dead on musical vacuum.</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>2:06.5 - 2:15.5</strong></td>
+                                    <td>Final Rhodes resolve -&gt; warm vinyl crackle fade</td>
+                                    <td><strong>Brutalist End Cards (#050507):</strong> 2:06.5 <code>AM I BUGGING YOU?</code> -&gt; 2:10.5 <code>GOOD.</code> -&gt; fade to black at 2:15.5.</td>
+                                    <td>2720x1530 / 1080p integer raster lock.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="c19-prompt-box">
+                        <div class="c19-prompt-head">
+                            <span>&#128203; OPEN-SOURCE SHOT 3 BRIDGE PROMPT (IMAGE 1 = try-us-tri-jax-is-home // 2K 16:9)</span>
+                            <button type="button" class="itw-badge-btn c2pa" id="btn-copy-shot3">[&#128203; COPY PROMPT]</button>
+                        </div>
+                        <pre class="c19-prompt-pre" id="shot3-prompt-text">Strict 1:1 pixel-locked vehicle-reposition edit of Image 1. Keep the exact 18mm wide camera angle, clear dark night sky, upper-left full moon, wet cul-de-sac asphalt, fences, palms, dark Lot 41 brown stucco ranch and crooked weathered blue Volvo on the left, completely dark unlit Lot 42 three-story concrete hyperbolic paraboloid Wingbat house and empty mushroom-pier carport in the center, and completely dark unlit Lot 43 two-story board-and-batten house on the right identical to Image 1. Move ONLY the petrol-teal and Solar Orange widebody Super Dross coupe from beneath the concrete mushroom piers back out onto the wet left-center cul-de-sac asphalt just past the blue Volvo, angled smoothly in a right-hand turn toward the empty dark Lot 42 concrete driveway apron, with low aqua-cyan halo headlights sweeping across the wet driveway curb cut and glowing triple-bar red taillights reflecting on the rain-slicked street behind it. Deep 2:15 AM silver-blue moonlit noir contrast, 18mm cinema master still, clean ASCII, no people, no text.</pre>
+                    </div>
+                </article>
+
+                <!-- 7. Cross-Navigation -->
+                <nav class="a33-ep-nav" aria-label="Club 19 Navigation">
+                    <a href="../ep-02-nano-banana-3-debut/" class="itw-badge-btn">[&larr; RINDERWIN #02: NANO BANANA 3]</a>
+                    <a href="../rinderwins/" class="itw-badge-btn">[ALL CLUB 19 RINDERWINS]</a>
+                    <a href="../../area-33/ep-07-zero-drift-spectrogram-controlnet/" class="itw-badge-btn c2pa">[&#128760; AREA 33 EP. 07: SPECTROGRAM LAB]</a>
+                    <a href="../../in-the-works.html" class="itw-badge-btn">[&#128208; ITW: LOT 42 CAD BENCH]</a>
+                </nav>
+
+                <!-- 8. Bottom HUD Footer -->
+                <footer class="dev-bottom-bracket">
+                    <div>KEYSTONE FILE: CLUB 19 RINDERWIN #03 // <span class="orange-readout">THE WINGBAT TRILOGY &amp; COLD CONTROLNET (000 SINS)</span></div>
+                    <div>WORKSTATION: TINY HYPERION 6800U // <span class="orange-readout">KEYSTONE LABS, K-19</span></div>
+                </footer>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Lightbox Modal -->
+    <div class="itw-lightbox" id="itw-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="modal-backdrop" id="lightbox-backdrop"></div>
+        <div class="itw-lightbox-panel">
+            <header class="sys-header">
+                <div class="sys-id" id="lightbox-kicker">// KEYSTONE INSPECTOR // CLUB 19 RINDERWIN #03</div>
+                <button type="button" class="close-btn" id="lightbox-close">[X] CLOSE</button>
+            </header>
+            <div class="itw-lightbox-stage">
+                <img id="lightbox-img" src="" alt="">
+            </div>
+            <div class="itw-lightbox-footer">
+                <div class="itw-lightbox-meta">
+                    <div class="itw-lightbox-title" id="lightbox-title"></div>
+                    <div class="itw-lightbox-desc" id="lightbox-desc"></div>
+                </div>
+                <div class="itw-lightbox-controls">
+                    <button type="button" class="dev-ctrl-btn" id="lightbox-prev">[&larr; PREV]</button>
+                    <button type="button" class="dev-ctrl-btn" id="lightbox-next">[NEXT &rarr;]</button>
+                    <a id="lightbox-master-link" href="#" target="_blank" rel="noopener" class="itw-badge-btn c2pa">[&#128269; OPEN FULL PLATE]</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        (() => {
+            const macroEnv = document.getElementById('macro-env');
+            const toggleThemeBtn = document.getElementById('toggle-argon-theme');
+            if (toggleThemeBtn && macroEnv) {
+                toggleThemeBtn.addEventListener('click', () => {
+                    const isLight = macroEnv.classList.toggle('argon-light');
+                    toggleThemeBtn.textContent = isLight
+                        ? '[\u2600 MODE: CORPORATE PAPER]'
+                        : '[\u25D0 MODE: K-19 DARK]';
+                });
+            }
+
+            // Secret Club 19 *RINDERWIN!* Chime (C#m9 -> Emaj9 Velvet-Rope Web Audio Synth)
+            let audioCtx = null;
+            let winChimeCount = 3;
+            const winDigitsEl = document.getElementById('c19-win-digits');
+            const winMetaEl = document.getElementById('c19-win-meta');
+            const winChimeBtn = document.getElementById('btn-rinderwin-chime');
+
+            function playRinderWinChord() {
+                const AC = window.AudioContext || window.webkitAudioContext;
+                if (!AC) return;
+                if (!audioCtx) audioCtx = new AC();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const now = audioCtx.currentTime;
+                // Lush C#m9 -> Emaj9 arpeggio matching Coastal Haze / Clear Air key
+                const freqs = [277.18, 329.63, 415.30, 493.88, 622.25, 739.99];
+                freqs.forEach((f, idx) => {
+                    const osc = audioCtx.createOscillator();
+                    const g = audioCtx.createGain();
+                    osc.type = idx % 2 === 0 ? 'triangle' : 'sine';
+                    const t0 = now + idx * 0.055;
+                    osc.frequency.setValueAtTime(f, t0);
+                    g.gain.setValueAtTime(0.0001, t0);
+                    g.gain.exponentialRampToValueAtTime(0.085, t0 + 0.018);
+                    g.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.72);
+                    osc.connect(g);
+                    g.connect(audioCtx.destination);
+                    osc.start(t0);
+                    osc.stop(t0 + 0.78);
+                });
+            }
+
+            if (winChimeBtn && winDigitsEl) {
+                winChimeBtn.addEventListener('click', () => {
+                    winChimeCount += 1;
+                    playRinderWinChord();
+                    winDigitsEl.textContent = 'SINS: 000 // WINS: ' + String(winChimeCount).padStart(3, '0') + ' *CHIME!*';
+                    winDigitsEl.classList.remove('pop');
+                    void winDigitsEl.offsetWidth;
+                    winDigitsEl.classList.add('pop');
+                    if (winMetaEl) winMetaEl.textContent = 'KEYSTONE CERTIFIED // -14.0 DB COLD-START BREAKTHROUGH + WINGBAT TRILOGY LOCKED';
+                });
+            }
+
+            // Lightbox Archive (7 Exhibits)
+            const c19Plates = [
+                { kicker: 'BEAT 1 // 2:15 AM DORMANT // NRL GRADED 2K', title: 'try-us-tri-jax-is-home (Wingbat Cul-de-Sac Dormant)', desc: 'Full moon over Lot 42, flanking KB Homes pitch dark, Super Dross docked nose-in under the flared mushroom piers with cyan pier glow and twin red taillight streaks.', src: 'media/wingbat-01-jax-is-home.jpg' },
+                { kicker: 'BEAT 2 // 1:16.8 EMERALD DETONATION // NRL GRADED 2K', title: 'try-us-tri-u-mphant-bat (Full-Power Wingbat Ignition)', desc: '250 ft of emerald neon along the hyperbolic paraboloid eaves, golden cedar soffit ribs, Sputnik chandelier, and Lot 43 Chesters 2F blinds snapping ON.', src: 'media/wingbat-02-triumphant-bat.jpg' },
+                { kicker: 'BEAT 3 // 2:00.0 NEPTUNE POSSUM // NRL GRADED 2K', title: 'try-us-tri-possum (Playing Possum While Both Neighbors Blaze)', desc: 'Wingbat and Super Dross completely dark under moonlight while every window and sconce across Lot 41 and Lot 43 blazes 2800K tungsten fury.', src: 'media/wingbat-03-playing-possum.jpg' },
+                { kicker: 'SOLO HERO // LOT 42 PREFAB // NRL GRADED 2K', title: 'Roger Walker x Sir Ian Athfield Wing-Tip Prefab', desc: 'Isolated nocturnal architectural hero locking the sweeping parabolic shell, emerald neon rim, curved bronze glazing, spiral stair, and cylindrical plaster turret.', src: 'media/wingbat-04-solo-wingtip-prefab.jpg' },
+                { kicker: 'LOT 41 // WEST FLANKING HOME + VOLVO // NRL GRADED 2K', title: 'Lot 41 Flanking Home & 1970s Blue Volvo (Emerald Spill)', desc: 'Dedicated 2K solo elevation of the west neighbor ranch catching emerald bounce across the crooked blue Volvo hood and front window.', src: 'media/wingbat-05-lot41-flanking-volvo.jpg' },
+                { kicker: 'LOT 43 // CHESTERS STREET ELEVATION // NRL GRADED 2K', title: 'Lot 43 The Chesters (KB Westcott Station Emerald Spill)', desc: 'Dedicated 2K solo elevation of the east neighbor home bathed in radioactive green spill during the 1:37.5-2:00.0 bilateral climax.', src: 'media/wingbat-06-lot43-chesters-graded.jpg' },
+                { kicker: 'TAKE-1 COLD CONTROLNET PROOF // -14.0 DB BAR-1 CURE', title: 'Area 33 Cold-Start Proof: Raw Coastal Haze vs. Clear Air.wav', desc: 'Zero reference audio uploaded: synthetic 3200x1800 spectrogram blueprint cut 0:11-0:19 cold-start haze by -14.0 dB and obeyed all 7 timestamps within 0.5s.', src: '../../area-33/ep-07-zero-drift-spectrogram-controlnet/media/spec-04-clear-air-vs-coastal-haze-coldstart.jpg' }
+            ];
+
+            // Live Audio-Synced Chapter 4 Previs Theater (Source window: 1:14.0 -> 2:15.5)
+            const theaterAudio = document.getElementById('theater-audio');
+            const clearAirInline = document.getElementById('clearair-inline-audio');
+            const clearAirBtn = document.getElementById('btn-play-clearair-inline');
+            const theaterPlayBtn = document.getElementById('theater-play-btn');
+            const theaterMuteBtn = document.getElementById('theater-mute-btn');
+            const theaterScrubber = document.getElementById('theater-scrubber');
+            const theaterTc = document.getElementById('theater-timecode');
+            const theaterImg = document.getElementById('theater-img');
+            const theaterBadge = document.getElementById('theater-badge');
+            const theaterFlash = document.getElementById('theater-flash');
+            const theaterEndcard = document.getElementById('theater-endcard');
+            const theaterEndcardText = document.getElementById('theater-endcard-text');
+            const theaterStage = document.getElementById('theater-stage');
+            const trilogyBtns = Array.from(document.querySelectorAll('[data-trilogy]'));
+            let activeStagePlateIdx = 0;
+
+            function fmtTrackTime(offsetSec) {
+                const absSec = 74 + Math.max(0, offsetSec || 0);
+                const m = Math.floor(absSec / 60);
+                const s = Math.floor(absSec % 60);
+                return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+            }
+
+            function setTheaterVisual(cfg) {
+                if (cfg.endcard) {
+                    theaterEndcard.classList.add('active');
+                    theaterEndcardText.textContent = cfg.endcard;
+                    theaterFlash.style.opacity = '0';
+                } else {
+                    theaterEndcard.classList.remove('active');
+                    if (theaterImg.getAttribute('src') !== cfg.src) {
+                        theaterImg.src = cfg.src;
+                        theaterImg.alt = cfg.alt || '';
+                    }
+                    theaterFlash.style.opacity = String(cfg.flash || 0);
+                }
+                activeStagePlateIdx = typeof cfg.plateIdx === 'number' ? cfg.plateIdx : 0;
+                theaterBadge.textContent = cfg.badge;
+                theaterBadge.className = 'c19-stage-badge' + (cfg.cls ? ' ' + cfg.cls : '');
+                if (cfg.tab) {
+                    trilogyBtns.forEach((b) => b.classList.toggle('active', b.getAttribute('data-trilogy') === cfg.tab));
+                }
+            }
+
+            const manualStates = {
+                beat1: { src: 'media/wingbat-01-jax-is-home.jpg', alt: 'Beat 1 Dormant Wingbat', plateIdx: 0, badge: 'BEAT 1 // 1:14.0 HELD BREATH // TRY-US-TRI-JAX-IS-HOME', cls: 'emerald', tab: 'beat1' },
+                beat2: { src: 'media/wingbat-02-triumphant-bat.jpg', alt: 'Beat 2 Triumphant Bat Emerald Ignition', plateIdx: 1, badge: 'BEAT 2 // 1:16.8 EMERALD DETONATION // TRY-US-TRI-U-MPHANT-BAT', cls: 'emerald', tab: 'beat2' },
+                beat3: { src: 'media/wingbat-03-playing-possum.jpg', alt: 'Beat 3 Playing Possum Neighbors Awake', plateIdx: 2, badge: 'BEAT 3 // 2:00.0 NEPTUNE POSSUM // TRY-US-TRI-POSSUM', cls: 'amber', tab: 'beat3' },
+                card1: { endcard: 'AM I BUGGING YOU?', plateIdx: 2, badge: 'END CARD 1 // 2:06.5 BRUTALIST OBSIDIAN (#050507)', cls: '', tab: 'card1' },
+                card2: { endcard: 'GOOD.', plateIdx: 2, badge: 'END CARD 2 // 2:10.5 VINYL CRACKLE FADE (#050507)', cls: '', tab: 'card2' }
+            };
+
+            function syncTheaterToTime(t) {
+                if (t < 2.8) {
+                    setTheaterVisual(manualStates.beat1);
+                } else if (t < 23.5) {
+                    const f = t < 3.25 ? 0.55 : 0;
+                    setTheaterVisual({ ...manualStates.beat2, flash: f });
+                } else if (t < 29.0) {
+                    setTheaterVisual({ src: 'media/wingbat-06-lot43-chesters-graded.jpg', alt: 'Lot 43 Chesters green spill', plateIdx: 5, badge: '1:37.5 CLIMAX // BILATERAL SPILL -> LOT 43 CHESTERS', cls: 'emerald', tab: 'beat2' });
+                } else if (t < 34.5) {
+                    setTheaterVisual({ src: 'media/wingbat-05-lot41-flanking-volvo.jpg', alt: 'Lot 41 Volvo green spill', plateIdx: 4, badge: '1:43.0 CLIMAX // BILATERAL SPILL -> LOT 41 VOLVO', cls: 'emerald', tab: 'beat2' });
+                } else if (t < 46.0) {
+                    const flashVal = t > 44.6 ? Math.min(0.96, (t - 44.6) / 1.3) : 0;
+                    setTheaterVisual({ src: 'media/wingbat-02-triumphant-bat.jpg', alt: 'Wingbat peak emerald whiteout', plateIdx: 1, flash: flashVal, badge: t > 44.6 ? '1:59.6 EMERALD-WHITE FULL-FRAME WHITEOUT!' : '1:48.5 CLIMAX // WINGBAT PEAK OUTPUT -> WHITEOUT BUILD', cls: 'emerald', tab: 'beat2' });
+                } else if (t < 52.5) {
+                    setTheaterVisual(manualStates.beat3);
+                } else if (t < 56.5) {
+                    setTheaterVisual(manualStates.card1);
+                } else {
+                    setTheaterVisual(manualStates.card2);
+                }
+            }
+
+            trilogyBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    if (!theaterAudio.paused) theaterAudio.pause();
+                    const key = btn.getAttribute('data-trilogy');
+                    if (manualStates[key]) setTheaterVisual(manualStates[key]);
+                });
+            });
+
+            document.querySelectorAll('[data-tc-jump]').forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const sec = Number(btn.getAttribute('data-tc-jump')) || 0;
+                    if (clearAirInline && !clearAirInline.paused) clearAirInline.pause();
+                    theaterAudio.currentTime = sec;
+                    syncTheaterToTime(sec);
+                    theaterAudio.play().catch(() => {});
+                });
+            });
+
+            if (theaterPlayBtn && theaterAudio) {
+                theaterPlayBtn.addEventListener('click', () => {
+                    if (theaterAudio.paused) {
+                        if (clearAirInline && !clearAirInline.paused) clearAirInline.pause();
+                        theaterAudio.play().catch(() => {});
+                    } else {
+                        theaterAudio.pause();
+                    }
+                });
+                theaterAudio.addEventListener('play', () => {
+                    theaterPlayBtn.textContent = '[||] PAUSE CH. 4 THEATER';
+                });
+                theaterAudio.addEventListener('pause', () => {
+                    theaterPlayBtn.textContent = '[\u25B6] PLAY SYNCED CH. 4 CLIMAX';
+                });
+                theaterAudio.addEventListener('ended', () => {
+                    theaterPlayBtn.textContent = '[\u25B6] REPLAY CH. 4 CLIMAX';
+                });
+                theaterAudio.addEventListener('timeupdate', () => {
+                    const t = theaterAudio.currentTime || 0;
+                    const dur = Number.isFinite(theaterAudio.duration) ? theaterAudio.duration : 61.5;
+                    theaterScrubber.max = String(dur);
+                    theaterScrubber.value = String(t);
+                    theaterTc.textContent = fmtTrackTime(t) + ' / 02:15';
+                    syncTheaterToTime(t);
+                });
+                theaterScrubber.addEventListener('input', () => {
+                    const t = Number(theaterScrubber.value) || 0;
+                    theaterAudio.currentTime = t;
+                    theaterTc.textContent = fmtTrackTime(t) + ' / 02:15';
+                    syncTheaterToTime(t);
+                });
+                theaterMuteBtn.addEventListener('click', () => {
+                    theaterAudio.muted = !theaterAudio.muted;
+                    theaterMuteBtn.textContent = theaterAudio.muted ? '[MUTED]' : '[\uD83D\uDD0A MUTE]';
+                });
+            }
+
+            if (clearAirBtn && clearAirInline) {
+                clearAirBtn.addEventListener('click', () => {
+                    if (clearAirInline.paused) {
+                        if (theaterAudio && !theaterAudio.paused) theaterAudio.pause();
+                        clearAirInline.play().catch(() => {});
+                    } else {
+                        clearAirInline.pause();
+                    }
+                });
+                clearAirInline.addEventListener('play', () => { clearAirBtn.textContent = '[|| PAUSE CLEAR AIR BAR-1 LOCK]'; });
+                clearAirInline.addEventListener('pause', () => { clearAirBtn.textContent = '[\u25B6 HEAR CLEAR AIR TAKE-1 BAR-1 LOCK (0 KB REUSED)]'; });
+                clearAirInline.addEventListener('ended', () => { clearAirBtn.textContent = '[\u25B6 HEAR CLEAR AIR TAKE-1 BAR-1 LOCK (0 KB REUSED)]'; });
+            }
+
+            // Copy Shot 3 Prompt
+            const copyShot3 = document.getElementById('btn-copy-shot3');
+            const shot3Text = document.getElementById('shot3-prompt-text');
+            if (copyShot3 && shot3Text) {
+                copyShot3.addEventListener('click', () => {
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(shot3Text.textContent).then(() => {
+                            copyShot3.textContent = '[\u2705 COPIED!]';
+                            setTimeout(() => { copyShot3.textContent = '[\uD83D\uDCCB COPY PROMPT]'; }, 1800);
+                        }).catch(() => {});
+                    }
+                });
+            }
+
+            // Lightbox Inspector
+            const lb = document.getElementById('itw-lightbox');
+            let lbIdx = 0;
+            function showC19Lb(i) {
+                lbIdx = (i + c19Plates.length) % c19Plates.length;
+                const p = c19Plates[lbIdx];
+                document.getElementById('lightbox-kicker').textContent = '// ' + p.kicker + ' [' + (lbIdx + 1) + '/' + c19Plates.length + ']';
+                document.getElementById('lightbox-img').src = p.src;
+                document.getElementById('lightbox-img').alt = p.title;
+                document.getElementById('lightbox-title').textContent = p.title;
+                document.getElementById('lightbox-desc').textContent = p.desc;
+                document.getElementById('lightbox-master-link').href = p.src;
+                lb.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+            function closeLb() { lb.classList.remove('active'); document.body.style.overflow = ''; }
+
+            if (theaterStage) {
+                theaterStage.addEventListener('click', () => showC19Lb(activeStagePlateIdx));
+            }
+            document.querySelectorAll('[data-c19-plate]').forEach((el) => {
+                el.addEventListener('click', () => showC19Lb(Number(el.getAttribute('data-c19-plate')) || 0));
+                el.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        showC19Lb(Number(el.getAttribute('data-c19-plate')) || 0);
+                    }
+                });
+            });
+            document.getElementById('lightbox-close').addEventListener('click', closeLb);
+            document.getElementById('lightbox-backdrop').addEventListener('click', closeLb);
+            document.getElementById('lightbox-prev').addEventListener('click', () => showC19Lb(lbIdx - 1));
+            document.getElementById('lightbox-next').addEventListener('click', () => showC19Lb(lbIdx + 1));
+            document.addEventListener('keydown', (e) => {
+                if (!lb.classList.contains('active')) return;
+                if (e.key === 'Escape') closeLb();
+                if (e.key === 'ArrowLeft') showC19Lb(lbIdx - 1);
+                if (e.key === 'ArrowRight') showC19Lb(lbIdx + 1);
+            });
+        })();
+    </script>
+    <script src="../../theme-fab.js?v=36"></script>
+</body>
+</html>
