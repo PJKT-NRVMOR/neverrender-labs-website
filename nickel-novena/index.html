@@ -45,7 +45,8 @@
   .meter-hold { position: absolute; inset: 0; width: 0%; background: linear-gradient(90deg, rgba(255,255,255,0.22), rgba(0,255,136,0.78)); pointer-events: none; }
   .meter-threshold { position: absolute; top: 0; bottom: 0; left: 88%; width: 2px; background: rgba(255,255,255,0.72); box-shadow: 0 0 6px #fff; }
 
-  .hud-actions { display: flex; align-items: center; gap: 3px; flex-wrap: nowrap; justify-content: flex-end; }
+  .hud-actions { display: flex; align-items: center; gap: 3px; flex-wrap: nowrap; justify-content: flex-end; position: relative; }
+  .hud-secondary { display: contents; }
   .bank-pill { font-size: 8px; font-weight: 800; padding: 3px 5px; border-radius: 4px; background: #06131a; border: 1px solid #244e63; color: var(--brass-light); white-space: nowrap; }
   .bank-pill.fuse { color: var(--mint-neon); }
   .bank-pill.fuse.low { color: var(--danger); border-color: var(--danger); box-shadow: 0 0 8px rgba(255,59,92,0.35); }
@@ -55,6 +56,7 @@
     border: 1px solid #26546a; border-radius: 4px; padding: 4px 5.5px; font-family: inherit; font-size: 8px; font-weight: 700;
     letter-spacing: 0.25px; text-transform: uppercase; cursor: pointer; transition: all 0.14s ease; white-space: nowrap;
   }
+  .hud-btn.mobile-only-btn { display: none; }
   .hud-btn:hover:not(:disabled), label.hud-btn:hover { border-color: var(--solar-orange); color: var(--solar-amber); box-shadow: 0 0 8px rgba(255,107,43,0.35); }
   .hud-btn:disabled { opacity: 0.35; cursor: not-allowed; }
   .hud-btn.active { background: rgba(0,229,255,0.14); border-color: var(--cyan-jet); color: var(--cyan-jet); }
@@ -221,26 +223,38 @@
   /* Mobile Portrait (e.g. 390x844 iPhone / Android) */
   @media (max-width: 760px) {
     .chassis { padding: 5px; gap: 5px; }
-    .hud-top { grid-template-columns: auto 1fr; gap: 4px 8px; padding: 5px 7px; }
-    .brand-sub { display: none; }
-    .lock-meter-wrap { max-width: none; min-width: 0; justify-self: stretch; }
-    .hud-actions { grid-column: 1 / -1; justify-content: flex-start; flex-wrap: wrap; gap: 3px; }
+    .hud-top { grid-template-columns: 1fr auto; gap: 5px 8px; padding: 6px 8px; }
+    .brand-block { display: none; }
+    .lock-meter-wrap { max-width: none; min-width: 0; justify-self: stretch; grid-column: 1 / -1; }
+    .lock-meta { font-size: 9.5px; }
+    .lock-pct { font-size: 8.5px; }
+    .hud-actions { grid-column: 1 / -1; justify-content: space-between; flex-wrap: nowrap; gap: 4px; }
+    .bank-pill { font-size: 9px; padding: 4px 6px; }
+    .hud-btn, label.hud-btn { font-size: 9px; padding: 5.5px 7px; letter-spacing: 0.2px; }
+    .hud-btn.mobile-only-btn { display: inline-flex; }
+    .hud-secondary {
+      display: none; position: fixed; top: 82px; right: 8px; z-index: 40; flex-direction: column; align-items: stretch; gap: 6px;
+      background: rgba(7,21,29,0.97); border: 1.5px solid var(--cyan-jet); border-radius: 8px; padding: 9px; min-width: 174px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.85);
+    }
+    .hud-secondary.open { display: flex; }
+    .hud-secondary .hud-btn, .hud-secondary label.hud-btn { width: 100%; padding: 8px 10px; font-size: 10px; justify-content: center; }
     .bay-telemetry { top: 6px; left: 6px; max-width: calc(100% - 134px); padding: 4px 6px; }
-    .telem-row { font-size: 7.5px; gap: 5px; }
-    .telem-sub { font-size: 7.5px; line-height: 1.25; }
-    .scope-box { top: 6px; right: 6px; width: 116px; padding: 3px 4px; }
-    #scopeCanvas { height: 38px; }
-    .tray-drawer { top: 60px; left: 6px; bottom: 30px; width: 162px; }
-    .bay-hint { bottom: 5px; font-size: 8px; padding: 3px 8px; }
+    .telem-row { font-size: 8px; gap: 5px; }
+    .telem-sub { display: none; }
+    .scope-box { top: 6px; right: 6px; width: 118px; padding: 3px 4px; }
+    #scopeCanvas { height: 36px; }
+    .tray-drawer { top: 52px; left: 6px; bottom: 32px; width: 176px; }
+    .bay-hint { bottom: 5px; font-size: 8.5px; padding: 4px 8px; white-space: normal; text-align: center; line-height: 1.25; width: calc(100% - 14px); }
     .control-deck { grid-template-columns: 1fr 1fr; gap: 5px; padding: 5px 6px; }
-    .dial-module { padding: 4px 6px; gap: 6px; }
-    .rotary-knob { width: 34px; height: 34px; }
-    .knob-cap { width: 22px; height: 22px; }
+    .dial-module { padding: 5px 7px; gap: 6px; }
+    .rotary-knob { width: 38px; height: 38px; }
+    .knob-cap { width: 24px; height: 24px; }
     .knob-pointer { height: 7px; top: 2px; }
-    .dial-head { font-size: 7.5px; }
+    .dial-head { font-size: 8px; }
     .dial-sub { display: none; }
     .center-triggers { gap: 4px; }
-    .center-triggers .hud-btn { font-size: 7.5px; padding: 4px 5px; }
+    .center-triggers .hud-btn { font-size: 8.5px; padding: 6px 7px; }
     .modal-card { padding: 14px 14px; }
     .modal-title { font-size: 13px; margin-bottom: 8px; }
     .modal-copy { font-size: 10px; margin-bottom: 10px; }
@@ -249,24 +263,40 @@
     .cta-primary { font-size: 9.5px; padding: 10px 14px; }
     .cta-secondary { font-size: 9.5px; padding: 9px 12px; }
   }
-  /* Short Mobile Landscape (e.g. 844x390 phone rotated sideways) */
-  @media (max-height: 540px) {
-    .chassis { padding: 4px 6px; gap: 4px; }
-    .hud-top { padding: 4px 7px; gap: 6px; }
-    .brand-sub { display: none; }
+  /* Short Mobile Landscape (e.g. 844x390 phone rotated sideways - SINGLE slim HUD row + MENU drawer!) */
+  @media (max-height: 500px) {
+    .chassis { padding: 3px 6px; gap: 3px; }
+    .hud-top { grid-template-columns: minmax(120px, 1fr) auto; padding: 3px 7px; gap: 6px; }
+    .brand-block { display: none; }
+    .lock-meter-wrap { max-width: none; min-width: 110px; grid-column: auto; gap: 2px; }
+    .lock-meta { font-size: 8.5px; }
+    .meter-track { height: 8px; }
+    .hud-actions { grid-column: auto; gap: 3px; flex-wrap: nowrap; }
+    .bank-pill { font-size: 8.5px; padding: 3px 5px; }
+    .hud-btn, label.hud-btn { font-size: 8.5px; padding: 4px 6px; }
+    .hud-btn.mobile-only-btn { display: inline-flex; }
+    .hud-secondary {
+      display: none; position: fixed; top: 38px; right: 8px; z-index: 40; flex-direction: column; align-items: stretch; gap: 5px;
+      background: rgba(7,21,29,0.97); border: 1.5px solid var(--cyan-jet); border-radius: 8px; padding: 8px; min-width: 168px;
+      box-shadow: 0 12px 32px rgba(0,0,0,0.85);
+    }
+    .hud-secondary.open { display: flex; }
+    .hud-secondary .hud-btn, .hud-secondary label.hud-btn { width: 100%; padding: 7px 9px; font-size: 9.5px; justify-content: center; }
     .viewport-shell { min-height: 120px; }
-    .bay-telemetry { top: 5px; left: 6px; padding: 3px 6px; max-width: 280px; }
+    .bay-telemetry { top: 4px; left: 6px; padding: 3px 6px; max-width: 260px; }
     .telem-sub { display: none; }
-    .scope-box { width: 114px; top: 5px; right: 6px; padding: 3px 4px; }
-    #scopeCanvas { height: 34px; }
-    .tray-drawer { top: 34px; left: 6px; bottom: 26px; width: 160px; }
+    .scope-box { width: 112px; top: 4px; right: 6px; padding: 2.5px 4px; }
+    #scopeCanvas { height: 32px; }
+    .tray-drawer { top: 30px; left: 6px; bottom: 24px; width: 164px; }
     .tray-clue { display: none; }
-    .bay-hint { bottom: 4px; font-size: 8px; padding: 2.5px 8px; }
-    .control-deck { grid-template-columns: minmax(0, 260px) auto minmax(0, 260px); padding: 4px 7px; gap: 6px; }
+    .bay-hint { bottom: 3px; font-size: 8px; padding: 2px 8px; }
+    .control-deck { grid-template-columns: minmax(0, 240px) auto minmax(0, 240px); padding: 3px 7px; gap: 6px; }
     .center-triggers { grid-column: auto; order: 0; gap: 4px; }
-    .dial-module { padding: 3px 6px; gap: 6px; }
-    .rotary-knob { width: 32px; height: 32px; }
-    .knob-cap { width: 21px; height: 21px; }
+    .center-triggers .hud-btn { font-size: 8px; padding: 4px 5.5px; }
+    .dial-module { padding: 3px 6px; gap: 5px; }
+    .rotary-knob { width: 30px; height: 30px; }
+    .knob-cap { width: 19px; height: 19px; }
+    .dial-head { font-size: 8px; }
     .dial-sub { display: none; }
     .modal-backdrop { padding: 6px; }
     .modal-card { max-width: 580px; max-height: 94dvh; padding: 10px 14px; }
@@ -305,14 +335,18 @@
       <span class="bank-pill" id="nickelReadout">5c x 5</span>
       <span class="bank-pill fuse" id="fuseReadout">FUSE |||</span>
       <button class="hud-btn active" id="btnTrayToggle" title="Toggle Parts Rack [Tab]">RACK [14]</button>
-      <button class="hud-btn" id="btnCutCycle" title="Cycle Studio 45 Cut [C]">CUT: LOOP32</button>
-      <label class="hud-btn" for="fileTrack" title="Load or drag-drop any WAV/OGG/MP3 onto the jukebox">LOAD 45</label>
-      <input type="file" id="fileTrack" accept="audio/*" />
-      <button class="hud-btn" id="btnLoungeTop">LOUNGE [L]</button>
-      <button class="hud-btn active ear-on" id="btnEarSafe">3.6k SAFE</button>
       <button class="hud-btn warn" id="btnMute">MUTED</button>
-      <button class="hud-btn active" id="btnCrt">CRT ON</button>
-      <button class="hud-btn" id="btnReset">RESET</button>
+      <button class="hud-btn mobile-only-btn" id="btnFullscreen" title="Toggle Fullscreen">FS</button>
+      <button class="hud-btn mobile-only-btn" id="btnMobileMenu" title="Settings &amp; Audio Menu">MENU</button>
+      <div class="hud-secondary" id="hudSecondary">
+        <button class="hud-btn" id="btnCutCycle" title="Cycle Studio 45 Cut [C]">CUT: LOOP32</button>
+        <label class="hud-btn" for="fileTrack" title="Load or drag-drop any WAV/OGG/MP3 onto the jukebox">LOAD 45</label>
+        <input type="file" id="fileTrack" accept="audio/*" />
+        <button class="hud-btn" id="btnLoungeTop">LOUNGE [L]</button>
+        <button class="hud-btn active ear-on" id="btnEarSafe">3.6k SAFE</button>
+        <button class="hud-btn active" id="btnCrt">CRT ON</button>
+        <button class="hud-btn" id="btnReset">RESET</button>
+      </div>
     </div>
   </header>
 
@@ -497,10 +531,27 @@
   const viewportShell = document.getElementById("viewportShell");
   const stageCanvas = document.getElementById("stageCanvas"), ctx = stageCanvas.getContext("2d");
   const scopeCanvas = document.getElementById("scopeCanvas"), scopeCtx = scopeCanvas.getContext("2d");
-  let cw = 1120, ch = 660, stageScale = 1, stageOx = 0, stageOy = 0;
+  let cw = 1120, ch = 660, stageScale = 1, stageOx = 0, stageOy = 0, isPortraitMode = false;
   let ptrStage = { x: 480, y: 300 }, ptrNorm = { x: 0, y: 0 }, smoothPtr = { x: 0, y: 0 };
-  let canvasTuning = null, touchSweepId = null, knobActive = false, trayDrag = null, dragDepth = 0, lastPtrMs = performance.now();
+  let canvasTuning = null, touchSweepId = null, touchSweepStart = null, lastPointerType = "mouse";
+  let knobActive = false, trayDrag = null, dragDepth = 0, lastPtrMs = performance.now();
   let stageDirty = true, lastStageDrawMs = 0;
+  const TOUCH_LIFT_Y = 58;
+  const isCoarseTouch = () => lastPointerType === "touch" || Boolean(window.matchMedia && window.matchMedia("(pointer: coarse)").matches);
+  const getJigBox = () => isPortraitMode ? { x: 480, y: 610, w: 304, h: 156 } : { x: 772, y: 292, w: 236, h: 224 };
+  const getBenchScreenY = () => isPortraitMode ? clamp(stageOy + 518 * stageScale, ch * 0.56, ch * 0.86) : ch * 0.855;
+  function getActiveCarryPos() {
+    if (touchSweepId || (trayDrag && trayDrag.moved && trayDrag.isTouch)) {
+      return {
+        x: clamp(ptrStage.x, 40, 920),
+        y: clamp(ptrStage.y - TOUCH_LIFT_Y, 40, 560),
+        lifted: true,
+        fx: ptrStage.x,
+        fy: ptrStage.y
+      };
+    }
+    return { x: clamp(ptrStage.x, 40, 920), y: clamp(ptrStage.y, 40, 530), lifted: false, fx: ptrStage.x, fy: ptrStage.y };
+  }
 
   // =========================================================================
   // EAR-SAFE 3.6 kHz WEB AUDIO + BEAT-EXACT LOOP32 + STANDBY RADIO & RAIN
@@ -946,6 +997,8 @@
   const btnTrayToggle = document.getElementById("btnTrayToggle"), btnCutCycle = document.getElementById("btnCutCycle");
   const btnLoungeTop = document.getElementById("btnLoungeTop"), btnEarSafe = document.getElementById("btnEarSafe");
   const btnMute = document.getElementById("btnMute"), btnCrt = document.getElementById("btnCrt");
+  const btnFullscreen = document.getElementById("btnFullscreen"), btnMobileMenu = document.getElementById("btnMobileMenu");
+  const elHudSecondary = document.getElementById("hudSecondary");
   const modalBackdrop = document.getElementById("modalBackdrop"), modalKicker = document.getElementById("modalKicker");
   const modalTitle = document.getElementById("modalTitle"), modalCopy = document.getElementById("modalCopy");
   const modalSpecs = document.getElementById("modalSpecs"), modalActions = document.getElementById("modalActions");
@@ -1025,7 +1078,7 @@
     btnLoungeTop.classList.toggle("lounge-on", loungeLoop);
     btnLoungeTop.textContent = loungeLoop ? "LOUNGE: ON" : "LOUNGE [L]";
     btnUnbolt.classList.toggle("warn", unboltMode);
-    btnUnbolt.textContent = unboltMode ? "UNBOLT: CLICK" : "UNBOLT: R-CLICK";
+    btnUnbolt.textContent = unboltMode ? (isCoarseTouch() ? "UNBOLT: TAP PART" : "UNBOLT: CLICK") : (isCoarseTouch() ? "UNBOLT: OFF" : "UNBOLT: R-CLICK");
 
     const stg = getAudioStage();
     if (audioPlaying && stg >= 0 && stg !== activeStage) applyFidelity(stg);
@@ -1053,12 +1106,26 @@
       card.addEventListener("pointerdown", (ev) => {
         if (ev.button === 2 || gameOver) return;
         ev.preventDefault(); ensureAudio(true);
-        if (isB) { showHint(`${p.name} is bolted. Right-click it inside the cabinet to unbolt.`, ""); return; }
+        lastPointerType = ev.pointerType || lastPointerType;
+        if (isB) {
+          showHint(
+            isCoarseTouch()
+              ? `${p.name} is bolted. Toggle UNBOLT in the bottom dock & tap it to unbolt.`
+              : `${p.name} is bolted. Right-click it inside the cabinet to unbolt.`,
+            ""
+          );
+          return;
+        }
         selectedId = id; holdLock = 0; syncDialsUI(); buildTray(); stageDirty = true;
-        if (window.innerWidth <= 760) elTray.classList.add("collapsed");
+        if (window.innerWidth <= 760 || window.innerHeight <= 500) elTray.classList.add("collapsed");
         if (welded.has(id)) {
-          trayDrag = { id, moved: false, sx: ev.clientX, sy: ev.clientY };
-          showHint(`${p.code} ARMED: Sweep cabinet bay for Scope proximity peak & release/click boss to bolt!`, "ok");
+          trayDrag = { id, moved: false, sx: ev.clientX, sy: ev.clientY, isTouch: ev.pointerType === "touch" };
+          showHint(
+            isCoarseTouch()
+              ? `${p.code} ARMED IN HOLSTER: Touch & drag it into the jukebox (part floats above your finger)!`
+              : `${p.code} ARMED: Sweep cabinet bay for Scope proximity peak & release/click boss to bolt!`,
+            "ok"
+          );
         } else {
           showHint(`TUNE ${p.code}: Drag canvas X/Y or turn knobs to match dashed ghost contour.`, "");
         }
@@ -1087,7 +1154,7 @@
     updateHud();
   }
 
-  function attemptBolt(id, sx, sy) {
+  function attemptBolt(id, sx, sy, isTouch) {
     const p = partById(id);
     if (!p || installed.has(id) || gameOver) return false;
     if (!welded.has(id)) {
@@ -1096,10 +1163,12 @@
       return false;
     }
     const dist = Math.hypot(sx - p.x, sy - p.y);
-    if (dist > 34) {
+    const snapR = isTouch ? 44 : 34;
+    const shortR = isTouch ? 68 : 56;
+    if (dist > snapR) {
       sfxClank();
       spawnSparks(sx, sy, "#ffb347", 10, 90);
-      if (p.liveB && installed.has("wiring_harness") && dist > 56) {
+      if (p.liveB && installed.has("wiring_harness") && dist > shortR) {
         tripFuse(`${p.code} shorted live B+ busbar off-boss!`);
       } else {
         showHint(`MISSED MOUNTING BOSS (${Math.round(dist)}px off). Watch Scope proximity spike or press X-RAY [X].`, "warn");
@@ -1348,7 +1417,7 @@
 
   function rebuildStaticBackdrop() {
     const pad = PARALLAX_PAD, pw = cw + pad * 2, ph = ch + pad * 2;
-    const benchY = ch * 0.855, ridgeY = benchY - ch * 0.14;
+    const benchY = getBenchScreenY(), ridgeY = benchY - ch * 0.14;
 
     skyCache.width = pw; skyCache.height = ph;
     const sky = skyCtx.createLinearGradient(0, pad, 0, pad + benchY);
@@ -1392,16 +1461,24 @@
 
   function resizeCanvas() {
     const r = stageCanvas.parentElement.getBoundingClientRect();
-    const rw = Math.max(320, Math.floor(r.width)), rh = Math.max(220, Math.floor(r.height));
-    // RELAY 33 1x Bare-Metal Cap (<= 1120x680 internal buffer -> whisper-quiet on 1440p/4K!)
-    const cap = Math.min(1.0, 1120 / rw, 680 / rh);
+    const rw = Math.max(280, Math.floor(r.width)), rh = Math.max(160, Math.floor(r.height));
+    const portraitNow = !isCoverMode && rh > rw * 1.05;
+    // RELAY 33 1x Bare-Metal Cap (whisper-quiet on 1440p/4K, sharp portrait on phones)
+    const cap = portraitNow ? Math.min(1.0, 680 / rw, 1120 / rh) : Math.min(1.0, 1120 / rw, 680 / rh);
     const nw = Math.round(rw * cap), nh = Math.round(rh * cap);
-    if (cw !== nw || ch !== nh) {
-      cw = nw; ch = nh;
+    if (cw !== nw || ch !== nh || isPortraitMode !== portraitNow) {
+      cw = nw; ch = nh; isPortraitMode = portraitNow;
       stageCanvas.width = cw; stageCanvas.height = ch;
-      stageScale = Math.min(cw / 960, ch / 565);
-      stageOx = (cw - 960 * stageScale) * 0.5;
-      stageOy = (ch - 565 * stageScale) * 0.52;
+      if (isPortraitMode) {
+        // Portrait Stacked Frame: zooms jukebox 2x bigger (x: 260..700) + docks Jig/Holster below plinth with breathing room above bottom hint
+        stageScale = Math.min(cw / 440, ch / 758);
+        stageOx = (cw - 440 * stageScale) * 0.5 - 260 * stageScale;
+        stageOy = (ch - 758 * stageScale) * 0.5 - 14 * stageScale;
+      } else {
+        stageScale = Math.min(cw / 960, ch / 565);
+        stageOx = (cw - 960 * stageScale) * 0.5;
+        stageOy = (ch - 565 * stageScale) * 0.52;
+      }
       rebuildStaticBackdrop();
       stageDirty = true;
     }
@@ -1415,7 +1492,7 @@
   }
 
   function drawMojaveWindow(nowSec, fftLow) {
-    const pad = PARALLAX_PAD, benchY = ch * 0.855, ridgeY = benchY - ch * 0.14;
+    const pad = PARALLAX_PAD, benchY = getBenchScreenY(), ridgeY = benchY - ch * 0.14;
     const px = smoothPtr.x, py = smoothPtr.y, rdx = -px * 7, rdy = -py * 3.5;
 
     ctx.drawImage(skyCache, -pad - px * 2, -pad - py * 1.5);
@@ -2123,37 +2200,68 @@
   function drawCalibrationAndCursor(nowSec, fftMid) {
     if (!selectedId || installed.has(selectedId) || isAll14() || isCoverMode) return;
     const p = partById(selectedId);
+    const jb = getJigBox();
+    const hx = jb.x, hy = jb.y, bw = jb.w, bh = jb.h;
+    const baseJigScale = p.id === "chain_lift" ? 0.72 : (p.id === "neon_tubes" ? 0.88 : ((p.id === "brass_chute" || p.id === "brass_helix") ? 1.0 : 1.18));
+    const jigScale = isPortraitMode ? baseJigScale * 0.90 : baseJigScale;
 
     if (!welded.has(p.id)) {
-      const hx = 772, hy = 292;
       ctx.save();
-      ctx.fillStyle = "rgba(4,13,19,0.82)"; ctx.strokeStyle = holdLock > 0.05 ? "#00ff88" : "rgba(0,229,255,0.45)";
-      ctx.lineWidth = 1.5;
-      ctx.beginPath(); ctx.roundRect(hx - 118, hy - 112, 236, 224, 8); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = "rgba(4,13,19,0.86)"; ctx.strokeStyle = holdLock > 0.05 ? "#00ff88" : "rgba(0,229,255,0.52)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.roundRect(hx - bw * 0.5, hy - bh * 0.5, bw, bh, 8); ctx.fill(); ctx.stroke();
 
-      ctx.fillStyle = "#7ba0b0"; ctx.font = "700 9px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
-      ctx.fillText(`CALIBRATION JIG // ${p.code}`, hx, hy - 92);
+      ctx.fillStyle = "#9ad1e6"; ctx.font = "800 10px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+      ctx.fillText(`CALIBRATION JIG // ${p.code}`, hx, hy - bh * 0.5 + 17);
 
-      // Live 3D Shaded Hardware FIRST, then Laser-Dashed Target Ghost ON TOP (fit tall/wide modules cleanly inside box)
-      const jigScale = p.id === "chain_lift" ? 0.76 : (p.id === "neon_tubes" ? 0.92 : ((p.id === "brass_chute" || p.id === "brass_helix") ? 1.06 : 1.22));
       ctx.save(); ctx.translate(hx, hy); ctx.scale(jigScale, jigScale);
       drawModuleVector(ctx, p.id, dialA[p.id], dialB[p.id], "live", nowSec, fftMid);
       drawModuleVector(ctx, p.id, p.tA, p.tB, "ghost", nowSec, 0);
       ctx.restore();
 
       const isHit = currentSimilarity >= 0.88;
-      drawCalipers(ctx, hx, hy, 64, 52, isHit ? "#00ff88" : "#ffb347", isHit ? "LOCKED" : "TARGET");
+      drawCalipers(ctx, hx, hy, Math.min(64, bw * 0.27), Math.min(48, bh * 0.27), isHit ? "#00ff88" : "#ffb347", isHit ? "LOCKED" : "TARGET");
       ctx.fillStyle = isHit ? "#00ff88" : "#ffb347";
-      ctx.fillText(isHit ? `HOLD STEADY... ${Math.round(holdLock * 100)}%` : "DRAG CANVAS X/Y OR KNOBS", hx, hy + 96);
+      ctx.fillText(isHit ? `HOLD STEADY... ${Math.round(holdLock * 100)}%` : "DRAG SCREEN OR TURN KNOBS", hx, hy + bh * 0.5 - 12);
+      ctx.restore();
+    } else if (!touchSweepId && !(trayDrag && trayDrag.moved) && isCoarseTouch()) {
+      // Touch Armed Part Holster: NEVER lets the welded part vanish into thin air on phones!
+      const pulse = 0.6 + 0.4 * Math.sin(nowSec * 6.0);
+      ctx.save();
+      ctx.fillStyle = "rgba(4,22,18,0.90)";
+      ctx.strokeStyle = `rgba(0,255,136,${(0.55 + pulse * 0.45).toFixed(2)})`;
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.roundRect(hx - bw * 0.5, hy - bh * 0.5, bw, bh, 9); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = "#00ff88"; ctx.font = "800 10.5px 'JetBrains Mono', monospace"; ctx.textAlign = "center";
+      ctx.fillText(`WELDED & ARMED // ${p.code}`, hx, hy - bh * 0.5 + 18);
+
+      ctx.save(); ctx.translate(hx, hy - 2); ctx.scale(jigScale * 0.96, jigScale * 0.96);
+      drawModuleVector(ctx, p.id, p.tA, p.tB, "live", nowSec, fftMid);
+      ctx.restore();
+
+      ctx.fillStyle = "#e8f4f8"; ctx.font = "800 10px 'JetBrains Mono', monospace";
+      ctx.fillText(isPortraitMode ? "TOUCH & DRAG UP INTO JUKEBOX" : "TOUCH & DRAG INTO JUKEBOX", hx, hy + bh * 0.5 - 12);
       ctx.restore();
     } else {
-      const cx = clamp(ptrStage.x, 40, 920), cy = clamp(ptrStage.y, 40, 530);
-      ctx.save(); ctx.translate(cx, cy); ctx.globalAlpha = 0.90;
+      const pos = getActiveCarryPos();
+      // Touch Periscope Tether: hairline cyan guide from fingertip ring up to unobstructed lifted part
+      if (pos.lifted) {
+        ctx.save();
+        ctx.strokeStyle = proximityRes > 0.78 ? "rgba(0,255,136,0.72)" : "rgba(0,229,255,0.55)";
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(pos.fx, pos.fy - 8); ctx.lineTo(pos.x, pos.y + 18); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath(); ctx.arc(pos.fx, pos.fy, 8, 0, 6.283); ctx.stroke();
+        ctx.restore();
+      }
+      ctx.save(); ctx.translate(pos.x, pos.y); ctx.globalAlpha = 0.92;
       drawModuleVector(ctx, p.id, p.tA, p.tB, "live", nowSec, fftMid);
       ctx.restore();
       const spread = lerp(42, 18, proximityRes);
-      const col = proximityRes > 0.78 ? "#00ff88" : "rgba(0,229,255,0.78)";
-      drawCalipers(ctx, cx, cy, spread, spread * 0.75, col, proximityRes > 0.82 ? "BOSS" : p.code);
+      const col = proximityRes > 0.78 ? "#00ff88" : "rgba(0,229,255,0.82)";
+      drawCalipers(ctx, pos.x, pos.y, spread, spread * 0.75, col, proximityRes > 0.82 ? "RELEASE!" : p.code);
     }
   }
 
@@ -2243,7 +2351,12 @@
           dialA[p.id] = p.tA; dialB[p.id] = p.tB;
           holdLock = 0; flashBloom = 0.45;
           sfxWeld(); buildTray(); syncDialsUI(); updateHud();
-          showHint(`${p.code} WELDED! Bolt onto cabinet boss now, or pick another rack card to batch-weld!`, "ok");
+          showHint(
+            isCoarseTouch()
+              ? `${p.code} WELDED! Touch & drag it into the jukebox (part floats above your finger) & lift on green!`
+              : `${p.code} WELDED! Bolt onto cabinet boss now, or pick another rack card to batch-weld!`,
+            "ok"
+          );
         }
       } else {
         holdLock = Math.max(0, holdLock - dt * 1.3);
@@ -2257,13 +2370,14 @@
       elLock.classList.toggle("hot", currentSimilarity >= 0.88);
       elScopeRead.textContent = `RES ${simPct}%`;
     } else if (p && welded.has(p.id)) {
-      const d = Math.hypot(ptrStage.x - p.x, ptrStage.y - p.y);
-      proximityRes = clamp(1 - d / 130, 0, 1);
+      const cp = getActiveCarryPos();
+      const d = Math.hypot(cp.x - p.x, cp.y - p.y);
+      proximityRes = (!touchSweepId && isCoarseTouch()) ? 0 : clamp(1 - d / 135, 0, 1);
       elFid.style.width = `${Math.round(targetFillPct)}%`;
       elHold.style.width = "0%";
       elLock.textContent = `NEON ${Math.round(targetFillPct)}%`;
       elLock.classList.remove("hot");
-      elScopeRead.textContent = `PROX ${Math.round(proximityRes * 100)}%`;
+      elScopeRead.textContent = (!touchSweepId && isCoarseTouch()) ? "ARMED" : `PROX ${Math.round(proximityRes * 100)}%`;
     } else {
       proximityRes = 0;
       elFid.style.width = `${Math.round(targetFillPct)}%`;
@@ -2292,10 +2406,11 @@
     }
 
     const activeMotion = Boolean(
-      ball || canvasTuning || knobActive || trayDrag || sparks.length > 0 || xrayTimer > 0 ||
-      flashBloom > 0.02 || faultFlash > 0.02 || platterSpeed > 0.05 || audioPlaying ||
+      ball || canvasTuning || touchSweepId || knobActive || trayDrag || sparks.length > 0 || xrayTimer > 0 ||
+      flashBloom > 0.02 || faultFlash > 0.02 || platterSpeed > 0.05 || audioPlaying || standbyPlaying ||
       holdLock > 0.01 || Math.abs(displayFillPct - targetFillPct) > 0.15 ||
-      Math.abs(ptrNorm.x - smoothPtr.x) > 0.012 || isGrilleSealing()
+      Math.abs(ptrNorm.x - smoothPtr.x) > 0.012 || isGrilleSealing() ||
+      (p && welded.has(p.id) && isCoarseTouch())
     );
 
     if (stageDirty || activeMotion || (nowMs - lastStageDrawMs) >= 50) {
@@ -2359,8 +2474,9 @@
     } else {
       stopJukeboxOnly();
       startStandbyBed();
-      if (window.innerWidth <= 760) elTray.classList.add("collapsed");
-      showHint("STEP 1: Drag canvas X/Y (or turn knobs) to match dashed ghost contour & hold 88% lock!", "");
+      if (window.innerWidth <= 760 || window.innerHeight <= 500) elTray.classList.add("collapsed");
+      elHudSecondary.classList.remove("open");
+      showHint("STEP 1: Drag screen X/Y (or turn knobs) to match dashed ghost contour & hold 88% lock!", "");
       elTicker.textContent = "Mojave Standby FM live while you calibrate. Weld & bolt Phase 1, then drop your first 5c nickel to wake the Stagecoach 45!";
     }
     syncDialsUI(); buildTray(); updateHud();
@@ -2450,7 +2566,7 @@
 
   function wireKnob(el, which) {
     let drag = false, lx = 0;
-    el.addEventListener("pointerdown", (ev) => { ev.preventDefault(); ensureAudio(true); drag = true; knobActive = true; lx = ev.clientX; el.setPointerCapture(ev.pointerId); });
+    el.addEventListener("pointerdown", (ev) => { ev.preventDefault(); ensureAudio(true); drag = true; knobActive = true; lx = ev.clientX; try { el.setPointerCapture(ev.pointerId); } catch (_e) {} });
     el.addEventListener("pointermove", (ev) => { if (!drag) return; nudgeDial(which, (ev.clientX - lx) * 0.45); lx = ev.clientX; });
     el.addEventListener("pointerup", () => { drag = false; knobActive = false; });
     el.addEventListener("pointercancel", () => { drag = false; knobActive = false; });
@@ -2461,6 +2577,8 @@
 
   stageCanvas.addEventListener("pointerdown", (ev) => {
     if (ev.button === 2 || gameOver) return;
+    lastPointerType = ev.pointerType || "mouse";
+    elHudSecondary.classList.remove("open");
     ensureAudio(true);
     const pt = clientToStage(ev.clientX, ev.clientY);
     ptrStage = pt;
@@ -2472,20 +2590,22 @@
     if (selectedId && !installed.has(selectedId)) {
       if (!welded.has(selectedId)) {
         canvasTuning = { lx: ev.clientX, ly: ev.clientY };
-        stageCanvas.setPointerCapture(ev.pointerId);
+        try { stageCanvas.setPointerCapture(ev.pointerId); } catch (_e) {}
       } else if (ev.pointerType === "touch") {
-        // Touch-sweep sensing: drag finger across dark glass to feel Scope PROX & green BOSS, lift to bolt!
+        // Touch Periscope Sweep: part lifts 58px ABOVE fingertip so thumb never hides the piece; release to bolt!
         touchSweepId = selectedId;
-        stageCanvas.setPointerCapture(ev.pointerId);
+        touchSweepStart = { x: ev.clientX, y: ev.clientY, sx: pt.x, sy: pt.y };
+        try { stageCanvas.setPointerCapture(ev.pointerId); } catch (_e) {}
         stageDirty = true;
       } else {
-        attemptBolt(selectedId, pt.x, pt.y);
+        attemptBolt(selectedId, pt.x, pt.y, false);
       }
     }
   });
 
   window.addEventListener("pointermove", (ev) => {
     lastPtrMs = performance.now();
+    if (ev.pointerType) lastPointerType = ev.pointerType;
     if (loungeLoop) { elTelem.classList.remove("is-faded"); elHint.classList.remove("is-faded"); }
     ptrNorm.x = (ev.clientX / Math.max(1, window.innerWidth)) * 2 - 1;
     ptrNorm.y = (ev.clientY / Math.max(1, window.innerHeight)) * 2 - 1;
@@ -2502,14 +2622,28 @@
   window.addEventListener("pointerup", (ev) => {
     canvasTuning = null;
     if (touchSweepId) {
-      const sid = touchSweepId; touchSweepId = null;
+      const sid = touchSweepId, st = touchSweepStart;
+      touchSweepId = null; touchSweepStart = null;
       const pt = clientToStage(ev.clientX, ev.clientY);
       ptrStage = pt;
-      attemptBolt(sid, pt.x, pt.y);
+      const jb = getJigBox();
+      const tappedHolster = st && Math.hypot(ev.clientX - st.x, ev.clientY - st.y) < 16 &&
+        Math.abs(st.sx - jb.x) < jb.w * 0.55 && Math.abs(st.sy - jb.y) < jb.h * 0.55;
+      if (tappedHolster) {
+        const p = partById(sid);
+        showHint(`HOLD & DRAG ${p ? p.code : "PART"} INTO THE JUKEBOX (floats above your finger)!`, "ok");
+      } else {
+        attemptBolt(sid, pt.x, pt.y - TOUCH_LIFT_Y, true);
+      }
+      stageDirty = true;
     }
     if (trayDrag) {
       const td = trayDrag; trayDrag = null;
-      if (td.moved) { const pt = clientToStage(ev.clientX, ev.clientY); attemptBolt(td.id, pt.x, pt.y); }
+      if (td.moved) {
+        const pt = clientToStage(ev.clientX, ev.clientY);
+        const useTouch = Boolean(td.isTouch || ev.pointerType === "touch");
+        attemptBolt(td.id, pt.x, pt.y - (useTouch ? TOUCH_LIFT_Y : 0), useTouch);
+      }
     }
   });
 
@@ -2549,11 +2683,32 @@
   btnNickel.onclick = dropNickel;
   btnSolenoid.onclick = fireActiveGate;
   btnXray.onclick = fireXray;
-  btnCutCycle.onclick = cycleStudioCut;
-  btnLoungeTop.onclick = toggleLounge;
-  btnTrayToggle.onclick = () => elTray.classList.toggle("collapsed");
+  btnCutCycle.onclick = () => { cycleStudioCut(); elHudSecondary.classList.remove("open"); };
+  btnLoungeTop.onclick = () => { toggleLounge(); elHudSecondary.classList.remove("open"); };
+  btnTrayToggle.onclick = () => { elHudSecondary.classList.remove("open"); elTray.classList.toggle("collapsed"); };
   btnUnbolt.onclick = () => { unboltMode = !unboltMode; updateHud(); };
-  document.getElementById("btnReset").onclick = () => startGame(freeMode);
+  document.getElementById("btnReset").onclick = () => { elHudSecondary.classList.remove("open"); startGame(freeMode); };
+  btnMobileMenu.onclick = (ev) => { ev.stopPropagation(); elHudSecondary.classList.toggle("open"); };
+  btnFullscreen.onclick = () => {
+    elHudSecondary.classList.remove("open");
+    const docEl = document.documentElement;
+    if (!document.fullscreenElement && docEl.requestFullscreen) {
+      docEl.requestFullscreen().catch(() => {});
+    } else if (document.fullscreenElement && document.exitFullscreen) {
+      document.exitFullscreen().catch(() => {});
+    }
+  };
+  document.addEventListener("fullscreenchange", () => {
+    const isFs = Boolean(document.fullscreenElement);
+    btnFullscreen.classList.toggle("active", isFs);
+    btnFullscreen.textContent = isFs ? "EXIT FS" : "FS";
+    setTimeout(resizeCanvas, 80);
+  });
+  document.addEventListener("pointerdown", (ev) => {
+    if (elHudSecondary.classList.contains("open") && !elHudSecondary.contains(ev.target) && ev.target !== btnMobileMenu) {
+      elHudSecondary.classList.remove("open");
+    }
+  });
 
   btnEarSafe.onclick = () => {
     earSafe = !earSafe;
