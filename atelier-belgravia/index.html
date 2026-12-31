@@ -1610,6 +1610,7 @@
 
     @media (max-width: 640px) {
       .nrl-demo-ribbon {
+        position: static;
         padding: 10px 12px;
         width: 100%;
         overflow: hidden;
@@ -1631,22 +1632,23 @@
         width: 100%;
         max-width: 100%;
         min-width: 0;
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
-        padding-bottom: 2px;
-        scrollbar-width: none;
-      }
-
-      .nrl-step-tabs::-webkit-scrollbar {
-        display: none;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
       }
 
       .nrl-step-btn,
       .nrl-print-btn {
-        font-size: 9px;
-        padding: 7px 10px;
-        flex: 0 0 auto;
+        font-size: 8.5px;
+        letter-spacing: 0.09em;
+        line-height: 1.3;
+        padding: 8px 6px;
+        white-space: normal;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 36px;
       }
 
       .masthead {
