@@ -1,0 +1,2834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Atelier Belgravia | Two-Room Private Showroom &amp; White-Glove Acquisition</title>
+  <meta name="description" content="Interactive two-room luxury showroom and white-glove acquisition engine engineered by NeverRender Labs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #faf8f4;
+      --paper-warm: #f3efe7;
+      --surface: #ffffff;
+      --ink: #1a1917;
+      --ink-soft: #4e4a44;
+      --ink-muted: #7b756b;
+      --hairline: #e4ded3;
+      --hairline-strong: #c8bfb0;
+      --gold: #9a8054;
+      --gold-soft: #ebe3d3;
+      --burgundy: #6e2632;
+      --emerald: #264d3e;
+      --shadow-subtle: 0 10px 30px -16px rgba(26, 25, 23, 0.14);
+      --shadow-modal: 0 28px 70px -18px rgba(20, 18, 15, 0.34);
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--paper);
+      color: var(--ink);
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-serif);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      max-width: 100%;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    /* Prototype Switcher Ribbon */
+    .nrl-demo-ribbon {
+      background: #171614;
+      color: #dfd9ce;
+      border-bottom: 1px solid #2e2c28;
+      padding: 10px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 60;
+    }
+
+    .nrl-demo-inner {
+      max-width: 1240px;
+      width: 100%;
+      min-width: 0;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    .nrl-demo-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 10px;
+      min-width: 0;
+      max-width: 100%;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #b7afa2;
+    }
+
+    .nrl-demo-badge {
+      border: 1px solid #756241;
+      color: #e4cfa9;
+      padding: 2px 8px;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      white-space: nowrap;
+    }
+
+    .nrl-step-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    .nrl-step-btn {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      color: #c9c2b6;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nrl-step-btn:hover {
+      border-color: #bfa57a;
+      color: #ffffff;
+    }
+
+    .nrl-step-btn.active {
+      background: #faf8f4;
+      border-color: #faf8f4;
+      color: #171614;
+      font-weight: 600;
+    }
+
+    .nrl-print-btn {
+      background: transparent;
+      border: 1px solid #594c37;
+      color: #e4cfa9;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 6px 11px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nrl-print-btn:hover {
+      background: #9a8054;
+      border-color: #9a8054;
+      color: #ffffff;
+    }
+
+    /* Brand Masthead */
+    .masthead {
+      background: var(--paper);
+      border-bottom: 1px solid var(--hairline);
+      padding: 28px 20px 20px;
+      text-align: center;
+    }
+
+    .masthead-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    .crest-wrap {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .crest-svg {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 10px;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: clamp(24px, 3.4vw, 38px);
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .brand-subline {
+      margin-top: 6px;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 16px;
+      color: var(--ink-muted);
+      letter-spacing: 0.03em;
+    }
+
+    .primary-nav {
+      margin-top: 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px 24px;
+    }
+
+    .nav-link {
+      background: none;
+      border: none;
+      border-bottom: 1.5px solid transparent;
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      padding: 8px 2px;
+      cursor: pointer;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--ink);
+      border-bottom-color: var(--ink);
+    }
+
+    .nav-pill {
+      background: transparent;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .nav-pill:hover,
+    .nav-pill.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .nav-pill-subtle {
+      border-color: var(--hairline-strong);
+      color: var(--ink-soft);
+    }
+
+    .nav-pill-subtle:hover,
+    .nav-pill-subtle.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Main Room Container */
+    main {
+      flex: 1;
+      width: 100%;
+    }
+
+    .room-section {
+      display: none;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+
+    .room-section.active {
+      display: block;
+    }
+
+    /* Room 1: Landing Hero Mosaic */
+    .hero-mosaic {
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 14px;
+    }
+
+    .hero-stack {
+      display: grid;
+      grid-template-rows: 1fr 1fr;
+      gap: 14px;
+    }
+
+    .hero-tile {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper-warm);
+      cursor: pointer;
+      min-height: 220px;
+    }
+
+    .hero-tile-primary {
+      min-height: 460px;
+    }
+
+    .hero-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-tile:hover img {
+      transform: scale(1.03);
+    }
+
+    .hero-caption-chip {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      max-width: calc(100% - 32px);
+      background: rgba(250, 248, 244, 0.94);
+      backdrop-filter: blur(6px);
+      padding: 8px 14px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .hero-editorial-box {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      padding: 44px 28px;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    .eyebrow {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .hero-headline {
+      margin-top: 14px;
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 4vw, 46px);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.18;
+    }
+
+    .hero-subcopy {
+      margin: 16px auto 0;
+      max-width: 640px;
+      font-size: 20px;
+      font-style: italic;
+      color: var(--ink-soft);
+    }
+
+    .cta-line-btn {
+      margin-top: 28px;
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding: 13px 26px;
+      cursor: pointer;
+      min-height: 44px;
+      transition: all 0.2s ease;
+    }
+
+    .cta-line-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .cta-outline-btn {
+      background: transparent;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      padding: 11px 22px;
+      cursor: pointer;
+      min-height: 42px;
+      transition: all 0.2s ease;
+    }
+
+    .cta-outline-btn:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    /* Editorial Intro Statement */
+    .heritage-statement {
+      max-width: 820px;
+      margin: 52px auto 0;
+      font-size: 20.5px;
+      line-height: 1.7;
+      color: var(--ink-soft);
+    }
+
+    .heritage-statement p + p {
+      margin-top: 20px;
+    }
+
+    .inline-action {
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: inherit;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--gold);
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .inline-action:hover {
+      color: var(--gold);
+    }
+
+    /* Featured Editorial Grid (Room 1) */
+    .section-divider-head {
+      margin-top: 52px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--hairline);
+      padding-bottom: 12px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .editorial-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .editorial-tile {
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .editorial-tile-frame {
+      aspect-ratio: 4 / 3;
+      background: var(--paper-warm);
+      overflow: hidden;
+      border: 1px solid var(--hairline);
+    }
+
+    .editorial-tile-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .editorial-tile:hover .editorial-tile-frame img {
+      transform: scale(1.04);
+    }
+
+    .editorial-tile-label {
+      margin-top: 12px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    /* Room 2: Editorial Gallery Lookbook */
+    .room-header-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 18px;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .room-title {
+      font-family: var(--font-serif);
+      font-size: clamp(26px, 3.6vw, 40px);
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      line-height: 1.16;
+    }
+
+    .room-subtitle {
+      margin-top: 8px;
+      font-size: 19px;
+      font-style: italic;
+      color: var(--ink-muted);
+      max-width: 680px;
+    }
+
+    .lookbook-group {
+      margin-top: 44px;
+    }
+
+    .lookbook-group-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .lookbook-group-title {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+    }
+
+    .mini-action-btn {
+      background: transparent;
+      border: 1px solid var(--hairline-strong);
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 9px 14px;
+      color: var(--ink-soft);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .mini-action-btn:hover {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .catalog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+
+    .piece-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+      break-inside: avoid;
+    }
+
+    .piece-card:hover {
+      border-color: var(--hairline-strong);
+      box-shadow: var(--shadow-subtle);
+      transform: translateY(-2px);
+    }
+
+    .piece-photo-box {
+      aspect-ratio: 4 / 3;
+      background: #f6f4ef;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .piece-photo-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .piece-photo-box.contain-photo img {
+      object-fit: contain;
+      padding: 10px;
+    }
+
+    .piece-card:hover .piece-photo-box img {
+      transform: scale(1.03);
+    }
+
+    .piece-body {
+      padding: 20px 20px 22px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .piece-kicker {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .piece-title {
+      margin-top: 8px;
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 500;
+      line-height: 1.3;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .piece-title:hover {
+      color: var(--gold);
+    }
+
+    .piece-dims {
+      margin-top: 8px;
+      font-style: italic;
+      font-size: 16px;
+      color: var(--ink-muted);
+    }
+
+    .piece-price-row {
+      margin-top: 12px;
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      gap: 10px;
+      font-family: var(--font-sans);
+    }
+
+    .price-regular {
+      font-size: 13px;
+      color: var(--ink-muted);
+      text-decoration: line-through;
+    }
+
+    .price-vault {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: 0.04em;
+    }
+
+    .piece-actions {
+      margin-top: auto;
+      padding-top: 18px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 8px;
+    }
+
+    .btn-select {
+      background: transparent;
+      border: 1px solid var(--hairline-strong);
+      color: var(--ink-soft);
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 11px 8px;
+      cursor: pointer;
+      min-height: 40px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-select:hover {
+      border-color: var(--ink);
+      color: var(--ink);
+    }
+
+    .btn-select.selected {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .btn-acquire {
+      background: transparent;
+      border: 1px solid var(--ink);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 11px 8px;
+      cursor: pointer;
+      min-height: 40px;
+      transition: all 0.2s ease;
+    }
+
+    .btn-acquire:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: #ffffff;
+    }
+
+    .piece-lookbook-link {
+      margin-top: auto;
+      padding-top: 14px;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      cursor: pointer;
+      border: none;
+      background: none;
+      min-height: 36px;
+    }
+
+    .piece-lookbook-link:hover {
+      color: var(--ink);
+    }
+
+    /* Room 3: Meet the Conservateur */
+    .about-grid {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 40px;
+      align-items: start;
+    }
+
+    .about-visual-stack {
+      display: grid;
+      gap: 16px;
+    }
+
+    .about-frame {
+      border: 1px solid var(--hairline);
+      background: var(--surface);
+      padding: 12px;
+    }
+
+    .about-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+
+    .about-copy h3 {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .about-copy .role-tag {
+      margin-top: 6px;
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .about-copy p {
+      margin-top: 18px;
+      font-size: 19.5px;
+      color: var(--ink-soft);
+      line-height: 1.72;
+    }
+
+    .trade-callout-box {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      border-left: 3px solid var(--gold);
+      padding: 22px 24px;
+    }
+
+    .trade-callout-box h4 {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .trade-callout-box p {
+      margin-top: 8px;
+      font-size: 17px;
+    }
+
+    /* Room 4: Private Acquisition Vault (Filters + Prices) */
+    .category-tile-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .cat-tile {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      padding: 18px 14px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .cat-tile:hover {
+      border-color: var(--ink-soft);
+    }
+
+    .cat-tile.active {
+      border: 1.5px solid var(--ink);
+      background: #f5f1e8;
+    }
+
+    .cat-tile-name {
+      font-family: var(--font-sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .cat-tile-count {
+      margin-top: 5px;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .vault-filter-bar {
+      margin-top: 24px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      padding: 20px 22px;
+    }
+
+    .vault-search-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .search-input-wrap {
+      flex: 1;
+      min-width: 220px;
+    }
+
+    .field-label {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-bottom: 6px;
+    }
+
+    .text-input,
+    .select-input {
+      width: 100%;
+      border: none;
+      border-bottom: 1px solid var(--hairline-strong);
+      background: transparent;
+      padding: 8px 2px;
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .text-input:focus,
+    .select-input:focus {
+      border-bottom-color: var(--ink);
+    }
+
+    .boxed-input {
+      width: 100%;
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      padding: 11px 14px;
+      font-family: var(--font-serif);
+      font-size: 16.5px;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .boxed-input:focus {
+      border-color: var(--ink);
+    }
+
+    .refine-toggle-btn {
+      background: transparent;
+      border: 1px solid var(--hairline-strong);
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 11px 14px;
+      color: var(--ink);
+      cursor: pointer;
+      min-height: 40px;
+    }
+
+    .refine-toggle-btn:hover {
+      border-color: var(--ink);
+    }
+
+    .advanced-filters {
+      display: none;
+      margin-top: 20px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .advanced-filters.open {
+      display: block;
+    }
+
+    .advanced-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+
+    .color-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .color-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: var(--paper);
+      border: 1px solid var(--hairline-strong);
+      padding: 7px 12px;
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      cursor: pointer;
+    }
+
+    .color-pill.active {
+      background: var(--ink);
+      border-color: var(--ink);
+      color: #ffffff;
+    }
+
+    .swatch-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(0, 0, 0, 0.2);
+    }
+
+    .vault-results-bar {
+      margin: 28px 0 22px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--hairline);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .results-count {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.17em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .results-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .clear-link {
+      background: none;
+      border: none;
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 17px;
+      color: var(--burgundy);
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .sort-select {
+      border: 1px solid var(--hairline-strong);
+      background: var(--surface);
+      padding: 8px 12px;
+      font-family: var(--font-serif);
+      font-size: 16px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .empty-vault-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 54px 20px;
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+    }
+
+    /* Room 5: White-Glove Acquisition Checkout */
+    .checkout-layout {
+      margin-top: 30px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.85fr;
+      gap: 34px;
+      align-items: start;
+    }
+
+    .checkout-block {
+      margin-bottom: 34px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .checkout-block:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .checkout-step-heading {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 18px;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-field {
+      margin-bottom: 16px;
+    }
+
+    .trade-status-pill {
+      display: inline-block;
+      margin-top: 8px;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      background: #edf5f1;
+      border: 1px solid #8fb5a4;
+      color: var(--emerald);
+    }
+
+    .option-card-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .option-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      padding: 16px 18px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .option-card:hover {
+      border-color: var(--ink-soft);
+    }
+
+    .option-card.selected {
+      border: 1.5px solid var(--ink);
+      background: #f6f2ea;
+    }
+
+    .option-card-title {
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .option-card-desc {
+      margin-top: 4px;
+      font-size: 15.5px;
+      color: var(--ink-muted);
+      line-height: 1.45;
+    }
+
+    .option-card-tag {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+      padding-top: 3px;
+    }
+
+    .option-card.selected .option-card-tag {
+      color: var(--ink);
+    }
+
+    .card-details-panel {
+      margin-top: 16px;
+      padding: 18px;
+      background: var(--paper-warm);
+      border: 1px solid var(--hairline);
+    }
+
+    /* Checkout Summary Panel */
+    .summary-card {
+      background: var(--surface);
+      border: 1px solid var(--hairline);
+      padding: 26px 24px;
+      position: sticky;
+      top: 74px;
+    }
+
+    .summary-title {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .summary-items {
+      margin-top: 16px;
+      display: grid;
+      gap: 14px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--hairline);
+    }
+
+    .summary-item {
+      display: grid;
+      grid-template-columns: 58px 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .summary-thumb {
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border: 1px solid var(--hairline);
+      background: #f6f4ef;
+    }
+
+    .summary-item-name {
+      font-size: 16.5px;
+      font-weight: 500;
+      line-height: 1.25;
+      color: var(--ink);
+    }
+
+    .summary-item-meta {
+      font-size: 13.5px;
+      font-style: italic;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .summary-item-right {
+      text-align: right;
+    }
+
+    .summary-item-price {
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .summary-remove-btn {
+      margin-top: 4px;
+      background: none;
+      border: none;
+      font-family: var(--font-sans);
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--burgundy);
+      cursor: pointer;
+    }
+
+    .summary-totals {
+      margin-top: 16px;
+      display: grid;
+      gap: 10px;
+      font-size: 16.5px;
+      color: var(--ink-soft);
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+
+    .summary-row span:last-child {
+      text-align: right;
+    }
+
+    .summary-row.discount {
+      color: var(--emerald);
+      font-weight: 600;
+    }
+
+    .summary-row.grand-total {
+      margin-top: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--hairline);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .summary-due-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: var(--paper-warm);
+      border-left: 2px solid var(--gold);
+      font-family: var(--font-sans);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      line-height: 1.5;
+    }
+
+    .complete-order-btn {
+      margin-top: 20px;
+      width: 100%;
+      background: var(--ink);
+      color: #ffffff;
+      border: 1px solid var(--ink);
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+      padding: 15px 16px;
+      cursor: pointer;
+      min-height: 46px;
+    }
+
+    .complete-order-btn:hover {
+      background: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .concierge-footnote {
+      margin-top: 14px;
+      text-align: center;
+      font-style: italic;
+      font-size: 15px;
+      color: var(--ink-muted);
+    }
+
+    /* Footer Service Strip */
+    .showroom-footer {
+      margin-top: auto;
+      background: var(--surface);
+      border-top: 1px solid var(--hairline);
+      padding: 50px 24px 36px;
+      text-align: center;
+    }
+
+    .footer-pillars {
+      max-width: 1080px;
+      margin: 0 auto 40px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+
+    .pillar-title {
+      font-family: var(--font-sans);
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .pillar-text {
+      margin-top: 10px;
+      font-size: 17px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+
+    .footer-legal {
+      max-width: 960px;
+      margin: 0 auto;
+      padding-top: 28px;
+      border-top: 1px solid var(--hairline);
+    }
+
+    .footer-copy-line {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      letter-spacing: 0.19em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .footer-policy-links {
+      margin-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px 22px;
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .footer-policy-links button {
+      background: none;
+      border: none;
+      font-family: inherit;
+      font-size: inherit;
+      letter-spacing: inherit;
+      text-transform: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    .footer-policy-links button:hover {
+      color: var(--gold);
+    }
+
+    .footer-disclaimer {
+      margin: 18px auto 0;
+      max-width: 820px;
+      font-style: italic;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.55;
+    }
+
+    .engine-credit {
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--hairline);
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    .engine-credit a {
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Archival Dossier & Confirmation Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 17, 15, 0.64);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--paper);
+      border: 1px solid var(--hairline-strong);
+      box-shadow: var(--shadow-modal);
+      max-width: 920px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: var(--surface);
+      border: 1px solid var(--hairline-strong);
+      width: 36px;
+      height: 36px;
+      font-family: var(--font-sans);
+      font-size: 18px;
+      cursor: pointer;
+      color: var(--ink);
+      z-index: 2;
+    }
+
+    .modal-close:hover {
+      background: var(--ink);
+      color: #ffffff;
+    }
+
+    .dossier-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+    }
+
+    .dossier-img-col {
+      background: #f6f4ef;
+      padding: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-right: 1px solid var(--hairline);
+    }
+
+    .dossier-img-col img {
+      max-height: 480px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .dossier-info-col {
+      padding: 30px 26px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .dossier-meta-table {
+      margin-top: 18px;
+      border-top: 1px solid var(--hairline);
+      border-bottom: 1px solid var(--hairline);
+      padding: 12px 0;
+      display: grid;
+      gap: 8px;
+      font-size: 16px;
+    }
+
+    .dossier-meta-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .dossier-meta-key {
+      font-family: var(--font-sans);
+      font-size: 9.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+    }
+
+    /* Slide-over Acquisition List Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(18, 17, 15, 0.5);
+      display: none;
+      justify-content: flex-end;
+      z-index: 95;
+    }
+
+    .drawer-backdrop.open {
+      display: flex;
+    }
+
+    .drawer-panel {
+      width: min(440px, 100vw);
+      background: var(--paper);
+      height: 100%;
+      padding: 24px 20px;
+      display: flex;
+      flex-direction: column;
+      border-left: 1px solid var(--hairline-strong);
+      overflow-y: auto;
+    }
+
+    /* Confirmation Box */
+    .confirm-body {
+      padding: 36px 28px;
+      text-align: center;
+    }
+
+    .confirm-ref {
+      display: inline-block;
+      margin-top: 12px;
+      padding: 6px 14px;
+      border: 1px solid var(--gold);
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    /* Tablet & Mobile Responsive Breakpoints */
+    @media (max-width: 960px) {
+      .hero-mosaic,
+      .about-grid,
+      .checkout-layout,
+      .dossier-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .catalog-grid,
+      .editorial-grid-3,
+      .category-tile-grid,
+      .footer-pillars {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .summary-card {
+        position: static;
+      }
+
+      .dossier-img-col {
+        border-right: none;
+        border-bottom: 1px solid var(--hairline);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .nrl-demo-ribbon {
+        padding: 10px 12px;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      .nrl-demo-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+
+      .nrl-demo-meta {
+        font-size: 8.5px;
+        letter-spacing: 0.08em;
+        line-height: 1.4;
+      }
+
+      .nrl-step-tabs {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+
+      .nrl-step-tabs::-webkit-scrollbar {
+        display: none;
+      }
+
+      .nrl-step-btn,
+      .nrl-print-btn {
+        font-size: 9px;
+        padding: 7px 10px;
+        flex: 0 0 auto;
+      }
+
+      .masthead {
+        padding: 20px 14px 16px;
+      }
+
+      .crest-svg {
+        width: 46px;
+        height: 46px;
+      }
+
+      .brand-title {
+        font-size: 22px;
+        letter-spacing: 0.14em;
+      }
+
+      .brand-subline {
+        font-size: 14px;
+        line-height: 1.4;
+      }
+
+      .primary-nav {
+        margin-top: 16px;
+        gap: 8px 12px;
+      }
+
+      .nav-link {
+        font-size: 10px;
+        letter-spacing: 0.12em;
+      }
+
+      .nav-pill {
+        width: 100%;
+        padding: 11px 14px;
+        font-size: 10px;
+      }
+
+      .room-section {
+        padding: 22px 14px 44px;
+        width: 100%;
+        max-width: 100%;
+      }
+
+      .room-title {
+        font-size: 24px;
+        letter-spacing: 0.09em;
+      }
+
+      .room-subtitle {
+        font-size: 17px;
+      }
+
+      .hero-tile-primary {
+        min-height: 260px;
+      }
+
+      .hero-tile {
+        min-height: 190px;
+      }
+
+      .hero-editorial-box {
+        padding: 28px 16px;
+      }
+
+      .hero-headline {
+        font-size: 24px;
+        letter-spacing: 0.1em;
+      }
+
+      .hero-subcopy {
+        font-size: 17.5px;
+      }
+
+      .heritage-statement {
+        margin-top: 34px;
+        font-size: 18px;
+      }
+
+      .catalog-grid,
+      .editorial-grid-3,
+      .footer-pillars,
+      .form-grid-2,
+      .advanced-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .category-tile-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+
+      .cat-tile {
+        padding: 14px 8px;
+      }
+
+      .cat-tile-name {
+        font-size: 9px;
+        letter-spacing: 0.1em;
+      }
+
+      .vault-filter-bar {
+        padding: 16px 14px;
+      }
+
+      .search-input-wrap {
+        min-width: 0;
+        width: 100%;
+      }
+
+      .refine-toggle-btn {
+        width: 100%;
+      }
+
+      .checkout-layout > *,
+      .summary-card {
+        min-width: 0;
+        max-width: 100%;
+      }
+
+      .option-card {
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px;
+      }
+
+      .summary-card {
+        padding: 20px 14px;
+      }
+
+      .dossier-img-col img {
+        max-height: 280px;
+      }
+
+      .dossier-info-col {
+        padding: 22px 16px;
+      }
+    }
+
+    /* Print-Clean Catalogue Export */
+    @media print {
+      .nrl-demo-ribbon,
+      .modal-backdrop,
+      .drawer-backdrop,
+      .nrl-print-btn,
+      .refine-toggle-btn {
+        display: none !important;
+      }
+
+      .masthead,
+      .summary-card {
+        position: static !important;
+      }
+
+      body {
+        background: #ffffff;
+      }
+
+      .room-section {
+        padding: 16px 0 24px;
+      }
+
+      .piece-card,
+      .checkout-block,
+      .summary-card,
+      .option-card {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NeverRender Labs Interactive Demo Switcher Ribbon -->
+  <div class="nrl-demo-ribbon">
+    <div class="nrl-demo-inner">
+      <div class="nrl-demo-meta">
+        <span id="demo-ribbon-label">NEVERRENDER LABS // TWO-ROOM LUXURY SHOWROOM &amp; WHITE-GLOVE ACQUISITION ENGINE</span>
+        <span class="nrl-demo-badge" id="demo-mode-badge">INTERACTIVE SYNTHETIC DEMO</span>
+      </div>
+      <div class="nrl-step-tabs" role="tablist" aria-label="Showroom Room Switcher">
+        <button class="nrl-step-btn active" data-room="landing" onclick="switchRoom('landing')">1. Landing (No Prices)</button>
+        <button class="nrl-step-btn" data-room="gallery" onclick="switchRoom('gallery')">2. Gallery Lookbook (No Prices)</button>
+        <button class="nrl-step-btn" data-room="about" onclick="switchRoom('about')">3. Meet the Conservateur</button>
+        <button class="nrl-step-btn" data-room="vault" onclick="switchRoom('vault')">4. Acquisition Vault (Prices + Filter)</button>
+        <button class="nrl-step-btn" data-room="checkout" onclick="switchRoom('checkout')">5. White-Glove Acquisition</button>
+        <button class="nrl-print-btn" onclick="window.print()" title="Export print-clean catalogue PDF">Export PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Luxury Showroom Masthead -->
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="crest-wrap" onclick="switchRoom('landing')">
+        <svg class="crest-svg" viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Atelier Belgravia Crest">
+          <rect x="14" y="14" width="52" height="52" transform="rotate(45 40 40)" stroke="#9a8054" stroke-width="1.2"/>
+          <rect x="19" y="19" width="42" height="42" transform="rotate(45 40 40)" stroke="#1a1917" stroke-width="0.9"/>
+          <circle cx="40" cy="40" r="19" fill="#faf8f4" stroke="#9a8054" stroke-width="1"/>
+          <text x="40" y="45" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="18" font-weight="600" letter-spacing="2" fill="#1a1917" id="crest-monogram">AB</text>
+        </svg>
+        <h1 class="brand-title" id="brand-title">ATELIER BELGRAVIA</h1>
+        <p class="brand-subline" id="brand-subline">New York &amp; Istanbul Heritage · Old World Antiques, Period Furniture &amp; Hand-Knotted Wool Carpets</p>
+      </div>
+
+      <nav class="primary-nav" aria-label="Primary Showroom Navigation">
+        <button class="nav-link active" data-nav="landing" onclick="switchRoom('landing')">Home</button>
+        <button class="nav-link" data-nav="gallery" onclick="switchRoom('gallery')">Gallery</button>
+        <button class="nav-link" data-nav="about" onclick="switchRoom('about')">Meet the Conservateur</button>
+        <button class="nav-pill" data-nav="vault" onclick="switchRoom('vault')">Acquire From the Vault</button>
+        <button class="nav-pill nav-pill-subtle" data-nav="checkout" onclick="openSelectionDrawer()">Acquisition List (<span id="nav-selection-count">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ROOM 1: LANDING (NO PRICES / NO CART) -->
+    <section id="room-landing" class="room-section active">
+      <div class="hero-mosaic" id="hero-mosaic"></div>
+
+      <div class="hero-editorial-box">
+        <div class="eyebrow" id="hero-eyebrow">OLD WORLD HAND-KNOTTED WOOL &amp; PERIOD ANTIQUES</div>
+        <h2 class="hero-headline" id="hero-headline">ANATOLIAN, CAUCASIAN &amp; OLD WORLD SALONS</h2>
+        <p class="hero-subcopy" id="hero-subcopy">Palace-sized Persian and Anatolian wool carpets, 18th-century European furniture and historic tapestries selected by hand.</p>
+        <button class="cta-line-btn" onclick="switchRoom('vault')">Acquire From the Vault</button>
+      </div>
+
+      <div class="heritage-statement">
+        <p id="heritage-p1"></p>
+        <p>
+          Explore our editorial <button class="inline-action" onclick="switchRoom('gallery')">Gallery Lookbooks</button>
+          or enter <button class="inline-action" onclick="switchRoom('vault')">Acquire From the Vault</button>
+          to filter live gallery inventory by color palette, historical period and room scale. For complimentary in-residence approvals across Manhattan and the Tri-State area, call or text our private gallery concierge directly at
+          <a id="inline-phone-link" href="tel:+12125550194" style="text-decoration: underline; text-underline-offset: 4px;">(212) 555-0194</a>.
+        </p>
+      </div>
+
+      <div class="section-divider-head">
+        <span class="section-kicker">Featured Wool Carpets, Period Furniture &amp; Tapestries</span>
+        <button class="mini-action-btn" onclick="switchRoom('gallery')">Open Full Editorial Lookbook &rarr;</button>
+      </div>
+      <div class="editorial-grid-3" id="editorial-tiles-grid"></div>
+    </section>
+
+    <!-- ROOM 2: GALLERY LOOKBOOK (NO PRICES) -->
+    <section id="room-gallery" class="room-section">
+      <div class="room-header-bar">
+        <div>
+          <h2 class="room-title">The Showroom Gallery</h2>
+          <p class="room-subtitle">Categorized editorial lookbooks. Click any piece to inspect archival notes and dimensions, or open Acquire From the Vault to unlock pricing and white-glove acquisition.</p>
+        </div>
+        <button class="cta-line-btn" style="margin-top: 0;" onclick="switchRoom('vault')">Acquire From the Vault &rarr;</button>
+      </div>
+      <div id="lookbook-groups-container"></div>
+    </section>
+
+    <!-- ROOM 3: MEET THE CONSERVATEUR -->
+    <section id="room-about" class="room-section">
+      <div class="room-header-bar">
+        <div>
+          <h2 class="room-title">Conservateur &amp; Private Salon</h2>
+          <p class="room-subtitle">Three decades connecting Istanbul textile conservation and Old World decorative arts with New York residences.</p>
+        </div>
+        <button class="cta-outline-btn" onclick="switchRoom('vault')">Enter Acquisition Vault &rarr;</button>
+      </div>
+
+      <div class="about-grid">
+        <div class="about-visual-stack">
+          <div class="about-frame">
+            <img src="assets/tapestry-flemish-verdure.jpg" alt="18th Century Flemish Hand-Woven Wool Verdure Tapestry">
+          </div>
+          <div class="about-frame">
+            <img src="assets/carpet-oushak-palace.jpg" alt="Anatolian Oushak Wool Palace Carpet">
+          </div>
+        </div>
+        <div class="about-copy">
+          <h3 id="founder-name">Mireille Demirjian</h3>
+          <div class="role-tag" id="founder-title">Principal Conservateur &amp; Founding Steward</div>
+          <p id="founder-bio-1"></p>
+          <p id="founder-bio-2"></p>
+
+          <div class="trade-callout-box">
+            <h4>Interior Designer &amp; ASID Trade Program</h4>
+            <p>Accredited designers, estate managers and architectural practices receive complimentary 48-hour in-residence placement trials across New York and the Tri-State area, NY ST-120 tax-exempt trade verification inside White-Glove Acquisition and high-resolution macro condition dossiers prior to crated dispatch.</p>
+          </div>
+
+          <div style="margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px;">
+            <button class="cta-line-btn" style="margin-top: 0;" onclick="switchRoom('vault')">Browse Acquisition Vault</button>
+            <button class="cta-outline-btn" onclick="switchRoom('checkout')">Preview White-Glove Checkout</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM 4: ACQUISITION VAULT (PRICES UNLOCKED + FILTERS) -->
+    <section id="room-vault" class="room-section">
+      <div class="room-header-bar">
+        <div>
+          <h2 class="room-title">Acquire From the Vault</h2>
+          <p class="room-subtitle">Select one or multiple criteria below to filter by category, color palette, historical period and room scale. Pricing and direct white-glove acquisition are unlocked exclusively inside this private vault.</p>
+        </div>
+        <button class="cta-outline-btn" onclick="switchRoom('checkout')">Proceed to Acquisition (<span id="vault-selection-count">0</span>) &rarr;</button>
+      </div>
+
+      <div class="category-tile-grid" id="category-tile-grid"></div>
+
+      <div class="vault-filter-bar">
+        <div class="vault-search-row">
+          <div class="search-input-wrap">
+            <label class="field-label" for="vault-search-input">Search Keyword</label>
+            <input id="vault-search-input" class="text-input" type="text" placeholder="Enter origin, style, or keyword (e.g., Tabriz, Kazak, Oushak, Walnut, Boulle, Cobalt)..." oninput="applyVaultFilters()">
+          </div>
+          <button class="refine-toggle-btn" id="refine-toggle-btn" onclick="toggleAdvancedFilters()">+ Refine by Color, Period and Scale</button>
+        </div>
+
+        <div class="advanced-filters" id="advanced-filters">
+          <div class="advanced-grid">
+            <div>
+              <label class="field-label" for="period-filter">Historical Period</label>
+              <select id="period-filter" class="select-input" onchange="applyVaultFilters()">
+                <option value="all">All Historical Periods</option>
+              </select>
+            </div>
+            <div>
+              <label class="field-label" for="size-filter">Room Scale / Classification</label>
+              <select id="size-filter" class="select-input" onchange="applyVaultFilters()">
+                <option value="all">All Dimensions &amp; Scales</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <span class="field-label">Dominant Color Palette</span>
+            <div class="color-pill-row" id="color-pill-row"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="vault-results-bar">
+        <div class="results-count" id="vault-results-count">SHOWING 12 OF 12 AVAILABLE PIECES (PRICES UNLOCKED)</div>
+        <div class="results-controls">
+          <button class="clear-link" onclick="resetVaultFilters()">Clear all criteria</button>
+          <select id="vault-sort" class="sort-select" onchange="applyVaultFilters()" aria-label="Sort Gallery Pieces">
+            <option value="conservateur">Conservateur Order (Featured Slate First)</option>
+            <option value="price-desc">Acquisition Price: High to Low</option>
+            <option value="price-asc">Acquisition Price: Low to High</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="catalog-grid" id="vault-catalog-grid"></div>
+    </section>
+
+    <!-- ROOM 5: PRIVATE SHOWROOM ACQUISITION & WHITE-GLOVE CHECKOUT -->
+    <section id="room-checkout" class="room-section">
+      <div class="room-header-bar">
+        <div>
+          <h2 class="room-title">Private Showroom Acquisition &amp; White-Glove Checkout</h2>
+          <p class="room-subtitle">Every piece is accompanied by a signed Certificate of Authenticity, Origin and archival condition report.</p>
+        </div>
+        <button class="clear-link" onclick="switchRoom('vault')">&larr; Return to Acquisition Vault</button>
+      </div>
+
+      <div class="checkout-layout">
+        <div>
+          <!-- Step 1: Dossier -->
+          <div class="checkout-block">
+            <h3 class="checkout-step-heading">1. Collector &amp; Interior Designer Dossier</h3>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label class="field-label" for="chk-first-name">First Name</label>
+                <input id="chk-first-name" class="boxed-input" type="text" value="Bartholomew">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="chk-last-name">Last Name</label>
+                <input id="chk-last-name" class="boxed-input" type="text" value="Pendergast-Quigley">
+              </div>
+            </div>
+            <div class="form-grid-2">
+              <div class="form-field">
+                <label class="field-label" for="chk-email">Email Address (For Archival Dossier &amp; Receipt)</label>
+                <input id="chk-email" class="boxed-input" type="email" value="b.quigley@pendergast-demo.example">
+              </div>
+              <div class="form-field">
+                <label class="field-label" for="chk-phone">Direct Mobile (For White-Glove Dispatch SMS)</label>
+                <input id="chk-phone" class="boxed-input" type="tel" value="(212) 555-0173">
+              </div>
+            </div>
+            <div class="form-field" style="margin-bottom: 0;">
+              <label class="field-label" for="chk-trade-id">Optional Interior Designer / ASID Resale Certificate # (NY Form ST-120 Tax-Exempt Trade Account)</label>
+              <input id="chk-trade-id" class="boxed-input" type="text" placeholder="Enter NY ST-120 Resale Certificate or ASID Trade ID if applicable" oninput="renderCheckoutSummary()">
+              <div id="trade-status-badge" style="display: none;" class="trade-status-pill">Verified Trade Resale ID Entered · Tax-Exempt Status Applied</div>
+            </div>
+          </div>
+
+          <!-- Step 2: Fulfillment -->
+          <div class="checkout-block">
+            <h3 class="checkout-step-heading">2. White-Glove Delivery, Gallery Pickup or 48-Hour In-Residence Preview</h3>
+            <div class="option-card-list" id="fulfillment-options">
+              <div class="option-card selected" data-fulfillment="preview" onclick="selectFulfillment('preview')">
+                <div>
+                  <div class="option-card-title">Complimentary 48-Hour Tri-State In-Residence Preview</div>
+                  <div class="option-card-desc">Our white-glove handlers bring your selected wool carpets and furnishings directly into your residence across Manhattan, the Hamptons, Greenwich or Westchester on approval before final settlement.</div>
+                </div>
+                <div class="option-card-tag">Complimentary</div>
+              </div>
+              <div class="option-card" data-fulfillment="pickup" onclick="selectFulfillment('pickup')">
+                <div>
+                  <div class="option-card-title">Complimentary Madison Avenue Gallery Pickup</div>
+                  <div class="option-card-desc">Reserved immediately inside our penthouse vault for personal collection or pickup by your interior designer's receiving warehouse.</div>
+                </div>
+                <div class="option-card-tag">Complimentary</div>
+              </div>
+              <div class="option-card" data-fulfillment="shipping" onclick="selectFulfillment('shipping')">
+                <div>
+                  <div class="option-card-title">Client-Arranged Domestic or International White-Glove Shipping</div>
+                  <div class="option-card-desc">Our concierge coordinates custom museum crating, blanket-wrap fine-art transport and full-value transit insurance anywhere in the United States or abroad.</div>
+                </div>
+                <div class="option-card-tag">Billed at Cost</div>
+              </div>
+            </div>
+
+            <div class="form-grid-2" style="margin-top: 18px;">
+              <div class="form-field" style="margin-bottom: 0;">
+                <label class="field-label" for="chk-street">Residence / Delivery Street Address</label>
+                <input id="chk-street" class="boxed-input" type="text" value="840 Park Avenue, Residence 11B">
+              </div>
+              <div class="form-field" style="margin-bottom: 0;">
+                <label class="field-label" for="chk-city">City, State &amp; Postal Code</label>
+                <input id="chk-city" class="boxed-input" type="text" value="New York, NY 10021">
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 3: Settlement -->
+          <div class="checkout-block">
+            <h3 class="checkout-step-heading">3. Settlement &amp; Acquisition Method</h3>
+            <div class="option-card-list" id="settlement-options">
+              <div class="option-card selected" data-settlement="card" onclick="selectSettlement('card')">
+                <div>
+                  <div class="option-card-title">Immediate Card Settlement (Visa, Mastercard, American Express)</div>
+                  <div class="option-card-desc">Encrypted direct settlement via the gallery merchant gateway with instant vault reservation.</div>
+                </div>
+                <div class="option-card-tag">Instant Lock</div>
+              </div>
+              <div class="option-card" data-settlement="wire" onclick="selectSettlement('wire')">
+                <div>
+                  <div class="option-card-title">Private Bank Wire / ACH Transfer (3% Cash-Equivalent Courtesy)</div>
+                  <div class="option-card-desc">Automatically applies a 3% collector wire courtesy and places a 48-hour gallery vault hold while bank funds settle.</div>
+                </div>
+                <div class="option-card-tag">-3% Courtesy</div>
+              </div>
+              <div class="option-card" data-settlement="trial" onclick="selectSettlement('trial')">
+                <div>
+                  <div class="option-card-title">48-Hour In-Residence Trial Authorization Hold ($0 Charged Today)</div>
+                  <div class="option-card-desc">Places a zero-charge card authorization while our conservateur schedules your private in-home room placement and daylight evaluation.</div>
+                </div>
+                <div class="option-card-tag">$0 Due Today</div>
+              </div>
+            </div>
+
+            <div class="card-details-panel" id="card-details-panel">
+              <div class="form-field">
+                <label class="field-label" for="chk-card-name">Cardholder Name (Demo Placeholder Only)</label>
+                <input id="chk-card-name" class="boxed-input" type="text" value="Bartholomew P. Pendergast-Quigley">
+              </div>
+              <div class="form-grid-2">
+                <div class="form-field" style="margin-bottom: 0;">
+                  <label class="field-label" for="chk-card-num">Card Number (Synthetic Demo)</label>
+                  <input id="chk-card-num" class="boxed-input" type="text" value="•••• •••• •••• 8842">
+                </div>
+                <div class="form-field" style="margin-bottom: 0;">
+                  <label class="field-label" for="chk-card-exp">Expiration &amp; Security Code</label>
+                  <input id="chk-card-exp" class="boxed-input" type="text" value="09 / 29 · 841">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sticky Acquisition List Summary -->
+        <aside class="summary-card">
+          <div class="summary-title">Your Acquisition List</div>
+          <div class="summary-items" id="checkout-summary-items"></div>
+          <div class="summary-totals" id="checkout-summary-totals"></div>
+          <div class="summary-due-note" id="checkout-due-note"></div>
+          <button class="complete-order-btn" onclick="submitAcquisitionOrder()">Complete White-Glove Acquisition</button>
+          <div class="concierge-footnote" id="checkout-concierge-note">Direct Gallery Concierge: (212) 555-0194 · Madison Avenue, NY</div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Global Luxury Footer -->
+  <footer class="showroom-footer">
+    <div class="footer-pillars">
+      <div>
+        <div class="pillar-title">Complimentary In-Residence Preview</div>
+        <p class="pillar-text" id="footer-preview-copy">Experience our hand-knotted wool carpets and period furnishings inside your own residence across Manhattan, the Hamptons, Greenwich, Westchester and the Tri-State area on private approval.</p>
+      </div>
+      <div>
+        <div class="pillar-title">White-Glove Nationwide Delivery</div>
+        <p class="pillar-text">Every acquisition is professionally crated, insured and delivered through vetted fine-art and antique white-glove carriers throughout the United States.</p>
+      </div>
+      <div>
+        <div class="pillar-title" id="footer-showroom-title">New York Penthouse Gallery</div>
+        <p class="pillar-text" id="footer-showroom-address">742 Madison Avenue, Penthouse Salon, New York, NY 10065 · Private Gallery Concierge: (212) 555-0194</p>
+      </div>
+    </div>
+
+    <div class="footer-legal">
+      <div class="footer-copy-line" id="footer-copyright">© 2027 ATELIER BELGRAVIA · ALL RIGHTS RESERVED · NEW YORK &amp; ISTANBUL HERITAGE</div>
+      <div class="footer-policy-links">
+        <button onclick="openInfoModal('Privacy & Data Sovereignty', 'All gallery inquiries, acquisition dossiers and ASID trade credentials are handled under strict private-client confidentiality. This live demonstration operates strictly on synthetic placeholder data with zero third-party client records.')">Privacy Policy</button>
+        <button onclick="openInfoModal('Terms of Acquisition', 'All period antiques, hand-knotted wool carpets, tapestries and works of art are offered subject to prior gallery sale. A 48-hour courtesy hold applies to confirmed private bank wire settlements.')">Terms &amp; Conditions</button>
+        <button onclick="openInfoModal('White-Glove Shipping & 48-Hour In-Residence Trial', 'Tri-State residences receive complimentary 48-hour in-home placement trials on approval. Out-of-area deliveries are crated and blanket-wrapped through insured fine-art logistics specialists billed at exact carrier cost.')">Shipping, Returns &amp; In-Home Trial</button>
+        <button onclick="openInfoModal('Appraisals & Conservation', 'Written Certificates of Authenticity and Origin accompany every acquisition. Museum textile washing and conservation referrals are available through our Madison Avenue conservateur.')">Appraisals &amp; Restoration</button>
+        <button onclick="switchRoom('about')">Contact Gallery</button>
+      </div>
+      <p class="footer-disclaimer">All period antiques, hand-knotted wool carpets, tapestries and works of art are offered subject to prior gallery sale. Dimensions are approximate as all pieces are handcrafted and centuries-old masterworks; condition reports and high-resolution macro photography are provided upon request prior to white-glove dispatch.</p>
+      <div class="engine-credit">
+        BESPOKE SHOWROOM ARCHITECTURE &amp; REAL-TIME GALLERY LIGHT ENGINE BY
+        <a id="engine-credit-link" href="https://renderwithoutcode.com" target="_blank" rel="noopener noreferrer">NEVERRENDER LABS</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Archival Dossier Lightbox Modal -->
+  <div class="modal-backdrop" id="dossier-modal" onclick="if(event.target === this) closePieceModal()">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="modal-piece-title">
+      <button class="modal-close" onclick="closePieceModal()" aria-label="Close modal">&times;</button>
+      <div class="dossier-grid" id="dossier-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- Info / Confirmation Modal -->
+  <div class="modal-backdrop" id="info-modal" onclick="if(event.target === this) closeInfoModal()">
+    <div class="modal-panel" style="max-width: 580px;" role="dialog" aria-modal="true">
+      <button class="modal-close" onclick="closeInfoModal()" aria-label="Close modal">&times;</button>
+      <div class="confirm-body" id="info-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Acquisition List Drawer -->
+  <div class="drawer-backdrop" id="selection-drawer" onclick="if(event.target === this) closeSelectionDrawer()">
+    <div class="drawer-panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; padding-bottom:14px; border-bottom:1px solid var(--hairline);">
+        <span class="summary-title" style="border:none; padding:0;">Acquisition List Dossier</span>
+        <button class="modal-close" style="position:static;" onclick="closeSelectionDrawer()" aria-label="Close drawer">&times;</button>
+      </div>
+      <div id="drawer-items-list" style="margin-top:18px; display:grid; gap:14px; flex:1; align-content:start;"></div>
+      <div style="padding-top:18px; border-top:1px solid var(--hairline); margin-top:20px;">
+        <div class="summary-row" style="font-size:20px; font-weight:600; margin-bottom:14px;">
+          <span>Acquisition Subtotal</span>
+          <span id="drawer-subtotal">$0</span>
+        </div>
+        <button class="complete-order-btn" style="margin-top:0;" onclick="closeSelectionDrawer(); switchRoom('checkout');">Proceed to White-Glove Acquisition &rarr;</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modular Catalog Data & Brand Config -->
+  <script src="catalog-data.js"></script>
+  <script>
+    const CONFIG = window.SHOWROOM_ENGINE_CONFIG;
+    const INVENTORY = window.SHOWROOM_INVENTORY || [];
+
+    const COLOR_SWATCH_MAP = {
+      Crimson: "#7e2531",
+      Ivory: "#ede6d6",
+      Navy: "#22334c",
+      Emerald: "#2d5a47",
+      Gold: "#b59554",
+      Terracotta: "#a75038",
+      Walnut: "#5c402c",
+      Ebony: "#23211f",
+      Cobalt: "#214380",
+      Bronze: "#6a5539"
+    };
+
+    const CATEGORY_META = [
+      { id: "carpets", label: "Antique & Vintage Wool Carpets", lookbookTitle: "Anatolian, Caucasian & Persian Wool Carpets" },
+      { id: "furniture", label: "European Furniture", lookbookTitle: "European Period Furniture" },
+      { id: "fine-art", label: "Fine Art & Paintings", lookbookTitle: "Fine Art & Period Paintings" },
+      { id: "tapestries", label: "Historic Tapestries", lookbookTitle: "Historic Wool Tapestries" },
+      { id: "objects", label: "Bronzes, Porcelain & Objects", lookbookTitle: "Bronzes, Porcelain & Giltwood Objects" }
+    ];
+
+    const state = {
+      activeRoom: "landing",
+      selectedCategory: "all",
+      selectedColors: new Set(),
+      selectedPeriod: "all",
+      selectedSize: "all",
+      searchQuery: "",
+      sortBy: "conservateur",
+      selectionIds: new Set(CONFIG.defaultCheckoutSelectionIds || []),
+      fulfillment: "preview",
+      settlement: "card"
+    };
+
+    function formatUSD(amount) {
+      return "$" + Math.round(amount).toLocaleString("en-US");
+    }
+
+    function hydrateBrandCopy() {
+      document.title = CONFIG.brandName + " | Two-Room Private Showroom & White-Glove Acquisition";
+      document.getElementById("demo-ribbon-label").textContent = CONFIG.demoRibbonLabel;
+      document.getElementById("demo-mode-badge").textContent = CONFIG.demoModeBadge;
+      document.getElementById("crest-monogram").textContent = CONFIG.brandMonogram;
+      document.getElementById("brand-title").textContent = CONFIG.brandName;
+      document.getElementById("brand-subline").textContent = CONFIG.brandSubline;
+      document.getElementById("hero-eyebrow").textContent = CONFIG.heroEyebrow;
+      document.getElementById("hero-headline").textContent = CONFIG.heroTitle;
+      document.getElementById("hero-subcopy").textContent = CONFIG.heroSubtitle;
+      document.getElementById("heritage-p1").textContent = CONFIG.heritageIntroParagraph1;
+      const phoneLink = document.getElementById("inline-phone-link");
+      phoneLink.textContent = CONFIG.showroomPhone;
+      phoneLink.href = CONFIG.showroomPhoneHref;
+      document.getElementById("founder-name").textContent = CONFIG.founderName;
+      document.getElementById("founder-title").textContent = CONFIG.founderTitle;
+      document.getElementById("founder-bio-1").textContent = CONFIG.founderBio1;
+      document.getElementById("founder-bio-2").textContent = CONFIG.founderBio2;
+      document.getElementById("footer-preview-copy").textContent = "Experience our hand-knotted wool carpets and period furnishings inside your own residence across " + CONFIG.previewRegions + " on private approval.";
+      document.getElementById("footer-showroom-title").textContent = CONFIG.showroomTitle;
+      document.getElementById("footer-showroom-address").textContent = CONFIG.showroomAddress + " · Private Gallery Concierge: " + CONFIG.showroomPhone;
+      document.getElementById("checkout-concierge-note").textContent = "Direct Gallery Concierge: " + CONFIG.showroomPhone + " · " + CONFIG.showroomAddress;
+      document.getElementById("footer-copyright").textContent = "© " + CONFIG.copyrightYear + " " + CONFIG.legalFooterBrand + " · ALL RIGHTS RESERVED · " + CONFIG.legalFooterRegion;
+      const creditLink = document.getElementById("engine-credit-link");
+      creditLink.textContent = CONFIG.engineCreditName;
+      creditLink.href = CONFIG.engineCreditUrl;
+    }
+
+    function switchRoom(roomId, presetCategory) {
+      state.activeRoom = roomId;
+      if (presetCategory) {
+        state.selectedCategory = presetCategory;
+      }
+
+      document.querySelectorAll(".room-section").forEach(sec => sec.classList.remove("active"));
+      const target = document.getElementById("room-" + roomId);
+      if (target) target.classList.add("active");
+
+      document.querySelectorAll(".nrl-step-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.room === roomId);
+      });
+
+      document.querySelectorAll(".primary-nav [data-nav]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.nav === roomId);
+      });
+
+      if (roomId === "vault") {
+        renderCategoryTiles();
+        applyVaultFilters();
+      } else if (roomId === "checkout") {
+        renderCheckoutSummary();
+      }
+
+      try {
+        history.replaceState(null, "", "#" + roomId);
+      } catch (err) {}
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function renderHeroAndEditorialTiles() {
+      const primary = INVENTORY.find(i => i.heroSlot === "primary") || INVENTORY[0];
+      const topRight = INVENTORY.find(i => i.heroSlot === "secondary-top") || INVENTORY[1];
+      const bottomRight = INVENTORY.find(i => i.heroSlot === "secondary-bottom") || INVENTORY[2];
+
+      document.getElementById("hero-mosaic").innerHTML = `
+        <div class="hero-tile hero-tile-primary" onclick="openPieceModal('${primary.id}', false)">
+          <img src="${primary.image}" alt="${primary.title}">
+          <div class="hero-caption-chip">${primary.shortCaption}</div>
+        </div>
+        <div class="hero-stack">
+          <div class="hero-tile" onclick="openPieceModal('${topRight.id}', false)">
+            <img src="${topRight.image}" alt="${topRight.title}">
+            <div class="hero-caption-chip">${topRight.shortCaption}</div>
+          </div>
+          <div class="hero-tile" onclick="openPieceModal('${bottomRight.id}', false)">
+            <img src="${bottomRight.image}" alt="${bottomRight.title}">
+            <div class="hero-caption-chip">${bottomRight.shortCaption}</div>
+          </div>
+        </div>
+      `;
+
+      const featuredTiles = INVENTORY.filter(i => i.editorialTile).slice(0, 6);
+      document.getElementById("editorial-tiles-grid").innerHTML = featuredTiles.map(item => `
+        <div class="editorial-tile" onclick="switchRoom('vault', '${item.category}')">
+          <div class="editorial-tile-frame">
+            <img src="${item.image}" alt="${item.title}">
+          </div>
+          <div class="editorial-tile-label">${item.editorialTile}</div>
+        </div>
+      `).join("");
+    }
+
+    function renderLookbookGroups() {
+      const container = document.getElementById("lookbook-groups-container");
+      container.innerHTML = CATEGORY_META.map(cat => {
+        const items = INVENTORY.filter(i => i.category === cat.id);
+        if (!items.length) return "";
+        return `
+          <div class="lookbook-group">
+            <div class="lookbook-group-head">
+              <h3 class="lookbook-group-title">${cat.lookbookTitle}</h3>
+              <button class="mini-action-btn" onclick="switchRoom('vault', '${cat.id}')">Acquire in This Category (${items.length}) &rarr;</button>
+            </div>
+            <div class="catalog-grid">
+              ${items.map(item => `
+                <article class="piece-card">
+                  <div class="piece-photo-box ${item.aspect === "portrait" ? "contain-photo" : ""}" onclick="openPieceModal('${item.id}', false)">
+                    <img src="${item.image}" alt="${item.title}" loading="lazy">
+                  </div>
+                  <div class="piece-body">
+                    <div class="piece-kicker">${item.subtitle}</div>
+                    <h4 class="piece-title" onclick="openPieceModal('${item.id}', false)">${item.title}</h4>
+                    <div class="piece-dims">${item.dimensions}</div>
+                    <button class="piece-lookbook-link" onclick="openPieceModal('${item.id}', false)">Inspect Origin &amp; Archival Notes &rarr;</button>
+                  </div>
+                </article>
+              `).join("")}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderCategoryTiles() {
+      const grid = document.getElementById("category-tile-grid");
+      const tiles = CATEGORY_META.map(cat => ({
+        id: cat.id,
+        label: cat.label,
+        count: INVENTORY.filter(i => i.category === cat.id).length
+      }));
+      tiles.push({ id: "all", label: "All Vault Holdings", count: INVENTORY.length });
+
+      grid.innerHTML = tiles.map(t => `
+        <button class="cat-tile ${state.selectedCategory === t.id ? "active" : ""}" onclick="selectCategory('${t.id}')">
+          <div class="cat-tile-name">${t.label}</div>
+          <div class="cat-tile-count">${t.count} ${t.count === 1 ? "Piece" : "Pieces"}</div>
+        </button>
+      `).join("");
+    }
+
+    function populateAdvancedFilterControls() {
+      const periods = [...new Set(INVENTORY.map(i => i.period))];
+      const sizes = [...new Set(INVENTORY.map(i => i.sizeClass))];
+      const colors = [...new Set(INVENTORY.flatMap(i => i.colors))];
+
+      const periodSelect = document.getElementById("period-filter");
+      periods.forEach(p => {
+        const opt = document.createElement("option");
+        opt.value = p;
+        opt.textContent = p;
+        periodSelect.appendChild(opt);
+      });
+
+      const sizeSelect = document.getElementById("size-filter");
+      sizes.forEach(s => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = s;
+        sizeSelect.appendChild(opt);
+      });
+
+      renderColorPills(colors);
+    }
+
+    function renderColorPills(colorsList) {
+      const allColors = colorsList || [...new Set(INVENTORY.flatMap(i => i.colors))];
+      document.getElementById("color-pill-row").innerHTML = allColors.map(color => `
+        <button type="button" class="color-pill ${state.selectedColors.has(color) ? "active" : ""}" onclick="toggleColorFilter('${color}')">
+          <span class="swatch-dot" style="background:${COLOR_SWATCH_MAP[color] || "#888"}"></span>
+          ${color}
+        </button>
+      `).join("");
+    }
+
+    function toggleAdvancedFilters() {
+      const panel = document.getElementById("advanced-filters");
+      const btn = document.getElementById("refine-toggle-btn");
+      const open = panel.classList.toggle("open");
+      btn.textContent = open ? "- Hide Color, Period and Scale Filters" : "+ Refine by Color, Period and Scale";
+    }
+
+    function selectCategory(catId) {
+      state.selectedCategory = catId;
+      renderCategoryTiles();
+      applyVaultFilters();
+    }
+
+    function toggleColorFilter(color) {
+      if (state.selectedColors.has(color)) {
+        state.selectedColors.delete(color);
+      } else {
+        state.selectedColors.add(color);
+      }
+      renderColorPills();
+      applyVaultFilters();
+    }
+
+    function resetVaultFilters() {
+      state.selectedCategory = "all";
+      state.selectedColors.clear();
+      state.selectedPeriod = "all";
+      state.selectedSize = "all";
+      state.searchQuery = "";
+      state.sortBy = "conservateur";
+      document.getElementById("vault-search-input").value = "";
+      document.getElementById("period-filter").value = "all";
+      document.getElementById("size-filter").value = "all";
+      document.getElementById("vault-sort").value = "conservateur";
+      renderCategoryTiles();
+      renderColorPills();
+      applyVaultFilters();
+    }
+
+    function applyVaultFilters() {
+      state.searchQuery = document.getElementById("vault-search-input").value.trim().toLowerCase();
+      state.selectedPeriod = document.getElementById("period-filter").value;
+      state.selectedSize = document.getElementById("size-filter").value;
+      state.sortBy = document.getElementById("vault-sort").value;
+
+      let filtered = INVENTORY.filter(item => {
+        if (state.selectedCategory !== "all" && item.category !== state.selectedCategory) return false;
+        if (state.selectedPeriod !== "all" && item.period !== state.selectedPeriod) return false;
+        if (state.selectedSize !== "all" && item.sizeClass !== state.selectedSize) return false;
+        if (state.selectedColors.size > 0) {
+          const matchesColor = item.colors.some(c => state.selectedColors.has(c));
+          if (!matchesColor) return false;
+        }
+        if (state.searchQuery) {
+          const hay = [item.title, item.subtitle, item.categoryLabel, item.period, item.dimensions, item.originNotes, item.description, ...item.colors].join(" ").toLowerCase();
+          if (!hay.includes(state.searchQuery)) return false;
+        }
+        return true;
+      });
+
+      if (state.sortBy === "price-desc") {
+        filtered.sort((a, b) => b.acquisitionPrice - a.acquisitionPrice);
+      } else if (state.sortBy === "price-asc") {
+        filtered.sort((a, b) => a.acquisitionPrice - b.acquisitionPrice);
+      } else {
+        filtered.sort((a, b) => a.featuredOrder - b.featuredOrder);
+      }
+
+      document.getElementById("vault-results-count").textContent =
+        "SHOWING " + filtered.length + " OF " + INVENTORY.length + " AVAILABLE PIECES (PRICES UNLOCKED)";
+
+      const grid = document.getElementById("vault-catalog-grid");
+      if (!filtered.length) {
+        grid.innerHTML = `
+          <div class="empty-vault-state">
+            <h3 style="font-size:24px; font-weight:400; letter-spacing:0.1em; text-transform:uppercase;">No Pieces Match These Exact Criteria</h3>
+            <p style="margin-top:8px; font-size:18px; color:var(--ink-muted);">Broaden one filter or clear all criteria to restore the full private vault.</p>
+            <button class="cta-outline-btn" style="margin-top:18px;" onclick="resetVaultFilters()">Reset Vault Filters</button>
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(item => {
+        const isSelected = state.selectionIds.has(item.id);
+        return `
+          <article class="piece-card">
+            <div class="piece-photo-box ${item.aspect === "portrait" ? "contain-photo" : ""}" onclick="openPieceModal('${item.id}', true)">
+              <img src="${item.image}" alt="${item.title}" loading="lazy">
+            </div>
+            <div class="piece-body">
+              <div class="piece-kicker">${item.categoryLabel}</div>
+              <h4 class="piece-title" onclick="openPieceModal('${item.id}', true)">${item.title}</h4>
+              <div class="piece-dims">${item.dimensions} · ${item.period}</div>
+              <div class="piece-price-row">
+                <span class="price-regular">${formatUSD(item.regularPrice)}</span>
+                <span class="price-vault">${formatUSD(item.acquisitionPrice)}</span>
+              </div>
+              <div class="piece-actions">
+                <button class="btn-select ${isSelected ? "selected" : ""}" onclick="toggleSelection('${item.id}')">
+                  ${isSelected ? "&#10003; In Acquisition List" : "+ Add to List"}
+                </button>
+                <button class="btn-acquire" onclick="acquireSinglePiece('${item.id}')">Acquire &rarr;</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function toggleSelection(pieceId) {
+      if (state.selectionIds.has(pieceId)) {
+        state.selectionIds.delete(pieceId);
+      } else {
+        state.selectionIds.add(pieceId);
+      }
+      updateSelectionBadges();
+      applyVaultFilters();
+      renderCheckoutSummary();
+      renderSelectionDrawer();
+    }
+
+    function acquireSinglePiece(pieceId) {
+      state.selectionIds.add(pieceId);
+      updateSelectionBadges();
+      switchRoom("checkout");
+    }
+
+    function updateSelectionBadges() {
+      const count = state.selectionIds.size;
+      document.getElementById("nav-selection-count").textContent = count;
+      document.getElementById("vault-selection-count").textContent = count;
+    }
+
+    function selectFulfillment(type) {
+      state.fulfillment = type;
+      document.querySelectorAll("#fulfillment-options .option-card").forEach(card => {
+        card.classList.toggle("selected", card.dataset.fulfillment === type);
+      });
+      renderCheckoutSummary();
+    }
+
+    function selectSettlement(type) {
+      state.settlement = type;
+      document.querySelectorAll("#settlement-options .option-card").forEach(card => {
+        card.classList.toggle("selected", card.dataset.settlement === type);
+      });
+      const cardPanel = document.getElementById("card-details-panel");
+      cardPanel.style.display = type === "wire" ? "none" : "block";
+      renderCheckoutSummary();
+    }
+
+    function getSelectedPieces() {
+      return INVENTORY.filter(item => state.selectionIds.has(item.id));
+    }
+
+    function renderCheckoutSummary() {
+      const items = getSelectedPieces();
+      const tradeInput = document.getElementById("chk-trade-id");
+      const hasTradeId = tradeInput && tradeInput.value.trim().length >= 4;
+      const badge = document.getElementById("trade-status-badge");
+      if (badge) badge.style.display = hasTradeId ? "inline-block" : "none";
+
+      const itemsEl = document.getElementById("checkout-summary-items");
+      if (!items.length) {
+        itemsEl.innerHTML = `<p style="font-style:italic; color:var(--ink-muted); font-size:17px;">Your acquisition list is currently empty. Return to the vault to select pieces.</p>`;
+      } else {
+        itemsEl.innerHTML = items.map(item => `
+          <div class="summary-item">
+            <img class="summary-thumb" src="${item.image}" alt="${item.title}">
+            <div>
+              <div class="summary-item-name">${item.title}</div>
+              <div class="summary-item-meta">${item.dimensions}</div>
+            </div>
+            <div class="summary-item-right">
+              <div class="summary-item-price">${formatUSD(item.acquisitionPrice)}</div>
+              <button class="summary-remove-btn" onclick="toggleSelection('${item.id}')">Remove</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const subtotal = items.reduce((sum, item) => sum + item.acquisitionPrice, 0);
+      const wireDiscount = state.settlement === "wire" ? Math.round(subtotal * (CONFIG.wireCourtesyPercent / 100)) : 0;
+      const finalTotal = subtotal - wireDiscount;
+
+      const fulfillmentLabels = {
+        preview: "Complimentary 48-Hr In-Residence Preview",
+        pickup: "Complimentary Madison Ave Pickup",
+        shipping: "White-Glove Crating (Billed at Cost)"
+      };
+
+      let totalsHtml = `
+        <div class="summary-row">
+          <span>Selected Pieces Subtotal</span>
+          <span>${formatUSD(subtotal)}</span>
+        </div>
+      `;
+
+      if (wireDiscount > 0) {
+        totalsHtml += `
+          <div class="summary-row discount">
+            <span>Private Bank Wire Courtesy (-${CONFIG.wireCourtesyPercent}%)</span>
+            <span>-${formatUSD(wireDiscount)}</span>
+          </div>
+        `;
+      }
+
+      totalsHtml += `
+        <div class="summary-row">
+          <span>White-Glove Fulfillment</span>
+          <span>${fulfillmentLabels[state.fulfillment]}</span>
+        </div>
+        <div class="summary-row">
+          <span>Trade / Sales Tax Status</span>
+          <span>${hasTradeId ? "NY ST-120 Trade Tax-Exempt" : "Calculated at Final Settlement"}</span>
+        </div>
+        <div class="summary-row">
+          <span>Certificate of Authenticity &amp; Origin</span>
+          <span>Included</span>
+        </div>
+        <div class="summary-row grand-total">
+          <span>Total Acquisition</span>
+          <span>${formatUSD(finalTotal)}</span>
+        </div>
+      `;
+      document.getElementById("checkout-summary-totals").innerHTML = totalsHtml;
+
+      const dueNoteEl = document.getElementById("checkout-due-note");
+      if (state.settlement === "trial") {
+        dueNoteEl.textContent = "DUE TODAY: $0.00 · Zero-charge authorization hold for " + formatUSD(finalTotal) + " while our conservateur schedules your complimentary 48-hour in-residence placement.";
+      } else if (state.settlement === "wire") {
+        dueNoteEl.textContent = "VAULT HOLD: Pieces are reserved for 48 hours at the -" + CONFIG.wireCourtesyPercent + "% private wire rate (" + formatUSD(finalTotal) + "). Wire instructions transmit immediately upon confirmation.";
+      } else {
+        dueNoteEl.textContent = "INSTANT LOCK: Direct merchant capture of " + formatUSD(finalTotal) + " with immediate vault allocation and white-glove dispatch scheduling.";
+      }
+    }
+
+    function openPieceModal(pieceId, showPrice) {
+      const item = INVENTORY.find(i => i.id === pieceId);
+      if (!item) return;
+      const isSelected = state.selectionIds.has(item.id);
+      const priceBlock = showPrice
+        ? `
+          <div class="piece-price-row" style="justify-content:flex-start; margin-top:16px;">
+            <span class="price-regular">${formatUSD(item.regularPrice)}</span>
+            <span class="price-vault" style="font-size:20px;">${formatUSD(item.acquisitionPrice)}</span>
+          </div>
+          <div style="margin-top:20px; display:flex; flex-wrap:wrap; gap:10px;">
+            <button class="cta-line-btn" style="margin-top:0;" onclick="closePieceModal(); acquireSinglePiece('${item.id}')">Acquire Piece &rarr;</button>
+            <button class="cta-outline-btn" onclick="toggleSelection('${item.id}'); openPieceModal('${item.id}', true)">${isSelected ? "&#10003; In Acquisition List" : "+ Add to List"}</button>
+          </div>
+        `
+        : `
+          <div style="margin-top:22px; padding-top:16px; border-top:1px solid var(--hairline);">
+            <p style="font-style:italic; font-size:16px; color:var(--ink-muted); margin-bottom:14px;">Pricing and white-glove acquisition options are displayed exclusively inside the Private Acquisition Vault.</p>
+            <button class="cta-line-btn" style="margin-top:0;" onclick="closePieceModal(); switchRoom('vault', '${item.category}')">Unlock Pricing in Acquisition Vault &rarr;</button>
+          </div>
+        `;
+
+      document.getElementById("dossier-modal-content").innerHTML = `
+        <div class="dossier-img-col">
+          <img src="${item.image}" alt="${item.title}">
+        </div>
+        <div class="dossier-info-col">
+          <div class="eyebrow">${item.subtitle}</div>
+          <h3 id="modal-piece-title" style="margin-top:10px; font-size:28px; font-weight:500; line-height:1.2;">${item.title}</h3>
+          <div class="dossier-meta-table">
+            <div class="dossier-meta-row"><span class="dossier-meta-key">Reference SKU</span><span>${item.sku}</span></div>
+            <div class="dossier-meta-row"><span class="dossier-meta-key">Period</span><span>${item.period}</span></div>
+            <div class="dossier-meta-row"><span class="dossier-meta-key">Dimensions</span><span>${item.dimensions}</span></div>
+            <div class="dossier-meta-row"><span class="dossier-meta-key">Palette</span><span>${item.colors.join(", ")}</span></div>
+            <div class="dossier-meta-row"><span class="dossier-meta-key">Location</span><span>${item.showroomLocation}</span></div>
+          </div>
+          <p style="margin-top:16px; font-size:17.5px; color:var(--ink-soft);">${item.description}</p>
+          <p style="margin-top:12px; font-size:15.5px; font-style:italic; color:var(--ink-muted);"><strong>Origin &amp; Craft:</strong> ${item.originNotes}</p>
+          ${priceBlock}
+        </div>
+      `;
+
+      document.getElementById("dossier-modal").classList.add("open");
+    }
+
+    function closePieceModal() {
+      document.getElementById("dossier-modal").classList.remove("open");
+    }
+
+    function openSelectionDrawer() {
+      renderSelectionDrawer();
+      document.getElementById("selection-drawer").classList.add("open");
+    }
+
+    function closeSelectionDrawer() {
+      document.getElementById("selection-drawer").classList.remove("open");
+    }
+
+    function renderSelectionDrawer() {
+      const items = getSelectedPieces();
+      const list = document.getElementById("drawer-items-list");
+      const subtotal = items.reduce((sum, i) => sum + i.acquisitionPrice, 0);
+      document.getElementById("drawer-subtotal").textContent = formatUSD(subtotal);
+
+      if (!items.length) {
+        list.innerHTML = `<p style="font-style:italic; color:var(--ink-muted); font-size:17px;">No pieces selected yet. Enter the Acquisition Vault to build a private showroom dossier.</p>`;
+        return;
+      }
+
+      list.innerHTML = items.map(item => `
+        <div class="summary-item">
+          <img class="summary-thumb" src="${item.image}" alt="${item.title}">
+          <div>
+            <div class="summary-item-name">${item.title}</div>
+            <div class="summary-item-meta">${item.dimensions}</div>
+          </div>
+          <div class="summary-item-right">
+            <div class="summary-item-price">${formatUSD(item.acquisitionPrice)}</div>
+            <button class="summary-remove-btn" onclick="toggleSelection('${item.id}')">Remove</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function openInfoModal(title, message) {
+      document.getElementById("info-modal-body").innerHTML = `
+        <div class="eyebrow">${CONFIG.brandName}</div>
+        <h3 style="margin-top:10px; font-size:28px; font-weight:400; letter-spacing:0.1em; text-transform:uppercase;">${title}</h3>
+        <p style="margin-top:16px; font-size:18px; color:var(--ink-soft); line-height:1.65;">${message}</p>
+        <button class="cta-outline-btn" style="margin-top:24px;" onclick="closeInfoModal()">Return to Showroom</button>
+      `;
+      document.getElementById("info-modal").classList.add("open");
+    }
+
+    function closeInfoModal() {
+      document.getElementById("info-modal").classList.remove("open");
+    }
+
+    function submitAcquisitionOrder() {
+      const items = getSelectedPieces();
+      if (!items.length) {
+        openInfoModal("Acquisition List Empty", "Please select at least one piece inside Acquire From the Vault before submitting a private showroom acquisition.");
+        return;
+      }
+
+      const firstName = document.getElementById("chk-first-name").value.trim() || "Collector";
+      const lastName = document.getElementById("chk-last-name").value.trim();
+      const subtotal = items.reduce((s, i) => s + i.acquisitionPrice, 0);
+      const wireDiscount = state.settlement === "wire" ? Math.round(subtotal * (CONFIG.wireCourtesyPercent / 100)) : 0;
+      const total = subtotal - wireDiscount;
+      const refCode = "AB-2027-" + String(Math.floor(1000 + Math.random() * 9000));
+
+      const modeCopy = {
+        card: "Immediate card settlement preview logged for " + formatUSD(total) + ".",
+        wire: "48-hour vault hold placed with the -3% private wire courtesy (" + formatUSD(total) + ").",
+        trial: "$0.00 charged today. Complimentary 48-hour in-residence placement hold logged for " + formatUSD(total) + "."
+      };
+
+      document.getElementById("info-modal-body").innerHTML = `
+        <div class="eyebrow">Interactive Prototype Confirmation</div>
+        <h3 style="margin-top:10px; font-size:28px; font-weight:400; letter-spacing:0.12em; text-transform:uppercase;">Acquisition Dossier Staged</h3>
+        <div class="confirm-ref">Dossier Ref: ${refCode}</div>
+        <p style="margin-top:18px; font-size:18px; color:var(--ink-soft);">
+          Thank you, ${firstName} ${lastName}. Your ${items.length}-piece selection has been staged inside the NeverRender Labs White-Glove Acquisition demonstration. ${modeCopy[state.settlement]}
+        </p>
+        <p style="margin-top:12px; font-size:15px; font-style:italic; color:var(--ink-muted);">
+          No live payment was processed. In production deployment, this action connects directly to Stripe, WooCommerce, Shopify or your private bank wire concierge workflow.
+        </p>
+        <button class="cta-line-btn" onclick="closeInfoModal()">Continue Exploring Prototype</button>
+      `;
+      document.getElementById("info-modal").classList.add("open");
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closePieceModal();
+        closeInfoModal();
+        closeSelectionDrawer();
+      }
+    });
+
+    // Boot Showroom Engine
+    hydrateBrandCopy();
+    renderHeroAndEditorialTiles();
+    renderLookbookGroups();
+    populateAdvancedFilterControls();
+    renderCategoryTiles();
+    applyVaultFilters();
+    updateSelectionBadges();
+    renderCheckoutSummary();
+
+    const initialHash = (window.location.hash || "").replace("#", "").trim().toLowerCase();
+    if (["landing", "gallery", "about", "vault", "checkout"].includes(initialHash)) {
+      switchRoom(initialHash);
+    }
+
+    window.addEventListener("hashchange", () => {
+      const nextHash = (window.location.hash || "").replace("#", "").trim().toLowerCase();
+      if (["landing", "gallery", "about", "vault", "checkout"].includes(nextHash) && nextHash !== state.activeRoom) {
+        switchRoom(nextHash);
+      }
+    });
+  </script>
+</body>
+</html>
