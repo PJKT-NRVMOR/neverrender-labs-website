@@ -94,17 +94,112 @@
                     </div>
                 </section>
 
-                <!-- 3. Compact Terminal Typewriter Strip -->
-                <div class="terminal-box" id="terminal-interface">
+                <!-- 3. Live Client Prototypes & Commercial Builds Spotlight Strip -->
+                <style>
+                    .proto-strip-body {
+                        display: grid;
+                        grid-template-columns: repeat(3, minmax(0, 1fr));
+                        gap: 10px;
+                        padding: 12px 14px 14px;
+                    }
+                    .proto-card {
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between;
+                        gap: 6px;
+                        padding: 11px 13px;
+                        border: 1px solid rgba(56, 232, 255, 0.28);
+                        background: rgba(8, 16, 24, 0.62);
+                        border-radius: 4px;
+                        text-decoration: none;
+                        color: inherit;
+                        transition: border-color 0.18s ease, transform 0.18s ease, background 0.18s ease;
+                    }
+                    .proto-card.featured {
+                        border-color: rgba(255, 85, 34, 0.65);
+                        background: rgba(255, 85, 34, 0.08);
+                    }
+                    .proto-card:hover {
+                        border-color: #38E8FF;
+                        transform: translateY(-1px);
+                        background: rgba(56, 232, 255, 0.10);
+                    }
+                    .proto-card.featured:hover {
+                        border-color: #FF6B2B;
+                        background: rgba(255, 85, 34, 0.15);
+                    }
+                    .proto-kicker {
+                        font-family: 'Space Mono', monospace;
+                        font-size: 0.66rem;
+                        letter-spacing: 0.08em;
+                        color: #38E8FF;
+                        text-transform: uppercase;
+                    }
+                    .proto-card.featured .proto-kicker {
+                        color: #FF6B2B;
+                    }
+                    .proto-title {
+                        font-family: 'Inter', sans-serif;
+                        font-size: 0.90rem;
+                        font-weight: 700;
+                        color: #F4F7FA;
+                        line-height: 1.25;
+                    }
+                    .proto-sub {
+                        font-family: 'Space Mono', monospace;
+                        font-size: 0.70rem;
+                        color: rgba(226, 232, 240, 0.74);
+                        line-height: 1.35;
+                    }
+                    .argon-light .proto-card {
+                        background: rgba(255, 255, 255, 0.85);
+                        border-color: rgba(15, 23, 42, 0.2);
+                    }
+                    .argon-light .proto-card.featured {
+                        border-color: #D9480F;
+                        background: rgba(255, 85, 34, 0.08);
+                    }
+                    .argon-light .proto-title {
+                        color: #0F172A;
+                    }
+                    .argon-light .proto-sub {
+                        color: #334155;
+                    }
+                    .argon-light .proto-kicker {
+                        color: #0369A1;
+                    }
+                    .argon-light .proto-card.featured .proto-kicker {
+                        color: #C2410C;
+                    }
+                    @media (max-width: 760px) {
+                        .proto-strip-body {
+                            grid-template-columns: 1fr;
+                        }
+                    }
+                </style>
+                <section class="terminal-box" id="prototypes-bay" aria-label="Live Client Prototypes and Studio Builds">
                     <div class="terminal-header">
-                        <span>&gt; TERMINAL FOCUS // SRE KERNEL</span>
-                        <span class="status-orange">STATUS: ACTIVE</span>
+                        <span>&gt; LIVE CLIENT PROTOTYPES // COMMERCIAL BUILDS</span>
+                        <span class="status-orange">STATUS: DEPLOYED</span>
                     </div>
-                    <div class="terminal-body">
-                        <p class="typewriter-text" id="typewriter"></p>
-                        <span class="cursor">_</span>
+                    <div class="proto-strip-body">
+                        <a href="atelier-belgravia/" class="proto-card featured">
+                            <span class="proto-kicker">01 // BESPOKE SHOWROOM ENGINE</span>
+                            <span class="proto-title">Atelier Belgravia &rarr;</span>
+                            <span class="proto-sub">5-Room Antique &amp; Wool Carpet Showroom, Lightbox &amp; PDF Tear-Sheets</span>
+                        </a>
+                        <a href="spectral-bench/" class="proto-card">
+                            <span class="proto-kicker">02 // CREATIVE TECH INSTRUMENT</span>
+                            <span class="proto-title">NRL Spectral Bench &rarr;</span>
+                            <span class="proto-sub">6-Gas Emission Switchboard, Open-Gate Ratio Calc &amp; Prompt Scrubber</span>
+                        </a>
+                        <a href="https://labs.google.com/pillowfort/title/eb58ecd9-66f4-4ca3-b8aa-f3eb8b1eb840" target="_blank" rel="noopener" class="proto-card">
+                            <span class="proto-kicker">03 // INTERACTIVE 3D WEBGL</span>
+                            <span class="proto-title">SUPER DROSS // Outpost Run &nearr;</span>
+                            <span class="proto-sub">60fps Three.js Neon-Noir Arcade Racer (Google Labs Pillowfort)</span>
+                        </a>
                     </div>
-                </div>
+                </section>
 
                 <!-- 4. Primary Terminal Switchboard: 4 Periodic Sectors + ITW Bay -->
                 <section class="nrl-switchboard-section" aria-label="Primary Studio Sectors">
