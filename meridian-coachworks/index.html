@@ -1,0 +1,1771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MERIDIAN COACHWORKS // Collector Motorcar Consignment &amp; Private Allocation</title>
+  <meta name="description" content="Meridian Coachworks - Private collector motorcar consignment, matching-numbers verification, enclosed nationwide transport, and 48-hour PPI holds. Engineered by NeverRender Labs.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-obsidian: #0D0F12;
+      --bg-surface: #14171D;
+      --bg-elevated: #1B2028;
+      --border-hairline: rgba(201, 164, 107, 0.22);
+      --border-strong: rgba(201, 164, 107, 0.52);
+      --brass: #C9A46B;
+      --brass-bright: #E2BE84;
+      --brass-dim: rgba(201, 164, 107, 0.12);
+      --alabaster: #F2ECE1;
+      --slate-text: #B8B2A6;
+      --muted-text: #858077;
+      --emerald-ok: #59B387;
+      --serif: 'Cormorant Garamond', Georgia, serif;
+      --sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --mono: 'JetBrains Mono', monospace;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html, body {
+      background: var(--bg-obsidian);
+      color: var(--alabaster);
+      font-family: var(--sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Top Room Switcher Ribbon */
+    .switcher-bar {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(13, 15, 18, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .switcher-inner {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-lockup {
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+    .brand-name {
+      font-family: var(--serif);
+      font-size: 1.32rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      color: var(--alabaster);
+      line-height: 1.1;
+    }
+    .brand-sub {
+      font-family: var(--mono);
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      color: var(--brass);
+      text-transform: uppercase;
+      margin-top: 3px;
+    }
+    .room-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .room-btn {
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--slate-text);
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 12px;
+      cursor: pointer;
+    }
+    .room-btn:hover {
+      border-color: var(--brass);
+      color: var(--alabaster);
+    }
+    .room-btn.active {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: #0D0F12;
+      font-weight: 600;
+    }
+    .dossier-pill {
+      background: var(--brass-dim);
+      border: 1px solid var(--border-strong);
+      color: var(--brass-bright);
+      font-family: var(--mono);
+      font-size: 0.69rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 13px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .dossier-pill:hover {
+      background: var(--brass);
+      color: #0D0F12;
+    }
+
+    /* Main Container & Room Sections */
+    .shell {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 36px 24px 72px;
+    }
+    .room-section {
+      display: none;
+    }
+    .room-section.active {
+      display: block;
+    }
+
+    /* Editorial Typography Helpers */
+    .kicker {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      color: var(--brass);
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .display-title {
+      font-family: var(--serif);
+      font-size: clamp(2.2rem, 4.4vw, 3.8rem);
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      color: var(--alabaster);
+      margin-bottom: 18px;
+    }
+    .lead-copy {
+      font-size: 1.02rem;
+      color: var(--slate-text);
+      max-width: 680px;
+      font-weight: 300;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--brass);
+      color: #0D0F12;
+      border: 1px solid var(--brass);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 13px 24px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+    .btn-primary:hover {
+      background: var(--brass-bright);
+      border-color: var(--brass-bright);
+    }
+    .btn-outline {
+      display: inline-block;
+      background: transparent;
+      color: var(--alabaster);
+      border: 1px solid var(--border-strong);
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      padding: 13px 24px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.18s ease;
+    }
+    .btn-outline:hover {
+      border-color: var(--brass-bright);
+      color: var(--brass-bright);
+    }
+
+    /* ROOM 1: LANDING HERO */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      gap: 42px;
+      align-items: center;
+      padding: 18px 0 44px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 28px;
+    }
+    .hero-frame {
+      position: relative;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      padding: 10px;
+    }
+    .hero-frame img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .hero-caption {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 6px 4px;
+      font-family: var(--mono);
+      font-size: 0.70rem;
+      color: var(--slate-text);
+      letter-spacing: 0.08em;
+    }
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+    }
+    .pillar-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 26px 24px;
+    }
+    .pillar-num {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--brass);
+      letter-spacing: 0.16em;
+      margin-bottom: 10px;
+    }
+    .pillar-card h3 {
+      font-family: var(--serif);
+      font-size: 1.48rem;
+      font-weight: 500;
+      margin-bottom: 10px;
+      color: var(--alabaster);
+    }
+    .pillar-card p {
+      font-size: 0.89rem;
+      color: var(--slate-text);
+      line-height: 1.6;
+    }
+    .featured-strip {
+      margin-top: 48px;
+    }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    /* VEHICLE CARDS (GALLERY + VAULT) */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .car-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .car-card:hover {
+      border-color: var(--brass);
+      transform: translateY(-2px);
+    }
+    .car-thumb {
+      position: relative;
+      cursor: pointer;
+      overflow: hidden;
+      background: #090A0D;
+    }
+    .car-thumb img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .car-card:hover .car-thumb img {
+      transform: scale(1.025);
+    }
+    .lot-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(13, 15, 18, 0.86);
+      border: 1px solid var(--border-strong);
+      color: var(--brass-bright);
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.14em;
+      padding: 4px 9px;
+      text-transform: uppercase;
+    }
+    .grade-badge {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(13, 15, 18, 0.84);
+      border: 1px solid rgba(242, 236, 225, 0.22);
+      color: var(--alabaster);
+      font-family: var(--mono);
+      font-size: 0.63rem;
+      letter-spacing: 0.08em;
+      padding: 4px 8px;
+      text-transform: uppercase;
+    }
+    .car-body {
+      padding: 20px 20px 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    .car-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--brass);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .car-title {
+      font-family: var(--serif);
+      font-size: 1.46rem;
+      font-weight: 600;
+      line-height: 1.18;
+      color: var(--alabaster);
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .car-spec-line {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--slate-text);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+    .car-tagline {
+      font-size: 0.86rem;
+      color: var(--muted-text);
+      margin-bottom: 16px;
+      flex: 1;
+    }
+    .price-box {
+      border-top: 1px solid var(--border-hairline);
+      padding-top: 14px;
+      margin-bottom: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .price-label {
+      font-family: var(--mono);
+      font-size: 0.66rem;
+      color: var(--muted-text);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .price-val {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 600;
+      color: var(--brass-bright);
+    }
+    .price-strike {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted-text);
+      text-decoration: line-through;
+      margin-right: 8px;
+    }
+    .card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .card-actions.single {
+      grid-template-columns: 1fr;
+    }
+    .btn-sm {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--alabaster);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .btn-sm:hover {
+      border-color: var(--brass-bright);
+      color: var(--brass-bright);
+    }
+    .btn-sm.solid {
+      background: var(--brass);
+      border-color: var(--brass);
+      color: #0D0F12;
+      font-weight: 600;
+    }
+    .btn-sm.solid:hover {
+      background: var(--brass-bright);
+    }
+    .btn-sm.saved {
+      background: rgba(89, 179, 135, 0.16);
+      border-color: var(--emerald-ok);
+      color: var(--emerald-ok);
+    }
+
+    /* ROOM 3: PRINCIPAL / ABOUT */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: start;
+    }
+    .credential-list {
+      margin-top: 26px;
+      border-top: 1px solid var(--border-hairline);
+    }
+    .credential-item {
+      padding: 16px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      display: grid;
+      grid-template-columns: 170px 1fr;
+      gap: 16px;
+      font-size: 0.9rem;
+    }
+    .credential-item strong {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--brass);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding-top: 3px;
+    }
+    .credential-item span {
+      color: var(--slate-text);
+    }
+    .salon-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 28px;
+    }
+    .salon-card img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+      margin-bottom: 20px;
+      border: 1px solid var(--border-hairline);
+    }
+
+    /* ROOM 4: VAULT FILTERS */
+    .vault-controls {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 20px;
+      margin-bottom: 26px;
+    }
+    .cat-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .cat-pill {
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--slate-text);
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 8px 14px;
+      cursor: pointer;
+    }
+    .cat-pill.active, .cat-pill:hover {
+      border-color: var(--brass);
+      color: var(--brass-bright);
+    }
+    .cat-pill.active {
+      background: var(--brass-dim);
+    }
+    .filter-row {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1fr auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .filter-input, .filter-select {
+      width: 100%;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      color: var(--alabaster);
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      padding: 10px 12px;
+    }
+    .filter-input:focus, .filter-select:focus {
+      outline: none;
+      border-color: var(--brass);
+    }
+    .vault-status {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--slate-text);
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* ROOM 5: CHECKOUT & PPI HOLD */
+    .checkout-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 32px;
+      align-items: start;
+    }
+    .panel-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      padding: 28px;
+      margin-bottom: 22px;
+    }
+    .panel-title {
+      font-family: var(--serif);
+      font-size: 1.55rem;
+      font-weight: 500;
+      color: var(--alabaster);
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .field.full {
+      grid-column: 1 / -1;
+    }
+    .field label {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass);
+    }
+    .boxed-input {
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      color: var(--alabaster);
+      font-family: var(--sans);
+      font-size: 16px;
+      padding: 11px 13px;
+      width: 100%;
+    }
+    .boxed-input:focus {
+      outline: none;
+      border-color: var(--brass);
+    }
+    .toggle-row {
+      margin-top: 18px;
+      padding: 14px 16px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+    .toggle-row input {
+      margin-top: 4px;
+      accent-color: var(--brass);
+      width: 16px;
+      height: 16px;
+    }
+    .radio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .radio-option {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      cursor: pointer;
+    }
+    .radio-option.selected {
+      border-color: var(--brass);
+      background: var(--brass-dim);
+    }
+    .radio-left {
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .radio-left input {
+      margin-top: 4px;
+      accent-color: var(--brass);
+    }
+    .radio-title {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--alabaster);
+    }
+    .radio-desc {
+      font-size: 0.8rem;
+      color: var(--slate-text);
+      margin-top: 2px;
+    }
+    .radio-price {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      color: var(--brass-bright);
+      white-space: nowrap;
+      text-align: right;
+    }
+    .summary-item {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+    .summary-item img {
+      width: 78px;
+      height: 58px;
+      object-fit: cover;
+      border: 1px solid var(--border-hairline);
+      flex-shrink: 0;
+    }
+    .summary-item-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .summary-item-title {
+      font-family: var(--serif);
+      font-size: 1.08rem;
+      color: var(--alabaster);
+      line-height: 1.2;
+    }
+    .summary-item-sub {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--muted-text);
+      margin-top: 3px;
+    }
+    .remove-link {
+      background: transparent;
+      border: none;
+      color: var(--muted-text);
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+    .remove-link:hover {
+      color: var(--brass-bright);
+    }
+    .summary-totals {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 16px;
+      font-size: 0.9rem;
+      color: var(--slate-text);
+    }
+    .summary-row span:last-child {
+      font-family: var(--mono);
+      color: var(--alabaster);
+      text-align: right;
+    }
+    .summary-row.highlight {
+      color: var(--emerald-ok);
+    }
+    .summary-row.highlight span:last-child {
+      color: var(--emerald-ok);
+    }
+    .summary-row.grand {
+      border-top: 1px solid var(--border-strong);
+      padding-top: 14px;
+      margin-top: 6px;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--alabaster);
+    }
+    .summary-row.grand span:last-child {
+      font-size: 1.18rem;
+      color: var(--brass-bright);
+    }
+    .due-today-banner {
+      margin-top: 16px;
+      padding: 14px 16px;
+      background: var(--brass-dim);
+      border: 1px solid var(--border-strong);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+    }
+    .due-today-banner strong {
+      font-family: var(--mono);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brass-bright);
+    }
+    .due-today-banner span {
+      font-family: var(--mono);
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--alabaster);
+      text-align: right;
+    }
+    .confirmation-box {
+      display: none;
+      margin-top: 16px;
+      padding: 18px;
+      background: rgba(89, 179, 135, 0.12);
+      border: 1px solid var(--emerald-ok);
+      font-size: 0.88rem;
+      color: var(--alabaster);
+    }
+    .confirmation-box.show {
+      display: block;
+    }
+
+    /* LIGHTBOX MODAL (CHASSIS & BUILD DOSSIER) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 9, 11, 0.88);
+      backdrop-filter: blur(8px);
+      z-index: 200;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open {
+      display: flex;
+    }
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-strong);
+      max-width: 1020px;
+      width: 100%;
+      max-height: 92vh;
+      overflow-y: auto;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+    }
+    .modal-media {
+      background: #08090C;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border-right: 1px solid var(--border-hairline);
+    }
+    .modal-media img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+    .modal-media-strip {
+      padding: 16px 20px;
+      border-top: 1px solid var(--border-hairline);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--slate-text);
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .modal-info {
+      padding: 24px 26px 28px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      background: transparent;
+      border: 1px solid var(--border-hairline);
+      color: var(--alabaster);
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 6px 10px;
+      cursor: pointer;
+    }
+    .modal-close:hover {
+      border-color: var(--brass);
+      color: var(--brass-bright);
+    }
+    .spec-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.83rem;
+    }
+    .spec-table td {
+      padding: 8px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      vertical-align: top;
+    }
+    .spec-table td:first-child {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brass);
+      width: 128px;
+      padding-right: 10px;
+    }
+    .spec-table td:last-child {
+      color: var(--alabaster);
+    }
+    .modal-notes {
+      font-size: 0.86rem;
+      color: var(--slate-text);
+      line-height: 1.62;
+      margin-bottom: 20px;
+    }
+
+    /* SLIDE-OVER DOSSIER DRAWER */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 9, 11, 0.72);
+      z-index: 180;
+      display: none;
+    }
+    .drawer-backdrop.open {
+      display: block;
+    }
+    .drawer-panel {
+      position: fixed;
+      top: 0;
+      right: -430px;
+      width: 100%;
+      max-width: 410px;
+      height: 100vh;
+      background: var(--bg-surface);
+      border-left: 1px solid var(--border-strong);
+      z-index: 190;
+      display: flex;
+      flex-direction: column;
+      transition: right 0.24s ease;
+    }
+    .drawer-panel.open {
+      right: 0;
+    }
+    .drawer-head {
+      padding: 20px 22px;
+      border-bottom: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 18px 22px;
+    }
+    .drawer-foot {
+      padding: 18px 22px;
+      border-top: 1px solid var(--border-hairline);
+      background: var(--bg-obsidian);
+    }
+
+    /* FOOTER */
+    .site-footer {
+      border-top: 1px solid var(--border-hairline);
+      padding: 28px 24px 40px;
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      color: var(--muted-text);
+      letter-spacing: 0.08em;
+    }
+    .site-footer a {
+      color: var(--brass);
+      text-decoration: none;
+    }
+    .site-footer a:hover {
+      color: var(--brass-bright);
+      text-decoration: underline;
+    }
+
+    /* RESPONSIVE RULES */
+    @media (max-width: 1024px) {
+      .hero-grid, .about-grid, .checkout-grid, .modal-card {
+        grid-template-columns: 1fr;
+      }
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .filter-row {
+        grid-template-columns: 1fr 1fr;
+      }
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .switcher-bar {
+        position: static;
+      }
+      .switcher-inner {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 14px 16px;
+        gap: 12px;
+      }
+      .room-nav {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+      .room-btn, .dossier-pill {
+        width: 100%;
+        text-align: center;
+        padding: 9px 6px;
+        font-size: 0.65rem;
+      }
+      .shell {
+        padding: 24px 16px 56px;
+      }
+      .cards-grid, .form-grid, .filter-row {
+        grid-template-columns: 1fr;
+      }
+      .credential-item {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+
+    /* WHITE-PAPER PRINT / PDF BUILD SHEET MODE */
+    @media print {
+      * {
+        box-shadow: none !important;
+        text-shadow: none !important;
+      }
+      html, body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+      }
+      .switcher-bar, .drawer-backdrop, .drawer-panel, .vault-controls, .card-actions, .hero-actions, .modal-close, .remove-link {
+        display: none !important;
+      }
+      .shell {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .panel-box, .car-card, .pillar-card, .salon-card, .hero-frame {
+        background: #FFFFFF !important;
+        border: 1px solid #CCCCCC !important;
+        color: #111111 !important;
+        break-inside: avoid;
+      }
+      .display-title, .car-title, .panel-title, .price-val, .summary-row span, .spec-table td {
+        color: #111111 !important;
+      }
+      .kicker, .car-meta-row, .pillar-num, .spec-table td:first-child {
+        color: #6B5129 !important;
+      }
+      .lead-copy, .car-spec-line, .car-tagline, .modal-notes {
+        color: #333333 !important;
+      }
+      .modal-backdrop.open {
+        position: static !important;
+        background: #FFFFFF !important;
+        padding: 0 !important;
+      }
+      .modal-card {
+        border: 1px solid #BBBBBB !important;
+        background: #FFFFFF !important;
+        max-height: none !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      .modal-media {
+        border-right: none !important;
+        background: #FFFFFF !important;
+      }
+      .modal-media img {
+        max-height: 360px !important;
+        object-fit: contain !important;
+      }
+      body.modal-printing .shell,
+      body.modal-printing .site-footer {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky Navigation Switcher (2x3 Symmetrical Grid on Mobile Portrait) -->
+  <header class="switcher-bar">
+    <div class="switcher-inner">
+      <div class="brand-lockup" onclick="switchRoom('landing')">
+        <span class="brand-name" id="hdr-brand">MERIDIAN COACHWORKS</span>
+        <span class="brand-sub" id="hdr-sub">Greenwich &amp; Monterey Heritage</span>
+      </div>
+      <nav class="room-nav" aria-label="Showroom Rooms">
+        <button type="button" class="room-btn active" data-room="landing" onclick="switchRoom('landing')">1. Landing</button>
+        <button type="button" class="room-btn" data-room="gallery" onclick="switchRoom('gallery')">2. Lookbook</button>
+        <button type="button" class="room-btn" data-room="about" onclick="switchRoom('about')">3. Principal</button>
+        <button type="button" class="room-btn" data-room="vault" onclick="switchRoom('vault')">4. Allocation</button>
+        <button type="button" class="room-btn" data-room="checkout" onclick="switchRoom('checkout')">5. PPI Hold</button>
+        <button type="button" class="dossier-pill" onclick="toggleDrawer(true)">Dossier (<span id="dossier-count">0</span>)</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <!-- ROOM 1: LANDING -->
+    <section id="room-landing" class="room-section active">
+      <div class="hero-grid">
+        <div>
+          <div class="kicker">Private Collector Consignment // Q1 2027 Roster</div>
+          <h1 class="display-title">Investment-Grade Motorcars, Presented Without Auction Noise.</h1>
+          <p class="lead-copy">
+            Meridian Coachworks represents verified American heavy iron, European grand tourers, air-cooled sports icons, and bespoke coachbuilt classics for private collectors and licensed trade buyers nationwide. Every motorcar carries a complete chassis dossier, paint-meter verification, and lift-ready Pre-Purchase Inspection access.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-primary" onclick="switchRoom('vault')">Enter Allocation Vault</button>
+            <button type="button" class="btn-outline" onclick="switchRoom('gallery')">View Editorial Lookbook</button>
+          </div>
+        </div>
+        <div class="hero-frame">
+          <img id="hero-img" src="assets/car_01_fastback_429.jpg" alt="1969 429 Big-Block Fastback Coupe in Highland Green Metallic">
+          <div class="hero-caption">
+            <span id="hero-cap-left">LOT 101 // 1969 429 BIG-BLOCK FASTBACK COUPE</span>
+            <span id="hero-cap-right">HIGHLAND GREEN METALLIC</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="pillars-grid">
+        <div class="pillar-card">
+          <div class="pillar-num">01 // MECHANICAL INTEGRITY</div>
+          <h3>Matching-Numbers Verification</h3>
+          <p>Every block casting, transmission tag, trim plate, and build binder is photographed and cross-checked prior to vault admission. Full compression, leak-down, and cold-start documentation on file.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">02 // 48-HOUR PPI ACCESS</div>
+          <h3>Zero-Pressure Lift Inspections</h3>
+          <p>Lock any vehicle off the market for 48 hours at zero obligation while your marque specialist inspects the undercarriage on our Greenwich two-post lift or reviews live high-definition inspection footage.</p>
+        </div>
+        <div class="pillar-card">
+          <div class="pillar-num">03 // ENCLOSED NATIONWIDE CARRIER</div>
+          <h3>Door-to-Door Climate Transport</h3>
+          <p>Hard-side air-ride enclosed transport dispatched directly from our vault to Monterey, Scottsdale, Palm Beach, or private garages nationwide, complimentary on allocations above $200,000.</p>
+        </div>
+      </div>
+
+      <div class="featured-strip">
+        <div class="section-head">
+          <div>
+            <div class="kicker">Selected Vault Highlights</div>
+            <h2 class="display-title" style="font-size: 2.1rem; margin-bottom: 0;">Featured Q1 Consignments</h2>
+          </div>
+          <button type="button" class="btn-outline" onclick="switchRoom('vault')">Browse All 12 Vehicles</button>
+        </div>
+        <div class="cards-grid" id="landing-featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- ROOM 2: GALLERY LOOKBOOK (ZERO PRICES) -->
+    <section id="room-gallery" class="room-section">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Room Two // Unpriced Editorial Exhibition</div>
+          <h1 class="display-title">The Gallery Lookbook</h1>
+          <p class="lead-copy">Twelve studio-documented collector vehicles presented free of pricing clutter. Select any photograph to open its full Chassis &amp; Build Dossier or print a collector window spec sheet.</p>
+        </div>
+        <button type="button" class="btn-primary" onclick="switchRoom('vault')">Unlock Allocation Pricing</button>
+      </div>
+      <div class="cards-grid" id="gallery-grid"></div>
+    </section>
+
+    <!-- ROOM 3: MEET THE PRINCIPAL -->
+    <section id="room-about" class="room-section">
+      <div class="kicker">Room Three // Vault Stewardship</div>
+      <h1 class="display-title">Meet the Principal</h1>
+      <div class="about-grid">
+        <div>
+          <p class="lead-copy" style="margin-bottom: 18px;">
+            For twenty-six years, <strong style="color: var(--alabaster);">Henrik Lindstrom</strong> has advised private estates, museum collections, and pre-auction consignors between Greenwich, Connecticut and the Monterey Peninsula.
+          </p>
+          <p style="color: var(--slate-text); margin-bottom: 16px; font-size: 0.95rem;">
+            Meridian Coachworks operates strictly by private appointment out of a 14,000-square-foot climate-controlled vault. Rather than chasing high-volume auction turnover, we represent twelve hand-selected motorcars at a time, ensuring every carburetor, injection pump, cooling system, and suspension bushing performs as sharply as the paint presents under studio light.
+          </p>
+          <p style="color: var(--slate-text); font-size: 0.95rem;">
+            Whether coordinating a quiet single-car acquisition ahead of Scottsdale or structuring a multi-vehicle estate dispersal, every transaction is backed by transparent wiring instructions, licensed dealer resale handling, and private hard-side transport.
+          </p>
+
+          <div class="credential-list">
+            <div class="credential-item">
+              <strong>Private Salon</strong>
+              <span id="about-address">148 West Putnam Avenue, Private Vault Gallery, Greenwich, CT 06830</span>
+            </div>
+            <div class="credential-item">
+              <strong>Direct Desk</strong>
+              <span id="about-contact">(203) 555-0182 // acquisitions@meridiancoachworks-demo.example</span>
+            </div>
+            <div class="credential-item">
+              <strong>Inspection Bay</strong>
+              <span>Two-post asymmetric lift, digital paint-depth micrometer, borescope &amp; cold-start verification available for all third-party PPI inspectors.</span>
+            </div>
+            <div class="credential-item">
+              <strong>Trade &amp; Resale</strong>
+              <span>Streamlined out-of-state transport bills of lading and licensed wholesale dealer tax-exempt documentation processed in-house.</span>
+            </div>
+          </div>
+        </div>
+        <div class="salon-card">
+          <img src="assets/car_05_italian_v12_gt.jpg" alt="1968 Italian V12 Grand Tourer inside Meridian Coachworks Vault">
+          <div class="kicker" style="margin-bottom: 6px;">Henrik Lindstrom</div>
+          <h3 style="font-family: var(--serif); font-size: 1.5rem; font-weight: 500; margin-bottom: 10px;">Principal Specialist &amp; Vault Steward</h3>
+          <p style="font-size: 0.88rem; color: var(--slate-text); margin-bottom: 18px;">
+            Former concours class judge and marque advisor spanning 1950s Italian coachbuilt alloys, late-1960s American big-block homologation specials, and early air-cooled Stuttgart sports cars.
+          </p>
+          <button type="button" class="btn-primary" style="width: 100%; text-align: center;" onclick="switchRoom('checkout')">Schedule Private Viewing or PPI</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ROOM 4: ALLOCATION VAULT (FILTERED INVENTORY + PRICING) -->
+    <section id="room-vault" class="room-section">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Room Four // Private Allocation Pricing</div>
+          <h1 class="display-title">The Allocation Vault</h1>
+          <p class="lead-copy">Filter active consignments by category, decade, gearbox, finish, or mechanical spec (Holley, H-pipe, Weber, Gated, V12). Add vehicles to your Dossier for a 48-hour PPI hold.</p>
+        </div>
+        <button type="button" class="btn-outline" onclick="window.print()">Print Vault Roster PDF</button>
+      </div>
+
+      <div class="vault-controls">
+        <div class="cat-pills" id="category-pills"></div>
+        <div class="filter-row">
+          <input type="text" id="filter-search" class="filter-input" placeholder="Search make, engine, Holley, H-pipe, Weber, lot #...">
+          <select id="filter-era" class="filter-select">
+            <option value="All">All Eras</option>
+            <option value="1950s">1950s</option>
+            <option value="1960s">1960s</option>
+            <option value="1970s">1970s</option>
+            <option value="1980s">1980s</option>
+          </select>
+          <select id="filter-trans" class="filter-select">
+            <option value="All">All Transmissions</option>
+            <option value="4-Speed Manual">4-Speed Manual</option>
+            <option value="5-Speed Manual">5-Speed Manual</option>
+            <option value="Modern Restomod">Modern Restomod</option>
+          </select>
+          <select id="filter-color" class="filter-select">
+            <option value="All">All Exterior Colors</option>
+            <option value="Green">Green</option>
+            <option value="Red">Red</option>
+            <option value="Silver / Grey">Silver / Grey</option>
+            <option value="Blue">Blue</option>
+            <option value="Cream / Ivory">Cream / Ivory</option>
+          </select>
+          <button type="button" class="btn-sm" onclick="resetFilters()">Reset</button>
+        </div>
+      </div>
+
+      <div class="vault-status">
+        <span id="vault-count-label">Showing 12 of 12 Collector Motorcars</span>
+        <span>Private Allocation prices reflect direct off-auction collector terms</span>
+      </div>
+
+      <div class="cards-grid" id="vault-grid"></div>
+    </section>
+
+    <!-- ROOM 5: PRIVATE ACQUISITION & PPI HOLD CHECKOUT -->
+    <section id="room-checkout" class="room-section">
+      <div class="section-head">
+        <div>
+          <div class="kicker">Room Five // Private Acquisition &amp; PPI Desk</div>
+          <h1 class="display-title">Reserve Allocation or Schedule PPI</h1>
+          <p class="lead-copy">Lock your shortlisted vehicle for a 48-hour Pre-Purchase Inspection at zero upfront charge, calculate enclosed carrier transport, or prepare a private wire or wholesale dealer dossier.</p>
+        </div>
+        <button type="button" class="btn-outline" onclick="window.print()">Print Acquisition Dossier PDF</button>
+      </div>
+
+      <div class="checkout-grid">
+        <div>
+          <div class="panel-box">
+            <h2 class="panel-title">1. Collector or Licensed Dealer Dossier</h2>
+            <div class="form-grid">
+              <div class="field">
+                <label for="buyer-name">Full Name / Entity</label>
+                <input type="text" id="buyer-name" class="boxed-input">
+              </div>
+              <div class="field">
+                <label for="buyer-email">Direct Email</label>
+                <input type="email" id="buyer-email" class="boxed-input">
+              </div>
+              <div class="field">
+                <label for="buyer-phone">Mobile / Direct Line</label>
+                <input type="text" id="buyer-phone" class="boxed-input">
+              </div>
+              <div class="field">
+                <label for="buyer-permit">Dealer / Resale Permit # (Optional)</label>
+                <input type="text" id="buyer-permit" class="boxed-input">
+              </div>
+              <div class="field full">
+                <label for="buyer-address">Delivery / Registration Address</label>
+                <input type="text" id="buyer-address" class="boxed-input">
+              </div>
+            </div>
+            <label class="toggle-row">
+              <input type="checkbox" id="tax-exempt-toggle" onchange="renderCheckout()">
+              <div>
+                <div style="font-size: 0.9rem; font-weight: 600; color: var(--alabaster);">Licensed Dealer / Out-of-State Transport Tax-Exempt Allocation</div>
+                <div style="font-size: 0.78rem; color: var(--slate-text); margin-top: 2px;">Waives CT 6.35% sales tax upon verified dealer resale certificate or interstate Bill of Lading.</div>
+              </div>
+            </label>
+          </div>
+
+          <div class="panel-box">
+            <h2 class="panel-title">2. Inspection &amp; Enclosed Transport</h2>
+            <div class="radio-stack" id="transport-options">
+              <label class="radio-option selected" onclick="selectTransport('ppi', this)">
+                <div class="radio-left">
+                  <input type="radio" name="transport" value="ppi" checked>
+                  <div>
+                    <div class="radio-title">48-Hr Pre-Purchase Inspection (PPI) &amp; Lift Hold</div>
+                    <div class="radio-desc">Locks the motorcar off-market for 48 hours with full Greenwich lift bay access for your inspector.</div>
+                  </div>
+                </div>
+                <span class="radio-price">$0</span>
+              </label>
+              <label class="radio-option" onclick="selectTransport('enclosed', this)">
+                <div class="radio-left">
+                  <input type="radio" name="transport" value="enclosed">
+                  <div>
+                    <div class="radio-title">Nationwide Hard-Side Enclosed Carrier</div>
+                    <div class="radio-desc">Climate-controlled air-ride enclosed delivery anywhere in the continental U.S. (Complimentary over $200k).</div>
+                  </div>
+                </div>
+                <span class="radio-price" id="enclosed-fee-label">$1,850</span>
+              </label>
+              <label class="radio-option" onclick="selectTransport('pickup', this)">
+                <div class="radio-left">
+                  <input type="radio" name="transport" value="pickup">
+                  <div>
+                    <div class="radio-title">Direct Vault Collection (Greenwich Salon)</div>
+                    <div class="radio-desc">Private handover at 148 West Putnam Avenue with full binder, spare keys, and temp transit plate.</div>
+                  </div>
+                </div>
+                <span class="radio-price">$0</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <h2 class="panel-title">3. Preferred Settlement Structure</h2>
+            <div class="radio-stack" id="settlement-options">
+              <label class="radio-option selected" onclick="selectSettlement('hold', this)">
+                <div class="radio-left">
+                  <input type="radio" name="settlement" value="hold" checked>
+                  <div>
+                    <div class="radio-title">48-Hour Private Acquisition &amp; PPI Hold</div>
+                    <div class="radio-desc">Zero charge today. Holds vehicle priority while Principal confirms lift schedule and documentation.</div>
+                  </div>
+                </div>
+                <span class="radio-price">$0 Today</span>
+              </label>
+              <label class="radio-option" onclick="selectSettlement('wire', this)">
+                <div class="radio-left">
+                  <input type="radio" name="settlement" value="wire">
+                  <div>
+                    <div class="radio-title">Private Bank Wire / Direct ACH (-1.5% Courtesy)</div>
+                    <div class="radio-desc">Applies a 1.5% wire courtesy directly against the vehicle allocation total.</div>
+                  </div>
+                </div>
+                <span class="radio-price">-1.5%</span>
+              </label>
+              <label class="radio-option" onclick="selectSettlement('escrow', this)">
+                <div class="radio-left">
+                  <input type="radio" name="settlement" value="escrow">
+                  <div>
+                    <div class="radio-title">Refundable PPI Escrow Deposit</div>
+                    <div class="radio-desc">$2,500 refundable escrow deposit holds exclusive acquisition rights for 7 days pending PPI sign-off.</div>
+                  </div>
+                </div>
+                <span class="radio-price">$2,500 Today</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="panel-box" style="position: sticky; top: 86px;">
+            <h2 class="panel-title">Allocation Summary</h2>
+            <div id="checkout-items"></div>
+            <div class="summary-totals" id="checkout-totals"></div>
+            <div class="due-today-banner">
+              <strong>Authorized Due Today</strong>
+              <span id="due-today-amount">$0.00</span>
+            </div>
+            <button type="button" class="btn-primary" style="width: 100%; margin-top: 18px;" onclick="submitDossier()">Transmit Private Acquisition Dossier</button>
+            <div class="confirmation-box" id="dossier-confirmation"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div>&copy; 2027 MERIDIAN COACHWORKS // SYNTHETIC DEMO SHOWROOM</div>
+    <div>ENGINEERED BY <a href="https://renderwithoutcode.com" target="_blank" rel="noopener">NEVERRENDER LABS (RENDERWITHOUTCODE.COM)</a></div>
+  </footer>
+
+  <!-- Chassis & Build Dossier Lightbox Modal -->
+  <div class="modal-backdrop" id="dossier-modal" onclick="if(event.target === this) closeModal()">
+    <div class="modal-card">
+      <div class="modal-media">
+        <img id="modal-img" src="" alt="Collector Motorcar">
+        <div class="modal-media-strip">
+          <span id="modal-lot"></span>
+          <span id="modal-chassis"></span>
+          <span id="modal-grade"></span>
+        </div>
+      </div>
+      <div class="modal-info">
+        <button type="button" class="modal-close" onclick="closeModal()">[ESC] CLOSE</button>
+        <div class="kicker" id="modal-cat" style="margin-bottom: 6px;"></div>
+        <h2 class="display-title" id="modal-title" style="font-size: 1.9rem; margin-bottom: 8px;"></h2>
+        <div id="modal-price-wrap" style="margin-bottom: 12px;"></div>
+        <table class="spec-table" id="modal-spec-table"></table>
+        <p class="modal-notes" id="modal-notes"></p>
+        <div class="card-actions">
+          <button type="button" class="btn-sm solid" id="modal-add-btn"></button>
+          <button type="button" class="btn-sm" onclick="printSingleBuildSheet()">Print Build Sheet</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide-Over Shortlist Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" onclick="toggleDrawer(false)"></div>
+  <aside class="drawer-panel" id="drawer-panel" aria-label="Acquisition Dossier Drawer">
+    <div class="drawer-head">
+      <div>
+        <div class="kicker" style="margin-bottom: 2px;">Private Shortlist</div>
+        <h3 style="font-family: var(--serif); font-size: 1.45rem; font-weight: 500;">Acquisition Dossier</h3>
+      </div>
+      <button type="button" class="btn-sm" onclick="toggleDrawer(false)">Close</button>
+    </div>
+    <div class="drawer-body" id="drawer-items"></div>
+    <div class="drawer-foot">
+      <div class="summary-row" style="margin-bottom: 14px;">
+        <span>Private Allocation Subtotal</span>
+        <span id="drawer-subtotal">$0</span>
+      </div>
+      <button type="button" class="btn-primary" style="width: 100%;" onclick="toggleDrawer(false); switchRoom('checkout');">Proceed to PPI Hold &amp; Acquisition</button>
+    </div>
+  </aside>
+
+  <script src="catalog-data.js"></script>
+  <script>
+    const CFG = window.MOTORCAR_ENGINE_CONFIG || {};
+    const INVENTORY = window.MOTORCAR_INVENTORY || [];
+
+    const state = {
+      room: 'landing',
+      category: 'All',
+      era: 'All',
+      trans: 'All',
+      color: 'All',
+      search: '',
+      shortlist: INVENTORY.length ? [INVENTORY[0].id] : [],
+      transport: 'ppi',
+      settlement: 'hold',
+      activeModalId: null
+    };
+
+    const fmt = (n) => '$' + Math.round(n).toLocaleString('en-US');
+    const fmtDec = (n) => '$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+    function initBrand() {
+      if (CFG.brandName) document.getElementById('hdr-brand').textContent = CFG.brandName;
+      if (CFG.brandSubtitle) document.getElementById('hdr-sub').textContent = CFG.brandSubtitle;
+      if (CFG.address) document.getElementById('about-address').textContent = CFG.address;
+      if (CFG.phone && CFG.email) document.getElementById('about-contact').textContent = CFG.phone + ' // ' + CFG.email;
+      const sb = CFG.sampleBuyer || {};
+      document.getElementById('buyer-name').value = sb.name || '';
+      document.getElementById('buyer-email').value = sb.email || '';
+      document.getElementById('buyer-phone').value = sb.phone || '';
+      document.getElementById('buyer-address').value = sb.address || '';
+      document.getElementById('buyer-permit').value = sb.permitId || '';
+    }
+
+    function switchRoom(roomId, pushHash = true) {
+      const valid = ['landing', 'gallery', 'about', 'vault', 'checkout'];
+      if (!valid.includes(roomId)) roomId = 'landing';
+      state.room = roomId;
+
+      document.querySelectorAll('.room-section').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('room-' + roomId);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.room-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.room === roomId);
+      });
+
+      if (pushHash && window.location.hash !== '#' + roomId) {
+        history.replaceState(null, '', '#' + roomId);
+      }
+      if (roomId === 'checkout') renderCheckout();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    function buildCategoryPills() {
+      const cats = ['All', ...new Set(INVENTORY.map(v => v.category))];
+      const wrap = document.getElementById('category-pills');
+      wrap.innerHTML = cats.map(c =>
+        `<button type="button" class="cat-pill ${state.category === c ? 'active' : ''}" onclick="setCategory('${c.replace(/'/g, "\\'")}')">${c}</button>`
+      ).join('');
+    }
+
+    function setCategory(cat) {
+      state.category = cat;
+      buildCategoryPills();
+      renderVault();
+    }
+
+    function resetFilters() {
+      state.category = 'All';
+      state.era = 'All';
+      state.trans = 'All';
+      state.color = 'All';
+      state.search = '';
+      document.getElementById('filter-search').value = '';
+      document.getElementById('filter-era').value = 'All';
+      document.getElementById('filter-trans').value = 'All';
+      document.getElementById('filter-color').value = 'All';
+      buildCategoryPills();
+      renderVault();
+    }
+
+    function renderCard(v, showPrice) {
+      const inList = state.shortlist.includes(v.id);
+      return `
+        <article class="car-card">
+          <div class="car-thumb" onclick="openModal('${v.id}', ${showPrice})">
+            <img src="${v.image}" alt="${v.year} ${v.title}" loading="lazy">
+            <span class="lot-badge">${v.lotNo}</span>
+            <span class="grade-badge">${v.grade}</span>
+          </div>
+          <div class="car-body">
+            <div class="car-meta-row">
+              <span>${v.year} // ${v.category}</span>
+              <span>${v.odometer}</span>
+            </div>
+            <h3 class="car-title" onclick="openModal('${v.id}', ${showPrice})">${v.year} ${v.title}</h3>
+            <div class="car-spec-line">${v.powertrain}</div>
+            <p class="car-tagline">${v.tagline}</p>
+            ${showPrice ? `
+              <div class="price-box">
+                <span class="price-label">Private Allocation</span>
+                <div>
+                  <span class="price-strike">${fmt(v.regularPrice)}</span>
+                  <span class="price-val">${fmt(v.privatePrice)}</span>
+                </div>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn-sm" onclick="openModal('${v.id}', true)">Build Dossier</button>
+                <button type="button" class="btn-sm ${inList ? 'saved' : 'solid'}" onclick="toggleShortlist('${v.id}')">
+                  ${inList ? 'In Dossier' : 'Add to Dossier'}
+                </button>
+              </div>
+            ` : `
+              <div class="card-actions single">
+                <button type="button" class="btn-sm" onclick="openModal('${v.id}', false)">Inspect Chassis Dossier</button>
+              </div>
+            `}
+          </div>
+        </article>
+      `;
+    }
+
+    function renderLandingFeatured() {
+      const picks = [INVENTORY[0], INVENTORY[3], INVENTORY[6]].filter(Boolean);
+      document.getElementById('landing-featured-grid').innerHTML = picks.map(v => renderCard(v, false)).join('');
+    }
+
+    function renderGallery() {
+      document.getElementById('gallery-grid').innerHTML = INVENTORY.map(v => renderCard(v, false)).join('');
+    }
+
+    function renderVault() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = INVENTORY.filter(v => {
+        if (state.category !== 'All' && v.category !== state.category) return false;
+        if (state.era !== 'All' && v.era !== state.era) return false;
+        if (state.trans !== 'All' && v.transmission !== state.trans) return false;
+        if (state.color !== 'All' && v.colorFamily !== state.color) return false;
+        if (q) {
+          const hay = [v.lotNo, v.year, v.title, v.category, v.powertrain, v.inductionExhaust, v.exteriorFinish, v.chassisId, v.dossierNotes].join(' ').toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+      document.getElementById('vault-count-label').textContent = `Showing ${filtered.length} of ${INVENTORY.length} Collector Motorcars`;
+      document.getElementById('vault-grid').innerHTML = filtered.length
+        ? filtered.map(v => renderCard(v, true)).join('')
+        : `<div style="grid-column: 1 / -1; padding: 48px; text-align: center; border: 1px solid var(--border-hairline); color: var(--slate-text);">No collector vehicles match your active filter criteria. Click Reset to view the full 12-vehicle roster.</div>`;
+    }
+
+    function toggleShortlist(id) {
+      const idx = state.shortlist.indexOf(id);
+      if (idx >= 0) state.shortlist.splice(idx, 1);
+      else state.shortlist.push(id);
+      syncAll();
+    }
+
+    function openModal(id, showPrice) {
+      const v = INVENTORY.find(x => x.id === id);
+      if (!v) return;
+      state.activeModalId = id;
+      document.getElementById('modal-img').src = v.image;
+      document.getElementById('modal-lot').textContent = v.lotNo;
+      document.getElementById('modal-chassis').textContent = 'CHASSIS: ' + v.chassisId;
+      document.getElementById('modal-grade').textContent = v.grade.toUpperCase();
+      document.getElementById('modal-cat').textContent = v.year + ' // ' + v.category;
+      document.getElementById('modal-title').textContent = v.year + ' ' + v.title;
+      document.getElementById('modal-price-wrap').innerHTML = showPrice
+        ? `<span class="price-strike">${fmt(v.regularPrice)}</span><span class="price-val">${fmt(v.privatePrice)}</span>`
+        : `<span style="font-family: var(--mono); font-size: 0.72rem; color: var(--brass); letter-spacing: 0.1em; text-transform: uppercase;">Private Allocation Pricing Available in Vault</span>`;
+      document.getElementById('modal-spec-table').innerHTML = `
+        <tr><td>Chassis / VIN</td><td>${v.chassisId}</td></tr>
+        <tr><td>Powertrain</td><td>${v.powertrain}</td></tr>
+        <tr><td>Induction &amp; Exhaust</td><td>${v.inductionExhaust}</td></tr>
+        <tr><td>Exterior / Trim</td><td>${v.exteriorFinish} over ${v.interiorTrim}</td></tr>
+        <tr><td>Odometer</td><td>${v.odometer}</td></tr>
+        <tr><td>Documentation</td><td>${v.documentation}</td></tr>
+      `;
+      document.getElementById('modal-notes').textContent = v.dossierNotes;
+      updateModalActionBtn();
+      document.getElementById('dossier-modal').classList.add('open');
+    }
+
+    function updateModalActionBtn() {
+      const id = state.activeModalId;
+      if (!id) return;
+      const inList = state.shortlist.includes(id);
+      const btn = document.getElementById('modal-add-btn');
+      btn.textContent = inList ? 'Remove From Dossier' : 'Add to PPI Dossier';
+      btn.className = 'btn-sm ' + (inList ? 'saved' : 'solid');
+      btn.onclick = () => {
+        toggleShortlist(id);
+        updateModalActionBtn();
+      };
+    }
+
+    function closeModal() {
+      document.getElementById('dossier-modal').classList.remove('open');
+      state.activeModalId = null;
+    }
+
+    function printSingleBuildSheet() {
+      document.body.classList.add('modal-printing');
+      window.print();
+      setTimeout(() => document.body.classList.remove('modal-printing'), 400);
+    }
+
+    function toggleDrawer(open) {
+      document.getElementById('drawer-backdrop').classList.toggle('open', open);
+      document.getElementById('drawer-panel').classList.toggle('open', open);
+    }
+
+    function renderDrawer() {
+      document.getElementById('dossier-count').textContent = state.shortlist.length;
+      const items = state.shortlist.map(id => INVENTORY.find(v => v.id === id)).filter(Boolean);
+      const subtotal = items.reduce((s, v) => s + v.privatePrice, 0);
+      document.getElementById('drawer-subtotal').textContent = fmt(subtotal);
+      document.getElementById('drawer-items').innerHTML = items.length
+        ? items.map(v => `
+            <div class="summary-item">
+              <img src="${v.image}" alt="${v.title}">
+              <div class="summary-item-info">
+                <div class="summary-item-title">${v.year} ${v.title}</div>
+                <div class="summary-item-sub">${v.lotNo} // ${fmt(v.privatePrice)}</div>
+              </div>
+              <button type="button" class="remove-link" onclick="toggleShortlist('${v.id}')">Remove</button>
+            </div>
+          `).join('')
+        : `<p style="color: var(--muted-text); font-size: 0.9rem;">Your acquisition dossier is currently empty. Add any vehicle from the Allocation Vault to reserve a 48-hour PPI hold.</p>`;
+    }
+
+    function selectTransport(val, el) {
+      state.transport = val;
+      document.querySelectorAll('#transport-options .radio-option').forEach(r => r.classList.remove('selected'));
+      el.classList.add('selected');
+      el.querySelector('input').checked = true;
+      renderCheckout();
+    }
+
+    function selectSettlement(val, el) {
+      state.settlement = val;
+      document.querySelectorAll('#settlement-options .radio-option').forEach(r => r.classList.remove('selected'));
+      el.classList.add('selected');
+      el.querySelector('input').checked = true;
+      renderCheckout();
+    }
+
+    function renderCheckout() {
+      const items = state.shortlist.map(id => INVENTORY.find(v => v.id === id)).filter(Boolean);
+      const itemsEl = document.getElementById('checkout-items');
+      if (!items.length) {
+        itemsEl.innerHTML = `<p style="color: var(--muted-text); font-size: 0.88rem; margin-bottom: 12px;">No vehicles currently in your dossier. <button type="button" class="remove-link" onclick="switchRoom('vault')" style="color: var(--brass);">Return to Allocation Vault</button></p>`;
+      } else {
+        itemsEl.innerHTML = items.map(v => `
+          <div class="summary-item">
+            <img src="${v.image}" alt="${v.title}">
+            <div class="summary-item-info">
+              <div class="summary-item-title">${v.year} ${v.title}</div>
+              <div class="summary-item-sub">${v.lotNo} // ${v.chassisId}</div>
+            </div>
+            <div style="text-align: right;">
+              <div style="font-family: var(--mono); font-size: 0.84rem; color: var(--brass-bright);">${fmt(v.privatePrice)}</div>
+              <button type="button" class="remove-link" onclick="toggleShortlist('${v.id}')">Remove</button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      const regularSub = items.reduce((s, v) => s + v.regularPrice, 0);
+      const privateSub = items.reduce((s, v) => s + v.privatePrice, 0);
+      const privateSavings = regularSub - privateSub;
+
+      const freeTransport = privateSub >= (CFG.freeTransportThreshold || 200000);
+      const transportFee = state.transport === 'enclosed' && items.length
+        ? (freeTransport ? 0 : (CFG.enclosedTransportFee || 1850))
+        : 0;
+      document.getElementById('enclosed-fee-label').textContent = freeTransport && items.length ? 'Complimentary' : fmt(CFG.enclosedTransportFee || 1850);
+
+      const wireDiscount = state.settlement === 'wire' ? Math.round(privateSub * (CFG.wireDiscountRate || 0.015)) : 0;
+      const taxExempt = document.getElementById('tax-exempt-toggle').checked;
+      const taxableBase = Math.max(0, privateSub - wireDiscount);
+      const taxAmt = taxExempt ? 0 : taxableBase * (CFG.taxRate || 0.0635);
+      const grandTotal = taxableBase + taxAmt + transportFee;
+
+      let dueToday = 0;
+      if (items.length) {
+        if (state.settlement === 'hold') dueToday = 0;
+        else if (state.settlement === 'escrow') dueToday = CFG.escrowDeposit || 2500;
+        else dueToday = grandTotal;
+      }
+
+      document.getElementById('checkout-totals').innerHTML = `
+        <div class="summary-row"><span>Allocation Subtotal</span><span>${fmtDec(privateSub)}</span></div>
+        ${privateSavings > 0 ? `<div class="summary-row highlight"><span>Off-Auction Collector Savings</span><span>-${fmtDec(privateSavings)}</span></div>` : ''}
+        ${wireDiscount > 0 ? `<div class="summary-row highlight"><span>Private Wire Courtesy (-1.5%)</span><span>-${fmtDec(wireDiscount)}</span></div>` : ''}
+        <div class="summary-row"><span>${taxExempt ? 'Sales Tax (Dealer / Resale Exempt)' : (CFG.taxLabel || 'CT Sales Tax (6.35%)')}</span><span>${fmtDec(taxAmt)}</span></div>
+        <div class="summary-row"><span>Inspection &amp; Transport</span><span>${transportFee === 0 ? '$0.00' : fmtDec(transportFee)}</span></div>
+        <div class="summary-row grand"><span>Total Allocation Value</span><span>${fmtDec(grandTotal)}</span></div>
+      `;
+      document.getElementById('due-today-amount').textContent = fmtDec(dueToday);
+    }
+
+    function submitDossier() {
+      const box = document.getElementById('dossier-confirmation');
+      const name = document.getElementById('buyer-name').value.trim() || 'Collector';
+      const items = state.shortlist.map(id => INVENTORY.find(v => v.id === id)).filter(Boolean);
+      if (!items.length) {
+        box.innerHTML = 'Please select at least one collector vehicle from the Allocation Vault before submitting.';
+        box.classList.add('show');
+        return;
+      }
+      const lots = items.map(v => `${v.lotNo} (${v.year} ${v.title})`).join(', ');
+      const ref = 'MC-' + Math.floor(100000 + Math.random() * 900000);
+      box.innerHTML = `<strong>Dossier Logged // Ref ${ref}</strong><br>Prepared for ${name}. Reserved priority on ${lots}. In production deployment, this payload routes directly to the gallery acquisitions desk with wire instructions and PPI lift confirmation.`;
+      box.classList.add('show');
+    }
+
+    function syncAll() {
+      renderDrawer();
+      renderVault();
+      if (state.room === 'checkout') renderCheckout();
+    }
+
+    document.getElementById('filter-search').addEventListener('input', (e) => { state.search = e.target.value; renderVault(); });
+    document.getElementById('filter-era').addEventListener('change', (e) => { state.era = e.target.value; renderVault(); });
+    document.getElementById('filter-trans').addEventListener('change', (e) => { state.trans = e.target.value; renderVault(); });
+    document.getElementById('filter-color').addEventListener('change', (e) => { state.color = e.target.value; renderVault(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { closeModal(); toggleDrawer(false); } });
+    window.addEventListener('hashchange', () => {
+      const h = window.location.hash.replace('#', '');
+      if (h) switchRoom(h, false);
+    });
+
+    initBrand();
+    buildCategoryPills();
+    renderLandingFeatured();
+    renderGallery();
+    syncAll();
+
+    const initHash = window.location.hash.replace('#', '');
+    if (initHash) switchRoom(initHash, false);
+  </script>
+</body>
+</html>
